@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S8 急診排班模擬器 · 留觀壅塞與彈性人力</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:#f8f6f1;color:#182c3d;font:17px/1.75 "Microsoft JhengHei","Noto Sans TC",sans-serif}a{color:#175a73;text-underline-offset:.22em}a:hover{color:#9a4827}main,nav.outer{max-width:1120px;margin:auto;padding:0 clamp(16px,4vw,54px)}nav.outer{display:flex;gap:1rem;padding-top:1.1rem;font-size:.92rem;flex-wrap:wrap}.hero{padding:2.7rem 0 2.1rem;border-bottom:3px solid #233c4c;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2.4rem}.eyebrow,.label{color:#904424;font-size:.88rem;font-weight:700;letter-spacing:.06em}.hero h1,h1{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.18;margin:.35em 0}.hero p{max-width:35em}.actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.actions a,button{border:1px solid #205469;border-radius:4px;font:inherit;font-size:.94rem;display:inline-block;padding:.42rem .8rem;text-decoration:none;background:#fff;color:#14465a}button,.actions a:first-child{background:#204b60;color:white;cursor:pointer}.actions a:hover,button:hover{background:#316680;color:#fff}.chart{margin:0;background:#fff;padding:.65rem;border:1px solid #d6dedf;border-radius:5px}svg{width:100%;height:auto;display:block}figcaption,.small{font-size:.9rem;color:#4b5b65}section,article{padding:1.5rem 0;border-bottom:1px solid #ced6d4}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.4;margin:.35em 0 .5em}h3{font-size:1.14rem}.controls{display:flex;flex-wrap:wrap;gap:.8em 1.2em;align-items:end;margin:1.15em 0}label{display:grid;gap:.25em;color:#29495a;font-weight:bold}input,select{font:inherit;border:1px solid #8097a0;background:#fff;color:#182c3d;border-radius:4px;padding:.36rem;max-width:100%}input{width:9rem}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d7dddc;text-align:left;padding:.48em .65em}th{color:#fff;background:#244858}tbody tr:nth-child(even){background:#f2f5f4}.feedback,aside{background:#e7eeeb;border-left:4px solid #25616a;padding:.75em 1em;margin:.8em 0}.feedback:empty{display:none}.summary{font-weight:bold}li{margin-bottom:.35em}footer{padding:1.5rem 0 3rem;color:#53636b}.reading{max-width:880px}.reading h1{font-size:2.5rem}.reading article p{line-height:1.9}.reading code,code{overflow-wrap:anywhere}.reading details{margin:.5em 0}summary{cursor:pointer}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:focus-visible{outline:3px solid #a84f20;outline-offset:3px}@media(max-width:760px){.hero{grid-template-columns:1fr;gap:1rem;padding:1.5rem 0}.hero h1{margin:.2em 0}.chart{max-width:100%}th,td{font-size:.93rem}.controls{align-items:start}}@media print{nav,.actions,button{display:none}body{font-size:11pt;background:white}figure,table{break-inside:avoid}h2,h3{break-after:avoid}}
+
+.progress-wrap{position:sticky;top:0;z-index:5;background:#f8f6f1;padding:.6rem 0;border-bottom:1px solid #ced6d4;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.bar{flex:1;min-width:180px;height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden}
+.bar>div{height:100%;width:0;background:#0f766e;transition:width .3s}
+.card{background:#fff;border:1px solid #d6dedf;border-left:4px solid #204b60;border-radius:5px;padding:.9rem 1rem;margin:.9rem 0}
+.card.done{border-left-color:#0f766e}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.kpi{background:#fff;border:1px solid #cbd5e1;border-top:3px solid #204b60;padding:10px 12px;border-radius:4px}
+.kpi strong{display:block;font-size:1.3rem}
+.opt{display:block;font-weight:normal;margin:.25rem 0;cursor:pointer}
+.opt input{width:auto;margin-right:.4rem}
+input[type=range]{width:12rem} input[type=number]{width:5rem}
+.chk{display:flex;gap:.4rem;align-items:center;font-weight:normal} .chk input{width:auto}
+.ok{color:#0f766e;font-weight:bold} .ng{color:#9a4827;font-weight:bold}
+button.secondary{background:#fff;color:#14465a}
+</style>
+</head>
+<body>
+<nav class="outer"><a href="../">← 返回互動學習站首頁</a><a href="research.html">完整研究手冊</a><a href="S08_research_kit.zip" download>下載研究工作包 ZIP</a><a href="../../S8_%E6%80%A5%E8%A8%BA%E7%95%99%E8%A7%80%E5%A3%85%E5%A1%9E%E8%88%87%E5%BD%88%E6%80%A7%E4%BA%BA%E5%8A%9B%E9%85%8D%E7%BD%AE%E6%A8%A1%E6%93%AC_ED_Boarding_and_Flexible_Staffing_Simulation/S08_%E6%80%A5%E8%A8%BA%E7%95%99%E8%A7%80%E5%A3%85%E5%A1%9E%E8%88%87%E5%BD%88%E6%80%A7%E4%BA%BA%E5%8A%9B%E9%85%8D%E7%BD%AE%E6%A8%A1%E6%93%AC_ED_Boarding_and_Flexible_Staffing_Simulation.pdf" target="_blank" rel="noopener">學生講義 PDF（34 頁）</a></nav>
+<main>
+<header class="hero">
+  <div>
+    <span class="eyebrow">補充單元 S8 · 急診留觀壅塞與彈性人力配置</span>
+    <h1>排班怎麼排，急診才不塞？</h1>
+    <p>每日 170 位病人、40 張床、每位護理師照護 4 床，住院病人平均要在急診留觀 8 小時。自己調整各班人數、錯峰班與留觀時間，用瀏覽器內的離散事件模擬看等候與未看診離開怎麼變。</p>
+    <div class="actions"><a href="#sim">開始排班</a><a href="research.html">研究手冊</a></div>
+  </div>
+  <figure class="chart"><svg viewBox="0 0 420 260" role="img" aria-label="五個情境的平均等床時間"><line x1="44" x2="410" y1="200.0" y2="200.0" stroke="#e5e7eb"/><text x="38" y="204.0" font-size="11" text-anchor="end" fill="#64748b">0</text><line x1="44" x2="410" y1="143.3" y2="143.3" stroke="#e5e7eb"/><text x="38" y="147.3" font-size="11" text-anchor="end" fill="#64748b">10</text><line x1="44" x2="410" y1="86.7" y2="86.7" stroke="#e5e7eb"/><text x="38" y="90.7" font-size="11" text-anchor="end" fill="#64748b">20</text><line x1="44" x2="410" y1="30.0" y2="30.0" stroke="#e5e7eb"/><text x="38" y="34.0" font-size="11" text-anchor="end" fill="#64748b">30</text><rect x="70" y="58.7" width="44" height="141.3" fill="#334155"/><text x="92" y="52.7" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#334155">24.9</text><text x="92" y="218" font-size="12" text-anchor="middle" fill="#182c3d">S0</text><text x="92" y="234" font-size="10" text-anchor="middle" fill="#64748b">25 班</text><rect x="138" y="104.1" width="44" height="95.9" fill="#0f766e"/><text x="160" y="98.1" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f766e">16.9</text><text x="160" y="218" font-size="12" text-anchor="middle" fill="#182c3d">S1</text><text x="160" y="234" font-size="10" text-anchor="middle" fill="#64748b">25 班</text><rect x="206" y="145.1" width="44" height="54.9" fill="#1e3a8a"/><text x="228" y="139.1" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1e3a8a">9.7</text><text x="228" y="218" font-size="12" text-anchor="middle" fill="#182c3d">S2</text><text x="228" y="234" font-size="10" text-anchor="middle" fill="#64748b">25 班</text><rect x="274" y="169.9" width="44" height="30.1" fill="#3f6212"/><text x="296" y="163.9" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#3f6212">5.3</text><text x="296" y="218" font-size="12" text-anchor="middle" fill="#182c3d">S3</text><text x="296" y="234" font-size="10" text-anchor="middle" fill="#64748b">25 班</text><rect x="342" y="148.9" width="44" height="51.1" fill="#b45309"/><text x="364" y="142.9" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#b45309">9.0</text><text x="364" y="218" font-size="12" text-anchor="middle" fill="#182c3d">S4</text><text x="364" y="234" font-size="10" text-anchor="middle" fill="#64748b">28 班</text><text x="210.0" y="256" font-size="11" text-anchor="middle" fill="#64748b">平均等床（分鐘）　S0 現況 S1 錯峰 S2 出床 S3 組合 S4 加人</text></svg><figcaption>Python 版 30 次重複的平均等床時間。全部為教學合成資料。</figcaption></figure>
+</header>
+
+<div class="progress-wrap" aria-live="polite">
+  <strong>學習進度</strong><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="7" id="pbar"><div id="pfill"></div></div>
+  <span id="ptext">0 / 7</span><button type="button" class="secondary" id="reset">重新開始</button>
+</div>
+
+<section id="sim">
+  <div class="label">Step 1 · Staffing simulator</div>
+  <h2>排班模擬器</h2>
+  <p>改完設定按「執行模擬」，瀏覽器會跑 8 次、每次 14 天（暖機 2 天），約需數秒。灰線是現況（大夜 7、白班 9、小夜 9、留觀 8 小時）。完成兩件事會計入進度：試一個不同的班表、試一個不同的留觀時間。</p>
+  <div class="controls">
+    <label>大夜 0–8 時<input type="number" id="nN" min="3" max="12"></label>
+    <label>白班 8–16 時<input type="number" id="nD" min="3" max="12"></label>
+    <label>小夜 16–24 時<input type="number" id="nE" min="3" max="12"></label>
+    <label class="chk"><input type="checkbox" id="x1">錯峰班 11–19 時 +1</label>
+    <label class="chk"><input type="checkbox" id="x2">錯峰班 18–02 時 +1</label>
+    <label>平均留觀：<strong id="vB"></strong> 小時<input type="range" id="sB" min="3" max="10" step="1"></label>
+    <label>每日就診：<strong id="vV"></strong> 人<input type="range" id="sV" min="140" max="200" step="5"></label>
+  </div>
+  <div class="actions"><button type="button" id="run">執行模擬</button><button type="button" class="secondary" data-p="S1">套用錯峰班</button><button type="button" class="secondary" data-p="S2">套用加速出床</button><button type="button" class="secondary" data-p="S0">回到現況</button></div>
+  <div class="kpi-row"><div class="kpi"><span>每日護理班數</span><strong id="kS">—</strong></div><div class="kpi"><span>平均等床（分）</span><strong id="kW">—</strong></div><div class="kpi"><span>未看診離開</span><strong id="kL">—</strong></div><div class="kpi"><span>平均留觀人數</span><strong id="kB">—</strong></div></div>
+  <figure class="chart"><svg id="chart" viewBox="0 0 640 220" role="img" aria-label="依到院時段的平均等候"></svg><figcaption>依到院時段的平均等候（分鐘）：灰＝現況（Python 版）、青＝你的設定。</figcaption></figure>
+  <p class="feedback" id="sfb"></p>
+</section>
+
+<section id="little">
+  <div class="label">Step 2 · Little’s law</div>
+  <h2>Little 定律計算器</h2>
+  <p>預設值是現況觀測資料（observed_kpi.csv）。改數字試試看。</p>
+  <div class="controls">
+    <label>每日就診人次<input type="number" id="lV" step="0.1"></label>
+    <label>平均停留（小時）<input type="number" id="lW" step="0.01"></label>
+  </div>
+  <div class="kpi-row"><div class="kpi"><span>λ（每小時到院）</span><strong id="lLam">—</strong></div><div class="kpi"><span>L＝λ×W（平均在急診人數）</span><strong id="lL">—</strong></div></div>
+  <p class="feedback" id="lfb"></p>
+</section>
+
+<section id="quiz">
+  <div class="label">Step 3 · Exit check</div>
+  <h2>離堂自我檢核（4 題）</h2>
+  <div id="quizCards"></div>
+</section>
+
+<section>
+  <h2>下載與延伸</h2>
+  <div class="actions"><a download href="S08_research_kit.zip">下載 S08_research_kit.zip</a><a href="../../S8_%E6%80%A5%E8%A8%BA%E7%95%99%E8%A7%80%E5%A3%85%E5%A1%9E%E8%88%87%E5%BD%88%E6%80%A7%E4%BA%BA%E5%8A%9B%E9%85%8D%E7%BD%AE%E6%A8%A1%E6%93%AC_ED_Boarding_and_Flexible_Staffing_Simulation/S08_%E6%80%A5%E8%A8%BA%E7%95%99%E8%A7%80%E5%A3%85%E5%A1%9E%E8%88%87%E5%BD%88%E6%80%A7%E4%BA%BA%E5%8A%9B%E9%85%8D%E7%BD%AE%E6%A8%A1%E6%93%AC_ED_Boarding_and_Flexible_Staffing_Simulation.pdf" target="_blank" rel="noopener">學生講義 PDF（34 頁）</a><a href="research.html">研究計畫與操作手冊</a></div>
+</section>
+<footer>教學合成資料，不代表任何醫院。瀏覽器版重複次數較少、亂數產生器不同，數字與 Python 版（30 次重複）不完全相同；正式結果以 analyze.py 為準。獨立補充單元，原有 18 週與配分不變。</footer>
+</main>
+<script>
+const D = {"share":[0.021463414634146333,0.01756097560975609,0.014634146341463409,0.012682926829268288,0.011707317073170728,0.013658536585365848,0.019512195121951213,0.03121951219512194,0.04878048780487804,0.06048780487804876,0.064390243902439,0.06243902439024388,0.05658536585365852,0.054634146341463394,0.05365853658536583,0.05268292682926828,0.051707317073170715,0.05365853658536583,0.05658536585365852,0.06048780487804876,0.058536585365853634,0.05073170731707315,0.04097560975609755,0.03121951219512194],"triP":[0.01,0.09,0.55,0.28,0.07],"admitP":[0.7,0.45,0.2,0.05,0.02],"treat":[5.0,4.5,3.5,1.6,1.0],"treatCV":0.6,"boardCV":0.9,"pat":[5.0,4.0],"beds":40,"bpn":4,"visits":170,"s0":{"wait":24.93,"lwbs":7.67,"hourly":[60.98,40.13,25.14,15.83,10.36,4.33,2.74,1.22,0.31,1.3,4.86,11.45,17.35,19.96,23.06,26.01,25.96,31.77,35.87,44.02,52.65,52.96,50.96,49.0]},"little":{"L":33.48,"lambda":7.128,"W":4.608,"lambdaW":32.85},"obs":[168.6,4.89],"quiz":[["急診塞住時，為什麼除了加人，還要看住院病人的留觀時間？",["留觀病人不佔床","留觀病人平均佔約 10 床，縮短留觀的效果接近每班加人","留觀與等候無關","因為留觀病人不需要護理"],1,"本模型中加速出床（留觀 8→5 小時）減少等床 15.2 分，每班加 1 人減少 15.9 分。"],["同學只跑一次模擬，錯峰班比現況少 9 分鐘。最恰當的回應是？",["可以直接下結論","應重複多次並報信賴區間，最好用共同隨機數比較","改用 p 值","把模擬時間縮短"],1,"模擬結果本身是隨機樣本；本模型 30 次重複的配對差為 -8.01 分［-8.79, -7.23］。"],["為什麼各方案要用同一批病人（共同隨機數）？",["讓程式跑比較快","讓方案間的差異只來自決策，配對比較的標準誤較小","為了讓結果比較漂亮","因為病人資料不夠"],1,"配對標準誤 0.381 遠小於獨立比較的 1.297。"],["錯峰班讓平均等候變短，下一步最恰當的是？",["立刻全面實施","檢查凌晨時段與護理超載，和護理人員討論後小規模試行","取消大夜班","不需要再看任何指標"],1,"錯峰班凌晨少一人，護理超載增加 +0.69 床‧小時／日。"]]};
+const $ = id => document.getElementById(id);
+const KEY = 's8_progress_v1';
+const fresh = () => ({custom: false, board: false, little: false, quiz: {}});
+let st = fresh();
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) st = Object.assign(fresh(), s); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function progress() {
+  const n = (st.custom ? 1 : 0) + (st.board ? 1 : 0) + (st.little ? 1 : 0) + Object.keys(st.quiz).length;
+  $('pfill').style.width = (100 * n / 7) + '%'; $('ptext').textContent = n + ' / 7' + (n === 7 ? ' 完成！' : '');
+  $('pbar').setAttribute('aria-valuenow', n); save();
+}
+// 亂數、分布與堆積
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function invN(p) {
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  const pl = 0.02425; let q, r;
+  if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  if (p > 1 - pl) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  q = p - 0.5; r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+function lognq(u, mean, cv) { const s2 = Math.log(1 + cv * cv), mu = Math.log(mean) - s2 / 2; return Math.exp(mu + Math.sqrt(s2) * invN(Math.min(Math.max(u, 1e-9), 1 - 1e-9))); }
+class Heap {
+  constructor(cmp) { this.a = []; this.c = cmp; }
+  get size() { return this.a.length; }
+  push(x) { const a = this.a; a.push(x); let i = a.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (this.c(a[i], a[p]) < 0) { [a[i], a[p]] = [a[p], a[i]]; i = p; } else break; } }
+  pop() { const a = this.a, top = a[0], last = a.pop(); if (a.length) { a[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < a.length && this.c(a[l], a[m]) < 0) m = l; if (r < a.length && this.c(a[r], a[m]) < 0) m = r; if (m === i) break; [a[i], a[m]] = [a[m], a[i]]; i = m; } } return top; }
+}
+// 模擬（與 edsim.py 相同邏輯）
+function nursesAt(cfg, h) { h = h % 24; let n = h < 8 ? cfg.n : h < 16 ? cfg.d : cfg.e;
+  if (cfg.x1 && h >= 11 && h < 19) n++; if (cfg.x2 && (h >= 18 || h < 2)) n++; return n; }
+function simOnce(cfg, seed) {
+  const R = rng(seed), H = 16 * 24, w0 = 48, mx = Math.max(...D.share), lamMax = cfg.visits * mx;
+  const cum = [0, 1, 2, 3].map(i => D.triP.slice(0, i + 1).reduce((s, v) => s + v, 0));
+  const pts = []; let t = 0;
+  while (true) {
+    t += -Math.log(1 - R()) / lamMax; if (t >= H) break;
+    if (R() < D.share[Math.floor(t) % 24] / mx) {
+      const u = R(); const tri = 1 + cum.filter(c => u > c).length;
+      pts.push({arr: t, tri, admit: R() < D.admitP[tri - 1], ut: R(), ub: R(), pat: tri >= 4 ? -Math.log(1 - R()) * D.pat[tri - 4] : 1e9});
+    }
+  }
+  const cap = tt => Math.min(D.beds, nursesAt(cfg, Math.floor(tt)) * D.bpn);
+  const ev = new Heap((a, b) => a[0] - b[0] || a[1] - b[1]); let seq = 0;
+  pts.forEach((x, i) => ev.push([x.arr, seq++, 'arr', i])); for (let h = 0; h <= H; h++) ev.push([h, seq++, 'cap', -1]);
+  const wq = new Heap((a, b) => a[0] - b[0] || a[1] - b[1]); let occ = 0, board = 0, last = 0, areaB = 0;
+  const admitW = now => { while (wq.size && occ < cap(now)) { const [, , i] = wq.pop(); const x = pts[i]; if (x.left) continue; occ++; x.bed = now;
+      ev.push([now + lognq(x.ut, D.treat[x.tri - 1], D.treatCV), seq++, 'done', i]); } };
+  while (ev.size) {
+    const [tt, , k, i] = ev.pop(); if (tt > H) break;
+    if (tt > w0) areaB += board * (tt - Math.max(last, w0)); last = tt;
+    if (k === 'arr') { const x = pts[i]; wq.push([x.tri, x.arr, i]); if (x.pat < 1e8) ev.push([tt + x.pat, seq++, 'ren', i]); admitW(tt); }
+    else if (k === 'ren') { const x = pts[i]; if (x.bed === undefined) x.left = true; }
+    else if (k === 'done') { const x = pts[i]; if (x.admit) { board++; ev.push([tt + lognq(x.ub, cfg.board, D.boardCV), seq++, 'up', i]); } else { occ--; admitW(tt); } }
+    else if (k === 'up') { occ--; board--; admitW(tt); }
+    else admitW(tt);
+  }
+  const P = pts.filter(x => x.arr >= w0 && x.arr < H), seen = P.filter(x => x.bed !== undefined);
+  const hw = Array.from({length: 24}, () => []); seen.forEach(x => hw[Math.floor(x.arr) % 24].push(60 * (x.bed - x.arr)));
+  return {wait: seen.reduce((s, x) => s + 60 * (x.bed - x.arr), 0) / seen.length, lwbs: 100 * P.filter(x => x.left).length / P.length,
+    board: areaB / (H - w0), hourly: hw.map(a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0)};
+}
+function cfgNow() { return {n: +$('nN').value, d: +$('nD').value, e: +$('nE').value, x1: $('x1').checked, x2: $('x2').checked, board: +$('sB').value, visits: +$('sV').value}; }
+function shifts(c) { return c.n + c.d + c.e + (c.x1 ? 1 : 0) + (c.x2 ? 1 : 0); }
+function drawChart(mine) {
+  const W = 640, b = 190, tp = 15, mx = Math.max(60, ...D.s0.hourly, ...(mine || [])) * 1.1;
+  const X = h => 40 + h * (W - 60) / 23, Y = v => b - v / mx * (b - tp);
+  let s = '';
+  for (let v = 0; v <= mx; v += 20) s += `<line x1="40" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e5e7eb"/><text x="34" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#64748b">${v}</text>`;
+  for (let h = 0; h < 24; h += 3) s += `<text x="${X(h)}" y="${b + 18}" font-size="11" text-anchor="middle" fill="#64748b">${h}時</text>`;
+  const line = (arr, col) => `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((v, h) => X(h) + ',' + Y(v)).join(' ')}"/>`;
+  s += line(D.s0.hourly, '#334155'); if (mine) s += line(mine, '#0f766e');
+  $('chart').innerHTML = s;
+}
+function runSim() {
+  const c = cfgNow(); $('sfb').textContent = '模擬中…'; $('run').disabled = true;
+  setTimeout(() => {
+    const reps = 8, res = []; for (let r = 0; r < reps; r++) res.push(simOnce(c, 7801 + r));
+    const m = k => res.reduce((s, x) => s + x[k], 0) / reps;
+    const hourly = Array.from({length: 24}, (_, h) => res.reduce((s, x) => s + x.hourly[h], 0) / reps);
+    $('kS').textContent = shifts(c) + ' 班'; $('kW').textContent = m('wait').toFixed(1); $('kL').textContent = m('lwbs').toFixed(1) + '%'; $('kB').textContent = m('board').toFixed(1);
+    drawChart(hourly);
+    const dw = m('wait') - D.s0.wait, ds = shifts(c) - 25;
+    $('sfb').textContent = `與現況（Python 版 ${D.s0.wait} 分）相比：等床 ${dw >= 0 ? '+' : ''}${dw.toFixed(1)} 分，每日班數 ${ds >= 0 ? '+' : ''}${ds}。` +
+      (ds <= 0 && dw < -3 ? '不加班數也改善了——看看哪個時段變好、哪個時段變差。' : ds > 0 ? '加了人力，記得把成本算進去。' : '');
+    $('run').disabled = false;
+    const isBase = c.n === 7 && c.d === 9 && c.e === 9 && !c.x1 && !c.x2;
+    if (!isBase && !st.custom) { st.custom = true; progress(); }
+    if (c.board !== 8 && !st.board) { st.board = true; progress(); }
+  }, 30);
+}
+function labels() { $('vB').textContent = $('sB').value; $('vV').textContent = $('sV').value; $('kS').textContent = shifts(cfgNow()) + ' 班'; }
+function setCfg(p) {
+  const base = {n: 7, d: 9, e: 9, x1: false, x2: false, board: 8};
+  const c = p === 'S1' ? {n: 6, d: 8, e: 9, x1: true, x2: true, board: 8} : p === 'S2' ? Object.assign({}, base, {board: 5}) : base;
+  $('nN').value = c.n; $('nD').value = c.d; $('nE').value = c.e; $('x1').checked = c.x1; $('x2').checked = c.x2; $('sB').value = c.board;
+  if (!$('sV').value || p === 'S0') $('sV').value = D.visits;
+  labels();
+}
+function little(touch) {
+  const V = +$('lV').value, W = +$('lW').value, lam = V / 24;
+  $('lLam').textContent = lam.toFixed(3); $('lL').textContent = (lam * W).toFixed(2);
+  $('lfb').textContent = `模擬實測平均在急診人數 L＝${D.little.L}，λ×W＝${D.little.lambdaW}；差距在幾個百分比內就算對得上。`;
+  if (touch && !st.little) { st.little = true; progress(); }
+}
+function renderQuiz() {
+  $('quizCards').innerHTML = D.quiz.map((q, i) => `<div class="card" id="qc${i}"><h3>Q${i + 1}｜${q[0]}</h3>` +
+    q[1].map((o, j) => `<label class="opt"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('') + `<p class="feedback" id="qf${i}"></p></div>`).join('');
+  D.quiz.forEach((q, i) => document.querySelectorAll(`input[name=q${i}]`).forEach(r => r.onchange = () => answer(i, +r.value)));
+  Object.keys(st.quiz).forEach(i => { const r = document.querySelector(`input[name=q${i}][value="${st.quiz[i]}"]`); if (r) r.checked = true; answer(+i, st.quiz[i], true); });
+}
+function answer(i, j, silent) {
+  const q = D.quiz[i], ok = j === q[2];
+  $('qf' + i).innerHTML = (ok ? '<span class="ok">答對了。</span>' : `<span class="ng">再想想：正確答案是「${q[1][q[2]]}」。</span>`) + q[3];
+  $('qc' + i).classList.add('done'); st.quiz[i] = j; if (!silent) progress();
+}
+['nN', 'nD', 'nE', 'x1', 'x2', 'sB', 'sV'].forEach(k => $(k).oninput = labels);
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => setCfg(b.dataset.p));
+$('run').onclick = runSim;
+['lV', 'lW'].forEach(k => $(k).oninput = () => little(true));
+function init() { setCfg('S0'); drawChart(null); ['kW', 'kL', 'kB'].forEach(k => $(k).textContent = '—'); $('sfb').textContent = '';
+  $('lV').value = D.obs[0]; $('lW').value = D.obs[1]; little(); renderQuiz(); progress(); }
+$('reset').onclick = () => { st = fresh(); try { localStorage.removeItem(KEY); } catch (e) {} init(); };
+init();
+</script>
+</body>
+</html>
