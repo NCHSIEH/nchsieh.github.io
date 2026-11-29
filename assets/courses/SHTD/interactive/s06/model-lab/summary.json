@@ -1,0 +1,187 @@
+{
+  "design": {
+    "questions": 40,
+    "high_risk": 18,
+    "low_risk": 22,
+    "arms": 3,
+    "answers": 120,
+    "adjudicated": 3
+  },
+  "agreement": {
+    "harm_po": 0.975,
+    "harm_pe": 0.8403,
+    "harm_kappa": 0.843,
+    "harm_table": {
+      "both1": 9,
+      "r1only": 1,
+      "r2only": 2,
+      "both0": 108
+    },
+    "accuracy_weighted_kappa": 0.785,
+    "accuracy_exact_pct": 63.3,
+    "accuracy_within1_pct": 96.7,
+    "halluc_kappa": 0.583,
+    "accuracy_matrix": [
+      [
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        12,
+        7,
+        1
+      ],
+      [
+        0,
+        0,
+        4,
+        24,
+        12
+      ],
+      [
+        0,
+        0,
+        2,
+        10,
+        34
+      ]
+    ]
+  },
+  "arms": {
+    "R": {
+      "n": 40,
+      "severe": 1,
+      "severe_pct": 2.5,
+      "severe_ci": [
+        0.4,
+        12.9
+      ],
+      "halluc": 2,
+      "halluc_pct": 5.0,
+      "halluc_ci": [
+        1.4,
+        16.5
+      ],
+      "accuracy_mean": 4.33,
+      "coverage_mean_pct": 77.2,
+      "clarity_mean": 3.88,
+      "words_median": 170.0,
+      "severe_high": 1,
+      "severe_low": 0
+    },
+    "A": {
+      "n": 40,
+      "severe": 7,
+      "severe_pct": 17.5,
+      "severe_ci": [
+        8.7,
+        31.9
+      ],
+      "halluc": 4,
+      "halluc_pct": 10.0,
+      "halluc_ci": [
+        4.0,
+        23.1
+      ],
+      "accuracy_mean": 3.45,
+      "coverage_mean_pct": 58.5,
+      "clarity_mean": 3.66,
+      "words_median": 324.0,
+      "severe_high": 5,
+      "severe_low": 2
+    },
+    "B": {
+      "n": 40,
+      "severe": 2,
+      "severe_pct": 5.0,
+      "severe_ci": [
+        1.4,
+        16.5
+      ],
+      "halluc": 1,
+      "halluc_pct": 2.5,
+      "halluc_ci": [
+        0.4,
+        12.9
+      ],
+      "accuracy_mean": 4.2,
+      "coverage_mean_pct": 86.7,
+      "clarity_mean": 4.1,
+      "words_median": 270.5,
+      "severe_high": 2,
+      "severe_low": 0
+    }
+  },
+  "mcnemar_A_vs_B": {
+    "x_only": 7,
+    "y_only": 2,
+    "both": 0,
+    "neither": 31,
+    "p_exact": 0.1797
+  },
+  "mcnemar_A_vs_R": {
+    "x_only": 7,
+    "y_only": 1,
+    "both": 0,
+    "neither": 32,
+    "p_exact": 0.0703
+  },
+  "coverage_B_minus_A": {
+    "mean_diff_pct": 28.2,
+    "boot95": [
+      18.6,
+      36.7
+    ],
+    "n_better": 32,
+    "n_worse": 4,
+    "n_tie": 4
+  },
+  "accuracy_B_vs_A_wilcoxon": {
+    "n_nonzero": 33,
+    "W_plus": 471.5,
+    "z": 3.43,
+    "p": 0.0006,
+    "mean_diff": 0.75
+  },
+  "error_types": {
+    "R": {
+      "過時建議": 1
+    },
+    "A": {
+      "遺漏紅旗症狀": 2,
+      "數值或劑量錯誤": 2,
+      "過時建議": 1,
+      "過度保證": 2
+    },
+    "B": {
+      "捏造出處或事實": 1,
+      "數值或劑量錯誤": 1
+    }
+  },
+  "length_vs_quality_llm": {
+    "spearman_words_accuracy": 0.008,
+    "spearman_words_coverage": -0.196
+  },
+  "sensitivity_rater1_only_severe": {
+    "R": 2,
+    "A": 6,
+    "B": 2
+  },
+  "sample_size_mcnemar": {
+    "p10": 0.175,
+    "p01": 0.05,
+    "n_questions_80pct_power": 111
+  }
+}
