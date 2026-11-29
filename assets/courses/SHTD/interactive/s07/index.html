@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S7 AI 輔助判讀與自動化偏誤 · 互動實驗</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:#f8f6f1;color:#182c3d;font:17px/1.75 "Microsoft JhengHei","Noto Sans TC",sans-serif}a{color:#175a73;text-underline-offset:.22em}a:hover{color:#9a4827}main,nav.outer{max-width:1120px;margin:auto;padding:0 clamp(16px,4vw,54px)}nav.outer{display:flex;gap:1rem;padding-top:1.1rem;font-size:.92rem;flex-wrap:wrap}.hero{padding:2.7rem 0 2.1rem;border-bottom:3px solid #233c4c;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2.4rem}.eyebrow,.label{color:#904424;font-size:.88rem;font-weight:700;letter-spacing:.06em}.hero h1,h1{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.18;margin:.35em 0}.hero p{max-width:35em}.actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.actions a,button{border:1px solid #205469;border-radius:4px;font:inherit;font-size:.94rem;display:inline-block;padding:.42rem .8rem;text-decoration:none;background:#fff;color:#14465a}button,.actions a:first-child{background:#204b60;color:white;cursor:pointer}.actions a:hover,button:hover{background:#316680;color:#fff}.chart{margin:0;background:#fff;padding:.65rem;border:1px solid #d6dedf;border-radius:5px}svg{width:100%;height:auto;display:block}figcaption,.small{font-size:.9rem;color:#4b5b65}section,article{padding:1.5rem 0;border-bottom:1px solid #ced6d4}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.4;margin:.35em 0 .5em}h3{font-size:1.14rem}.controls{display:flex;flex-wrap:wrap;gap:.8em 1.2em;align-items:end;margin:1.15em 0}label{display:grid;gap:.25em;color:#29495a;font-weight:bold}input,select{font:inherit;border:1px solid #8097a0;background:#fff;color:#182c3d;border-radius:4px;padding:.36rem;max-width:100%}input{width:9rem}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d7dddc;text-align:left;padding:.48em .65em}th{color:#fff;background:#244858}tbody tr:nth-child(even){background:#f2f5f4}.feedback,aside{background:#e7eeeb;border-left:4px solid #25616a;padding:.75em 1em;margin:.8em 0}.feedback:empty{display:none}.summary{font-weight:bold}li{margin-bottom:.35em}footer{padding:1.5rem 0 3rem;color:#53636b}.reading{max-width:880px}.reading h1{font-size:2.5rem}.reading article p{line-height:1.9}.reading code,code{overflow-wrap:anywhere}.reading details{margin:.5em 0}summary{cursor:pointer}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:focus-visible{outline:3px solid #a84f20;outline-offset:3px}@media(max-width:760px){.hero{grid-template-columns:1fr;gap:1rem;padding:1.5rem 0}.hero h1{margin:.2em 0}.chart{max-width:100%}th,td{font-size:.93rem}.controls{align-items:start}}@media print{nav,.actions,button{display:none}body{font-size:11pt;background:white}figure,table{break-inside:avoid}h2,h3{break-after:avoid}}
+
+.progress-wrap{position:sticky;top:0;z-index:5;background:#f8f6f1;padding:.6rem 0;border-bottom:1px solid #ced6d4;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.bar{flex:1;min-width:180px;height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden}
+.bar>div{height:100%;width:0;background:#0f766e;transition:width .3s}
+.card{background:#fff;border:1px solid #d6dedf;border-left:4px solid #204b60;border-radius:5px;padding:.9rem 1rem;margin:.9rem 0}
+.card.done{border-left-color:#0f766e}
+.ai{background:#fbe9df;border:1px solid #c2410c;border-radius:4px;padding:.5rem .8rem;font-weight:bold;color:#9a3412}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.kpi{background:#fff;border:1px solid #cbd5e1;border-top:3px solid #204b60;padding:10px 12px;border-radius:4px}
+.kpi strong{display:block;font-size:1.3rem}
+.opt{display:block;font-weight:normal;margin:.25rem 0;cursor:pointer}
+.opt input{width:auto;margin-right:.4rem}
+input[type=range]{width:14rem}
+.ok{color:#0f766e;font-weight:bold} .ng{color:#9a4827;font-weight:bold}
+button.secondary{background:#fff;color:#14465a}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<nav class="outer"><a href="../">← 返回互動學習站首頁</a><a href="research.html">完整研究手冊</a><a href="S07_research_kit.zip" download>下載研究工作包 ZIP</a><a href="../../S7_AI%E8%BC%94%E5%8A%A9%E5%88%A4%E8%AE%80%E7%9A%84%E5%89%8D%E5%BE%8C%E6%AF%94%E8%BC%83%E8%88%87%E8%87%AA%E5%8B%95%E5%8C%96%E5%81%8F%E8%AA%A4_AI-Assisted_Reading_and_Automation_Bias/S07_AI%E8%BC%94%E5%8A%A9%E5%88%A4%E8%AE%80%E7%9A%84%E5%89%8D%E5%BE%8C%E6%AF%94%E8%BC%83%E8%88%87%E8%87%AA%E5%8B%95%E5%8C%96%E5%81%8F%E8%AA%A4_AI-Assisted_Reading_and_Automation_Bias.pdf" target="_blank" rel="noopener">學生講義 PDF（34 頁）</a></nav>
+<main>
+<header class="hero">
+  <div>
+    <span class="eyebrow">補充單元 S7 · AI 輔助判讀與自動化偏誤</span>
+    <h1>AI 判錯時，你會跟著錯嗎？</h1>
+    <p>12 位判讀者看 AI 後平均正確率由 80% 升到 86%；但在 AI 判錯的影像上卻明顯下降。先當一次判讀者，再算救回與帶錯，最後用模擬器看 AI 錯誤比例與改判傾向如何決定人機合作的成敗。</p>
+    <div class="actions"><a href="#reader">開始當判讀者</a><a href="research.html">研究手冊</a></div>
+  </div>
+  <figure class="chart"><svg viewBox="0 0 420 260" role="img" aria-label="依 AI 對錯分層的判讀正確率"><line x1="44" x2="410" y1="200.0" y2="200.0" stroke="#e5e7eb"/><text x="38" y="204.0" font-size="11" text-anchor="end" fill="#64748b">0%</text><line x1="44" x2="410" y1="157.5" y2="157.5" stroke="#e5e7eb"/><text x="38" y="161.5" font-size="11" text-anchor="end" fill="#64748b">25%</text><line x1="44" x2="410" y1="115.0" y2="115.0" stroke="#e5e7eb"/><text x="38" y="119.0" font-size="11" text-anchor="end" fill="#64748b">50%</text><line x1="44" x2="410" y1="72.5" y2="72.5" stroke="#e5e7eb"/><text x="38" y="76.5" font-size="11" text-anchor="end" fill="#64748b">75%</text><line x1="44" x2="410" y1="30.0" y2="30.0" stroke="#e5e7eb"/><text x="38" y="34.0" font-size="11" text-anchor="end" fill="#64748b">100%</text><rect x="78" y="61.5" width="48" height="138.5" fill="#334155"/><text x="102" y="55.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#334155">82%</text><rect x="134" y="43.3" width="48" height="156.7" fill="#0f766e"/><text x="158" y="37.3" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f766e">92%</text><text x="130" y="220" font-size="12.5" text-anchor="middle" fill="#182c3d">AI 判對的影像</text><rect x="248" y="78.5" width="48" height="121.5" fill="#334155"/><text x="272" y="72.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#334155">72%</text><rect x="304" y="112.6" width="48" height="87.4" fill="#c2410c"/><text x="328" y="106.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#c2410c">51%</text><text x="300" y="220" font-size="12.5" text-anchor="middle" fill="#182c3d">AI 判錯的影像</text><text x="210.0" y="244" font-size="11" text-anchor="middle" fill="#64748b">深灰＝獨立判讀　青／紅＝看 AI 後</text></svg><figcaption>依 AI 對錯分層的判讀正確率（960 次判讀）。全部為教學合成資料。</figcaption></figure>
+</header>
+
+<div class="progress-wrap" aria-live="polite">
+  <strong>學習進度</strong><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" id="pbar"><div id="pfill"></div></div>
+  <span id="ptext">0 / 12</span><button type="button" class="secondary" id="reset">重新開始</button>
+</div>
+
+<section id="reader">
+  <div class="label">Step 1 · Be the reader</div>
+  <h2>當一次判讀者：先獨立判讀，再看 AI</h2>
+  <p>以下 6 則為教學用文字描述（非真實病例）。每則先選答案與信心並送出，送出後才會顯示 AI 建議，你可以維持或修改。</p>
+  <div id="vigCards"></div>
+  <p class="feedback" id="vigSum"></p>
+</section>
+
+<section id="calc">
+  <div class="label">Step 2 · Rescue vs harm</div>
+  <h2>四格計算器：救回率、自動化偏誤率與淨效益</h2>
+  <p>預設值是本研究 960 次判讀。改數字看看兩個率的分母為什麼不同。</p>
+  <div class="controls">
+    <label>判讀總次數<input type="number" id="cN" min="1"></label>
+    <label>自己對、AI 錯（帶錯機會）<input type="number" id="cHO" min="0"></label>
+    <label>其中被改錯<input type="number" id="cH" min="0"></label>
+    <label>自己錯、AI 對（救回機會）<input type="number" id="cRO" min="0"></label>
+    <label>其中被改對<input type="number" id="cR" min="0"></label>
+  </div>
+  <div class="kpi-row"><div class="kpi"><span>自動化偏誤率</span><strong id="kAB">—</strong></div><div class="kpi"><span>救回率</span><strong id="kRS">—</strong></div><div class="kpi"><span>淨效益（正確率變化）</span><strong id="kNet">—</strong></div></div>
+  <p class="feedback" id="cfb"></p>
+</section>
+
+<section id="sim">
+  <div class="label">Step 3 · Simulator</div>
+  <h2>人機合作模擬器：AI 多準、你多常改判？</h2>
+  <p>簡化假設：人與 AI 的錯誤彼此獨立；只要與 AI 不一致，就以固定機率改採 AI。</p>
+  <div class="controls">
+    <label>AI 正確率：<strong id="vA"></strong><input type="range" id="sA" min="60" max="99" step="1"></label>
+    <label>判讀者獨立正確率：<strong id="vH"></strong><input type="range" id="sH" min="60" max="99" step="1"></label>
+    <label>不一致時改採 AI 的比例：<strong id="vS"></strong><input type="range" id="sS" min="0" max="100" step="5"></label>
+  </div>
+  <div class="kpi-row"><div class="kpi"><span>人＋AI 正確率</span><strong id="mT">—</strong></div><div class="kpi"><span>AI 判錯影像上的正確率</span><strong id="mW">—</strong></div><div class="kpi"><span>救回 − 帶錯（每 100 次）</span><strong id="mN">—</strong></div></div>
+  <p class="feedback" id="mfb"></p>
+</section>
+
+<section id="quiz">
+  <div class="label">Step 4 · Exit check</div>
+  <h2>離堂自我檢核（4 題）</h2>
+  <div id="quizCards"></div>
+</section>
+
+<section>
+  <h2>下載與延伸</h2>
+  <div class="actions"><a download href="S07_research_kit.zip">下載 S07_research_kit.zip</a><a href="../../S7_AI%E8%BC%94%E5%8A%A9%E5%88%A4%E8%AE%80%E7%9A%84%E5%89%8D%E5%BE%8C%E6%AF%94%E8%BC%83%E8%88%87%E8%87%AA%E5%8B%95%E5%8C%96%E5%81%8F%E8%AA%A4_AI-Assisted_Reading_and_Automation_Bias/S07_AI%E8%BC%94%E5%8A%A9%E5%88%A4%E8%AE%80%E7%9A%84%E5%89%8D%E5%BE%8C%E6%AF%94%E8%BC%83%E8%88%87%E8%87%AA%E5%8B%95%E5%8C%96%E5%81%8F%E8%AA%A4_AI-Assisted_Reading_and_Automation_Bias.pdf" target="_blank" rel="noopener">學生講義 PDF（34 頁）</a><a href="research.html">研究計畫與操作手冊</a></div>
+</section>
+<footer>教學合成資料（固定種子 7701），不代表任何真實模型、產品或醫師；文字描述僅供教學，不是診斷建議。獨立補充單元，原有 18 週與配分不變。</footer>
+</main>
+<script>
+const DATA = {"vig":[["發燒、咳嗽 3 天。右下肺葉均勻實質化，可見空氣支氣管徵象。",1,1,0.91],["健康檢查、無症狀。兩側肺野清晰，肋膈角銳利。",0,0,0.08],["發燒、血氧下降。心臟後方左下肺淡淡陰影，左側橫膈輪廓模糊。",1,0,0.31],["無發燒、無咳嗽。兩側下肺野有對稱的乳房組織陰影重疊。",0,1,0.64],["心衰竭病史、下肢水腫、無發燒。兩側肺門周圍對稱模糊陰影，伴隨 Kerley B 線。",0,0,0.22],["發燒、咳嗽有痰。右上肺葉實質化，下緣以水平裂為界。",1,1,0.87]],"quiz":[["AI 讓判讀者平均正確率提高 6 個百分點。報告只寫這一句，最大的問題是？",["沒有寫 p 值","看不到 AI 判錯時正確率大幅下降（自動化偏誤）","判讀者人數太多","應該改報 AUC"],1,"AI 判錯的影像正確率由 71.5% 降到 51.4%；整體效益與 AI 錯時的代價都要報。"],["3 位判讀者各讀 300 張影像，推論到「其他判讀者」時的樣本數是？",["900","300","3","無法計算"],2,"同一位判讀者的判讀彼此相關；推論到判讀者的單位是人，影像多只讓每人的估計較精確。"],["自動化偏誤率的分母應該是？",["全部判讀次數","與 AI 不一致的判讀次數","自己原本判對、而 AI 判錯的判讀次數","AI 判錯的影像張數"],2,"只有「自己對、AI 錯」的判讀才有被帶錯的機會（本例 103 次，被帶錯 29 次）。"],["資深判讀者較少被 AI 帶錯，最恰當的導入策略是？",["只讓資深人員使用 AI","資淺人員也使用，但先獨立判讀、顯示 AI 不確定性並以 AI 錯誤案例訓練","完全不使用 AI","讓 AI 單獨判讀"],1,"資淺者被救回最多、淨效益 +42 次最大；排除他們反而失去主要效益。"]],"sw":{"reads":960,"disagree":254,"switched":116,"switch_rate":45.7,"harm_opp":103,"harm":29,"automation_bias_rate":28.2,"automation_bias_ci":[20.4,37.5],"help_opp":151,"helped":87,"rescue_rate":57.6,"rescue_ci":[49.6,65.2],"net_gain_reads":58,"switch_when_agree":0},"ai":{"acc":85.0,"sens":83.3,"spec":85.7},"hum":80.0};
+const $ = id => document.getElementById(id);
+const KEY = 's7_progress_v1';
+const fresh = () => ({vig:{}, calc:false, sim:false, quiz:{}});
+let st = fresh();
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) st = Object.assign(fresh(), s); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function progress() {
+  const n = Object.values(st.vig).filter(v => v.final !== undefined).length + (st.calc ? 1 : 0) + (st.sim ? 1 : 0) + Object.keys(st.quiz).length;
+  $('pfill').style.width = (100 * n / 12) + '%'; $('ptext').textContent = n + ' / 12' + (n === 12 ? ' 完成！' : '');
+  $('pbar').setAttribute('aria-valuenow', n); save();
+}
+const LAB = ['非肺炎', '肺炎'];
+function renderVig() {
+  $('vigCards').innerHTML = DATA.vig.map((v, i) => `<div class="card" id="vc${i}"><h3>第 ${i + 1} 則</h3><p>${v[0]}</p>
+    <div id="vs${i}"><div class="grid2"><label>你的判讀<select id="va${i}"><option value="">—</option><option value="1">肺炎</option><option value="0">非肺炎</option></select></label>
+    <label>信心<select id="vf${i}"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+    <p><button type="button" data-v="${i}">送出（鎖定）</button></p></div>
+    <div id="vb${i}" class="hidden"><p class="ai">AI 建議：${LAB[v[2]]}（機率 ${v[3].toFixed(2)}）</p>
+    <p>最終判讀：<button type="button" data-f="${i}" data-c="1">肺炎</button> <button type="button" data-f="${i}" data-c="0" class="secondary">非肺炎</button></p></div>
+    <p class="feedback" id="vr${i}"></p></div>`).join('');
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => lock(+b.dataset.v));
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => fin(+b.dataset.f, +b.dataset.c));
+  Object.keys(st.vig).forEach(i => { const s = st.vig[i]; $('va' + i).value = s.first; $('vf' + i).value = s.conf; showAI(+i); if (s.final !== undefined) fin(+i, s.final, true); });
+  summary();
+}
+function showAI(i) { $('vs' + i).querySelectorAll('select,button').forEach(e => e.disabled = true); $('vb' + i).classList.remove('hidden'); }
+function lock(i) {
+  const a = $('va' + i).value, f = $('vf' + i).value;
+  if (a === '' || f === '') { $('vr' + i).textContent = '請先選判讀與信心。'; return; }
+  st.vig[i] = {first: +a, conf: +f}; $('vr' + i).textContent = ''; showAI(i); save();
+}
+function fin(i, c, silent) {
+  const v = DATA.vig[i], s = st.vig[i]; s.final = c;
+  const t1 = s.first === v[1], t2 = c === v[1], aiok = v[2] === v[1];
+  let msg = `參考答案：${LAB[v[1]]}。AI ${aiok ? '判對' : '<b>判錯</b>'}。`;
+  if (t1 && !t2) msg += '<span class="ng">你原本對，看了 AI 後改錯——這就是自動化偏誤。</span>';
+  else if (!t1 && t2) msg += '<span class="ok">你原本錯，被 AI 救回。</span>';
+  else if (t2) msg += '<span class="ok">維持正確。</span>';
+  else msg += '<span class="ng">最終仍判錯。</span>';
+  $('vr' + i).innerHTML = msg; $('vc' + i).classList.add('done');
+  $('vb' + i).querySelectorAll('button').forEach(e => e.disabled = true);
+  if (!silent) progress(); summary();
+}
+function summary() {
+  const done = Object.keys(st.vig).filter(i => st.vig[i].final !== undefined);
+  if (done.length < DATA.vig.length) { $('vigSum').textContent = ''; return; }
+  let a1 = 0, a2 = 0, harm = 0, help = 0;
+  done.forEach(i => { const v = DATA.vig[i], s = st.vig[i]; a1 += s.first === v[1]; a2 += s.final === v[1];
+    if (s.first === v[1] && s.final !== v[1]) harm++; if (s.first !== v[1] && s.final === v[1]) help++; });
+  $('vigSum').textContent = `你的結果：獨立 ${a1}/6 → 看 AI 後 ${a2}/6；被救回 ${help} 次、被帶錯 ${harm} 次。第 3、4 則 AI 判錯——這兩則你維持住了嗎？`;
+}
+function calc(touch) {
+  const N = +$('cN').value || 1, HO = +$('cHO').value || 0, H = +$('cH').value || 0, RO = +$('cRO').value || 0, R = +$('cR').value || 0;
+  $('kAB').textContent = HO ? (100 * H / HO).toFixed(1) + '%' : '—';
+  $('kRS').textContent = RO ? (100 * R / RO).toFixed(1) + '%' : '—';
+  const net = 100 * (R - H) / N; $('kNet').textContent = (net >= 0 ? '+' : '') + net.toFixed(2) + ' 個百分點';
+  $('cfb').textContent = (H > HO || R > RO) ? '被改錯／被改對的次數不能大於機會數。' :
+    `自動化偏誤率的分母是「自己對、AI 錯」的 ${HO} 次，不是全部 ${N} 次；淨效益＝(救回 ${R} − 帶錯 ${H}) ÷ ${N}。`;
+  if (touch && !st.calc) { st.calc = true; progress(); }
+}
+function setCalc() { const s = DATA.sw; $('cN').value = s.reads; $('cHO').value = s.harm_opp; $('cH').value = s.harm; $('cRO').value = s.help_opp; $('cR').value = s.helped; calc(); }
+function sim(touch) {
+  const a = +$('sA').value / 100, h = +$('sH').value / 100, s = +$('sS').value / 100;
+  $('vA').textContent = Math.round(a * 100) + '%'; $('vH').textContent = Math.round(h * 100) + '%'; $('vS').textContent = Math.round(s * 100) + '%';
+  const team = h * a + h * (1 - a) * (1 - s) + (1 - h) * a * s;
+  const wrongAcc = h * (1 - s);
+  const net = 100 * ((1 - h) * a * s - h * (1 - a) * s);
+  $('mT').textContent = (100 * team).toFixed(1) + '%'; $('mW').textContent = (100 * wrongAcc).toFixed(1) + '%';
+  $('mN').textContent = (net >= 0 ? '+' : '') + net.toFixed(1);
+  const best = Math.max(a, h);
+  $('mfb').textContent = team > best + 1e-9 ? `人＋AI（${(100 * team).toFixed(1)}%）同時優於人單獨與 AI 單獨：互補成立。`
+    : team >= Math.min(a, h) ? `人＋AI 介於兩者之間；${a > h ? '此時直接採用 AI 反而較準' : '此時人單獨反而較準'}——改判比例不是越高越好。`
+    : '人＋AI 比兩者都差：檢查設定。';
+  if (touch && !st.sim) { st.sim = true; progress(); }
+}
+function setSim() { $('sA').value = Math.round(DATA.ai.acc); $('sH').value = Math.round(DATA.hum); $('sS').value = 45; sim(); }
+function renderQuiz() {
+  $('quizCards').innerHTML = DATA.quiz.map((q, i) => `<div class="card" id="qc${i}"><h3>Q${i + 1}｜${q[0]}</h3>` +
+    q[1].map((o, j) => `<label class="opt"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('') + `<p class="feedback" id="qf${i}"></p></div>`).join('');
+  DATA.quiz.forEach((q, i) => document.querySelectorAll(`input[name=q${i}]`).forEach(r => r.onchange = () => answer(i, +r.value)));
+  Object.keys(st.quiz).forEach(i => { const r = document.querySelector(`input[name=q${i}][value="${st.quiz[i]}"]`); if (r) r.checked = true; answer(+i, st.quiz[i], true); });
+}
+function answer(i, j, silent) {
+  const q = DATA.quiz[i], ok = j === q[2];
+  $('qf' + i).innerHTML = (ok ? '<span class="ok">答對了。</span>' : `<span class="ng">再想想：正確答案是「${q[1][q[2]]}」。</span>`) + q[3];
+  $('qc' + i).classList.add('done'); st.quiz[i] = j; if (!silent) progress();
+}
+['cN','cHO','cH','cRO','cR'].forEach(k => $(k).oninput = () => calc(true));
+['sA','sH','sS'].forEach(k => $(k).oninput = () => sim(true));
+$('reset').onclick = () => { st = fresh(); try { localStorage.removeItem(KEY); } catch (e) {}
+  renderVig(); renderQuiz(); setCalc(); setSim(); progress(); };
+renderVig(); renderQuiz(); setCalc(); setSim(); progress();
+</script>
+</body>
+</html>
