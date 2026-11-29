@@ -20,13 +20,30 @@
 .actions a{display:inline-block;padding:8px 15px;background:#1e3a8a;color:#fff;text-decoration:none;border-radius:5px;font-weight:700;font-size:.92rem}
 .actions a.alt{background:#0f766e}
 .actions a.ghost{background:#fff;color:#1e3a8a;border:1px solid #1e3a8a}
+
+.progress-wrap{position:sticky;top:0;z-index:5;background:#f8f6f1;padding:.6rem 0;border-bottom:1px solid #d6d3d1;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:10px 0 6px}
+.progress-wrap .bar{flex:1;min-width:180px;height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden}
+#pfill{height:100%;width:0;background:#0f766e;transition:width .3s}
+.progress-wrap button{padding:6px 14px;border:1px solid #1e3a8a;background:#fff;color:#1e3a8a;border-radius:5px;font-weight:700;cursor:pointer}
+.task-list{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;padding:0;list-style:none;font-size:.82rem}
+.task-list li{padding:3px 9px;border:1px solid #d6d3d1;border-radius:12px;background:#fff;color:#57534e}
+.task-list li.done{background:#ecfdf5;border-color:#0f766e;color:#0f766e;font-weight:700}
+.ctrl-bar input[type=range]{width:100%}
 </style></head><body>
-<nav class="outer"><a href="../">← 返回互動學習站首頁</a><a href="research.html">完整研究手冊</a><a href="S05_research_kit.zip" download>下載研究工作包 ZIP</a><a href="../../S5_%E6%AD%A3%E5%BF%B5%E5%86%A5%E6%83%B3%E6%B8%9B%E5%A3%93%E7%AD%89%E5%80%99%E5%90%8D%E5%96%AE%E5%B0%8D%E7%85%A7%E8%A9%A6%E9%A9%97%E8%88%87ANCOVA%E5%88%86%E6%9E%90_Mindfulness_Stress_Reduction_Trial_and_ANCOVA/S05_%E6%AD%A3%E5%BF%B5%E6%B8%9B%E5%A3%93%E7%AD%89%E5%80%99%E5%90%8D%E5%96%AE%E5%B0%8D%E7%85%A7%E8%A9%A6%E9%A9%97%E8%88%87ANCOVA%E5%88%86%E6%9E%90_Mindfulness_Stress_Reduction_Trial_and_ANCOVA.pdf" target="_blank" rel="noopener">學生講義 PDF（31 頁）</a></nav>
+<nav class="outer"><a href="../">← 返回互動學習站首頁</a><a href="research.html">完整研究手冊</a><a href="S05_research_kit.zip" download>下載研究工作包 ZIP</a><a href="../../S5_%E6%AD%A3%E5%BF%B5%E5%86%A5%E6%83%B3%E6%B8%9B%E5%A3%93%E7%AD%89%E5%80%99%E5%90%8D%E5%96%AE%E5%B0%8D%E7%85%A7%E8%A9%A6%E9%A9%97%E8%88%87ANCOVA%E5%88%86%E6%9E%90_Mindfulness_Stress_Reduction_Trial_and_ANCOVA/S05_%E6%AD%A3%E5%BF%B5%E6%B8%9B%E5%A3%93%E7%AD%89%E5%80%99%E5%90%8D%E5%96%AE%E5%B0%8D%E7%85%A7%E8%A9%A6%E9%A9%97%E8%88%87ANCOVA%E5%88%86%E6%9E%90_Mindfulness_Stress_Reduction_Trial_and_ANCOVA.pdf" target="_blank" rel="noopener">學生講義 PDF（37 頁）</a></nav>
 <main class="doc">
 <p class="kicker">S5 補充實作單元 · 等候名單隨機對照試驗（WL-RCT）與共變數分析（ANCOVA）</p>
 <h1>正念冥想減壓試驗：ANCOVA、ITT 失訪處理與量測品管互動模擬器</h1>
 <p>使用本單元合成前導試驗資料（篩選 72 人 → 分層隨機分派 N=64 人），即時切換<strong>統計模型</strong>、<strong>失訪／依從分析集（CC / ITT / PP）</strong>與<strong>穿戴式 HRV 訊號品質過濾（S1 SQI）</strong>，親眼驗證各方法學決策如何影響估計結果與標準誤。</p>
 
+<div class="progress-wrap" aria-live="polite">
+  <strong>學習進度</strong><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="pbar"><div id="pfill"></div></div>
+  <span id="ptext">0 / 6</span><button type="button" id="resetAll">重新開始</button>
+</div>
+<ul class="task-list" id="taskList">
+  <li data-k="ep">① 切換評估指標</li><li data-k="set">② 切換分析母體</li><li data-k="model">③ 切換統計模型</li>
+  <li data-k="xoM">④ 交叉：切換分析方法</li><li data-k="xoC">⑤ 交叉：拉動殘留效應</li><li data-k="ss">⑥ 樣本數計算器</li>
+</ul>
 <div class="ctrl-bar">
   <div>
     <label for="selEndpoint">① 評估指標與品管設定</label>
@@ -69,20 +86,58 @@
   </div>
 </div>
 
+<section id="xo">
+  <p class="kicker">延伸 Part 05 · 講義第 30–35 頁</p>
+  <h2>交叉試驗實驗室：慢速呼吸 vs 純靜坐（AB/BA）</h2>
+  <p>24 人隨機分到 AB（先慢速呼吸後靜坐）或 BA 序列，23 人完成兩期（1 人第二期失訪）。切換分析方法、拉動殘留效應，看估計值與信賴區間怎麼變。</p>
+  <div class="ctrl-bar">
+    <div>
+      <label for="xoMethod">④ 交叉試驗分析方法</label>
+      <select id="xoMethod">
+        <option value="ha">★ Hills–Armitage 期間校正（主分析）</option>
+        <option value="paired">忽略期間的配對 t</option>
+        <option value="p1">只用第一期（當成平行試驗分析）</option>
+      </select>
+    </div>
+    <div>
+      <label for="xoCarry">⑤ 模擬殘留：AB 序列第二期（靜坐）被墊高 <span id="xoCarryV">0.0</span> ms</label>
+      <input type="range" id="xoCarry" min="0" max="10" step="0.5" value="0">
+    </div>
+  </div>
+  <div class="metrics" id="xoKpi"></div>
+  <div class="viz-wrap">
+    <div class="panel">
+      <h3>每位受試者兩期 RMSSD（綠＝慢速呼吸、灰＝靜坐、紅線＝平均）</h3>
+      <svg id="xoSvg" viewBox="0 0 520 300" style="width:100%;height:auto;background:#fafaf9;border:1px solid #e7e5e4;border-radius:4px" role="img" aria-label="交叉試驗個人連線圖"></svg>
+    </div>
+    <div class="panel">
+      <h3>方法學判讀</h3>
+      <div id="xoDiag" style="font-size:.94rem;line-height:1.75"></div>
+    </div>
+  </div>
+  <h3>⑥ 樣本數計算器：平行 vs 交叉</h3>
+  <div class="ctrl-bar">
+    <div><label for="ssDelta">最小有意義差 δ：<span id="ssDeltaV">6.0</span> ms</label><input type="range" id="ssDelta" min="3" max="12" step="0.5" value="6"></div>
+    <div><label for="ssRho">兩期相關 ρ：<span id="ssRhoV">0.86</span></label><input type="range" id="ssRho" min="0" max="0.95" step="0.01" value="0.86"></div>
+  </div>
+  <div class="metrics" id="ssKpi"></div>
+  <p style="font-size:.86rem;color:#57534e">以本例單期總變異 σ² = 123.18 ms²、α = .05 雙尾、檢定力 80% 計算，並以 t 分位數修正；實際規劃請保守估 ρ，再加 10–15% 失訪。</p>
+</section>
 <section>
   <h2>把實作轉化為你的專題研究</h2>
   <ol>
     <li>先在「我的研究計畫.md」鎖定分層變項、每日練習分鐘數、音檔通關密語與單一主要指標（如 PSS-10）。</li>
     <li>解壓 <code>S05_research_kit.zip</code>，執行 <code>python check.py</code> 與 Excel <code>LINEST</code> 雙重驗算。</li>
     <li>對照講義第 23、28 頁標準範本，同時報告 CC-ANCOVA、ITT 敏感度與穿戴 SQI 品管前後數據。</li>
+    <li>若研究的是單次練習的急性生理反應，參考講義第 30–35 頁改用 AB/BA 交叉試驗，工作包 <code>crossover_breathing.csv</code> 可直接重跑。</li>
   </ol>
   <div class="actions">
     <a href="S05_research_kit.zip" download>下載 S05_research_kit.zip</a>
     <a class="alt" href="research.html">閱讀完整研究手冊與逐頁導讀</a>
-    <a class="ghost" href="../../S5_%E6%AD%A3%E5%BF%B5%E5%86%A5%E6%83%B3%E6%B8%9B%E5%A3%93%E7%AD%89%E5%80%99%E5%90%8D%E5%96%AE%E5%B0%8D%E7%85%A7%E8%A9%A6%E9%A9%97%E8%88%87ANCOVA%E5%88%86%E6%9E%90_Mindfulness_Stress_Reduction_Trial_and_ANCOVA/S05_%E6%AD%A3%E5%BF%B5%E6%B8%9B%E5%A3%93%E7%AD%89%E5%80%99%E5%90%8D%E5%96%AE%E5%B0%8D%E7%85%A7%E8%A9%A6%E9%A9%97%E8%88%87ANCOVA%E5%88%86%E6%9E%90_Mindfulness_Stress_Reduction_Trial_and_ANCOVA.pdf" target="_blank" rel="noopener">下載學生講義 PDF（31 頁）</a>
+    <a class="ghost" href="../../S5_%E6%AD%A3%E5%BF%B5%E5%86%A5%E6%83%B3%E6%B8%9B%E5%A3%93%E7%AD%89%E5%80%99%E5%90%8D%E5%96%AE%E5%B0%8D%E7%85%A7%E8%A9%A6%E9%A9%97%E8%88%87ANCOVA%E5%88%86%E6%9E%90_Mindfulness_Stress_Reduction_Trial_and_ANCOVA/S05_%E6%AD%A3%E5%BF%B5%E6%B8%9B%E5%A3%93%E7%AD%89%E5%80%99%E5%90%8D%E5%96%AE%E5%B0%8D%E7%85%A7%E8%A9%A6%E9%A9%97%E8%88%87ANCOVA%E5%88%86%E6%9E%90_Mindfulness_Stress_Reduction_Trial_and_ANCOVA.pdf" target="_blank" rel="noopener">下載學生講義 PDF（37 頁）</a>
   </div>
 </section>
-<footer style="margin-top:28px;color:#57534e;font-size:.86rem">本單元使用決定性教學合成資料（seed=5509），不含真實個案資料。原有 18 週課程與配分維持不變。</footer>
+<footer style="margin-top:28px;color:#57534e;font-size:.86rem">本單元使用決定性教學合成資料（主試驗 seed=5509、交叉試驗 seed=5510），不含真實個案資料。原有 18 週課程與配分維持不變。</footer>
 </main>
 
 <script>
@@ -247,4 +302,136 @@ function render(){
 
 ['selEndpoint','selSet','selModel'].forEach(id => document.getElementById(id).addEventListener('change', render));
 render();
+
+const XO = [{"id": "X01", "seq": "AB", "y1": 26.5, "y2": 22.7}, {"id": "X02", "seq": "BA", "y1": 40.0, "y2": null}, {"id": "X03", "seq": "AB", "y1": 52.9, "y2": 44.3}, {"id": "X04", "seq": "BA", "y1": 52.1, "y2": 60.5}, {"id": "X05", "seq": "BA", "y1": 38.3, "y2": 47.3}, {"id": "X06", "seq": "BA", "y1": 48.4, "y2": 61.7}, {"id": "X07", "seq": "AB", "y1": 50.7, "y2": 40.1}, {"id": "X08", "seq": "AB", "y1": 53.8, "y2": 57.8}, {"id": "X09", "seq": "BA", "y1": 27.7, "y2": 35.5}, {"id": "X10", "seq": "AB", "y1": 43.9, "y2": 40.7}, {"id": "X11", "seq": "AB", "y1": 41.9, "y2": 41.3}, {"id": "X12", "seq": "BA", "y1": 42.5, "y2": 64.3}, {"id": "X13", "seq": "AB", "y1": 60.4, "y2": 51.6}, {"id": "X14", "seq": "AB", "y1": 65.0, "y2": 53.1}, {"id": "X15", "seq": "BA", "y1": 40.3, "y2": 48.0}, {"id": "X16", "seq": "BA", "y1": 32.7, "y2": 52.7}, {"id": "X17", "seq": "AB", "y1": 67.4, "y2": 52.5}, {"id": "X18", "seq": "BA", "y1": 47.2, "y2": 60.6}, {"id": "X19", "seq": "AB", "y1": 43.3, "y2": 31.8}, {"id": "X20", "seq": "BA", "y1": 38.4, "y2": 46.4}, {"id": "X21", "seq": "BA", "y1": 43.6, "y2": 43.7}, {"id": "X22", "seq": "BA", "y1": 28.0, "y2": 37.5}, {"id": "X23", "seq": "AB", "y1": 46.4, "y2": 32.2}, {"id": "X24", "seq": "AB", "y1": 27.9, "y2": 18.0}];
+const SIG2 = 123.18;
+const RHO0 = 0.86;
+const PKEY = 's05_progress_v1';
+const TASKS = ['ep','set','model','xoM','xoC','ss'];
+let prog = {};
+try { const v = JSON.parse(localStorage.getItem(PKEY)); if (v && typeof v === 'object') prog = v; } catch (e) {}
+function saveProg(){ try { localStorage.setItem(PKEY, JSON.stringify(prog)); } catch (e) {} }
+function drawProg(){
+  const n = TASKS.filter(k => prog[k]).length;
+  document.getElementById('pfill').style.width = (100*n/TASKS.length) + '%';
+  document.getElementById('ptext').textContent = n + ' / ' + TASKS.length + (n === TASKS.length ? ' 完成！' : '');
+  document.getElementById('pbar').setAttribute('aria-valuenow', n);
+  document.querySelectorAll('#taskList li').forEach(li => li.classList.toggle('done', !!prog[li.dataset.k]));
+}
+function mark(k){ if(!prog[k]){ prog[k] = true; saveProg(); } drawProg(); }
+function tq95(df){ const z = 1.959963984540054; return z + (z**3+z)/(4*df) + (5*z**5+16*z**3+3*z)/(96*df*df); }
+function tq80(df){ const z = 0.8416212335729143; return z + (z**3+z)/(4*df); }
+function sdv(a){ const m = mean(a); return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1)); }
+function xoRows(carry){ return XO.map(r => ({...r, y2: (r.y2 === null) ? null : (r.seq === 'AB' ? r.y2 + carry : r.y2)})); }
+function xoStats(method, carry){
+  const rows = xoRows(carry);
+  const comp = rows.filter(r => r.y2 !== null);
+  if(method === 'p1'){
+    const a = rows.filter(r=>r.seq==='AB').map(r=>r.y1), b = rows.filter(r=>r.seq==='BA').map(r=>r.y1);
+    const df = a.length + b.length - 2;
+    const sp2 = ((a.length-1)*sdv(a)**2 + (b.length-1)*sdv(b)**2)/df;
+    const se = Math.sqrt(sp2*(1/a.length+1/b.length)), est = mean(a)-mean(b);
+    return {est, se, df, n: a.length+b.length, t: est/se};
+  }
+  if(method === 'paired'){
+    const d = comp.map(r => r.seq==='AB' ? r.y1-r.y2 : r.y2-r.y1);
+    const se = sdv(d)/Math.sqrt(d.length);
+    return {est: mean(d), se, df: d.length-1, n: d.length, t: mean(d)/se};
+  }
+  const dA = comp.filter(r=>r.seq==='AB').map(r=>r.y1-r.y2), dB = comp.filter(r=>r.seq==='BA').map(r=>r.y1-r.y2);
+  const df = dA.length + dB.length - 2;
+  const sp2 = ((dA.length-1)*sdv(dA)**2 + (dB.length-1)*sdv(dB)**2)/df;
+  const se = 0.5*Math.sqrt(sp2*(1/dA.length+1/dB.length));
+  const est = (mean(dA)-mean(dB))/2, per = -(mean(dA)+mean(dB))/2;
+  return {est, se, df, n: dA.length+dB.length, t: est/se, per};
+}
+function renderXO(){
+  const method = document.getElementById('xoMethod').value;
+  const carry = parseFloat(document.getElementById('xoCarry').value);
+  document.getElementById('xoCarryV').textContent = carry.toFixed(1);
+  const st = xoStats(method, carry), base = xoStats('ha', 0);
+  const tc = tq95(st.df), lo = st.est - tc*st.se, hi = st.est + tc*st.se;
+  const p = pValT(st.t, st.df), pTxt = p < 0.0001 ? '< 0.0001' : p.toFixed(4);
+  const warn = method !== 'ha' || carry > 0;
+  document.getElementById('xoKpi').innerHTML = `
+    <div class="mcard ${warn?'warn':'ok'}"><small>慢速呼吸 − 靜坐（95% CI）</small><strong>${st.est>=0?'+':''}${st.est.toFixed(2)} ms</strong><small>[${lo.toFixed(2)}, ${hi.toFixed(2)}]</small></div>
+    <div class="mcard"><small>標準誤與檢定</small><strong>SE = ${st.se.toFixed(2)} ms</strong><small>t(${st.df}) = ${st.t.toFixed(2)}, p ${pTxt}</small></div>
+    <div class="mcard"><small>納入分析</small><strong>${st.n} 人</strong><small>${method==='p1'?'只用第一期（含失訪者的第一期）':'完成兩期者'}</small></div>
+    <div class="mcard"><small>與主分析（無殘留）相比</small><strong>${(st.est-base.est)>=0?'+':''}${(st.est-base.est).toFixed(2)} ms</strong><small>主分析 = +${base.est.toFixed(2)} ms</small></div>`;
+  const rows = xoRows(carry);
+  const ylo = 10, yhi = 80, py = 34, ph = 216;
+  const yOf = v => py + ph - (Math.min(Math.max(v,ylo),yhi) - ylo)/(yhi-ylo)*ph;
+  let svg = '';
+  [20,40,60,80].forEach(t => { svg += `<line x1="40" y1="${yOf(t)}" x2="510" y2="${yOf(t)}" stroke="#e7e5e4"/><text x="34" y="${yOf(t)+4}" font-size="11" fill="#57534e" text-anchor="end">${t}</text>`; });
+  ['AB','BA'].forEach((seq, i) => {
+    const x1 = 90 + i*240, x2 = 220 + i*240;
+    const tr = seq==='AB' ? ['SB','SIT'] : ['SIT','SB'];
+    const col = {SB:'#0f766e', SIT:'#78716c'};
+    svg += `<text x="${(x1+x2)/2}" y="22" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">${seq} 序列</text>`;
+    const a1 = [], a2 = [];
+    rows.filter(r => r.seq===seq).forEach(r => {
+      a1.push(r.y1);
+      if(r.y2 !== null){
+        a2.push(r.y2);
+        svg += `<line x1="${x1}" y1="${yOf(r.y1)}" x2="${x2}" y2="${yOf(r.y2)}" stroke="#d6d3d1" stroke-width="1.2"/>`;
+        svg += `<circle cx="${x2}" cy="${yOf(r.y2)}" r="4" fill="${col[tr[1]]}"><title>${r.id} 第二期 ${r.y2.toFixed(1)} ms</title></circle>`;
+      } else {
+        svg += `<text x="${x2}" y="${yOf(r.y1)+4}" font-size="10" fill="#c2410c" text-anchor="middle">失訪</text>`;
+      }
+      svg += `<circle cx="${x1}" cy="${yOf(r.y1)}" r="4" fill="${col[tr[0]]}"><title>${r.id} 第一期 ${r.y1.toFixed(1)} ms</title></circle>`;
+    });
+    svg += `<line x1="${x1}" y1="${yOf(mean(a1))}" x2="${x2}" y2="${yOf(mean(a2))}" stroke="#c2410c" stroke-width="3"/>`;
+    svg += `<text x="${x1}" y="270" font-size="11" fill="#44403c" text-anchor="middle">第一期 ${tr[0]}</text><text x="${x2}" y="270" font-size="11" fill="#44403c" text-anchor="middle">第二期 ${tr[1]}</text>`;
+  });
+  svg += `<text x="275" y="292" font-size="11" fill="#57534e" text-anchor="middle">RMSSD（ms）；合成資料設定真值 +8.0 ms，估計值與真值的差來自抽樣誤差</text>`;
+  document.getElementById('xoSvg').innerHTML = svg;
+  let msg;
+  if(carry > 0 && method === 'p1'){
+    msg = `<p><strong>只用第一期不受殘留影響</strong>：第一期之前沒有任何處置，所以估計仍是 ${st.est.toFixed(2)} ms；代價是 SE ${st.se.toFixed(2)} ms，約為主分析的 ${(st.se/base.se).toFixed(1)} 倍，95% CI 跨過 0。殘留的解法是設計足夠洗除期，而不是事後改用第一期。</p>`;
+  } else if(carry > 0){
+    msg = `<p><strong>⚠ 殘留讓效果被低估</strong>：AB 序列第二期靜坐被墊高 ${carry.toFixed(1)} ms，AB 的 d 變小，估計值往 0 掉了 ${Math.abs(st.est-base.est).toFixed(2)} ms。殘留在 2×2 設計裡和處置效果無法分開，所以不能靠統計檢定救回，只能靠洗除期（本例 ≥ 48 小時）事前防守。</p>`;
+  } else if(method === 'p1'){
+    msg = `<p><strong>同樣的人、只用一半資料</strong>：把第一期當平行試驗分析，個體差異（有人天生 RMSSD 高、有人低）全部進入誤差，SE 變成 ${st.se.toFixed(2)} ms，是交叉分析的 ${(st.se/base.se).toFixed(1)} 倍，${lo < 0 ? '95% CI 跨過 0，結論變成「不顯著」' : '信賴區間明顯變寬'}。</p>`;
+  } else if(method === 'paired'){
+    msg = `<p><strong>結果接近，但沒有校正期間效應</strong>：本例兩序列人數幾乎相等（12 vs 11）、期間效應小，所以配對 t 與主分析只差 ${(st.est-base.est).toFixed(2)} ms。若兩序列人數不平衡或第二期普遍較高，配對 t 會把期間效應混進處置效果。</p>`;
+  } else {
+    msg = `<p><strong>✓ 主分析</strong>：每人算第一期減第二期的 d，AB 與 BA 兩序列 d 平均相減再除以 2，期間效應（${st.per>=0?'+':''}${st.per.toFixed(2)} ms）在兩序列方向相同而被抵銷。慢速呼吸使 RMSSD 高 ${st.est.toFixed(2)} ms（95% CI ${lo.toFixed(2)}–${hi.toFixed(2)}）。</p>`;
+  }
+  document.getElementById('xoDiag').innerHTML = msg;
+}
+function perArm(varUnit, delta){
+  let m = 2;
+  while(m < 100000){ const df = 2*m - 2, q = tq95(df) + tq80(df); if(varUnit*q*q/(delta*delta) <= m) return m; m++; }
+  return m;
+}
+function renderSS(){
+  const delta = parseFloat(document.getElementById('ssDelta').value);
+  const rho = parseFloat(document.getElementById('ssRho').value);
+  document.getElementById('ssDeltaV').textContent = delta.toFixed(1);
+  document.getElementById('ssRhoV').textContent = rho.toFixed(2);
+  const np = 2*perArm(2*SIG2, delta), nc = 2*perArm((1-rho)*SIG2, delta);
+  document.getElementById('ssKpi').innerHTML = `
+    <div class="mcard"><small>平行試驗（兩組合計）</small><strong>${np} 人</strong><small>每組 ${np/2} 人</small></div>
+    <div class="mcard ok"><small>AB/BA 交叉（兩序列合計）</small><strong>${nc} 人</strong><small>每序列 ${nc/2} 人</small></div>
+    <div class="mcard"><small>交叉 / 平行</small><strong>${(100*nc/np).toFixed(0)}%</strong><small>理論值 (1 − ρ)/2 = ${(100*(1-rho)/2).toFixed(0)}%</small></div>`;
+}
+document.getElementById('selEndpoint').addEventListener('change', () => mark('ep'));
+document.getElementById('selSet').addEventListener('change', () => mark('set'));
+document.getElementById('selModel').addEventListener('change', () => mark('model'));
+document.getElementById('xoMethod').addEventListener('change', () => { mark('xoM'); renderXO(); });
+document.getElementById('xoCarry').addEventListener('input', () => { mark('xoC'); renderXO(); });
+['ssDelta','ssRho'].forEach(id => document.getElementById(id).addEventListener('input', () => { mark('ss'); renderSS(); }));
+document.getElementById('resetAll').addEventListener('click', () => {
+  prog = {}; saveProg();
+  document.getElementById('selEndpoint').value = 'pss_clean';
+  document.getElementById('selSet').value = 'cc';
+  document.getElementById('selModel').value = 'ancova';
+  document.getElementById('xoMethod').value = 'ha';
+  document.getElementById('xoCarry').value = '0';
+  document.getElementById('ssDelta').value = '6';
+  document.getElementById('ssRho').value = String(RHO0);
+  render(); renderXO(); renderSS(); drawProg();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+renderXO(); renderSS(); drawProg();
 </script></body></html>
