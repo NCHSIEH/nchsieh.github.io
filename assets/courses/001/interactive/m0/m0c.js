@@ -182,7 +182,7 @@
   (function adopt() {
     const box = $('#w-adopt'); if (!box) return;
     const out = h('div'); let view = 'use', stage = 0, shown = {};
-    const USE = [['2023 年', 38], ['2026 年', 81]];
+    const USE = [['2023 年', 38], ['2024 年', 48], ['2026 年', 72]];
     const TOP = [['整理醫學文獻與照護標準', 39], ['寫出院指示／照護計畫／病程紀錄', 30]];
     const EV = [['用考試式題目評估（近半數，圖以 50 示意）', 50], ['使用真實臨床資料', 5], ['有臨床研究的 FDA 醫材中，依據隨機試驗', 2.4]];
     const DM = [
@@ -199,9 +199,9 @@
       out.innerHTML = '';
       out.append(h('div', { class: 'row' }, seg([['use', '誰在用'], ['ev', '證據有多少'], ['dm', '台灣案例：糖尿病風險 AI'], ['q', '判斷：效率還是效益？']], () => view, v => view = v, draw)));
       if (view === 'use') {
-        out.append(h('div', { class: 'kpi', style: { margin: '10px 0' } }, kpi('專業上使用 AI 的美國醫師', '81%'), kpi('2023 年', '38%'), kpi('平均用途數', '1.1 → 2.3 項'), kpi('擔心技能流失（程度不一）', '88%', 'bad')));
-        const a = h('div'), b = h('div'); out.append(sub('使用 AI 的醫師比例（%）'), a, sub('2026 年最常見的兩種用途（%）'), b);
-        U.hbars(a, USE.map(([l, v], i) => ({ label: l, value: v, color: i ? C.accent : '#9aa3ad' })), { w: 640, lw: 90, rowH: 30, max: 100 });
+        out.append(h('div', { class: 'kpi', style: { margin: '10px 0' } }, kpi('已實際使用 AI 的美國醫師', '72%'), kpi('2023 年', '38%'), kpi('平均用途數', '1.1 → 2.3 項'), kpi('擔心技能流失（程度不一）', '88%', 'bad')));
+        const a = h('div'), b = h('div'); out.append(sub('至少一項實際用途的醫師比例（%）；新聞標題的 81% 另含「知道院內在用」'), a, sub('2026 年最常見的兩種用途（%）'), b);
+        U.hbars(a, USE.map(([l, v], i) => ({ label: l, value: v, color: i === USE.length - 1 ? C.accent : '#9aa3ad' })), { w: 640, lw: 90, rowH: 30, max: 100 });
         U.hbars(b, TOP.map(([l, v]) => ({ label: l, value: v, color: C.accent })), { w: 640, lw: 230, rowH: 30, max: 100 });
         out.append(note('三年內使用比例翻倍，但最常見的用途是整理文獻與寫文件，不是診斷。76% 的醫師認為 AI 有助於照顧病人，85% 希望參與導入決策——工具進來得很快，醫師要的是決定怎麼用的權利。'));
       } else if (view === 'ev') {
