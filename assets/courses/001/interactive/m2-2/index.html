@@ -70,6 +70,7 @@
     <p class="one">它只是把訓練資料背起來，新個案來時看最像的 k 個鄰居怎麼樣。第一步忘了正規化，整個模型就只看值域最大的那個特徵。</p>
     <div class="wd"><div class="wh"><h3>手算：P6 會不會再入院？</h3><span class="tag amber">互動</span></div><p class="hint">切換 k 與是否正規化，看最近鄰居與投票結果怎麼變。</p><div id="w-knnhand"></div></div>
     <div class="wd"><div class="wh"><h3>k 值如何改變決策邊界</h3><span class="tag amber">核心互動</span></div><p class="hint">k 小 → 邊界破碎、記住雜訊；k 大 → 邊界平滑、可能欠擬合。看訓練與測試正確率怎麼分岔。</p><div id="w-knnmap"></div></div>
+    <div class="wd"><div class="wh"><h3>距離的三種算法：歐氏、曼哈頓、餘弦</h3><span class="tag blue">講義第 23 頁</span></div><p class="hint">點左圖任一格移動病人 B，看三種距離怎麼變。試試把 B 放在 A 的延長線上。</p><div id="w-dist"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B4">B4 k-NN：找最像的 K 位病人投票</a></p>
     <!--/lab-sec-->
@@ -83,6 +84,7 @@
     <div class="wd"><div class="wh"><h3>係數 → 勝算比</h3><span class="tag amber">互動</span></div><div id="w-or"></div></div>
     <div class="wd"><div class="wh"><h3>模型為什麼說這位病人高風險？</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">1,400 次出院訓練 Logistic 迴歸，預測另外 600 次。點一位病人，看每個欄位把他的風險往上推或往下拉多少。</p><div id="w-why"></div></div>
     <div class="wd"><div class="wh"><h3>其他分類器速覽</h3></div><div id="w-others"></div></div>
+    <div class="wd"><div class="wh"><h3>四種模型，四種邊界：同一份資料並排看</h3><span class="tag blue">講義第 25–26 頁・瀏覽器即時訓練</span></div><p class="hint">同一份資料分別用 Logistic、決策樹、k-NN、隨機森林訓練，比較底色的判定區域與訓練／測試準確率。</p><div id="w-bound4"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B3">B3 Logistic 迴歸</a>、<a href="../lab/exp.html?id=B18">B18 多元分類：OvR 與 Softmax</a></p>
     <!--/lab-sec-->
@@ -104,6 +106,7 @@
     <p class="one">六個指標全部來自同一張 2×2 表，但回答完全不同的問題。不平衡時，Accuracy 可能輸給「什麼都不做」。</p>
     <div class="wd"><div class="wh"><h3>1,000 位病人的混淆矩陣</h3><span class="tag amber">核心互動</span></div><p class="hint">拉門檻，看四格與六個指標同步變化；注意「全判不會」的 Accuracy 基準。</p><div id="w-cm"></div></div>
     <div class="wd"><div class="wh"><h3>機器學習 × 醫學用語對照</h3></div><div id="w-terms"></div></div>
+    <div class="wd"><div class="wh"><h3>多元分類的 3×3 混淆矩陣，與 F1 在懲罰什麼</h3><span class="tag blue">講義第 51–52 頁</span></div><p class="hint">第一頁切換要聚焦的檢傷等級，看 Recall、Precision 怎麼從矩陣算出來；第二頁拉 Precision 與 Recall，比較算術平均與 F1。</p><div id="w-cm3"></div></div>
   </section>
 
   <section class="part" id="p07" data-t="盛行率陷阱">
@@ -156,6 +159,7 @@
     </div>
     <div class="wd"><div class="wh"><h3>不分層時，某一折可能一個陽性都沒有</h3><span class="tag amber">互動</span></div><div id="w-strat"></div></div>
     <div class="wd"><div class="wh"><h3>學習曲線：資料夠了嗎？</h3></div><div id="w-lc"></div></div>
+    <div class="wd"><div class="wh"><h3>巢狀交叉驗證：選參數與估效能要分開</h3><span class="tag blue">講義第 81 頁</span></div><p class="hint">點外層、內層各列看資料怎麼切；下方模擬「候選超參數越多，單層 CV 報出的分數偏高越多」。</p><div id="w-nested"></div></div>
     <div class="wd"><div class="wh"><h3>切分與驗證的五個檢查</h3><span class="tag blue">講義第 82 頁</span></div><div id="w-five"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B13">B13 交叉驗證與網格搜尋</a></p>
@@ -169,6 +173,7 @@
     <div class="wd"><div class="wh"><h3>Gini 手算：兩個候選切點選哪個？</h3><span class="tag amber">互動</span></div><div id="w-gini"></div></div>
     <div class="wd"><div class="wh"><h3>深度旋鈕：又是那條過擬合曲線</h3><span class="tag amber">核心互動</span></div><div id="w-depth"></div></div>
     <div class="wd"><div class="wh"><h3>讀一棵印出來的樹：比率與人數一起看</h3></div><p class="hint">點葉節點，看 95% 信賴區間有多寬。</p><div id="w-printtree"></div></div>
+    <div class="wd"><div class="wh"><h3>特徵重要性怎麼被騙：ID 欄位排第一名</h3><span class="tag blue">講義第 95–96 頁</span></div><p class="hint">先看留著 ID 欄位的重要性排序，再按按鈕刪掉重跑。</p><div id="w-fimp"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B6">B6 決策樹</a>、<a href="../lab/exp.html?id=B14">B14 迴歸決策樹</a>、<a href="../lab/exp.html?id=B15">B15 Rule Induction 規則歸納</a></p>
     <!--/lab-sec-->
@@ -181,6 +186,7 @@
     <div class="wd"><div class="wh"><h3>為什麼投票有效</h3><span class="tag amber">互動</span></div><div id="w-vote"></div></div>
     <div class="wd"><div class="wh"><h3>森林越大，邊界越平滑</h3><span class="tag amber">核心互動</span></div><div id="w-rf"></div></div>
     <div class="wd"><div class="wh"><h3>三種集成策略</h3></div><div id="w-ens"></div></div>
+    <div class="wd"><div class="wh"><h3>AdaBoost 每一輪在做什麼；Bagging 與 Boosting 的流程差異</h3><span class="tag blue">講義第 100、107 頁・瀏覽器即時執行</span></div><p class="hint">按「下一輪」，看答錯的點怎麼變大、邊界怎麼長出階梯；第二頁對照兩種集成的流程。</p><div id="w-ada"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B7">B7 隨機森林</a></p>
     <!--/lab-sec-->
@@ -202,6 +208,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 113–132、140–150 頁（PART 14–15、術語對照、重點回顧與參考文獻）</p>
     <div class="wd"><div class="wh"><h3>Loan Risk 六步紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">依序執行 Ref 5.1–5.6，每步記錄四個指標，看哪一步提升最多。</p><div id="w-loan"></div></div>
     <div class="wd"><div class="wh"><h3>作業任務（分類篇）</h3></div><div id="w-tasks"></div></div>
+    <div class="wd"><div class="wh"><h3>必答思考題（寫入報告）</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think22"></div></div>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（10 題）</h3></div><div id="w-final"></div></div>
     <div class="wd"><div class="wh"><h3>分類篇重點回顧</h3></div><div id="w-review"></div></div>
@@ -218,5 +225,6 @@
 <script src="m22case.js"></script>
 <script src="m22e.js"></script>
 <script src="m22f.js"></script>
+<script src="m22g.js"></script>
 </body>
 </html>

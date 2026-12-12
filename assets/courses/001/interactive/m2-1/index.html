@@ -110,6 +110,7 @@
     </div>
     <div class="wd"><div class="wh"><h3>為什麼控制嚴重度後，年齡係數變小</h3><span class="tag amber">互動</span></div><div id="w-net"></div></div>
     <div class="wd"><div class="wh"><h3>共線性：重抽 40 次的係數</h3><span class="tag amber">互動</span></div><p class="hint">拉高身高與體重的相關，看係數在 0 的兩側擺盪——但 R² 幾乎不動。</p><div id="w-coll"></div></div>
+    <div class="wd"><div class="wh"><h3>變數選擇的四種策略：每一步留下誰</h3><span class="tag blue">講義第 28 頁</span></div><p class="hint">切換四種策略，看每一步放入（黃框）或剔除（紅虛線）哪個變數，以及調整後 R² 怎麼變。</p><div id="w-varsel"></div></div>
     <div class="wd"><div class="wh"><h3>多元迴歸實驗台：哪些欄位真的有用？</h3><span class="tag blue">500 位病人資料集</span></div><p class="hint">350 人訓練、150 人測試。點欄位放進或拿出模型，看係數、信賴區間與測試 RMSE 怎麼變；或按「逐步加入」看電腦怎麼挑。</p><div id="w-lab21"></div></div>
     <div class="wrong"><b>這一步做錯會怎樣：</b>在共線性下解讀個別係數，係數正負可能只是抽樣的偶然；變數數不同的模型直接比 R²，永遠會選到最複雜的那個。</div>
   </section>
@@ -120,6 +121,7 @@
     <p class="one">兩個模型的 MAE 完全一樣，其中一個卻明顯比較危險。任何誤差指標都要附基準線——沒有比較對象的 RMSE 是沒有意義的數字。</p>
     <div class="wd"><div class="wh"><h3>同樣的 MAE，不同的 RMSE</h3><span class="tag amber">互動</span></div><p class="hint">改模型 B 最後一筆的預測，看 MAE 與 RMSE 怎麼分道揚鑣。</p><div id="w-metric"></div></div>
     <div class="wd"><div class="wh"><h3>大誤差落在誰身上？</h3><span class="tag blue">500 位病人資料集</span></div><p class="hint">用實驗台的完整模型預測 150 位測試病人。拉動門檻，看大誤差的人有什麼共同點。</p><div id="w-err21"></div></div>
+    <div class="wd"><div class="wh"><h3>四個指標一起看：MAE、RMSE、MSE、MAPE＋基準線</h3><span class="tag blue">講義第 33 頁</span></div><p class="hint">勾選或取消「極端誤判」與「實際 0 天」，看哪個指標跳最兇。</p><div id="w-metric4"></div></div>
     <div id="q07"></div>
   </section>
 
@@ -128,6 +130,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 35–41 頁（PART 07）</p>
     <p class="one">違反假設不會報錯，模型照樣給數字——只是 p 值、信賴區間、預測區間都不能信了。醫療資料最常違反等變異與共線性。</p>
     <div class="wd"><div class="wh"><h3>五個假設：檢查、後果、處理</h3></div><div id="w-assume"></div></div>
+    <div class="wd"><div class="wh"><h3>Q-Q 圖：殘差像不像常態，看它貼不貼直線</h3><span class="tag blue">講義第 37 頁</span></div><p class="hint">切換三種殘差，左邊直方圖與右邊 Q-Q 圖對照看。</p><div id="w-qq"></div></div>
     <div class="wd"><div class="wh"><h3>右偏資料取對數，與係數的百分比解讀</h3><span class="tag amber">互動</span></div><div id="w-log"></div></div>
     <div class="wd"><div class="wh"><h3>真實公式：eGFR 是對數線性迴歸</h3><span class="tag blue">CKD‑EPI 2021（NEJM）</span></div><p class="hint">調年齡、肌酸酐與性別。每一項都是「乘數」，取 ln 之後就是線性迴歸的一項；看哪一項把 eGFR 拉下來最多。對應講義 M2-1 第 40 頁。</p><div id="w-egfr"></div></div>
     <div class="wd"><div class="wh"><h3>拿掉種族係數的 eGFR：改一個變數，誰被重新分類</h3><span class="tag blue">NEJM 2021・Kidney Med 2024</span></div><p class="hint">迴歸係數不是自然定律。看新舊公式的差別、誤差方向怎麼換，再做三題判斷。對應講義 M2-1 第 41 頁。</p><div id="w-egfr-race"></div></div>
@@ -187,6 +190,7 @@
     <div class="wd"><div class="wh"><h3>三個實作</h3></div><div id="w-labs"></div></div>
     <div class="wd"><div class="wh"><h3>Car Sales 五輪改良紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">邊做邊填，右側自動算出每輪相對前一輪的改善（實證基準可對照講義第 72 頁）。內容只存在你的瀏覽器。</p><div id="w-rounds"></div></div>
     <div class="wd"><div class="wh"><h3>作業任務（迴歸篇）</h3></div><div id="w-tasks"></div></div>
+    <div class="wd"><div class="wh"><h3>必答思考題（寫入報告）</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think21"></div></div>
   </section>
 
   <section class="part" id="p14" data-t="術語、測驗與回顧">
@@ -208,5 +212,6 @@
 <script src="m21case.js"></script>
 <script src="m21e.js"></script>
 <script src="m21f.js"></script>
+<script src="m21g.js"></script>
 </body>
 </html>
