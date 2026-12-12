@@ -361,6 +361,40 @@ export function applySiteSettingsAsync() {
     .catch(() => { /* 靜默失敗 */ });
 }
 
+/* ---------- 首頁大頭貼（非阻塞） ----------
+   後台上傳的大頭貼存在 Firestore settings/profile。這裡先用上次快取的照片畫面，
+   再非同步讀最新版；有變動才觸發 portraitchange，讓首頁換圖。
+   讀取失敗就靜默維持現狀（快取照片或 N·H 徽章）。 */
+
+const PORTRAIT_CACHE = 'site.portrait';
+
+export function cachedPortrait() {
+  try { return JSON.parse(localStorage.getItem(PORTRAIT_CACHE) || 'null'); } catch { return null; }
+}
+
+export function setCachedPortrait(p) {
+  try {
+    if (p && p.portrait) localStorage.setItem(PORTRAIT_CACHE, JSON.stringify(p));
+    else localStorage.removeItem(PORTRAIT_CACHE);
+  } catch {}
+}
+
+export function loadPortraitAsync() {
+  import('./data.js')
+    .then(({ getProfileSettings }) => getProfileSettings())
+    .then(settings => {
+      if (settings === null) return;   // 讀取失敗：維持現狀
+      const next = settings.portrait
+        ? { portrait: settings.portrait, focusX: settings.focusX ?? 50, focusY: settings.focusY ?? 30 }
+        : null;
+      const prev = cachedPortrait();
+      if (JSON.stringify(prev) === JSON.stringify(next)) return;
+      setCachedPortrait(next);
+      document.dispatchEvent(new CustomEvent('portraitchange', { detail: next }));
+    })
+    .catch(() => { /* 靜默失敗 */ });
+}
+
 /* ---------- 啟動 ---------- */
 
 /**

@@ -23,7 +23,7 @@ import {
   saveMaterial, deleteMaterial, syncMaterialPreview, saveAssignment, deleteAssignment,
   listAnnouncements, publishAnnouncement, deleteAnnouncement, markAnnouncementReminderSent,
   studentMatchesAnnouncement, courseAllowedForStudent,
-  getSiteSettings, saveSiteSettings,
+  getSiteSettings, saveSiteSettings, getProfileSettings, saveProfilePortrait,
   listPageviews, dayKey,
   exportBackup
 } from './data.js';
@@ -1438,6 +1438,123 @@ async function refreshSiteDefault() {
 }
 
 /* ==========================================================================
+   外觀 — 大頭貼
+   ========================================================================== */
+
+/** 縮圖長邊上限與檔案大小目標：Firestore 單份文件上限 1 MB，留足空間 */
+const PORTRAIT_MAX_SIDE = 900;
+const PORTRAIT_MAX_CHARS = 450 * 1024;
+
+const portraitState = { saved: null, src: '', focusX: 50, focusY: 30, dirty: false };
+
+/** 讀檔 → 縮小 → 壓成 JPEG data URL；太大就逐步降低品質 */
+async function shrinkImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = () => reject(new Error('無法讀取這張圖片，請改用 JPG 或 PNG。'));
+      i.src = url;
+    });
+    const scale = Math.min(1, PORTRAIT_MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';                       // 透明 PNG 轉 JPEG 時墊白底
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    for (const q of [0.86, 0.78, 0.7, 0.6, 0.5]) {
+      const data = canvas.toDataURL('image/jpeg', q);
+      if (data.length <= PORTRAIT_MAX_CHARS) return data;
+    }
+    throw new Error('照片壓縮後仍太大，請換一張解析度較低的照片。');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function renderPortraitPreview() {
+  const { src, focusX, focusY, dirty, saved } = portraitState;
+  for (const box of [$('#pvRect'), $('#pvCircle')]) {
+    if (!box) continue;
+    if (src) {
+      const img = el('img', { src, alt: '' });
+      img.style.objectPosition = `${focusX}% ${focusY}%`;
+      box.replaceChildren(img);
+    } else {
+      box.replaceChildren(el('span', { text: 'N·H' }));
+    }
+  }
+  $('#portraitFocusX').value = focusX;
+  $('#portraitFocusY').value = focusY;
+  $('#portraitFocusX').disabled = $('#portraitFocusY').disabled = !src;
+  $('#btnSavePortrait').disabled = !dirty || !src;
+  $('#btnRemovePortrait').hidden = !saved?.portrait;
+  $('#portraitStatus').textContent = dirty
+    ? '尚未儲存：確認位置後按「儲存大頭貼」。'
+    : saved?.portrait
+      ? `目前首頁使用的照片${saved.updatedAt ? `（${fmtDateTime(saved.updatedAt)} 更新）` : ''}`
+      : '目前沒有上傳照片，首頁顯示 N·H 徽章。';
+}
+
+async function refreshPortrait() {
+  const s = await getProfileSettings();
+  portraitState.saved = s;
+  portraitState.src = s?.portrait || '';
+  portraitState.focusX = s?.focusX ?? 50;
+  portraitState.focusY = s?.focusY ?? 30;
+  portraitState.dirty = false;
+  renderPortraitPreview();
+}
+
+function initPortraitAdmin() {
+  if (!$('#portraitFile')) return;
+
+  $('#portraitFile').addEventListener('change', e => guard(async () => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+      banner('#portraitBanner', '請選擇 JPG、PNG 或 WebP 圖片（iPhone 的 HEIC 請先轉成 JPG）。', 'error');
+      return;
+    }
+    banner('#portraitBanner', '處理照片中…', 'info');
+    portraitState.src = await shrinkImage(file);
+    portraitState.focusX = 50;
+    portraitState.focusY = 30;
+    portraitState.dirty = true;
+    banner('#portraitBanner', '');
+    renderPortraitPreview();
+  }, '#portraitBanner'));
+
+  for (const [id, key] of [['#portraitFocusX', 'focusX'], ['#portraitFocusY', 'focusY']]) {
+    $(id).addEventListener('input', e => {
+      portraitState[key] = Number(e.target.value);
+      portraitState.dirty = true;
+      renderPortraitPreview();
+    });
+  }
+
+  $('#btnSavePortrait').addEventListener('click', () => guard(async () => {
+    const { src, focusX, focusY } = portraitState;
+    await saveProfilePortrait({ portrait: src, focusX, focusY });
+    banner('#portraitBanner', '大頭貼已更新，訪客重新整理首頁即可看到。', 'success');
+    await refreshPortrait();
+  }, '#portraitBanner'));
+
+  $('#btnRemovePortrait').addEventListener('click', () => guard(async () => {
+    if (!confirm('確定移除大頭貼？首頁會改回 N·H 徽章。')) return;
+    await saveProfilePortrait({ portrait: '', focusX: 50, focusY: 30 });
+    banner('#portraitBanner', '已移除照片，首頁改回 N·H 徽章。', 'success');
+    await refreshPortrait();
+  }, '#portraitBanner'));
+
+  refreshPortrait();
+}
+
+/* ==========================================================================
    備份
    ========================================================================== */
 
@@ -1581,6 +1698,7 @@ function mount() {
   renderLayoutPicker($('#layoutPicker'));
   renderThemePicker($('#themePicker'));
   refreshSiteDefault();
+  initPortraitAdmin();
   $('#btnSetSiteDefault').addEventListener('click', () => guard(async () => {
     const theme = currentTheme();
     const layout = currentLayout();

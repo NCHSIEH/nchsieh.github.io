@@ -480,6 +480,28 @@ export async function saveSiteSettings({ theme, layout, materialsDisplay }) {
   }, { merge: true });
 }
 
+/* ---------- 首頁大頭貼 ----------
+   照片在後台先縮小、壓成 JPEG，以 data URL 存在 settings/profile 這份文件裡
+   （約 100–200 KB，遠低於 Firestore 單份文件 1 MB 上限）。
+   這樣不需要 GitHub 金鑰或 Storage，存檔後全站立即生效。
+   focusX / focusY 是裁切焦點（0–100%），讓直式框與圓形框都能對準臉部。
+   讀寫權限沿用 settings/{id}：任何人可讀、只有管理者可寫。 */
+
+export async function getProfileSettings() {
+  try {
+    const snap = await getDoc(doc(db, 'settings', 'profile'));
+    return snap.exists() ? snap.data() : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveProfilePortrait({ portrait, focusX = 50, focusY = 30 }) {
+  await setDoc(doc(db, 'settings', 'profile'), {
+    portrait: portrait || '', focusX, focusY, updatedAt: serverTimestamp()
+  }, { merge: true });
+}
+
 /* ---------- 訪客瀏覽紀錄（後台「訪客統計」） ---------- */
 
 /** 與 analytics.js 記錄瀏覽紀錄時使用同一種日期字串格式（UTC，YYYY-MM-DD） */

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=looks2">
-<link rel="stylesheet" href="assets/css/looks.css?v=looks2">
+<link rel="stylesheet" href="assets/css/site.css?v=looks3">
+<link rel="stylesheet" href="assets/css/looks.css?v=looks3">
 </head>
 <body class="lang-zh theme-navy admin-page">
 <script>
@@ -350,6 +350,33 @@
         <div class="kv" id="siteDefaultInfo"></div>
         <button type="button" class="btn btn-primary btn-sm" id="btnSetSiteDefault">將目前選擇設為全站預設</button>
         <span class="banner" id="siteDefaultBanner"></span>
+      </div>
+      <div class="panel">
+        <h4>大頭貼</h4>
+        <p class="hintline">
+          首頁個人資訊的照片。選一張 JPG／PNG／WebP，用下方滑桿把臉對到框的中間，按「儲存大頭貼」即對全站生效。
+          系統會自動縮小與壓縮，原圖不必先處理。移除後會改回 N·H 徽章。
+        </p>
+        <div class="portrait-admin">
+          <div class="portrait-previews">
+            <figure><div class="pv-rect" id="pvRect"></div><figcaption>直式框</figcaption></figure>
+            <figure><div class="pv-circle" id="pvCircle"></div><figcaption>圓形框</figcaption></figure>
+          </div>
+          <div class="portrait-controls">
+            <label class="btn btn-ghost btn-sm portrait-pick">
+              選擇照片…
+              <input type="file" id="portraitFile" accept="image/jpeg,image/png,image/webp" hidden>
+            </label>
+            <label class="range-row">左右位置 <input type="range" id="portraitFocusX" min="0" max="100" value="50"></label>
+            <label class="range-row">上下位置 <input type="range" id="portraitFocusY" min="0" max="100" value="30"></label>
+            <div class="portrait-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSavePortrait" disabled>儲存大頭貼</button>
+              <button type="button" class="btn btn-quiet btn-sm" id="btnRemovePortrait" hidden>移除照片</button>
+            </div>
+            <p class="portrait-status" id="portraitStatus"></p>
+          </div>
+        </div>
+        <span class="banner" id="portraitBanner"></span>
       </div>
       <div class="panel">
         <h4>版型樣板</h4>

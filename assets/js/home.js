@@ -7,7 +7,7 @@
    這裡做的只有「加值」：分類篩選、版型切換、照片與 CV 連結。
    ========================================================================== */
 
-import { $, $$, el } from './ui.js';
+import { $, $$, el, cachedPortrait, loadPortraitAsync } from './ui.js';
 import { SCHOLAR_LINKS, PROFILE_ASSETS } from './config.js';
 
 const CATEGORIES = [
@@ -83,16 +83,26 @@ function buildFilters() {
 
 /* ---------- 照片、CV、學術連結 ---------- */
 
-function renderProfileAssets() {
+/**
+ * 大頭貼來源優先順序：後台上傳（Firestore，先用本機快取）→ config.js 的檔案路徑 → N·H 徽章。
+ */
+function renderPortrait(p = cachedPortrait()) {
   const slot = $('#portraitSlot');
-  if (slot) {
-    slot.replaceChildren(PROFILE_ASSETS.portrait
-      ? el('img', {
-          class: 'portrait', src: PROFILE_ASSETS.portrait,
-          alt: '謝楠楨教授', loading: 'lazy', decoding: 'async'
-        })
-      : el('div', { class: 'portrait-fallback', 'aria-hidden': 'true' }, [el('span', { text: 'N·H' })]));
+  if (!slot) return;
+  const src = p?.portrait || PROFILE_ASSETS.portrait;
+  if (!src) {
+    slot.replaceChildren(el('div', { class: 'portrait-fallback', 'aria-hidden': 'true' }, [el('span', { text: 'N·H' })]));
+    return;
   }
+  const img = el('img', { class: 'portrait', src, alt: '謝楠楨教授', decoding: 'async' });
+  img.style.objectPosition = `${p?.focusX ?? 50}% ${p?.focusY ?? 30}%`;
+  slot.replaceChildren(img);
+}
+
+function renderProfileAssets() {
+  renderPortrait();
+  document.addEventListener('portraitchange', e => renderPortrait(e.detail));
+  loadPortraitAsync();
 
   const cv = $('#btnCV');
   if (cv) {
