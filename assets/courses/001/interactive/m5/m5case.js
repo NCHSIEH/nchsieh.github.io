@@ -14,6 +14,6 @@
         { t: '三軍總醫院的結果，換到別家醫院也會一樣嗎？', o: ['會', '不一定，要外部驗證'], a: 1, w: '39 位醫師、單一體系；換醫院與心電圖機型都要再驗。' },
         { t: '和只報告 AUC 的研究相比，這份證據多了什麼？', o: ['更多參數', '對病人結果的因果證據'], a: 1, w: 'M0 提到多數臨床 AI 研究不是用真實臨床資料；這是少見的隨機試驗。' }],
         after: '「準不準」和「病人有沒有變好」是兩個問題；後者要靠隨機試驗與流程設計。' }],
-    src: '資料：Lin et al., “AI-enabled electrocardiography alert intervention and all-cause mortality: a pragmatic randomized clinical trial”, Nature Medicine 2024;30:1461–1470（NCT05118035）。三題為本課設計。講義 M5 第 65 頁。'
+    src: '資料：Lin et al., “AI-enabled electrocardiography alert intervention and all-cause mortality: a pragmatic randomized clinical trial”, Nature Medicine 2024;30:1461–1470（NCT05118035）。三題為本課設計。講義 M5 第 66 頁。'
   });
 })();

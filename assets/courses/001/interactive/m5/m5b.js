@@ -180,7 +180,7 @@
       const btn = h('button', { class: 'btn primary sm', onclick: () => dl('M5_作業二_任務一.csv', '設定,訓練準確率,驗證準確率,差距,AUC,訓練時間\n' + M.map((m, i) => { const r = st[i] || {}; const g = r.tr && r.va ? (r.tr - r.va).toFixed(3) : ''; return [`"${m}"`, r.tr ?? '', r.va ?? '', g, r.auc ?? '', r.time ?? ''].join(','); }).join('\n')) }, '下載 CSV');
       const demo = h('button', { class: 'btn sm', onclick: () => { [[.776, .772, .837, 0.2], [.879, .755, .829, 0.8], [.800, .762, .838, 1.1], [.835, .748, .815, 1.8], [.988, .708, .773, 3.6], [.965, .701, .768, 7.4], [.775, .758, .826, 1.5]].forEach(([a, b, c, d], i) => st[i] = { tr: a, va: b, auc: c, time: d }); Store.set('m5:t1', st); draw(); } }, '填入 5-Fold 參考基準');
       const clr = h('button', { class: 'btn sm', onclick: () => { M.forEach((_, i) => delete st[i]); Store.set('m5:t1', st); draw(); } }, '清除');
-      out.append(row(btn, demo, clr), h('div', { class: 'tscroll' }, t), nt(msg), h('p', { class: 'ai' }, '參考數字為 Pima（N=768，折內補中位數與 Z-score）分層 5-Fold CV 實算基準（詳見講義第 72 頁）；繳交作業請填入你自己於 AI Studio 跑出的結果，並附上至少兩張 Loss 曲線截圖（一張健康、一張過擬合）。')); }
+      out.append(row(btn, demo, clr), h('div', { class: 'tscroll' }, t), nt(msg), h('p', { class: 'ai' }, '參考數字為 Pima（N=768，折內補中位數與 Z-score）分層 5-Fold CV 實算基準（詳見講義第 77 頁）；繳交作業請填入你自己於 AI Studio 跑出的結果，並附上至少兩張 Loss 曲線截圖（一張健康、一張過擬合）。')); }
     $('#w-t1').append(out); draw();
   })();
   (function () {
