@@ -64,13 +64,11 @@
   </section>
   <section class="part" id="p04" data-t="Logistic 迴歸">
     <div class="ph"><span class="num">03</span><div><h2>Logistic 迴歸</h2><div class="en">LOGISTIC REGRESSION · SIGMOID · 勝算比</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 19–25、95–100 頁（PART 04 及 SVM、LDA、神經網路等）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 19–25 頁（PART 04）</p>
     <p class="one">醫學文獻出現頻率最高的模型：輸出機率、係數可轉成勝算比（OR）。它幾乎永遠應該是你的第一個正式模型。</p>
     <div class="wd"><div class="wh"><h3>Sigmoid：把任意數字壓成機率</h3><span class="tag amber">互動</span></div><div id="w-sig"></div></div>
     <div class="wd"><div class="wh"><h3>係數 → 勝算比</h3><span class="tag amber">互動</span></div><div id="w-or"></div></div>
     <div class="wd"><div class="wh"><h3>模型為什麼說這位病人高風險？</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">1,400 次出院訓練 Logistic 迴歸，預測另外 600 次。點一位病人，看每個欄位把他的風險往上推或往下拉多少。</p><div id="w-why"></div></div>
-    <div class="wd"><div class="wh"><h3>其他分類器速覽</h3></div><div id="w-others"></div></div>
-    <div class="wd"><div class="wh"><h3>四種模型，四種邊界：同一份資料並排看</h3><span class="tag blue">講義第 70–71 頁・瀏覽器即時訓練</span></div><p class="hint">同一份資料分別用 Logistic、決策樹、k-NN、隨機森林訓練，比較底色的判定區域與訓練／測試準確率。</p><div id="w-bound4"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B3">B3 Logistic 迴歸</a>、<a href="../lab/exp.html?id=B18">B18 多元分類：OvR 與 Softmax</a></p>
     <!--/lab-sec-->
@@ -139,6 +137,7 @@
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B10">B10 支持向量機 SVM</a></p>
     <!--/lab-sec-->
+    <div class="wd"><div class="wh"><h3>四種模型，四種邊界：同一份資料並排看</h3><span class="tag blue">講義第 70–71 頁・瀏覽器即時訓練</span></div><p class="hint">同一份資料分別用 Logistic、決策樹、k-NN、隨機森林訓練，比較底色的判定區域與訓練／測試準確率。</p><div id="w-bound4"></div></div>
   </section>
   <section class="part" id="p03" data-t="k-NN">
     <div class="ph"><span class="num">10</span><div><h2>k-NN：最直覺的分類器 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">k-NEAREST NEIGHBORS</div></div></div>
@@ -151,14 +150,15 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B4">B4 k-NN：找最像的 K 位病人投票</a></p>
     <!--/lab-sec-->
   </section>
-  <section class="part" id="p05" data-t="Naive Bayes">
-    <div class="ph"><span class="num">11</span><div><h2>Naive Bayes <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">單純貝氏</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 92–94 頁（PART 12 前段）</p>
+  <section class="part" id="p05" data-t="Naive Bayes 與其他分類器">
+    <div class="ph"><span class="num">11</span><div><h2>Naive Bayes 與其他分類器 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">單純貝氏</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 92–100 頁（PART 12：Naive Bayes 與 SVM、LDA、神經網路）</p>
     <p class="one">它假設特徵彼此獨立——明知是錯的。但這個假設讓它快得離譜，而且只要「哪一類分數較高」的排序對了就夠用。</p>
     <div class="wd"><div class="wh"><h3>手算：發燒＋咳嗽，是流感嗎？</h3><span class="tag amber">互動</span></div><p class="hint">調整先驗與條件機率，看後驗怎麼變；試試把先驗調高到 30%。</p><div id="w-nb"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B5">B5 Naive Bayes</a>、<a href="../lab/exp.html?id=B17">B17 高斯貝氏與線性判別 LDA</a></p>
     <!--/lab-sec-->
+    <div class="wd"><div class="wh"><h3>其他分類器速覽</h3></div><div id="w-others"></div></div>
   </section>
   <section class="part" id="p10" data-t="交叉驗證">
     <div class="ph"><span class="num">12</span><div><h2>交叉驗證 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">STRATIFIED CV · NESTED CV · LEARNING CURVE</div></div></div>

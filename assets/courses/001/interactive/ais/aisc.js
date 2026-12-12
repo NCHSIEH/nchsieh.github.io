@@ -117,6 +117,6 @@
       else msg = `${nf(lost)} 列沒有任何錯誤訊息就消失了。英國 2020 年的情況更糟：每位個案在範本裡佔好幾列，一份 .xls 只裝得下約 1,400 例，9/25–10/2 共 15,841 例陽性沒進入接觸者追蹤。`;
       res.append(note(msg));
     }
-    box.append(h('div', { class: 'row' }, seg([['xls', '.xls（上限 65,536 列）'], ['xlsx', '.xlsx（上限 1,048,576 列）'], ['flow', 'AI Studio／Python']], () => f, v => f = v, draw), U.slider('檢驗所傳來的資料列數', 10000, 1500000, 5000, () => rows, v => rows = +v, draw, v => nf(+v) + ' 列')), ck('匯入後用 Statistics 比對筆數（M1 第 10 頁的習慣）', () => G.chk, v => G.chk = v), res); draw();
+    box.append(h('div', { class: 'row' }, seg([['xls', '.xls（上限 65,536 列）'], ['xlsx', '.xlsx（上限 1,048,576 列）'], ['flow', 'AI Studio／Python']], () => f, v => f = v, draw), U.slider('檢驗所傳來的資料列數', 10000, 1500000, 5000, () => rows, v => rows = +v, draw, v => nf(+v) + ' 列')), ck('匯入後用 Statistics 比對筆數（M1 第 12 頁的習慣）', () => G.chk, v => G.chk = v), res); draw();
   })();
 })();
