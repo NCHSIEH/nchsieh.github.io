@@ -118,6 +118,7 @@
     <div class="wd"><div class="wh"><h3>遺失機制模擬器</h3><span class="tag amber">核心互動</span></div>
       <p class="hint">600 位病人的空腹血糖。切換機制與缺失比例，看「留在資料裡的人」的平均偏了多少，以及判別步驟 1 會看到什麼。</p><div id="w-mech"></div></div>
     <div class="wd"><div class="wh"><h3>情境分類：這是哪一種機制？</h3></div><div id="w-sort"></div></div>
+    <div class="wd"><div class="wh"><h3>遺失機制：三個問題走到答案，再決定怎麼補</h3><span class="tag blue">講義第 34、41 頁</span></div><p class="hint">選一個情境，逐題回答「是／否」，看流程圖亮到哪一格、最後該用哪一種處理方式。</p><div id="w-mtree"></div></div>
     <div class="wd"><div class="wh"><h3>遺失值模式圖</h3></div><p class="hint">紅色＝缺失。把病人依年齡排序後，糖化血色素的規律就浮現了。</p><div id="w-pattern"></div></div>
     <div class="wd"><div class="wh"><h3>偽裝成 0 的遺失（Pima 資料集）</h3></div><div id="w-zero"></div></div>
     <div class="wd"><div class="wh"><h3>「有沒有驗」比「驗出幾分」更會預測：病歷的流程偏誤</h3><span class="tag blue">BMJ 2018・669,452 位病人</span></div><p class="hint">缺不缺值、幾點驗，記錄的是醫師的判斷。看研究數字，再做三題判斷。</p><div id="w-process"></div></div>
@@ -137,6 +138,7 @@
     <p class="one">商業資料的預設是「找出來處理掉」；醫療資料的預設應該是「找出來看清楚」——極端值往往正是你要找的人。</p>
     <div class="wd"><div class="wh"><h3>三種視角：直方圖、盒鬚圖、標準差法</h3><span class="tag amber">互動</span></div>
       <p class="hint">模擬舒張壓 300 筆。加入極端值，觀察標準差法的門檻如何被「撐寬」（遮蔽效應），盒鬚圖則較穩健。</p><div id="w-out"></div></div>
+    <div class="wd"><div class="wh"><h3>每一欄都正常，合起來不正常：多變量離群值</h3><span class="tag blue">貫穿資料＋2 筆植入</span></div><p class="hint">甲、乙兩人單看身高或體重都不極端。比較單變量 IQR 與多變量 k-NN 距離，誰抓得到他們？再試試不標準化會怎樣。</p><div id="w-multiout"></div></div>
     <div class="wd"><div class="wh"><h3>找到之後怎麼辦？逐筆判斷</h3></div><p class="hint">先問「生理上可能嗎」，不可能 → 視為遺失；可能但罕見 → 可能是重症個案。</p><div id="w-outdec"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=A7">A7 IQR 離群值與縮尾</a></p>
@@ -163,6 +165,7 @@
     <div class="wd"><div class="wh"><h3>|r| 長什麼樣？</h3><span class="tag amber">互動</span></div><div id="w-rslider"></div></div>
     <div class="wd"><div class="wh"><h3>手算 r：六位病人</h3></div><p class="hint">直接改表格裡的血壓數字，每一步會即時重算。</p><div id="w-hand"></div></div>
     <div class="wd"><div class="wh"><h3>相關矩陣：點格子看解讀</h3></div><div id="w-matrix"></div></div>
+    <div class="wd"><div class="wh"><h3>兩兩 |r| 抓不到的共線：VIF 實算</h3><span class="tag blue">講義第 58 頁・貫穿資料即時計算</span></div><p class="hint">勾選要放進迴歸的欄位，看每個欄位的 VIF。先全選，再取消「體重 kg」。</p><div id="w-vif"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=A6">A6 特徵選擇</a>、<a href="../lab/exp.html?id=A9">A9 衍生特徵與共線性 VIF</a></p>
     <!--/lab-sec-->
@@ -202,8 +205,10 @@
     <div class="ph"><span class="num">12</span><div><h2>資料洩漏</h2><div class="en">DATA LEAKAGE · 做對每一步卻得到假的好成績</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 74–80 頁（PART 12）</p>
     <p class="one">每一步都做對了，指標卻好得不合理——八成是洩漏，而且它不會報錯。</p>
+    <div class="wd"><div class="wh"><h3>五種洩漏：分別在流程的哪一步混進來</h3><span class="tag blue">講義第 74 頁</span></div><p class="hint">點紅色標籤看每一種洩漏怎麼混入、後果多嚴重、在 AI Studio 怎麼擋。</p><div id="w-leak5"></div></div>
     <div class="wd"><div class="wh"><h3>時間洩漏：預測那一刻拿得到嗎？</h3><span class="tag amber">互動</span></div><p class="hint">預測時點＝出院。點每個欄位，標成「可以用」或「洩漏」。</p><div id="w-time"></div></div>
     <div class="wd"><div class="wh"><h3>流程排序挑戰</h3></div><p class="hint">用 ↑↓ 排出正確順序。規律：所有會用到整份資料統計量的動作，都要在切分之後。</p><div id="w-order"></div></div>
+    <div class="wd"><div class="wh"><h3>AI Studio 實戰接線：pre 埠把訓練集參數帶到測試集</h3><span class="tag blue">講義第 78 頁</span></div><p class="hint">寫法 A 勾選「模擬接錯」看最常見的錯誤接法；寫法 B 看交叉驗證怎麼每一折自動防洩漏。</p><div id="w-preport"></div></div>
     <div class="wd"><div class="wh"><h3>同一位病人不能同時出現在訓練與測試</h3></div><div id="w-group"></div></div>
     <div class="wd"><div class="wh"><h3>實測：洩漏誘餌讓 Accuracy 變多少？</h3><span class="tag blue">用貫穿資料即時計算</span></div><div id="w-leakdemo"></div></div>
     <div class="note warn"><b>三個「好到不合理」的警訊：</b>① Accuracy／AUC 超過 0.98　② 某一個特徵的重要性遠高於其他　③ 訓練與測試分數幾乎一樣好且異常高。</div>
@@ -228,6 +233,7 @@
     <div class="wd"><div class="wh"><h3>七個必做任務（進度清單）</h3></div><div id="w-tasks"></div></div>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（10 題）</h3></div><div id="w-final"></div></div>
+    <div class="wd"><div class="wh"><h3>課後思考題</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think1"></div></div>
     <div class="wd"><div class="wh"><h3>本模組重點回顧</h3></div><div id="w-review"></div></div>
   </section>
 </main>
@@ -243,5 +249,6 @@
 <script src="m1case.js"></script>
 <script src="m1e.js"></script>
 <script src="m1f.js"></script>
+<script src="m1g.js"></script>
 </body>
 </html>
