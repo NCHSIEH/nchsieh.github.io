@@ -81,7 +81,7 @@
     { id: 'E1', group: 'E', title: '斷詞與 TF-IDF', brief: '最大匹配斷詞、詞頻、逆文件頻率，到文件之間的餘弦相似度。', module: m('M6 第 05 節', '../m6/#p05'), status: 'live' },
     { id: 'E2', group: 'E', title: '文本分類：詞袋 Naive Bayes', brief: '一句護理紀錄，逐詞乘上機率判斷類別。', module: m('M6 第 09 節', '../m6/#p09'), status: 'live' },
     { id: 'E3', group: 'E', title: 'Word2Vec', brief: '滑動視窗產生詞對，詞向量一步步靠近它的鄰居。', module: m('M6 第 20 節', '../m6/#p20'), status: 'live', tier: 'adv' },
-    { id: 'E4', group: 'E', title: '主題模型 LDA', brief: '每個詞反覆重抽主題，主題慢慢成形。', module: m('M6 第 11 節', '../m6/#p11'), status: 'live', tier: 'adv' },
+    { id: 'E4', group: 'E', title: '主題模型 LDA', brief: '每個詞反覆重抽主題，主題慢慢成形。', module: m('M6 第 13 節', '../m6/#p11'), status: 'live', tier: 'adv' },
     { id: 'E5', group: 'E', title: 'N-gram 詞組與 BM25 檢索', brief: '建立相鄰雙連詞 Bigram 保留詞序，並用 BM25 詞頻飽和與長度正規化超越 TF-IDF。', module: m('M6 第 05 節', '../m6/#p05'), status: 'live', tier: 'adv' },
     { id: 'E6', group: 'E', title: '臨床實體 NER 與否定偵測', brief: '以 BIO 序列標註抽取症狀／藥物／劑量，搭配 NegEx 否定視窗消除「否認胸痛」誤報。', module: m('M6 臨床資訊抽取', '../m6/#p09'), status: 'live', tier: 'adv' },
 

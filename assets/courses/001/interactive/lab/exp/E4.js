@@ -99,7 +99,7 @@
 
   LAB.register({
     id: 'E4', group: 'E', title: '主題模型 LDA',
-    module: { name: 'M6 第 11 節', url: '../m6/#p11' },
+    module: { name: 'M6 第 13 節', url: '../m6/#p11' },
     goal: '看懂 LDA 如何用 collapsed Gibbs 抽樣：先扣掉自己再依文件偏好×主題用詞偏好重抽主題，讓相關詞聚成主題（註：M6 互動站另用非負矩陣分解 NMF）。',
     data: {
       name: 'notes_lda',
