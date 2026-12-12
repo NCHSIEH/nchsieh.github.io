@@ -5,7 +5,7 @@
   const note = m => h('div', { class: 'note', style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const sub = t => h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' } }, t);
 
-  /* ① 講義第 24 頁：Agent 怎麼完成一件事 */
+  /* ① 講義第 67 頁：Agent 怎麼完成一件事 */
   CaseW($('#w-agent'), {
     tabs: [
       { id: 'flow', label: '五步流程', cards: [
@@ -26,10 +26,10 @@
         { t: '第 2 步改成讓語言模型「直接猜」需求上升機率。要擔心什麼？', o: ['數字沒有驗證過，可能只是看起來合理', '會變得太準', '呼叫次數變多'], a: 0, w: '語言模型會產生像樣的數字，但沒有經過外部驗證。要用分數，就用驗證過的分類模型。' }],
         after: 'Agent 的設計原則：能用工具算的不要讓模型猜，最後一步留給人。M8 會實際做一個，M9 談責任邊界。' }
     ],
-    src: '圖：課程自製（情境示意，非真實個案）。MCP 資料：Anthropic 2024/11 提出、2025/12 移交 Linux 基金會 Agentic AI Foundation。講義 M0 第 24 頁。'
+    src: '圖：課程自製（情境示意，非真實個案）。MCP 資料：Anthropic 2024/11 提出、2025/12 移交 Linux 基金會 Agentic AI Foundation。講義 M0 第 67 頁。'
   });
 
-  /* ② 講義第 26–27 頁：對數尺度，語言模型參數量 */
+  /* ② 講義第 69–70 頁：對數尺度，語言模型參數量 */
   (function logscale() {
     const box = $('#w-logscale'); if (!box) return;
     const D = [['GPT-1（2018）', 0.117], ['GPT-2（2019）', 1.5], ['GPT-3（2020）', 175], ['PaLM（2022）', 540], ['開源 MoE 前沿（2026，總參數）', 1600]];
@@ -56,12 +56,12 @@
       });
       U.s('line', { x1: lw, x2: W - rpad, y1: H - bot, y2: H - bot, class: 'axis' }, sv);
       out.append(note(view === 'lin' ? '一般刻度下，2018–2020 年的模型幾乎縮成一條細線——不是它們不重要，是量級差了超過一萬倍。' : '對數刻度下，每一條虛線格線代表「放大 10 倍」（0.1B → 1B → 10B → 100B → 1,000B），五個模型才排得進同一張圖。代價是：視覺上差不多長，實際可能差 10 倍。'));
-      out.append(h('p', { class: 'ai' }, '資料：代表性量級，非完整統計。GPT-1 約 1.17 億、GPT-2 15 億、GPT-3 1,750 億、PaLM 5,400 億參數（各模型論文）；2026 年開源 MoE 前沿模型以講義所引 DeepSeek-V4-Pro 總參數 1.6 兆為例（每次只啟用約 49B；2026/4 預覽版；講義查核 2026/11）。講義 M0 第 26–27 頁。'));
+      out.append(h('p', { class: 'ai' }, '資料：代表性量級，非完整統計。GPT-1 約 1.17 億、GPT-2 15 億、GPT-3 1,750 億、PaLM 5,400 億參數（各模型論文）；2026 年開源 MoE 前沿模型以講義所引 DeepSeek-V4-Pro 總參數 1.6 兆為例（每次只啟用約 49B；2026/4 預覽版；講義查核 2026/11）。講義 M0 第 69–70 頁。'));
     }
     box.append(out); draw();
   })();
 
-  /* ③ 講義第 29 頁：典範改變了什麼 */
+  /* ③ 講義第 72 頁：典範改變了什麼 */
   CaseW($('#w-paradigm'), {
     tabs: [
       { id: 'diff', label: '四個差異', cards: [
@@ -76,7 +76,7 @@
         { t: '系統要直接向個案提出「建議加派居服 6 小時」。哪一個問題變得最重要？', o: ['特徵怎麼選', '誰核可、誰負責', '標註多少筆'], a: 1, w: '輸出從分數變成建議行動後，核可流程與責任歸屬才是關鍵。' }],
         after: '選方法先看資料量、可解釋性需求、輸出形式；不是誰比較新就用誰。' }
     ],
-    src: '圖：課程自製（典範比較）。講義 M0 第 29 頁。'
+    src: '圖：課程自製（典範比較）。講義 M0 第 72 頁。'
   });
 
   /* ④ 實例來源連結（只放確認連得到者；2026/11/13 查核） */
@@ -98,19 +98,19 @@
       ['Obermeyer et al., Science 2019（全文 PDF）', 'https://www.ftc.gov/system/files/documents/public_events/1548288/privacycon-2020-ziad_obermeyer.pdf'],
       ['Zech et al., PLOS Med 2018（arXiv 全文）', 'https://arxiv.org/pdf/1807.00431v2.pdf'],
       ['Wong et al., JAMA Intern Med 2021', 'https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2781307']
-    ], '講義 M0 第 48 頁。');
+    ], '講義 M0 第 91 頁。');
     CaseLinks('w-law', [
       ['衛福部：醫療機構應用生成式人工智慧指引（2026/5/29）', 'https://www.mohw.gov.tw/cp-18-86695-1.html']
-    ], '衛部醫字第 1151663164 號函。講義 M0 第 33 頁。');
+    ], '衛部醫字第 1151663164 號函。講義 M0 第 76 頁。');
     CaseLinks('w-clinic', [
       ['U.S. FDA：AI-Enabled Medical Devices List（官方清單）', 'https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices'],
       ['衛福部：三大 AI 中心啟動記者會（2024/10/7）', 'https://www.mohw.gov.tw/cp-16-80155-1.html'],
       ['衛福部：臨床 AI 取證驗證中心聯合啟動大會（2025/7/24）', 'https://www.mohw.gov.tw/cp-16-83193-1.html'],
       ['臺灣智慧醫療三大中心官網', 'https://aicenter.mohw.gov.tw/']
-    ], '講義 M0 第 42、44 頁。');
+    ], '講義 M0 第 85、87 頁。');
     CaseLinks('w-paradigm', [
       ['Grinsztajn et al., NeurIPS 2022：Why do tree-based models still outperform deep learning on typical tabular data?', 'https://arxiv.org/abs/2207.08815']
-    ], '45 個結構化表格資料集實證比較。講義 M0 第 25、29 頁。');
+    ], '45 個結構化表格資料集實證比較。講義 M0 第 68、72 頁。');
   }
 
   /* ⑤ 講義補充：可折疊條列（消除長文字牆）＋兩組視覺化升級（NLP 病歷管線、AI Studio 畫面配置） */
@@ -120,35 +120,35 @@
     const det = h('details', { class: 'details-note' }, h('summary', null, title), h('div', { class: 'dn-body' }, ul, ref ? h('div', { class: 'ai' }, ref) : ''));
     b.parentNode.append(det);
   }
-  addDetails('w-terms', '延伸閱讀：健康照護的四種模態與三道高牆（講義第 14 頁）', [
+  addDetails('w-terms', '延伸閱讀：健康照護的四種模態與三道高牆（講義第 10 頁）', [
     ['四種模態', '同一位心衰竭合併糖尿病個案同時擁有結構化檢驗（eGFR、HbA1c）、文字病歷、醫學影像與穿戴連續訊號，縱貫性強且介入價值密度高。'],
     ['高牆 ① 標籤與樣本偏誤', '「有就醫紀錄」≠「真的生病」，沒就醫的弱勢族群可能直接缺席。'],
     ['高牆 ② 錯誤代價不對稱', '漏診放回家惡化遠大於誤報多打一通電話，評估不能只看 Accuracy，必須看 Recall。'],
     ['高牆 ③ 可解釋與法規門檻', '臨床端需要說得出依據，且受個資與醫材法規約束。']
   ]);
-  addDetails('w-timeline', '延伸閱讀：演進背後的三個推力（講義第 25 頁）', [
+  addDetails('w-timeline', '延伸閱讀：演進背後的三個推力（講義第 68 頁）', [
     ['① 資料變多', '醫療資料約 80% 為文字、影像、訊號等非結構化紀錄，「量多」不等於「可用」，品質與清理才是瓶頸。'],
     ['② 算力變便宜', '大模型預訓練需雲端數千張 GPU，但 7B–12B 小模型在單張消費級顯卡或筆電即可用 Ollama 本地推論。'],
     ['③ 演算法突破', '非結構化資料由深度學習與 Transformer 勝出；但結構化表格上決策樹與梯度提升樹仍常勝過深度學習（Grinsztajn et al., NeurIPS 2022）。']
   ]);
-  addDetails('w-nest', '延伸閱讀：三種學習方式的「答案」從哪裡來？（講義第 52 頁）', [
+  addDetails('w-nest', '延伸閱讀：三種學習方式的「答案」從哪裡來？（講義第 14 頁）', [
     ['監督式學習', '歷史資料自帶人工或制度標好的標準答案 y（分類預測再入院、迴歸預測住院天數）。'],
     ['非監督式學習', '只有特徵 X 沒有答案 y，改找資料本身的分群、降維主軸或異常點。'],
     ['自監督學習', '把句子遮住一部分讓模型自己猜被遮住的字，不靠人工逐筆標註就能讀巨量文本學會語言規律（BERT 與 GPT 預訓練核心）。']
   ]);
-  addDetails('w-scope', '延伸閱讀：專案界定實例（再入院預測 vs 居家退案，講義第 79–83 頁）', [
+  addDetails('w-scope', '延伸閱讀：專案界定實例（再入院預測 vs 居家退案，講義第 45–49 頁）', [
     ['步驟一（使用者角度）', '從技術出發丟進 80 欄、混入出院結帳欄位（時間洩漏）、只給「高風險 0.84」→ 上線即閒置；改從出院準備個管師早交班限制出發，每天 8 點產出「優先訪視前 5 床＋前 3 大原因」。'],
     ['步驟二與三（先比解法）', '居家個案無預警退案，先比較 ① 電話訪談 10 位家屬（1 週・極低）、② 結案表單加填退出原因（1 個月・低）、③ 滿 14 天未派案自動提醒（2 週・低）、④ 資料科學預測模型（2–3 月・高）。'],
     ['步驟五（資料需求三面向）', '先把「一列＝一次就診」Aggregate 彙總成「一列＝一位病人」防洩漏；盤點現成／衍生／難拿欄位，先用單一系統近 2 年 5 個核心欄位做 MVP。']
   ]);
-  addDetails('w-thread', '延伸閱讀：同一個貫穿題目走完三個階段（長照新收個案為例，講義第 86–87 頁）', [
+  addDetails('w-thread', '延伸閱讀：同一個貫穿題目走完三個階段（長照新收個案為例，講義第 52–53 頁）', [
     ['Phase A（W1–W6，AI Studio）', '用年齡、CMS 等級、ADL 分數預測三個月內服務時數是否增加逾 30%，建立邏輯斯迴歸／決策樹基準線。'],
     ['Phase B（W7–W10，AI Studio）', '同一份資料公平比較隨機森林、梯度提升與深度學習（小樣本表格簡單模型贏是正常的，說出原因就是好答案）。'],
     ['Phase C（W11–W16，Dify）', '放進長照 3.0 給付基準與照護指引，個管師輸入高風險情境 → RAG 檢索法規條文＋Code 節點查表試算額度。'],
     ['資料倫理提醒', '選用公開資料集、政府開放資料或自建模擬資料，嚴禁使用實習或工作場域真實病歷個資。']
   ]);
 
-  /* 視覺化升級 A：第 06 節「同一句病歷，兩套 NLP 管線」 */
+  /* 視覺化升級 A：第 02 節「同一句病歷，兩套 NLP 管線」 */
   (function nlpPipe() {
     const b = document.getElementById('w-nlp'); if (!b || !b.parentNode) return;
     let mode = 'trad'; const out = h('div', { style: { marginTop: '12px', borderTop: '1px dashed var(--line2)', paddingTop: '12px' } });
@@ -182,18 +182,18 @@
           h('div', null, h('b', { style: { fontSize: '14.5px' } }, '同一句病歷，兩套 NLP 管線怎麼處理？'), '　', h('code', null, '「病患否認胸痛，但訴呼吸喘三日」')),
           seg([['trad', '傳統 NLP（白箱）'], ['mod', '現代 NLP（黑箱）']], () => mode, v => mode = v, draw)),
         flow,
-        h('div', { class: 'ai' }, h('span', { class: 'tag ' + (mode === 'mod' ? 'blue' : '') }, p.tag), '　', p.summary, '（講義 M0 第 56 頁）')
+        h('div', { class: 'ai' }, h('span', { class: 'tag ' + (mode === 'mod' ? 'blue' : '') }, p.tag), '　', p.summary, '（講義 M0 第 22 頁）')
       );
     }
     b.parentNode.append(out); draw();
   })();
 
-  /* 視覺化升級 B：第 08 節「AI Studio 畫面四區塊與連接埠縮寫」 */
+  /* 視覺化升級 B：第 05 節「AI Studio 畫面四區塊與連接埠縮寫」 */
   (function studioMap() {
     const b = document.getElementById('w-studio'); if (!b || !b.parentNode) return;
     const PORTS = [['exa', 'ExampleSet 資料表'], ['mod', '訓練好的模型'], ['unl', '待預測資料'], ['lab', '預測結果（Labeled）'], ['per', '評估指標（Performance）'], ['res', '結果輸出埠（必接！）']];
     const box = h('div', { style: { marginTop: '12px', borderTop: '1px dashed var(--line2)', paddingTop: '12px' } },
-      h('div', { style: { fontWeight: 700, fontSize: '14.5px', marginBottom: '6px' } }, 'AI Studio 畫面配置與連接埠速查（講義第 68 頁）'),
+      h('div', { style: { fontWeight: 700, fontSize: '14.5px', marginBottom: '6px' } }, 'AI Studio 畫面配置與連接埠速查（講義第 34 頁）'),
       h('div', { class: 'grid3', style: { gap: '8px' } },
         h('div', { style: { border: '1px solid var(--line)', borderRadius: '8px', padding: '8px 10px', background: '#fff', fontSize: '13px' } }, h('b', { style: { color: 'var(--accent-ink)' } }, '左側面板'), h('div', null, '左上 Repository（拖資料自動變 Retrieve）'), h('div', null, '左下 Operators（關鍵字搜尋節點）')),
         h('div', { style: { border: '1.5px solid var(--accent)', borderRadius: '8px', padding: '8px 10px', background: 'var(--accent-soft)', fontSize: '13px' } }, h('b', { style: { color: 'var(--accent-ink)' } }, '中央 Process 畫布 ＋ 上方切換'), h('div', null, '上方切換 Design / Results；最後節點務必連到右側 res 埠，Split Data 上下輸出別接反。')),

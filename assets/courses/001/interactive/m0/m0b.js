@@ -1,4 +1,4 @@
-/* M0 互動頁 B：PART 07–12 */
+/* M0 互動頁 B */
 (function () {
   'use strict';
   const cap = (el, px) => { el.style.maxWidth = px + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
