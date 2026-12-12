@@ -167,6 +167,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 47–49 頁</p>
     <p class="one">Apriori 的核心定理：{A,B} 不頻繁，{A,B,C} 一定也不頻繁。FP-Growth 把交易壓成前綴樹，只掃資料庫兩次——品項多或交易量大一律用它。</p>
     <div class="wd"><div class="wh"><h3>Apriori 逐層剪枝</h3><span class="tag amber">互動</span></div><p class="hint">用上一節的 10 筆交易，調整最小支持度。</p><div id="w-apriori"></div></div>
+    <div class="wd"><div class="wh"><h3>FP-Growth：把 10 筆處方壓成一棵前綴樹</h3><span class="tag blue">講義第 47 頁</span></div><p class="hint">按「下一步」：第 1 次掃描算次數、剪掉不頻繁的品項；第 2 次掃描把每筆處方一筆一筆掛上樹。</p><div id="w-fptree"></div></div>
     <div class="wd"><div class="wh"><h3>「一筆交易」是什麼？</h3><span class="tag amber">練習</span></div><div id="w-unit"></div></div>
     <div class="wd"><div class="wh"><h3>1,200 張處方：挖出真正有意義的用藥組合</h3><span class="tag blue">1,200 張處方 × 15 種藥</span></div><p class="hint">調整 support 與 confidence 門檻，切換排序方式；點任一條規則（散布圖或表格），看它在臨床上代表什麼。</p><div id="w-rx"></div></div>
     <div class="note warn"><b>三個常見誤用：</b>① 把關聯當成因果　② 支持度門檻設得太低（起點：support ≥ 0.01、lift ≥ 1.2，規則控制在幾十條）　③ 忽略品項粒度（品項名、成分、ATC 分類，結果完全不同——要跟臨床討論）。</div>
@@ -210,6 +211,7 @@
     <p class="one">1000 位病人中 20 位敗血症。準確率 97.3% 的模型漏掉 12 位；準確率 85.8% 的模型只漏 2 位，總代價只有三分之一。</p>
     <div class="wd"><div class="wh"><h3>拖動門檻，算總代價</h3><span class="tag amber">核心互動</span></div><div id="w-cost"></div></div>
     <div class="wd"><div class="wh"><h3>怎麼把「代價」問出來：跟臨床討論的四個問題</h3></div><div id="w-ask"></div></div>
+    <div class="wd"><div class="wh"><h3>代價怎麼放進模型：最佳門檻公式與四種實作</h3><span class="tag blue">講義第 65–66 頁</span></div><p class="hint">拉兩種錯誤的代價，看最佳門檻 p* 移到哪；點四種實作比較優缺點；最後看加權為什麼會讓機率失準。</p><div id="w-cost4"></div></div>
   </section>
 
   <section class="part" id="p18" data-t="AI Studio 實作">
@@ -244,5 +246,6 @@
 <script src="m4c.js"></script>
 <script src="m4case.js"></script>
 <script src="m4e.js"></script>
+<script src="m4g.js"></script>
 </body>
 </html>

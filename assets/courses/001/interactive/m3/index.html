@@ -62,6 +62,7 @@
     </div>
     <div class="wd"><div class="wh"><h3>縮放如何改變分群結果</h3><span class="tag amber">互動</span></div><p class="hint">作業一任務 4 的核心：比較未縮放與 Z-Score 後的 K-Means（K=3）。</p><div id="w-scale"></div></div>
     <div class="wd"><div class="wh"><h3>分群前的三個前處理決策</h3><span class="tag blue">講義第 13 頁</span></div><div id="w-prep3"></div></div>
+    <div class="wd"><div class="wh"><h3>沒有 y 可對答案：用穩定性檢驗取代測試集</h3><span class="tag blue">講義第 10 頁・瀏覽器即時執行</span></div><p class="hint">同一份資料跑 6 次 K-Means（換起點或抽 80% 子樣本），看分出來的群一不一致。再切到「其實沒有群」的資料試試。</p><div id="w-stab3"></div></div>
   </section>
 
   <section class="part" id="p03" data-t="K-Means 手算">
@@ -93,6 +94,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 26–29 頁（PART 06）</p>
     <p class="one">不必事先決定群數：它把所有可能的群數一次算完，讓你事後再切。合併距離突然跳很高的地方，就是最自然的切點。</p>
     <div class="wd"><div class="wh"><h3>五個點的樹狀圖</h3><span class="tag amber">核心互動</span></div><p class="hint">換連結方式看樹怎麼變；拖動切線決定群數。</p><div id="w-dendro"></div></div>
+    <div class="wd"><div class="wh"><h3>「兩群有多遠」的三種定義，與合併順序的距離跳躍</h3><span class="tag blue">講義第 27–28 頁</span></div><p class="hint">切換三種連結方式，看用哪一對點的距離代表兩群；下方看合併距離在哪一步突然跳大。</p><div id="w-link"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=C2">C2 階層式分群</a></p>
     <!--/lab-sec-->
@@ -103,6 +105,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 31–34 頁（PART 07）</p>
     <p class="one">前兩種都假設群是一團一團的；DBSCAN 改問：哪裡的點特別密集？不必指定群數，還會自動標出雜訊。</p>
     <div class="wd"><div class="wh"><h3>調 eps 與 min_samples</h3><span class="tag amber">核心互動</span></div><div id="w-db"></div></div>
+    <div class="wd"><div class="wh"><h3>不再亂猜 eps：k-距離圖找膝點</h3><span class="tag blue">講義第 32 頁・瀏覽器即時執行</span></div><p class="hint">拖 eps 或直接點左圖曲線上的高度，右圖即時重跑 DBSCAN。按「設到膝點」看建議值。</p><div id="w-kdist"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=C3">C3 DBSCAN</a></p>
     <!--/lab-sec-->
@@ -152,6 +155,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 51–57 頁（PART 11 前段）</p>
     <p class="one">PCA 不是「刪掉欄位」，而是「換一組座標軸」，再丟掉變異小的那些軸。為什麼要降維：看得見、算得動、避開維度詛咒。</p>
     <div class="wd"><div class="wh"><h3>自己轉座標軸，找變異最大的方向</h3><span class="tag amber">核心互動</span></div><p class="hint">轉動投影方向，看投影後的變異多大；再按「PCA 最佳解」。</p><div id="w-pca"></div></div>
+    <div class="wd"><div class="wh"><h3>PCA 手算五步：從共變異數矩陣到解釋變異</h3><span class="tag blue">講義第 54 頁</span></div><p class="hint">按「下一步」，看置中、共變異數、特徵值、特徵向量、投影一步步算出來。</p><div id="w-pcahand"></div></div>
     <div class="wd"><div class="wh"><h3>要保留幾個主成分</h3><span class="tag amber">互動</span></div><div id="w-scree"></div></div>
     <div class="wd"><div class="wh"><h3>讀懂主成分：載荷與雙標圖</h3><span class="tag blue">600 位社區長者資料集</span></div><p class="hint">主成分沒有名字——看它由哪些欄位組成，再替它取名。切換 PC1／PC2，再用「對答案」看四種型態落在哪裡。</p><div id="w-loading"></div></div>
     <div class="wd"><div class="wh"><h3>維度詛咒：點和點越來越一樣遠</h3></div><div id="w-curse"></div></div>
@@ -185,6 +189,7 @@
     <p class="one">Mall Customer Segmentation（Kaggle，200 筆）或你貫穿主線的資料（公開或模擬、欄位 ≥ 4）。PDF 報告 6–10 頁＋ .rmp。</p>
     <div class="wd"><div class="wh"><h3>決定 K 紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">把 AI Studio 跑出的 Davies-Bouldin（必做）與 Silhouette（選做）填進來，自動畫折線並標出建議 K。</p><div id="w-ktable"></div></div>
     <div class="wd"><div class="wh"><h3>七個必做任務</h3></div><div id="w-tasks"></div></div>
+    <div class="wd"><div class="wh"><h3>必答思考題（寫入報告）</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think3"></div></div>
   </section>
 
   <section class="part" id="p14" data-t="術語、測驗與回顧">
@@ -205,5 +210,6 @@
 <script src="m3case.js"></script>
 <script src="m3f.js"></script>
 <script src="m3e.js"></script>
+<script src="m3g.js"></script>
 </body>
 </html>
