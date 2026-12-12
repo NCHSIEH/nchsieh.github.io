@@ -76,7 +76,7 @@
     el.append(out); draw();
   })();
 
-  /* ========== P08 Q-Q 圖判斷殘差常態性（講義第 37 頁） ========== */
+  /* ========== P08 Q-Q 圖判斷殘差常態性（講義第 36 頁） ========== */
   (function () {
     const el = $('#w-qq'); if (!el) return;
     const n = 300; const r = U.rng(37);
@@ -115,12 +115,12 @@
       const off = a.filter((v, i) => Math.abs(v - th[i]) > .6).length;
       const I = INFO[k];
       out.append(note(`${I[0]}：${I[1]}（偏離超過 0.6 的紅點 ${off} 個）。${I[2]} 直方圖要靠肉眼比形狀，Q-Q 圖把「像不像常態」變成「貼不貼直線」，偏離的方向就是處方箋。樣本數上百時，常態假設對 p 值的影響會變小。`));
-      out.append(src('每組 300 筆模擬殘差（固定亂數種子，已標準化）：右偏為對數常態、厚尾為 t 分布（自由度 3）。對應講義 M2-1 第 37 頁。'));
+      out.append(src('每組 300 筆模擬殘差（固定亂數種子，已標準化）：右偏為對數常態、厚尾為 t 分布（自由度 3）。對應講義 M2-1 第 36 頁。'));
     }
     el.append(out); draw();
   })();
 
-  /* ========== P13 必答思考題（講義第 76 頁） ========== */
+  /* ========== P13 必答思考題（講義第 77 頁） ========== */
   (function () {
     const el = $('#w-think21'); if (!el) return;
     const Q = [
@@ -142,7 +142,7 @@
           st[k + 'h'] ? h('div', { class: 'note warn', style: { fontSize: '14px' } }, '提示：' + hint) : '',
           st[k + 'a'] ? h('div', { class: 'note', style: { fontSize: '14px' } }, h('b', null, '參考思路：'), ans) : ''));
       });
-      out.append(src('對應講義 M2-1 第 76 頁（寫入作業報告）。參考思路不是標準答案。'));
+      out.append(src('對應講義 M2-1 第 77 頁（寫入作業報告）。參考思路不是標準答案。'));
     }
     el.append(out); draw();
   })();

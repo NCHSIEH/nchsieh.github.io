@@ -1,4 +1,4 @@
-/* M2-1 第二輪內容強化（2026-11-23）：Riley 樣本數準則（講義第 56 頁） */
+/* M2-1 第二輪內容強化（2026-11-23）：Riley 樣本數準則（講義第 57 頁） */
 (function () {
   'use strict';
   const { h, $ } = U;
@@ -30,7 +30,7 @@
     row('盛行率（事件比例）', 1, 40, 1, () => prev, v => prev = v, v => v + '%'),
     row('預期 R²(Cox-Snell)', 0.01, 0.3, 0.01, () => r2, v => r2 = v, v => v.toFixed(2)),
     res,
-    h('p', { class: 'ai' }, '只計算四條準則中的「收縮因子」一條；完整計算請用 R 套件 pmsampsize。資料：Riley et al., BMJ 2020;368:m441。講義 M2-1 第 56 頁。　',
+    h('p', { class: 'ai' }, '只計算四條準則中的「收縮因子」一條；完整計算請用 R 套件 pmsampsize。資料：Riley et al., BMJ 2020;368:m441。講義 M2-1 第 57 頁。　',
       h('a', { href: 'https://doi.org/10.1136/bmj.m441', target: '_blank', rel: 'noopener' }, 'Riley et al., BMJ 2020')));
   calc();
 })();

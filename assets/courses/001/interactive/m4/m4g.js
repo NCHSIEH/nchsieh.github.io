@@ -14,7 +14,7 @@
   document.head.append(h('style', null, '.m4g-sv{overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){.m4g-sv svg.chart{min-width:680px}}'));
   const fmt = (v, d = 2) => U.fmt(v, d);
 
-  /* ========== P13 FP-Growth：把交易壓成一棵前綴樹（講義第 47 頁） ========== */
+  /* ========== P13 FP-Growth：把交易壓成一棵前綴樹（講義第 57 頁） ========== */
   (function () {
     const el = $('#w-fptree'); if (!el) return;
     const TX = [['止痛藥', '胃藥'], ['胃藥', '止痛藥'], ['降血壓', '胃藥', '止痛藥'], ['止痛藥', '胃藥'], ['維他命', '胃藥', '止痛藥'], ['胃藥', '止痛藥'], ['降血壓', '胃藥'], ['胃藥', '安眠藥'], ['胃藥'], ['維他命', '降血壓']];
@@ -57,12 +57,12 @@
       if (step === 12) out.append(h('div', { class: 'kpi', style: { margin: '8px 0' } }, h('div', null, h('div', { class: 'k' }, 'Apriori 掃資料庫'), h('div', { class: 'v bad' }, '3 次')), h('div', null, h('div', { class: 'k' }, 'FP-Growth 掃資料庫'), h('div', { class: 'v good' }, '2 次')), h('div', null, h('div', { class: 'k' }, '10 筆交易 → 樹'), h('div', { class: 'v' }, '7 個節點'))));
       const msg = step === 0 ? 'FP-Growth 只掃資料庫兩次。先按「開始」做第 1 次掃描。' : step === 1 ? '第 1 次掃描只做一件事：數每個品項出現幾次。安眠藥只出現 1 次（低於門檻 2）直接剪掉；其餘品項在每筆交易裡都改成「最常見的排前面」。' : step <= 11 ? `第 ${step - 1} 筆照「胃藥 → 止痛藥 → 降血壓 → 維他命」的順序往下走：路徑已存在就把次數 +1，不存在才長出新節點（黑框＝這一筆經過的節點）。` : '十筆交易壓成 7 個節點的樹：「胃藥 → 止痛藥」這段前綴被六筆共用，卻只存一次。之後找頻繁組合都在樹上挖。Apriori 則每多一層就要重掃一次資料庫——品項多或交易量大時，一律用 FP-Growth（AI Studio 內建的就是它）。';
       out.append(note(msg));
-      out.append(src('10 筆教學處方，品項次數對應講義 M4 第 47 頁（胃藥 9、止痛藥 6、降血壓 3、維他命 2）；Han et al.（2000）。'));
+      out.append(src('10 筆教學處方，品項次數對應講義 M4 第 57 頁（胃藥 9、止痛藥 6、降血壓 3、維他命 2）；Han et al.（2000）。'));
     }
     el.append(out); draw();
   })();
 
-  /* ========== P17 代價敏感的四種實作＋最佳門檻＋加權後要校準（講義第 66 頁） ========== */
+  /* ========== P17 代價敏感的四種實作＋最佳門檻＋加權後要校準（講義第 48 頁） ========== */
   (function () {
     const el = $('#w-cost4'); if (!el) return;
     const M = [
@@ -94,7 +94,7 @@
       R(sv2, 40, 46, 750, 20, { f: '#ebe7de', st: 'none', rx: 4 });
       [[p0, C.accent, '真實風險 ' + fmt(p0 * 100, 0) + '%', 30], [pw, C.amber, '加權後模型說 ' + fmt(pw * 100, 0) + '%', 92], [ps, C.bad, '最佳門檻 p* ' + fmt(ps * 100, 1) + '%', 118]].forEach(([v, c, t, ty]) => { L(sv2, X(v), 40, X(v), 72, { c, w: 3 }); T(sv2, Math.max(60, X(v)), ty, t, { a: X(v) < 60 ? 'start' : 'middle', fs: 12, w: 700, c }); });
       out.append(note(`漏報代價 ${cfn}、誤報 ${cfp} 時，最佳門檻只有 ${fmt(ps * 100, 1)}%，遠低於預設的 50%。但若訓練時把少數類權重放大 ${w} 倍，真實風險 ${fmt(p0 * 100, 0)}% 的病人會被模型報成 ${fmt(pw * 100, 0)}%——再拿去跟 p* 比，等於把代價算了兩次。落地三步：訓練模型排高低 → 在獨立校準集做 Platt 校準 → 依代價定門檻 p*。`));
-      out.append(src('預設代價（漏報 200、誤報 3）取自講義 M4 第 65–66 頁的 1,000 人敗血症預警例。加權後機率依勝算乘以 w 換算。'));
+      out.append(src('預設代價（漏報 200、誤報 3）取自講義 M4 第 47–48 頁的 1,000 人敗血症預警例。加權後機率依勝算乘以 w 換算。'));
     }
     el.append(out); draw();
   })();

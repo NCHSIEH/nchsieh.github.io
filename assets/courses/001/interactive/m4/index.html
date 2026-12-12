@@ -27,8 +27,8 @@
         <li>診斷偏差或變異，選對 Bagging、Boosting 或 Stacking　<a href="#p02">第 02 節</a>、<a href="#p04">第 04 節</a></li>
         <li>說明 Stacking 為何要用 out-of-fold 預測，並評估集成的可解釋性代價　<a href="#p07">第 07 節</a>、<a href="#p08">第 08 節</a></li>
         <li>依異常型態選偵測方法，並用每天能覆核的筆數設門檻　<a href="#p09">第 09 節</a>、<a href="#p10">第 10 節</a>、<a href="#p11">第 11 節</a></li>
-        <li>用 support、confidence、lift 判讀規則，辨認 lift 陷阱　<a href="#p12">第 12 節</a>、<a href="#p13">第 13 節</a></li>
-        <li>時間序列用 walk-forward 驗證並先贏過基準線；機率要檢查校準　<a href="#p14">第 14 節</a>、<a href="#p16">第 16 節</a></li>
+        <li>用 support、confidence、lift 判讀規則，辨認 lift 陷阱　<a href="#p12">第 15 節</a>、<a href="#p13">第 16 節</a></li>
+        <li>時間序列用 walk-forward 驗證並先贏過基準線；機率要檢查校準　<a href="#p14">第 17 節</a>、<a href="#p16">第 12 節</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M2-2 的混淆矩陣與交叉驗證、M1 的資料洩漏。</span>
     </div>
@@ -48,9 +48,8 @@
       <div><b>④ 時間序列</b>資料有時間順序：人次與耗用量預測。★ 切分方式與前三者完全不同</div>
     </div>
     <div class="wd"><div class="wh"><h3>這個問題該走哪一支？</h3><span class="tag amber">練習</span></div><p class="hint">八個醫療場域的情境，替每一題選一條支線。</p><div id="w-map"></div></div>
-    <div class="wd"><div class="wh"><h3>單一模型的四個天花板</h3><span class="tag blue">講義第 4、5 頁</span></div><div id="w-ceil"></div></div>
+    <div class="wd"><div class="wh"><h3>單一模型的四個天花板</h3><span class="tag blue">講義第 4–5 頁</span></div><div id="w-ceil"></div></div>
   </section>
-
   <section class="part" id="p02" data-t="偏誤—變異分解">
     <div class="ph"><span class="num">02</span><div><h2>偏誤—變異分解：為什麼集成有效</h2><div class="en">BIAS–VARIANCE DECOMPOSITION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 8–9 頁（PART 01 前段）</p>
@@ -58,7 +57,6 @@
     <div class="wd"><div class="wh"><h3>六次抽樣、六個模型、一個平均</h3><span class="tag amber">核心互動</span></div><p class="hint">調整模型複雜度，看細線（各次抽樣的模型）散得多開，以及把它們平均之後離真相多近。</p><div id="w-bv"></div></div>
     <div class="wd"><div class="wh"><h3>先診斷再開藥</h3><span class="tag amber">練習</span></div><p class="hint">看訓練與測試分數（含交叉驗證的 ±），判斷症狀。</p><div id="w-diag"></div></div>
   </section>
-
   <section class="part" id="p03" data-t="多樣性原理">
     <div class="ph"><span class="num">03</span><div><h2>集成的前提：成員必須「錯得不一樣」</h2><div class="en">DIVERSITY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 10–12 頁（PART 01 後段）</p>
@@ -67,7 +65,6 @@
     <div class="wd"><div class="wh"><h3>成員數與相關性：集成能好到哪裡</h3><span class="tag amber">互動</span></div><p class="hint">每個成員準確率 p、彼此錯誤的相關程度 ρ；模擬 2,000 筆多數決的結果。</p><div id="w-corr"></div></div>
     <div class="note"><b>製造多樣性的三種手段：</b>抽不同的樣本（Bagging）、抽不同的特徵（隨機森林）、用不同演算法（Voting／Stacking）。實務檢查法：拿掉任一成員，整體分數幾乎不變 → 那個成員是多餘的。</div>
   </section>
-
   <section class="part" id="p04" data-t="集成分類與 Bagging">
     <div class="ph"><span class="num">04</span><div><h2>集成方法分類與 Bagging 家族</h2><div class="en">TAXONOMY · BAGGING · RANDOM FOREST · EXTRA TREES</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 14–16 頁（PART 02 前段）</p>
@@ -79,7 +76,6 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B12">B12 Voting 與 Stacking 集成</a></p>
     <!--/lab-sec-->
   </section>
-
   <section class="part" id="p05" data-t="AdaBoost 手算">
     <div class="ph"><span class="num">05</span><div><h2>Boosting：AdaBoost 實際跑三輪</h2><div class="en">ADAPTIVE BOOSTING · 權重怎麼變</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 17–18 頁</p>
@@ -90,7 +86,6 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B8">B8 AdaBoost</a></p>
     <!--/lab-sec-->
   </section>
-
   <section class="part" id="p06" data-t="梯度提升與 GBDT">
     <div class="ph"><span class="num">06</span><div><h2>梯度提升與 GBDT 三大實作</h2><div class="en">GRADIENT BOOSTING · XGBOOST · LIGHTGBM · CATBOOST</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 19–23 頁</p>
@@ -98,12 +93,11 @@
     <div class="wd"><div class="wh"><h3>一棵一棵擬合殘差</h3><span class="tag amber">核心互動</span></div><p class="hint">每棵都是淺樹。調學習率與棵數，看訓練誤差、驗證誤差與早停點。</p><div id="w-gb"></div></div>
     <div class="wd"><div class="wh"><h3>三種長樹方式</h3></div><div id="w-grow"></div></div>
     <div class="wd"><div class="wh"><h3>梯度提升一棵一棵長出來</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">在你的瀏覽器裡真的訓練 GBDT：每棵樹擬合前面的殘差。換學習率與樹的深度，找出驗證損失開始回升的早停點。</p><div id="w-gbreal"></div></div>
-    <div class="wd"><div class="wh"><h3>表格資料該選誰：GBDT、Logistic，還是 2025 年的 TabPFN？</h3><span class="tag blue">NeurIPS 2022・Nature 2025</span></div><p class="hint">依你的專題條件調整：樣本數、欄位數、要不要逐筆解釋、有沒有 GPU。看建議的基準組合與理由。對應講義 M4 第 22 頁。</p><div id="w-tabsel"></div></div>
+    <div class="wd"><div class="wh"><h3>表格資料該選誰：GBDT、Logistic，還是 2025 年的 TabPFN？</h3><span class="tag blue">NeurIPS 2022・Nature 2025</span></div><p class="hint">依你的專題條件調整：樣本數、欄位數、要不要逐筆解釋、有沒有 GPU。看建議的基準組合與理由。對應講義 M4 第 23 頁。</p><div id="w-tabsel"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B9">B9 梯度提升 GBDT</a></p>
     <!--/lab-sec-->
   </section>
-
   <section class="part" id="p07" data-t="投票與 Stacking">
     <div class="ph"><span class="num">07</span><div><h2>投票與 Stacking：組合異質模型</h2><div class="en">HARD / SOFT VOTING · STACKING · OUT-OF-FOLD</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 24–26 頁</p>
@@ -111,14 +105,12 @@
     <div class="wd"><div class="wh"><h3>硬投票 vs 軟投票：同一位病人，相反的結論</h3><span class="tag amber">互動</span></div><div id="w-vote"></div></div>
     <div class="wd"><div class="wh"><h3>Stacking 的洩漏實驗</h3><span class="tag amber">核心互動</span></div><p class="hint">第一層：1-NN 與邏輯斯迴歸；第二層：邏輯斯迴歸。比較用「訓練時的預測」與「out-of-fold 預測」餵第二層。</p><div id="w-stack"></div></div>
   </section>
-
   <section class="part" id="p08" data-t="集成的代價">
     <div class="ph"><span class="num">08</span><div><h2>集成的代價：什麼時候不該用</h2><div class="en">WHEN NOT TO ENSEMBLE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 27–29 頁</p>
     <p class="one">集成是工具不是目標。可解釋性下降、訓練與預測成本上升；單一模型夠好、或資料本身有問題時，集成救不了你。</p>
     <div class="wd"><div class="wh"><h3>這 0.01 值得嗎？決策小幫手</h3><span class="tag amber">互動</span></div><div id="w-worth"></div></div>
   </section>
-
   <section class="part" id="p09" data-t="異常的三種型態">
     <div class="ph"><span class="num">09</span><div><h2>異常有三種型態</h2><div class="en">POINT · CONTEXTUAL · COLLECTIVE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 31–33、41 頁（PART 03 前段）</p>
@@ -128,7 +120,6 @@
     <div class="wd"><div class="wh"><h3>異常偵測方法分類</h3></div><div id="w-adtax"></div></div>
     <div class="wd"><div class="wh"><h3>異常偵測的三個實務原則</h3><span class="tag blue">講義第 41 頁</span></div><div id="w-adprinc"></div></div>
   </section>
-
   <section class="part" id="p10" data-t="統計法與 LOF">
     <div class="ph"><span class="num">10</span><div><h2>統計法三種門檻與 LOF</h2><div class="en">3σ · IQR · MAD · LOCAL OUTLIER FACTOR</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 34–37 頁</p>
@@ -139,7 +130,6 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=C7">C7 LOF 局部離群因子</a>、<a href="../lab/exp.html?id=C12">C12 馬氏距離與橢圓異常偵測</a></p>
     <!--/lab-sec-->
   </section>
-
   <section class="part" id="p11" data-t="無標籤怎麼評估">
     <div class="ph"><span class="num">11</span><div><h2>Isolation Forest 與無標籤評估</h2><div class="en">PRECISION@N · 注入異常 · 穩定性 · 人力門檻</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 38–40 頁</p>
@@ -150,10 +140,29 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=C8">C8 Isolation Forest</a></p>
     <!--/lab-sec-->
   </section>
-
-  <section class="part" id="p12" data-t="關聯規則三指標">
-    <div class="ph"><span class="num">12</span><div><h2>關聯規則三指標與 lift 陷阱</h2><div class="en">SUPPORT · CONFIDENCE · LIFT</div></div></div>
+  <section class="part" id="p16" data-t="機率校準">
+    <div class="ph"><span class="num">12</span><div><h2>機率校準：模型說 70% 的時候，真的有 70% 嗎</h2><div class="en">CALIBRATION · PLATT SCALING · ISOTONIC</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 44–46 頁（PART 04 前段）</p>
+    <p class="one">沒校準的機率只能拿來「排序」，不能當成真實機率解讀。要把分數跟臨床門檻比對（「超過 20% 就介入」）、或做軟投票，就必須先校準。</p>
+    <div class="wd"><div class="wh"><h3>校準曲線與 Platt Scaling</h3><span class="tag amber">核心互動</span></div><p class="hint">選一種模型性格，看校準曲線；再在獨立的校準集上做 Platt Scaling。</p><div id="w-cal"></div></div>
+  </section>
+  <section class="part" id="p17" data-t="代價敏感學習">
+    <div class="ph"><span class="num">13</span><div><h2>代價敏感學習：錯在哪一邊，代價不同</h2><div class="en">COST-SENSITIVE LEARNING · 敗血症早期預警</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 47–49 頁</p>
+    <p class="one">1000 位病人中 20 位敗血症。準確率 97.3% 的模型漏掉 12 位；準確率 85.8% 的模型只漏 2 位，總代價只有三分之一。</p>
+    <div class="wd"><div class="wh"><h3>拖動門檻，算總代價</h3><span class="tag amber">核心互動</span></div><div id="w-cost"></div></div>
+    <div class="wd"><div class="wh"><h3>怎麼把「代價」問出來：跟臨床討論的四個問題</h3></div><div id="w-ask"></div></div>
+    <div class="wd"><div class="wh"><h3>代價怎麼放進模型：最佳門檻公式與四種實作</h3><span class="tag blue">講義第 47–48 頁</span></div><p class="hint">拉兩種錯誤的代價，看最佳門檻 p* 移到哪；點四種實作比較優缺點；最後看加權為什麼會讓機率失準。</p><div id="w-cost4"></div></div>
+  </section>
+  <section class="part" id="p18" data-t="AI Studio 實作">
+    <div class="ph"><span class="num">14</span><div><h2>AI Studio 實作：四個主題各一個範例</h2><div class="en">HANDS-ON LABS · OPERATOR WIRING</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 29、42、50–52、60、70 頁（各實作、算子接線藍圖與實證對照）</p>
+    <p class="one">範例皆位於 AI Studio 內建 Repository（Samples）：3. Outlier and Ensemble、6. Association Rules、4. Case Studies。</p>
+    <div class="wd"><div class="wh"><h3>四個實作</h3><span class="tag">可勾選進度</span></div><div id="w-labs"></div></div>
+  </section>
+  <section class="part" id="p12" data-t="關聯規則三指標">
+    <div class="ph"><span class="num">15</span><div><h2>關聯規則三指標與 lift 陷阱 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">SUPPORT · CONFIDENCE · LIFT</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 54–56 頁（PART 05 前段）</p>
     <p class="one">support 管「值不值得看」、lift 管「是不是真的有關」、confidence 管「實際上多可靠」。只看 confidence 排序，會把負相關當成重要發現。</p>
     <div class="wd"><div class="wh"><h3>10 筆處方交易：自己算五個指標</h3><span class="tag amber">核心互動</span></div><p class="hint">點格子可增減藥品；選一條規則 A → B。</p><div id="w-rule"></div></div>
     <div class="wd"><div class="wh"><h3>依 confidence 排序 vs 依 lift 排序</h3><span class="tag amber">互動</span></div><div id="w-rank"></div></div>
@@ -161,74 +170,46 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=D1">D1 Apriori</a>、<a href="../lab/exp.html?id=S7">S7 關聯規則探勘流程</a>、<a href="../lab/exp.html?id=D4">D4 進階評估指標與負關聯</a></p>
     <!--/lab-sec-->
   </section>
-
   <section class="part" id="p13" data-t="Apriori 與醫療應用">
-    <div class="ph"><span class="num">13</span><div><h2>頻繁項目集演算法與醫療應用</h2><div class="en">APRIORI · FP-GROWTH · 共病與處方</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 47–49 頁</p>
+    <div class="ph"><span class="num">16</span><div><h2>頻繁項目集演算法與醫療應用 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">APRIORI · FP-GROWTH · 共病與處方</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 57–59 頁</p>
     <p class="one">Apriori 的核心定理：{A,B} 不頻繁，{A,B,C} 一定也不頻繁。FP-Growth 把交易壓成前綴樹，只掃資料庫兩次——品項多或交易量大一律用它。</p>
     <div class="wd"><div class="wh"><h3>Apriori 逐層剪枝</h3><span class="tag amber">互動</span></div><p class="hint">用上一節的 10 筆交易，調整最小支持度。</p><div id="w-apriori"></div></div>
-    <div class="wd"><div class="wh"><h3>FP-Growth：把 10 筆處方壓成一棵前綴樹</h3><span class="tag blue">講義第 47 頁</span></div><p class="hint">按「下一步」：第 1 次掃描算次數、剪掉不頻繁的品項；第 2 次掃描把每筆處方一筆一筆掛上樹。</p><div id="w-fptree"></div></div>
+    <div class="wd"><div class="wh"><h3>FP-Growth：把 10 筆處方壓成一棵前綴樹</h3><span class="tag blue">講義第 57 頁</span></div><p class="hint">按「下一步」：第 1 次掃描算次數、剪掉不頻繁的品項；第 2 次掃描把每筆處方一筆一筆掛上樹。</p><div id="w-fptree"></div></div>
     <div class="wd"><div class="wh"><h3>「一筆交易」是什麼？</h3><span class="tag amber">練習</span></div><div id="w-unit"></div></div>
     <div class="wd"><div class="wh"><h3>1,200 張處方：挖出真正有意義的用藥組合</h3><span class="tag blue">1,200 張處方 × 15 種藥</span></div><p class="hint">調整 support 與 confidence 門檻，切換排序方式；點任一條規則（散布圖或表格），看它在臨床上代表什麼。</p><div id="w-rx"></div></div>
     <div class="note warn"><b>三個常見誤用：</b>① 把關聯當成因果　② 支持度門檻設得太低（起點：support ≥ 0.01、lift ≥ 1.2，規則控制在幾十條）　③ 忽略品項粒度（品項名、成分、ATC 分類，結果完全不同——要跟臨床討論）。</div>
-    <div class="wd"><div class="wh"><h3>關聯規則：六個醫護應用與三個常見誤用</h3><span class="tag blue">講義第 48、49 頁</span></div><div id="w-armis"></div></div>
+    <div class="wd"><div class="wh"><h3>關聯規則：六個醫護應用與三個常見誤用</h3><span class="tag blue">講義第 58–59 頁</span></div><div id="w-armis"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=D2">D2 FP-Growth</a>、<a href="../lab/exp.html?id=D3">D3 序列樣式探勘 PrefixSpan</a></p>
     <!--/lab-sec-->
   </section>
-
   <section class="part" id="p14" data-t="時間序列切分">
-    <div class="ph"><span class="num">14</span><div><h2>時間序列最容易犯的錯：切分方式</h2><div class="en">TIME-BASED SPLIT · WALK-FORWARD</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 52–54 頁（PART 05 前段）</p>
+    <div class="ph"><span class="num">17</span><div><h2>時間序列最容易犯的錯：切分方式 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">TIME-BASED SPLIT · WALK-FORWARD</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 62–64 頁（PART 06 前段）</p>
     <p class="one">資料有時間順序，M2 用的隨機切分一律不能用。訓練集裡有未來的資料，驗證分數就會漂亮得離譜，上線之後才發現全是假的。</p>
     <div class="wd"><div class="wh"><h3>同一份資料、兩種切法、兩個完全不同的分數</h3><span class="tag amber">核心互動</span></div><div id="w-split"></div></div>
     <div class="wd"><div class="wh"><h3>Walk-forward 滾動驗證</h3><span class="tag amber">互動</span></div><div id="w-wf"></div></div>
   </section>
-
   <section class="part" id="p15" data-t="滯後特徵與分解">
-    <div class="ph"><span class="num">15</span><div><h2>滯後特徵與時間序列分解</h2><div class="en">LAG FEATURES · DECOMPOSITION · BASELINES</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 55–59 頁</p>
+    <div class="ph"><span class="num">18</span><div><h2>滯後特徵與時間序列分解 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">LAG FEATURES · DECOMPOSITION · BASELINES</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 65–69 頁</p>
     <p class="one">建好滯後特徵，時間序列就變成一張普通的表格，M2 的模型都能用。但你的複雜模型如果贏不過「明天＝今天」或「這週三＝上週三」，那就別用了。</p>
     <div class="wd"><div class="wh"><h3>急診每日人次：建特徵、比基準線</h3><span class="tag amber">核心互動</span></div><p class="hint">勾選要用的特徵，以前 80 天訓練、後 40 天測試（依時間切）。</p><div id="w-lag"></div></div>
     <div class="wd"><div class="wh"><h3>觀測值 ＝ 趨勢 ＋ 季節性 ＋ 殘差</h3><span class="tag amber">互動</span></div><div id="w-decomp"></div></div>
-    <div class="wd"><div class="wh"><h3>Google 流感趨勢：資料很多，卻連續高估</h3><span class="tag blue">Science 2014</span></div><p class="hint">看 108 週中 100 週高估的數字、三個原因，再判斷基準線與監測怎麼做。對應講義 M4 第 59 頁。</p><div id="w-gft"></div></div>
-    <div class="wd"><div class="wh"><h3>時間序列：五個差異與三個實務提醒</h3><span class="tag blue">講義第 54、58 頁</span></div><div id="w-tsfive"></div></div>
+    <div class="wd"><div class="wh"><h3>Google 流感趨勢：資料很多，卻連續高估</h3><span class="tag blue">Science 2014</span></div><p class="hint">看 108 週中 100 週高估的數字、三個原因，再判斷基準線與監測怎麼做。對應講義 M4 第 69 頁。</p><div id="w-gft"></div></div>
+    <div class="wd"><div class="wh"><h3>時間序列：五個差異與三個實務提醒</h3><span class="tag blue">講義第 64、68 頁</span></div><div id="w-tsfive"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=S6">S6 時間序列預測流程</a>、<a href="../lab/exp.html?id=G1">G1 指數平滑</a>、<a href="../lab/exp.html?id=G2">G2 ARIMA</a>、<a href="../lab/exp.html?id=G3">G3 滑動視窗驗證</a>、<a href="../lab/exp.html?id=G4">G4 季節分解 STL 與滯後特徵工程</a></p>
     <!--/lab-sec-->
   </section>
-
-  <section class="part" id="p16" data-t="機率校準">
-    <div class="ph"><span class="num">16</span><div><h2>機率校準：模型說 70% 的時候，真的有 70% 嗎</h2><div class="en">CALIBRATION · PLATT SCALING · ISOTONIC</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 62–64 頁（PART 06 前段）</p>
-    <p class="one">沒校準的機率只能拿來「排序」，不能當成真實機率解讀。要把分數跟臨床門檻比對（「超過 20% 就介入」）、或做軟投票，就必須先校準。</p>
-    <div class="wd"><div class="wh"><h3>校準曲線與 Platt Scaling</h3><span class="tag amber">核心互動</span></div><p class="hint">選一種模型性格，看校準曲線；再在獨立的校準集上做 Platt Scaling。</p><div id="w-cal"></div></div>
-  </section>
-
-  <section class="part" id="p17" data-t="代價敏感學習">
-    <div class="ph"><span class="num">17</span><div><h2>代價敏感學習：錯在哪一邊，代價不同</h2><div class="en">COST-SENSITIVE LEARNING · 敗血症早期預警</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 65–67 頁</p>
-    <p class="one">1000 位病人中 20 位敗血症。準確率 97.3% 的模型漏掉 12 位；準確率 85.8% 的模型只漏 2 位，總代價只有三分之一。</p>
-    <div class="wd"><div class="wh"><h3>拖動門檻，算總代價</h3><span class="tag amber">核心互動</span></div><div id="w-cost"></div></div>
-    <div class="wd"><div class="wh"><h3>怎麼把「代價」問出來：跟臨床討論的四個問題</h3></div><div id="w-ask"></div></div>
-    <div class="wd"><div class="wh"><h3>代價怎麼放進模型：最佳門檻公式與四種實作</h3><span class="tag blue">講義第 65–66 頁</span></div><p class="hint">拉兩種錯誤的代價，看最佳門檻 p* 移到哪；點四種實作比較優缺點；最後看加權為什麼會讓機率失準。</p><div id="w-cost4"></div></div>
-  </section>
-
-  <section class="part" id="p18" data-t="AI Studio 實作">
-    <div class="ph"><span class="num">18</span><div><h2>AI Studio 實作：四個主題各一個範例</h2><div class="en">HANDS-ON LABS · OPERATOR WIRING</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 29、42、50、60、68–70 頁（各實作、算子接線藍圖與實證對照）</p>
-    <p class="one">範例皆位於 AI Studio 內建 Repository（Samples）：3. Outlier and Ensemble、6. Association Rules、4. Case Studies。</p>
-    <div class="wd"><div class="wh"><h3>四個實作</h3><span class="tag">可勾選進度</span></div><div id="w-labs"></div></div>
-  </section>
-
   <section class="part" id="p19" data-t="隨堂 Lab 作業">
     <div class="ph"><span class="num">19</span><div><h2>Take-Home：M4 隨堂 Lab</h2><div class="en">W8 上課前繳交 · 不另計分</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 71–72 頁（實證對照範本見第 70 頁）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 71–72 頁（實證對照範本見第 52 頁）</p>
     <p class="one">三個任務：集成比較（40%）、異常偵測與門檻（30%）、關聯規則與 lift 陷阱（30%）。PDF 一份，含流程截圖與結果表。</p>
     <div class="wd"><div class="wh"><h3>任務一紀錄表：五種方法的平均與標準差</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">把 AI Studio 10-fold CV 的結果填進來，自動畫圖並判斷誰改善了平均、誰改善了標準差。</p><div id="w-t1"></div></div>
     <div class="wd"><div class="wh"><h3>三個任務檢查清單</h3></div><div id="w-tasks"></div></div>
   </section>
-
   <section class="part" id="p20" data-t="術語、測驗與回顧">
     <div class="ph"><span class="num">20</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 73、81–88 頁（回顧、術語與參考文獻；第 74–80 頁為演算法實驗室）</p>
