@@ -7,7 +7,7 @@
 
 import {
   $, $$, el, esc, banner, openModal, closeModal, fmtDateTime, initTabs, cleanText,
-  renderThemePicker, renderLayoutPicker, currentTheme, currentLayout
+  renderThemePicker, renderLayoutPicker, currentTheme, currentLayout, resolveLook
 } from './ui.js';
 import {
   MATERIALS_ROOT, firebaseConfig, THEMES, LAYOUTS,
@@ -1427,8 +1427,8 @@ async function refreshSiteDefault() {
     box.innerHTML = `<p><span class="dot wait"></span>尚未設定過，目前訪客看到的是程式內建預設值。</p>`;
     return;
   }
-  const themeName  = THEMES.find(t => t.id === settings.theme)?.name || settings.theme || '（未知）';
-  const layoutName = LAYOUTS.find(l => l.id === settings.layout)?.name || settings.layout || '（未知）';
+  const themeName  = THEMES.find(t => t.id === resolveLook(settings.theme))?.name || settings.theme || '（未知）';
+  const layoutName = LAYOUTS.find(l => l.id === resolveLook(settings.layout))?.name || settings.layout || '（未知）';
   const materialsName = MATERIALS_DISPLAY_MODES.find(m => m.id === selectedMaterialsDisplay)?.name || selectedMaterialsDisplay;
   box.innerHTML = `
     <p><span class="dot ok"></span>版型：<code>${esc(layoutName)}</code></p>

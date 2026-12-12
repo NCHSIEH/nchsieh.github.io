@@ -22,7 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=6d4de055">
+<link rel="stylesheet" href="assets/css/site.css?v=looks2">
+<link rel="stylesheet" href="assets/css/looks.css?v=looks2">
 
 <script type="application/ld+json">
 {
@@ -53,7 +54,7 @@
 }
 </script>
 </head>
-<body class="lang-zh theme-academy layout-table">
+<body class="lang-zh theme-navy layout-classic">
 <script>
   /* 在內容繪製前還原偏好設定，避免版型與配色閃爍。
      這是頁面上唯一的行內腳本，刻意保持極簡。 */
@@ -61,8 +62,8 @@
     var ls = localStorage;
     document.body.className =
       (ls.getItem('site.lang') === 'en' ? 'lang-en' : 'lang-zh') + ' ' +
-      (ls.getItem('site.theme')  || 'theme-academy') + ' ' +
-      (ls.getItem('site.layout') || 'layout-table');
+      (ls.getItem('site.theme')  || 'theme-navy') + ' ' +
+      (ls.getItem('site.layout') || 'layout-classic');
   } catch (e) {}
 </script>
 

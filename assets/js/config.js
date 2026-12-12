@@ -16,42 +16,53 @@ export const firebaseConfig = {
   appId:             "1:928315004665:web:f58b30b237f836d7c87428"
 };
 
-/** 11 款主題 */
+/**
+ * 8 款配色主題（樣式在 assets/css/looks.css）。
+ * sw 是切換器上的色票：主色／點綴色／底色。
+ */
 export const THEMES = [
-  { id: 'theme-academy',    name: '學院藍',     note: '預設・沉穩學術',   sw: ['#1f3a5f', '#9c7538', '#f7f4ed'] },
-  { id: 'theme-oxford',     name: '牛津墨',     note: '高對比・銳利',     sw: ['#10192b', '#b4530f', '#f6f7f9'] },
-  { id: 'theme-clinic',     name: '智慧醫療',   note: '綠松・領域呼應',   sw: ['#0b4f45', '#0e7490', '#f2f8f6'] },
-  { id: 'theme-terracotta', name: '陶土橙',     note: '溫暖・手作質感',   sw: ['#9a4a2c', '#3f6d5c', '#f8f2ea'] },
-  { id: 'theme-indigo',     name: '靛藍蒼穹',   note: '現代・科技感',     sw: ['#3730a3', '#d97706', '#f4f3fb'] },
-  { id: 'theme-night',      name: '深夜',       note: '深色模式',         sw: ['#0d1420', '#7aa7d9', '#d4a960'] },
-  { id: 'theme-forest', name: '森林綠', note: '森林綠與麥穗金，沉靜自然', sw: ['#254c3a', '#80602f', '#f3f6ef'] },
-  { id: 'theme-burgundy', name: '酒紅金', note: '酒紅與古典金，典雅穩重', sw: ['#6f263d', '#866020', '#faf3f2'] },
-  { id: 'theme-ocean', name: '海洋青', note: '深海青與沙灘金，清晰明亮', sw: ['#145e73', '#73552b', '#f0f7f8'] },
-  { id: 'theme-graphite', name: '石墨灰', note: '石墨與銀灰，俐落專業', sw: ['#374151', '#5f636b', '#f5f6f7'] },
-  { id: 'theme-rose', name: '玫瑰紫', note: '玫瑰紫與暖銅，柔和有層次', sw: ['#743b6f', '#835323', '#faf3f9'] }
+  { id: 'theme-navy',     name: '墨藍鎏金', note: '經典學術，深墨藍配黃銅金',     sw: ['#1b3150', '#b08840', '#f7f4ed'] },
+  { id: 'theme-celadon',  name: '青瓷珊瑚', note: '呼應健康科技，青瓷綠配珊瑚橘', sw: ['#0d5c57', '#d9805a', '#f0f6f4'] },
+  { id: 'theme-sage',     name: '鼠尾草',   note: '灰綠配麥穗金，柔和自然',       sw: ['#3b5a48', '#ad8a4c', '#f4f4ee'] },
+  { id: 'theme-ink',      name: '墨韻朱印', note: '黑白書卷配一抹朱紅',           sw: ['#1d1d1f', '#b0352a', '#f6f4ef'] },
+  { id: 'theme-plum',     name: '暮紫香檳', note: '深紫灰配香檳金，優雅沉穩',     sw: ['#4a3a6a', '#c39a5c', '#f6f3f9'] },
+  { id: 'theme-harbor',   name: '港灣晨光', note: '海港藍配晨光橘，明亮專業',     sw: ['#1c4e7a', '#e07b54', '#f1f5fa'] },
+  { id: 'theme-sand',     name: '暖沙陶土', note: '陶土棕配湖水青，溫暖人文',     sw: ['#7b4529', '#3c7f81', '#faf5ee'] },
+  { id: 'theme-midnight', name: '夜幕',     note: '深色模式，夜間閱讀不刺眼',     sw: ['#0d131d', '#8fb4e3', '#e0b26a'] }
 ];
 
-export const DEFAULT_THEME = 'theme-academy';
+export const DEFAULT_THEME = 'theme-navy';
 
 /**
- * 10 款版型樣板。同一份 HTML，由 CSS 呈現十種版面。
+ * 6 款版型樣板。同一份 HTML，由 CSS 呈現六種版面（樣式在 assets/css/looks.css）。
  * thumb / bars 只用來畫切換器上的骨架縮圖。
  */
 export const LAYOUTS = [
-  { id: 'layout-table',    name: '緊湊表格', note: '資訊密度最高，接近正式履歷表',   thumb: 't-table',    bars: 5 },
-  { id: 'layout-sidebar',  name: '側邊欄',   note: '左側固定個人資訊，右側捲動內容', thumb: 't-sidebar',  bars: 2 },
-  { id: 'layout-timeline', name: '時間軸',   note: '職涯以垂直時間軸串連',           thumb: 't-timeline', bars: 5 },
-  { id: 'layout-cover',    name: '雜誌封面', note: '大尺度封面，視覺最強',           thumb: 't-cover',    bars: 4 },
-  { id: 'layout-minimal',  name: '極簡置中', note: '單欄置中，留白最多、最安靜',     thumb: 't-minimal',  bars: 3 },
-  { id: 'layout-bento',     name: '模組卡片', note: '模組化個人資訊搭配雙欄經歷卡片', thumb: 't-bento',     bars: 4 },
-  { id: 'layout-editorial', name: '編輯專欄', note: '大字標題、細線分隔與寬幅閱讀版面', thumb: 't-editorial', bars: 4 },
-  { id: 'layout-spotlight', name: '聚光舞台', note: '光暈主視覺與圓形肖像，聚焦研究特色', thumb: 't-spotlight', bars: 3 },
-  { id: 'layout-journal',   name: '學術手札', note: '紙本手札風格，個人簡介與履歷並列', thumb: 't-journal',   bars: 4 },
-  { id: 'layout-passport',  name: '名片履歷', note: '橫向個人名片搭配分欄職涯紀錄', thumb: 't-passport',  bars: 4 }
+  { id: 'layout-classic', name: '學者經典', note: '深色橫幅配直式肖像，下接正式履歷表', thumb: 't-classic', bars: 5 },
+  { id: 'layout-aside',   name: '側欄履歷', note: '左側固定個人名片，右側閱讀完整經歷', thumb: 't-aside',   bars: 5 },
+  { id: 'layout-cards',   name: '現代卡片', note: '圓角漸層名片，經歷以雙欄卡片陳列',   thumb: 't-cards',   bars: 5 },
+  { id: 'layout-folio',   name: '期刊編輯', note: '淺色紙面、超大襯線姓名與細線分隔',   thumb: 't-folio',   bars: 6 },
+  { id: 'layout-chrono',  name: '職涯時間軸', note: '置中主視覺，經歷沿中軸依年份排列', thumb: 't-chrono',  bars: 5 },
+  { id: 'layout-serene',  name: '素雅留白', note: '淺色置中、圓形肖像，單欄最好讀',     thumb: 't-serene',  bars: 5 }
 ];
 
 /** 想更換全站預設版型，改這裡 */
-export const DEFAULT_LAYOUT = 'layout-table';
+export const DEFAULT_LAYOUT = 'layout-classic';
+
+/**
+ * 舊版型／配色的對照。後台存過的舊設定與訪客瀏覽器裡的快取，
+ * 會自動換成風格最接近的新款，不會掉回預設或出現破版。
+ */
+export const LEGACY_LOOKS = {
+  'theme-academy': 'theme-navy',    'theme-oxford': 'theme-ink',      'theme-clinic': 'theme-celadon',
+  'theme-terracotta': 'theme-sand', 'theme-indigo': 'theme-plum',     'theme-night': 'theme-midnight',
+  'theme-forest': 'theme-sage',     'theme-burgundy': 'theme-plum',   'theme-ocean': 'theme-harbor',
+  'theme-graphite': 'theme-ink',    'theme-rose': 'theme-plum',
+  'layout-table': 'layout-classic', 'layout-sidebar': 'layout-aside', 'layout-timeline': 'layout-chrono',
+  'layout-cover': 'layout-classic', 'layout-minimal': 'layout-serene', 'layout-bento': 'layout-cards',
+  'layout-editorial': 'layout-folio', 'layout-spotlight': 'layout-chrono', 'layout-journal': 'layout-aside',
+  'layout-passport': 'layout-cards'
+};
 
 /**
  * 課程卡片「課程講義」清單一多時的呈現方式，後台「外觀」可切換、存在 Firestore，

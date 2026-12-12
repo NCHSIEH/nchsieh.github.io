@@ -1,0 +1,574 @@
+/* ==========================================================================
+   外觀：8 款配色主題 × 6 款版型樣板
+   在 site.css 之後載入。所有版型只用 token 上色，任何版型都能搭任何配色。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 配色主題
+   每款都定義完整 token；--hero-accent 是深色主視覺上使用的亮色點綴。
+   文字用的 --accent 在白底上對比度皆 ≥ 4.5:1。
+   -------------------------------------------------------------------------- */
+
+body.theme-navy {
+  /* 墨藍鎏金 — 經典學術：深墨藍配黃銅金，米白紙感底色 */
+  --brand: #1b3150; --brand-deep: #0f1f36; --brand-tint: rgba(27, 49, 80, .07); --on-brand: #fff;
+  --accent: #8a6526; --accent-deep: #6e4f1a; --accent-tint: rgba(154, 114, 48, .13);
+  --ink: #18212d; --muted: #4a5565; --faint: #6b7684;
+  --line: #e6e1d6; --line-strong: #cdc5b3;
+  --surface: #ffffff; --surface-2: #f7f4ed; --card: #ffffff;
+  --hero-from: #1d3557; --hero-to: #0c1a2e; --hero-ink: #e9eef5; --hero-dim: #b0bfd2; --hero-accent: #dcbb7a;
+  color-scheme: light;
+}
+
+body.theme-celadon {
+  /* 青瓷珊瑚 — 呼應健康科技：青瓷綠搭溫暖珊瑚橘 */
+  --brand: #0d5c57; --brand-deep: #073f3b; --brand-tint: rgba(13, 92, 87, .07); --on-brand: #fff;
+  --accent: #b0502b; --accent-deep: #8c3d1f; --accent-tint: rgba(208, 122, 74, .14);
+  --ink: #132422; --muted: #455956; --faint: #687a77;
+  --line: #d9e6e2; --line-strong: #b3cbc5;
+  --surface: #ffffff; --surface-2: #f0f6f4; --card: #ffffff;
+  --ok-bg: #d1fae5; --ok-fg: #065f46; --info-bg: #cffafe; --info-fg: #155e75;
+  --hero-from: #0f6560; --hero-to: #06312e; --hero-ink: #e4f3ef; --hero-dim: #a3cac2; --hero-accent: #f4a981;
+  color-scheme: light;
+}
+
+body.theme-sage {
+  /* 鼠尾草 — 柔和自然：灰綠配麥穗金，低飽和不刺眼 */
+  --brand: #3b5a48; --brand-deep: #263d30; --brand-tint: rgba(59, 90, 72, .08); --on-brand: #fff;
+  --accent: #85652a; --accent-deep: #6a4f1f; --accent-tint: rgba(147, 112, 47, .13);
+  --ink: #1f2a23; --muted: #4f5d54; --faint: #6c786f;
+  --line: #e1e4da; --line-strong: #c4cbb9;
+  --surface: #ffffff; --surface-2: #f4f4ee; --card: #ffffff;
+  --hero-from: #42634f; --hero-to: #213529; --hero-ink: #eef3ec; --hero-dim: #bccec0; --hero-accent: #ddc28b;
+  color-scheme: light;
+}
+
+body.theme-ink {
+  /* 墨韻朱印 — 黑白書卷配一抹朱紅，像蓋上印章的文件 */
+  --brand: #1d1d1f; --brand-deep: #000000; --brand-tint: rgba(29, 29, 31, .06); --on-brand: #fff;
+  --accent: #a8322a; --accent-deep: #86261f; --accent-tint: rgba(176, 53, 42, .10);
+  --ink: #1d1d1f; --muted: #4e4d4b; --faint: #6f6d69;
+  --line: #e7e4dd; --line-strong: #cfcabf;
+  --surface: #fffefb; --surface-2: #f6f4ef; --card: #ffffff;
+  --hero-from: #29292c; --hero-to: #111112; --hero-ink: #f1efe9; --hero-dim: #b8b4ab; --hero-accent: #e8796a;
+  color-scheme: light;
+}
+
+body.theme-plum {
+  /* 暮紫香檳 — 優雅沉穩：深紫灰配香檳金 */
+  --brand: #4a3a6a; --brand-deep: #31254a; --brand-tint: rgba(74, 58, 106, .08); --on-brand: #fff;
+  --accent: #8c6226; --accent-deep: #704d1d; --accent-tint: rgba(154, 107, 42, .13);
+  --ink: #241d30; --muted: #575066; --faint: #756d86;
+  --line: #e6e1ec; --line-strong: #cbc2d9;
+  --surface: #ffffff; --surface-2: #f6f3f9; --card: #ffffff;
+  --hero-from: #514173; --hero-to: #261c3b; --hero-ink: #f0ecf7; --hero-dim: #c4b9d8; --hero-accent: #e2bd84;
+  color-scheme: light;
+}
+
+body.theme-harbor {
+  /* 港灣晨光 — 明亮專業：海港藍配晨光橘 */
+  --brand: #1c4e7a; --brand-deep: #123555; --brand-tint: rgba(28, 78, 122, .07); --on-brand: #fff;
+  --accent: #ad4d2a; --accent-deep: #8a3c1f; --accent-tint: rgba(224, 123, 84, .14);
+  --ink: #16222f; --muted: #485868; --faint: #697888;
+  --line: #dce5ee; --line-strong: #b8c8da;
+  --surface: #ffffff; --surface-2: #f1f5fa; --card: #ffffff;
+  --hero-from: #205888; --hero-to: #0f2d4a; --hero-ink: #e8f0f8; --hero-dim: #acc3dc; --hero-accent: #f5a684;
+  color-scheme: light;
+}
+
+body.theme-sand {
+  /* 暖沙陶土 — 溫暖人文：陶土棕配湖水青 */
+  --brand: #7b4529; --brand-deep: #5a301b; --brand-tint: rgba(123, 69, 41, .08); --on-brand: #fff;
+  --accent: #2c6668; --accent-deep: #204e50; --accent-tint: rgba(47, 106, 108, .12);
+  --ink: #2a1f19; --muted: #5d4e44; --faint: #7e6f63;
+  --line: #ece3d7; --line-strong: #d6c6b0;
+  --surface: #ffffff; --surface-2: #faf5ee; --card: #ffffff;
+  --hero-from: #844b2d; --hero-to: #4a2715; --hero-ink: #f8ede4; --hero-dim: #dbbea8; --hero-accent: #93d3d1;
+  color-scheme: light;
+}
+
+body.theme-midnight {
+  /* 夜幕 — 調校過的深色模式，所有語意色一併反轉 */
+  --brand: #8fb4e3; --brand-deep: #b5cff0; --brand-tint: rgba(143, 180, 227, .12); --on-brand: #0b1220;
+  --accent: #e0b26a; --accent-deep: #ecc68c; --accent-tint: rgba(224, 178, 106, .14);
+  --ink: #e6ecf4; --muted: #a4b0c0; --faint: #808c9c;
+  --line: #243042; --line-strong: #374559;
+  --surface: #0d131d; --surface-2: #141c28; --card: #121a26;
+  --ok-bg: #12331f; --ok-fg: #86efac; --warn-bg: #3a2c0d; --warn-fg: #fcd34d;
+  --danger-bg: #3b1418; --danger-fg: #fca5a5; --info-bg: #0e2b3d; --info-fg: #7dd3fc;
+  --hero-from: #1a2944; --hero-to: #0d131d; --hero-ink: #e6ecf4; --hero-dim: #93a3b8; --hero-accent: #e0b26a;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-2: 0 8px 24px -8px rgba(0, 0, 0, .55);
+  --shadow-3: 0 24px 48px -12px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   2. 版型共用
+   -------------------------------------------------------------------------- */
+
+:root { --hero-accent: #dcbb7a; }
+
+.profile-panel .hname { font-size: clamp(34px, 4.4vw, 50px); }
+.profile-panel .hname .romanized { font-size: clamp(17px, 1.9vw, 22px); margin-top: 6px; }
+.profile-panel .hrole { margin-top: 12px; }
+.profile-panel .hbio { margin-top: 8px; font-size: 14.5px; line-height: 1.8; }
+.profile-panel .tags { gap: 7px; margin-top: 16px; }
+.profile-panel .tags > span { font-size: 12.5px; padding: 5px 13px; }
+.profile-panel .hcontact { gap: 8px 26px; margin-top: 18px; padding-top: 14px; font-size: 13px; }
+.profile-panel .hero-actions { gap: 8px; margin-top: 14px; }
+.profile-panel .scholar-links { margin-top: 10px; }
+/* 標籤裡的中／英文切換 span 不能吃到外層膠囊樣式，否則會出現雙層框 */
+.profile-panel .tags > span > span {
+  padding: 0; border: 0; background: transparent; color: inherit; font-size: inherit; border-radius: 0;
+}
+/* 全寬主視覺裡的內容，與下方正文左右切齊 */
+:is(.layout-classic, .layout-folio) .profile-panel > .panel-inner { max-width: calc(var(--maxw) - 56px); }
+
+/* 深色主視覺上的照片替代徽章，照用 site.css；淺色主視覺時改成實心漸層 */
+:is(.layout-aside, .layout-folio, .layout-serene) .portrait-fallback {
+  background:
+    radial-gradient(120% 140% at 28% 18%, rgba(255,255,255,.22), transparent 58%),
+    linear-gradient(150deg, var(--hero-from), var(--hero-to));
+  color: rgba(255,255,255,.92);
+  border-color: transparent;
+}
+
+/* 淺色主視覺：把原本為深底設計的白字改回內文色 */
+:is(.layout-aside, .layout-folio, .layout-serene) .profile-panel {
+  --hero-ink: var(--ink); --hero-dim: var(--muted);
+  color: var(--ink);
+}
+:is(.layout-aside, .layout-folio, .layout-serene) .eyebrow { color: var(--accent); font-weight: 600; }
+:is(.layout-aside, .layout-folio, .layout-serene) .hname { color: var(--brand); }
+:is(.layout-aside, .layout-folio, .layout-serene) .hname .romanized { color: var(--muted); }
+:is(.layout-aside, .layout-folio, .layout-serene) .hrole { color: var(--ink); }
+:is(.layout-aside, .layout-folio, .layout-serene) .hbio { color: var(--muted); opacity: 1; }
+:is(.layout-aside, .layout-folio, .layout-serene) .tags > span {
+  color: var(--brand); background: var(--brand-tint); border-color: transparent;
+}
+:is(.layout-aside, .layout-folio, .layout-serene) .hcontact { border-color: var(--line); color: var(--muted); }
+:is(.layout-aside, .layout-folio, .layout-serene) .hcontact a { color: var(--ink); }
+:is(.layout-aside, .layout-folio, .layout-serene) .hcontact a:hover { color: var(--brand); }
+:is(.layout-aside, .layout-folio, .layout-serene) .hero-actions .btn-ghost {
+  background: var(--surface-2); color: var(--brand); border-color: var(--line);
+}
+:is(.layout-aside, .layout-folio, .layout-serene) .hero-actions .btn-ghost:hover { border-color: var(--brand); background: var(--brand-tint); }
+:is(.layout-aside, .layout-folio, .layout-serene) .scholar-links a { color: var(--brand); border-color: var(--line); background: var(--surface-2); }
+
+/* 經歷改成「列」呈現時共用的拆表規則（保留表格語意給螢幕閱讀器） */
+:is(.layout-aside, .layout-cards, .layout-folio, .layout-chrono, .layout-serene) .svc thead { display: none; }
+:is(.layout-aside, .layout-cards, .layout-folio, .layout-chrono, .layout-serene) .svc,
+:is(.layout-aside, .layout-cards, .layout-folio, .layout-chrono, .layout-serene) .svc tbody { display: block; width: 100%; }
+:is(.layout-aside, .layout-cards, .layout-folio, .layout-chrono, .layout-serene) .svc td { display: block; width: auto; padding: 0; border: 0; }
+:is(.layout-aside, .layout-cards, .layout-folio, .layout-chrono, .layout-serene) .svc tbody tr:hover td { background: transparent; }
+:is(.layout-aside, .layout-cards, .layout-folio, .layout-chrono, .layout-serene) .svc tr[hidden] { display: none !important; }
+
+/* 「列」型經歷：年份｜機構＋職務 */
+:is(.layout-aside, .layout-folio, .layout-serene) .svc tr {
+  display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 24px;
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+:is(.layout-aside, .layout-folio, .layout-serene) .svc .c-yr { grid-row: 1 / span 2; padding-top: 2px; }
+:is(.layout-aside, .layout-folio, .layout-serene) .svc .c-org { grid-column: 2; }
+:is(.layout-aside, .layout-folio, .layout-serene) .svc .c-role { grid-column: 2; margin-top: 3px; font-size: 13.5px; }
+
+/* --------------------------------------------------------------------------
+   3. 版型一：學者經典 layout-classic
+   深色橫幅主視覺、右側直式肖像，下方為正式履歷表格。
+   -------------------------------------------------------------------------- */
+.layout-classic .profile-panel {
+  background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%);
+  color: var(--hero-ink); padding: 52px 28px 44px; overflow: hidden;
+}
+/* 右側淡淡的點陣紋理，增加層次但不搶內容 */
+.layout-classic .profile-panel::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(100deg, transparent 45%, #000 100%);
+          mask-image: linear-gradient(100deg, transparent 45%, #000 100%);
+}
+.layout-classic .panel-inner {
+  position: relative; display: grid;
+  grid-template-columns: minmax(0, 1fr) 196px; column-gap: 56px; align-items: start;
+}
+.layout-classic .panel-inner > :not(.portrait-wrap) { grid-column: 1; }
+.layout-classic .portrait-wrap { grid-column: 2; grid-row: 1 / span 9; }
+.layout-classic .portrait, .layout-classic .portrait-fallback {
+  width: 196px; height: 244px; font-size: 76px; border-radius: 6px;
+  box-shadow: 0 0 0 6px rgba(255,255,255,.06), var(--shadow-3);
+}
+.layout-classic .eyebrow { color: var(--hero-accent); letter-spacing: .22em; font-size: 12px; font-weight: 600; }
+.layout-classic .hrole { padding-left: 12px; border-left: 3px solid var(--hero-accent); line-height: 1.3; }
+.layout-classic .hcontact { border-top-color: rgba(255,255,255,.14); }
+
+.layout-classic .skh h2::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px;
+  background: var(--accent); transform: rotate(45deg) translateY(-3px);
+}
+.layout-classic #profile .block { padding: 22px 24px; background: var(--surface-2); border-radius: var(--radius); }
+.layout-classic #profile .block .ln { display: none; }
+
+/* --------------------------------------------------------------------------
+   4. 版型二：側欄履歷 layout-aside
+   左側固定的個人名片（色帶＋圓形肖像），右側閱讀履歷。
+   -------------------------------------------------------------------------- */
+.layout-aside { background: var(--surface-2); }
+.layout-aside .page {
+  display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 40px;
+  max-width: 1240px; margin: 0 auto; padding: 32px 28px 0; align-items: start;
+}
+.layout-aside .profile-panel {
+  position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: var(--shadow-2); padding: 0 26px 26px; scrollbar-width: thin;
+}
+.layout-aside .panel-inner { max-width: none; }
+.layout-aside .portrait-wrap {
+  position: relative; height: 112px; margin: 0 -26px 64px;
+  background:
+    radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--hero-accent) 35%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--hero-from), var(--hero-to));
+}
+.layout-aside .portrait, .layout-aside .portrait-fallback {
+  position: absolute; left: 24px; bottom: -50px;
+  width: 104px; height: 104px; border-radius: 50%; font-size: 38px;
+  border: 4px solid var(--card); box-shadow: var(--shadow-2);
+}
+.layout-aside .portrait-fallback::before { inset: 7%; border-radius: 50%; }
+.layout-aside .eyebrow { font-size: 11px; letter-spacing: .1em; line-height: 1.6; margin-bottom: 8px; }
+.layout-aside .hname { font-size: 30px; }
+.layout-aside .hname .romanized { font-size: 17px; }
+.layout-aside .hrole { font-size: 15px; color: var(--accent); }
+.layout-aside .hbio { font-size: 13.5px; line-height: 1.75; }
+.layout-aside .tags > span { font-size: 11.5px; padding: 3px 10px; }
+.layout-aside .hcontact { flex-direction: column; gap: 6px; font-size: 12.5px; }
+.layout-aside .hero-actions { flex-direction: column; align-items: stretch; }
+
+.layout-aside .page > main {
+  max-width: none; margin: 0; padding: 8px 40px 36px; min-width: 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-1);
+}
+.layout-aside #profileCols { grid-template-columns: 1fr 1.5fr; gap: 20px 40px; }
+.layout-aside .svc .c-yr { font-size: 12.5px; }
+
+/* --------------------------------------------------------------------------
+   5. 版型三：現代卡片 layout-cards
+   圓角漸層名片＋卡片式區塊，經歷以雙欄卡片陳列。
+   -------------------------------------------------------------------------- */
+.layout-cards { background: var(--surface-2); }
+.layout-cards .profile-panel { max-width: var(--maxw); margin: 28px auto 0; padding: 0 28px; }
+.layout-cards .panel-inner {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 4px 34px;
+  padding: 34px 38px; border-radius: 26px; color: var(--hero-ink);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--hero-accent) 30%, transparent), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(255,255,255,.07), transparent 40%),
+    linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  box-shadow: var(--shadow-3);
+}
+.layout-cards .portrait-wrap { grid-column: 1; grid-row: 1 / span 9; }
+.layout-cards .panel-inner > :not(.portrait-wrap) { grid-column: 2; }
+.layout-cards .portrait, .layout-cards .portrait-fallback {
+  width: 172px; height: 206px; font-size: 64px; border-radius: 18px;
+}
+.layout-cards .eyebrow { margin: 0 0 4px; letter-spacing: .14em; color: var(--hero-accent); font-weight: 600; }
+.layout-cards .tags > span { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18); }
+
+.layout-cards main { padding-top: 6px; }
+.layout-cards #profileCols { grid-template-columns: 1fr 1.5fr; gap: 18px; }
+.layout-cards #profile .block {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 24px 26px; box-shadow: var(--shadow-1); height: 100%;
+}
+.layout-cards .skh .ln { display: none; }
+.layout-cards #experience > .skh { margin-bottom: 14px; }
+.layout-cards .exp-groupbar { border-bottom: 0; margin-bottom: 14px; }
+.layout-cards .exp-groupbar h3 {
+  background: var(--brand); color: var(--on-brand); padding: 3px 14px; border-radius: 999px;
+  font-size: 12.5px; letter-spacing: .1em;
+}
+.layout-cards .svc tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.layout-cards .svc tr {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px 20px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-1);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.layout-cards .svc tr:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: var(--line-strong); }
+.layout-cards .svc tr.cur { box-shadow: inset 4px 0 0 var(--accent), var(--shadow-1); }
+.layout-cards .svc tr.cur:hover { box-shadow: inset 4px 0 0 var(--accent), var(--shadow-2); }
+.layout-cards .svc .c-yr { font-size: 12px; }
+.layout-cards .svc .c-org { font-size: 15.5px; line-height: 1.5; }
+.layout-cards .svc .c-role { margin-top: auto; padding-top: 6px; font-size: 13.5px; color: var(--accent-deep); font-weight: 500; }
+.layout-cards details.exp-past > summary { background: var(--card); }
+.layout-cards details.exp-past .exp-past-body { background: var(--surface-2); padding-top: 14px; }
+
+/* --------------------------------------------------------------------------
+   6. 版型四：期刊編輯 layout-folio
+   淺色紙面、超大襯線姓名、細線分隔，像學術期刊的作者頁。
+   -------------------------------------------------------------------------- */
+.layout-folio .profile-panel { background: var(--surface); padding: 48px 28px 6px; }
+.layout-folio .panel-inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) 168px; column-gap: 56px;
+  border-top: 3px solid var(--ink); padding-top: 22px; position: relative;
+}
+.layout-folio .panel-inner::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 1px solid var(--ink);
+  transform: translateY(3px);
+}
+.layout-folio .panel-inner > :not(.portrait-wrap) { grid-column: 1; }
+.layout-folio .portrait-wrap { grid-column: 2; grid-row: 1 / span 9; padding-top: 6px; }
+.layout-folio .portrait, .layout-folio .portrait-fallback {
+  width: 168px; height: 210px; font-size: 64px; border-radius: 2px; box-shadow: none;
+}
+.layout-folio .eyebrow { letter-spacing: .24em; font-size: 11.5px; }
+.layout-folio .hname { color: var(--ink); font-size: clamp(42px, 6vw, 70px); letter-spacing: -.005em; line-height: 1.05; }
+.layout-folio .hname .romanized { font-size: clamp(20px, 2.2vw, 26px); font-style: italic; }
+.layout-folio .hrole { font-family: var(--font-serif); color: var(--brand); font-size: 18px; margin-top: 14px; }
+.layout-folio .hbio { font-family: var(--font-serif); font-size: 15.5px; line-height: 1.95; max-width: 60ch; }
+.layout-folio .tags { gap: 4px 0; }
+.layout-folio .tags > span { background: none; padding: 0; border-radius: 0; color: var(--brand); font-size: 13.5px; }
+.layout-folio .tags > span + span::before { content: "／"; color: var(--line-strong); margin: 0 10px; }
+.layout-folio .hero-actions .btn-ghost { border-radius: 0; background: transparent; border-color: var(--ink); color: var(--ink); }
+.layout-folio .hero-actions .btn-ghost:hover { background: var(--ink); color: var(--surface); }
+
+.layout-folio main { max-width: var(--maxw); }
+.layout-folio section { border-top: 1px solid var(--line-strong); margin-top: 34px; padding-top: 26px; }
+.layout-folio .skh h2 { font-size: 14px; letter-spacing: .24em; color: var(--accent); font-family: var(--font-sans); }
+.layout-folio .skh .ln { background: transparent; }
+.layout-folio #profileCols { grid-template-columns: 1fr 2fr; gap: 24px 56px; }
+.layout-folio .chiplist li { border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); padding: 4px 0; margin-right: 14px; }
+.layout-folio .svc tr { grid-template-columns: 150px minmax(0, 1fr); padding: 18px 0; }
+.layout-folio .svc .c-yr { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--faint); }
+.layout-folio .svc .c-org { font-family: var(--font-serif); font-size: 17px; }
+.layout-folio .svc tr.cur .c-org { color: var(--ink); }
+.layout-folio .svc .c-role { font-style: italic; color: var(--accent); }
+.layout-folio .exp-groupbar { border-bottom-color: var(--ink); }
+.layout-folio .exp-groupbar h3 { color: var(--ink); }
+.layout-folio details.exp-past > summary { border-radius: 0; background: transparent; border-width: 1px 0; border-color: var(--ink); }
+.layout-folio details.exp-past .exp-past-body { border: 0; padding: 0; }
+
+/* --------------------------------------------------------------------------
+   7. 版型五：職涯時間軸 layout-chrono
+   置中主視覺，經歷沿中軸排列：左年份、右內容。
+   -------------------------------------------------------------------------- */
+.layout-chrono .profile-panel {
+  background:
+    radial-gradient(60% 120% at 50% 0%, rgba(255,255,255,.08), transparent 70%),
+    linear-gradient(160deg, var(--hero-from), var(--hero-to));
+  color: var(--hero-ink); padding: 52px 28px 40px; text-align: center;
+  border-bottom: 4px solid var(--hero-accent);
+}
+.layout-chrono .panel-inner { max-width: 780px; }
+.layout-chrono .portrait-wrap { display: flex; justify-content: center; margin-bottom: 20px; }
+.layout-chrono .portrait, .layout-chrono .portrait-fallback {
+  width: 124px; height: 124px; border-radius: 50%; font-size: 46px;
+  box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 0 0 12px rgba(255,255,255,.04), var(--shadow-3);
+}
+.layout-chrono .portrait-fallback::before { border-radius: 50%; }
+.layout-chrono .eyebrow { color: var(--hero-accent); letter-spacing: .2em; font-weight: 600; }
+.layout-chrono .hbio { margin-left: auto; margin-right: auto; }
+.layout-chrono .tags, .layout-chrono .hcontact,
+.layout-chrono .hero-actions, .layout-chrono .scholar-links { justify-content: center; }
+
+.layout-chrono main { max-width: 960px; }
+.layout-chrono #profileCols { grid-template-columns: 1fr 1.4fr; }
+.layout-chrono .svc tbody { position: relative; }
+.layout-chrono .svc tbody::before {
+  content: ""; position: absolute; left: 141px; top: 6px; bottom: 6px; width: 2px; background: var(--line);
+}
+.layout-chrono .svc tr {
+  position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr);
+  column-gap: 44px; padding: 0 0 22px;
+}
+.layout-chrono .svc tr::before {
+  content: ""; position: absolute; left: 136px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--line-strong);
+}
+.layout-chrono .svc tr.cur::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-tint); }
+.layout-chrono .svc .c-yr { grid-row: 1 / span 2; text-align: right; font-size: 12.5px; white-space: normal; }
+.layout-chrono .svc .c-org { grid-column: 2; font-size: 15.5px; line-height: 1.5; }
+.layout-chrono .svc .c-role { grid-column: 2; font-size: 13.5px; margin-top: 2px; }
+.layout-chrono .svc tr:hover .c-org { color: var(--accent); }
+
+/* --------------------------------------------------------------------------
+   8. 版型六：素雅留白 layout-serene
+   淺色置中、圓形肖像、單欄窄版，最安靜也最好讀。
+   -------------------------------------------------------------------------- */
+.layout-serene .profile-panel {
+  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+  padding: 60px 28px 26px; text-align: center;
+}
+.layout-serene .panel-inner { max-width: 700px; }
+.layout-serene .portrait-wrap { display: flex; justify-content: center; margin-bottom: 22px; }
+.layout-serene .portrait, .layout-serene .portrait-fallback {
+  width: 128px; height: 128px; border-radius: 50%; font-size: 46px;
+  box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--line-strong), var(--shadow-2);
+}
+.layout-serene .portrait-fallback::before { border-radius: 50%; }
+.layout-serene .eyebrow { letter-spacing: .18em; font-size: 11.5px; }
+.layout-serene .hname { font-size: clamp(36px, 4.6vw, 48px); }
+.layout-serene .hname .romanized {
+  font-family: var(--font-sans); font-weight: 400; font-size: 13px; letter-spacing: .28em;
+  text-transform: uppercase; margin-top: 12px;
+}
+.layout-serene .hrole { color: var(--accent); }
+.layout-serene .hbio { margin-left: auto; margin-right: auto; }
+.layout-serene .tags, .layout-serene .hcontact,
+.layout-serene .hero-actions, .layout-serene .scholar-links { justify-content: center; }
+.layout-serene .tags > span { border-radius: 999px; }
+
+.layout-serene main { max-width: 780px; }
+.layout-serene #profileCols { grid-template-columns: 1fr; gap: 30px; text-align: left; }
+.layout-serene .skh { justify-content: center; }
+.layout-serene .skh .ln { max-width: 60px; flex: 0 0 60px; background: var(--accent); height: 2px; order: -1; }
+.layout-serene .skh h2 { font-size: 21px; }
+.layout-serene #profile .block .skh { justify-content: flex-start; }
+.layout-serene .exp-filters { justify-content: center; }
+.layout-serene .svc tr { grid-template-columns: 112px minmax(0, 1fr); }
+.layout-serene .svc .c-yr { font-size: 12.5px; }
+
+/* --------------------------------------------------------------------------
+   9. 後台外觀選擇器：縮圖與說明
+   -------------------------------------------------------------------------- */
+.look-card .note, .theme-card .note { font-size: 11.5px; color: var(--faint); line-height: 1.5; font-weight: 400; }
+.look-thumb {
+  display: flex; height: 64px; gap: 3px; padding: 4px; overflow: hidden;
+  border-radius: 6px; border: 1px solid var(--line); background: var(--card);
+}
+.look-thumb i { display: block; background: var(--line-strong); border-radius: 2px; }
+
+.look-thumb.t-classic { display: grid; grid-template-columns: 1fr 22%; grid-template-rows: 26px repeat(3, 1fr); }
+.look-thumb.t-classic i:nth-child(1) { grid-column: 1 / -1; grid-row: 1; background: var(--brand); }
+.look-thumb.t-classic i:nth-child(2) { grid-column: 2; grid-row: 1; margin: 4px 8px; background: var(--card); opacity: .85; position: relative; }
+.look-thumb.t-classic i:nth-child(n+3) { grid-column: 1 / -1; height: 4px; align-self: center; }
+
+.look-thumb.t-aside { display: grid; grid-template-columns: 32% 1fr; grid-template-rows: repeat(4, 1fr); background: var(--surface-2); }
+.look-thumb.t-aside i:nth-child(1) { grid-row: 1 / -1; background: linear-gradient(var(--brand) 0 32%, var(--card) 32%); border: 1px solid var(--line); }
+.look-thumb.t-aside i:nth-child(n+2) { height: 5px; align-self: center; }
+
+.look-thumb.t-cards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 22px 1fr 1fr; background: var(--surface-2); }
+.look-thumb.t-cards i { border-radius: 4px; background: var(--card); border: 1px solid var(--line); }
+.look-thumb.t-cards i:nth-child(1) { grid-column: 1 / -1; background: var(--brand); border: 0; border-radius: 6px; }
+
+.look-thumb.t-folio { flex-direction: column; gap: 4px; }
+.look-thumb.t-folio i:nth-child(1) { height: 2px; background: var(--ink); }
+.look-thumb.t-folio i:nth-child(2) { height: 14px; width: 62%; background: var(--ink); }
+.look-thumb.t-folio i:nth-child(3) { height: 3px; width: 40%; background: var(--accent); }
+.look-thumb.t-folio i:nth-child(n+4) { height: 3px; }
+
+.look-thumb.t-chrono { flex-direction: column; gap: 4px; }
+.look-thumb.t-chrono i:nth-child(1) { height: 18px; background: var(--brand); border-bottom: 2px solid var(--accent); }
+.look-thumb.t-chrono i:nth-child(n+2) { height: 4px; margin-left: 30%; position: relative; }
+.look-thumb.t-chrono i:nth-child(n+2)::before {
+  content: ""; position: absolute; left: -9px; top: -1px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+
+.look-thumb.t-serene { flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--surface-2); }
+.look-thumb.t-serene i:nth-child(1) { width: 16px; height: 16px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--card); }
+.look-thumb.t-serene i:nth-child(2) { width: 44%; height: 5px; background: var(--brand); }
+.look-thumb.t-serene i:nth-child(n+3) { width: 64%; height: 3px; }
+
+/* 配色卡：主色／點綴／底色三段色票，加上主視覺漸層預覽 */
+.theme-swatch { height: 34px; }
+
+/* --------------------------------------------------------------------------
+   10. 響應式
+   -------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .layout-aside .page { grid-template-columns: 290px minmax(0, 1fr); gap: 24px; padding: 24px 18px 0; }
+  .layout-aside .page > main { padding: 4px 24px 28px; }
+  .layout-aside #profileCols { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 820px) {
+  .profile-panel .hname { font-size: 32px; }
+  .profile-panel .hname .romanized { font-size: 18px; }
+  .profile-panel .hcontact { flex-direction: column; gap: 8px; overflow-wrap: anywhere; }
+  body[class] #profileCols { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+
+  /* 學者經典 */
+  .layout-classic .profile-panel { padding: 30px 20px 28px; }
+  .layout-classic .panel-inner { grid-template-columns: minmax(0, 1fr) 88px; column-gap: 18px; }
+  .layout-classic .panel-inner > .hbio, .layout-classic .panel-inner > .tags,
+  .layout-classic .panel-inner > .hcontact, .layout-classic .panel-inner > .hero-actions,
+  .layout-classic .panel-inner > .scholar-links { grid-column: 1 / -1; }
+  .layout-classic .portrait-wrap { grid-row: 1 / span 4; }
+  .layout-classic .portrait, .layout-classic .portrait-fallback { width: 88px; height: 110px; font-size: 34px; }
+
+  /* 側欄履歷 → 單欄 */
+  .layout-aside .page { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 0; gap: 16px; }
+  .layout-aside .profile-panel { position: static; max-height: none; overflow: visible; }
+  .layout-aside .page > main { padding: 0 18px 22px; }
+
+  /* 現代卡片 */
+  .layout-cards .profile-panel { margin-top: 16px; padding: 0 14px; }
+  .layout-cards .panel-inner { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 18px; padding: 24px 20px; border-radius: 20px; }
+  .layout-cards .portrait-wrap { grid-row: 1 / span 4; }
+  .layout-cards .portrait, .layout-cards .portrait-fallback { width: 84px; height: 104px; font-size: 32px; border-radius: 12px; }
+  .layout-cards .panel-inner > .hbio, .layout-cards .panel-inner > .tags,
+  .layout-cards .panel-inner > .hcontact, .layout-cards .panel-inner > .hero-actions,
+  .layout-cards .panel-inner > .scholar-links { grid-column: 1 / -1; }
+  .layout-cards .svc tbody { grid-template-columns: minmax(0, 1fr); }
+  .layout-cards .svc tr { margin: 0; border-left-width: 1px; }
+  .layout-cards .svc tr.cur { border-left: 1px solid var(--line); }
+
+  /* 期刊編輯 */
+  .layout-folio .profile-panel { padding: 28px 18px 4px; }
+  .layout-folio .panel-inner { grid-template-columns: minmax(0, 1fr) 80px; column-gap: 16px; }
+  .layout-folio .panel-inner > .hbio, .layout-folio .panel-inner > .tags,
+  .layout-folio .panel-inner > .hcontact, .layout-folio .panel-inner > .hero-actions,
+  .layout-folio .panel-inner > .scholar-links { grid-column: 1 / -1; }
+  .layout-folio .portrait-wrap { grid-row: 1 / span 4; }
+  .layout-folio .portrait, .layout-folio .portrait-fallback { width: 80px; height: 100px; font-size: 30px; }
+  .layout-folio .hname { font-size: 38px; }
+
+  /* 列型經歷在手機改為上下堆疊 */
+  :is(.layout-aside, .layout-folio, .layout-serene) .svc tr {
+    grid-template-columns: minmax(0, 1fr); padding: 14px 0; margin: 0; border: 0; border-bottom: 1px solid var(--line);
+    border-radius: 0; background: transparent;
+  }
+  :is(.layout-aside, .layout-folio, .layout-serene) .svc .c-yr { grid-row: auto; margin-bottom: 2px; }
+  :is(.layout-aside, .layout-folio, .layout-serene) .svc .c-org,
+  :is(.layout-aside, .layout-folio, .layout-serene) .svc .c-role { grid-column: 1; }
+  :is(.layout-aside, .layout-cards, .layout-folio, .layout-chrono, .layout-serene) .svc .c-role::before { content: none; }
+
+  /* 職涯時間軸：中軸移到最左 */
+  .layout-chrono .profile-panel { padding: 34px 20px 28px; }
+  .layout-chrono .portrait, .layout-chrono .portrait-fallback { width: 92px; height: 92px; font-size: 34px; }
+  .layout-chrono .svc tbody::before { left: 5px; }
+  .layout-chrono .svc tr {
+    grid-template-columns: minmax(0, 1fr); padding: 0 0 18px 26px; margin: 0;
+    border: 0; border-radius: 0; background: transparent;
+  }
+  .layout-chrono .svc tr::before { left: 0; }
+  .layout-chrono .svc .c-yr { grid-row: auto; text-align: left; }
+  .layout-chrono .svc .c-org, .layout-chrono .svc .c-role { grid-column: 1; }
+
+  /* 素雅留白 */
+  .layout-serene .profile-panel { padding: 36px 20px 18px; }
+  .layout-serene .portrait, .layout-serene .portrait-fallback { width: 96px; height: 96px; font-size: 36px; }
+}
+
+/* --------------------------------------------------------------------------
+   11. 列印：任何版型都印成乾淨的黑白履歷
+   -------------------------------------------------------------------------- */
+@media print {
+  .page { display: block !important; margin: 0 !important; padding: 0 !important; }
+  .profile-panel {
+    position: static !important; max-height: none !important; overflow: visible !important;
+    background: #fff !important; color: #000 !important; margin: 0 !important; padding: 0 0 14pt !important;
+    border: 0 !important; box-shadow: none !important; text-align: left !important;
+  }
+  .profile-panel::before, .panel-inner::before { display: none !important; }
+  .panel-inner { display: block !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  .portrait-wrap { display: none !important; }
+  .profile-panel .hname, .profile-panel .hrole, .profile-panel .hbio, .profile-panel .eyebrow,
+  .profile-panel .hcontact, .profile-panel .hcontact a, .profile-panel .tags > span { color: #000 !important; }
+  .page > main { max-width: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+  .svc tbody { display: block !important; }
+  .svc tr { display: block !important; border: 0 !important; padding: 4pt 0 !important; box-shadow: none !important; }
+  .svc tr::before, .svc tbody::before { display: none !important; }
+}

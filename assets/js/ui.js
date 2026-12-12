@@ -3,7 +3,10 @@
    不依賴 Firebase，兩個頁面共用
    ========================================================================== */
 
-import { THEMES, DEFAULT_THEME, LAYOUTS, DEFAULT_LAYOUT } from './config.js';
+import { THEMES, DEFAULT_THEME, LAYOUTS, DEFAULT_LAYOUT, LEGACY_LOOKS } from './config.js';
+
+/** 舊 id 換成新 id（找不到對照就原樣回傳） */
+export const resolveLook = id => LEGACY_LOOKS[id] || id;
 
 /* ---------- 小工具 ---------- */
 
@@ -49,8 +52,9 @@ export function el(tag, attrs = {}, children = []) {
 const THEME_IDS = THEMES.map(t => t.id);
 
 export function applyTheme(id) {
+  id = resolveLook(id);
   const theme = THEME_IDS.includes(id) ? id : DEFAULT_THEME;
-  document.body.classList.remove(...THEME_IDS);
+  document.body.classList.remove(...THEME_IDS, ...Object.keys(LEGACY_LOOKS));
   document.body.classList.add(theme);
   try { localStorage.setItem('site.theme', theme); } catch {}
   document.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
@@ -59,7 +63,7 @@ export function applyTheme(id) {
 
 export function currentTheme() {
   let saved = null;
-  try { saved = localStorage.getItem('site.theme'); } catch {}
+  try { saved = resolveLook(localStorage.getItem('site.theme')); } catch {}
   return THEME_IDS.includes(saved) ? saved : DEFAULT_THEME;
 }
 
@@ -76,7 +80,7 @@ export function renderThemePicker(container) {
     });
     const sw = el('span', { class: 'theme-swatch' });
     t.sw.forEach(c => sw.append(el('i', { style: `background:${c}` })));
-    btn.append(sw, el('span', { class: 'theme-name', text: t.name }));
+    btn.append(sw, el('span', { class: 'theme-name', text: t.name }), el('span', { class: 'note', text: t.note }));
     return btn;
   }));
 }
@@ -86,8 +90,9 @@ export function renderThemePicker(container) {
 const LAYOUT_IDS = LAYOUTS.map(l => l.id);
 
 export function applyLayout(id) {
+  id = resolveLook(id);
   const layout = LAYOUT_IDS.includes(id) ? id : DEFAULT_LAYOUT;
-  document.body.classList.remove(...LAYOUT_IDS);
+  document.body.classList.remove(...LAYOUT_IDS, ...Object.keys(LEGACY_LOOKS));
   document.body.classList.add(layout);
   try { localStorage.setItem('site.layout', layout); } catch {}
   return layout;
@@ -95,7 +100,7 @@ export function applyLayout(id) {
 
 export function currentLayout() {
   let saved = null;
-  try { saved = localStorage.getItem('site.layout'); } catch {}
+  try { saved = resolveLook(localStorage.getItem('site.layout')); } catch {}
   return LAYOUT_IDS.includes(saved) ? saved : DEFAULT_LAYOUT;
 }
 
@@ -111,7 +116,7 @@ export function renderLayoutPicker(container) {
       'aria-pressed': String(l.id === active),
       title: l.note,
       onclick: () => { applyLayout(l.id); renderLayoutPicker(container); }
-    }, [thumb, el('span', { class: 'name', text: l.name })]);
+    }, [thumb, el('span', { class: 'name', text: l.name }), el('span', { class: 'note', text: l.note })]);
   }));
 }
 
