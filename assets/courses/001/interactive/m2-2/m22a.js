@@ -1,4 +1,4 @@
-/* M2-2 互動頁 A：共用資料、PART 01–07 */
+/* M2-2 互動頁 A：共用資料、PART 01–05、11–12 */
 (function () {
   'use strict';
   const { h, $, S, fmt, C, rng, randn, quiz, seg, slider, check } = U;

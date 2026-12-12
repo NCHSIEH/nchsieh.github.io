@@ -14,6 +14,6 @@
         { t: '用 AUC 0.62 的模型決定醫院的罰款，合適嗎？', o: ['合適', '不合適，辨別力不足以公平地比較醫院'], a: 1, w: '綜述作者的結論也是：行政資料模型尚不足以用來公平比較醫院。' },
         { t: '想把 AUC 從 0.65 提升，通常先做什麼？', o: ['換更複雜的演算法', '先檢查目標定義與缺少的資料（功能、社會因素）'], a: 1, w: '資料與目標常比演算法更限制上限。' }],
         after: '同一個 AUC，放在不同用途就是不同的結論；這也是貫穿案例「出院風險分層」要先寫清楚用途的原因。' }],
-    src: '資料：Kansagara et al., “Risk Prediction Models for Hospital Readmission: A Systematic Review”, JAMA 2011;306:1688–1698（2011 年的回顧，較新的模型請自行對照外部驗證）。三題為本課設計。講義 M2-2 第 66 頁。'
+    src: '資料：Kansagara et al., “Risk Prediction Models for Hospital Readmission: A Systematic Review”, JAMA 2011;306:1688–1698（2011 年的回顧，較新的模型請自行對照外部驗證）。三題為本課設計。講義 M2-2 第 47 頁。'
   });
 })();

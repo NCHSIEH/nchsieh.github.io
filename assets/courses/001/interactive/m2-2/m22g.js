@@ -16,7 +16,7 @@
   document.head.append(h('style', null, '.m22g-sv{overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){.m22g-sv svg.chart{min-width:680px}}'));
   const fmt = (v, d = 2) => U.fmt(v, d);
 
-  /* ========== P03 距離的三種算法（講義第 23 頁） ========== */
+  /* ========== P03 距離的三種算法（講義第 89 頁） ========== */
   (function () {
     const el = $('#w-dist'); if (!el) return;
     let A = [2, 1], B = [6, 3]; const out = h('div');
@@ -45,12 +45,12 @@
       out.append(note(same
         ? `B 的用藥次數是 A 的 ${fmt(Math.hypot(...B) / Math.hypot(...A), 1)} 倍，但兩人「藥物甲：藥物乙」的比例一樣——歐氏距離 ${fmt(eu)} 說他們很遠，餘弦卻說他們是同一型（cos = 1）。住院 30 天的老病號和住院 3 天的新病人，用藥組合可以一模一樣。`
         : `歐氏 ${fmt(eu)}、曼哈頓 ${mh}，兩者都在量「差多少」；餘弦只問「方向像不像」。比較檢驗值用歐氏（先標準化），比較用藥組合或文字詞頻用餘弦。試著點 (4, 2) 或 (8, 4)。`));
-      out.append(src('AI Studio：k-NN 的 measure types（NumericalMeasures → Euclidean／Manhattan／CosineSimilarity）。對應講義 M2-2 第 23 頁。'));
+      out.append(src('AI Studio：k-NN 的 measure types（NumericalMeasures → Euclidean／Manhattan／CosineSimilarity）。對應講義 M2-2 第 89 頁。'));
     }
     el.append(out); draw();
   })();
 
-  /* ========== P04 四種模型，四種邊界（講義第 25–26 頁） ========== */
+  /* ========== P04 四種模型，四種邊界（講義第 70–71 頁） ========== */
   (function () {
     const el = $('#w-bound4'); if (!el) return;
     function gen(n, seed) { const r = U.rng(seed), P = []; for (let i = 0; i < n; i++) { const a = r() * 9, b = r() * 9; const z = 1.6 * (b - (1.4 + .22 * (a - 4.5) ** 2)); P.push({ x: [a, b], y: r() < 1 / (1 + Math.exp(-z)) ? 1 : 0 }); } return P; }
@@ -72,12 +72,12 @@
       out.append(grid);
       const best = Object.keys(M).sort((a, b) => RES[b][1] - RES[a][1])[0];
       out.append(note(`同一份 180 筆資料，真正的分界是一條往上彎的曲線。Logistic 只能畫直線，測試準確率 ${fmt(RES.lr[1] * 100, 0)}%；決策樹用階梯去逼近；k-NN 與隨機森林能彎過去。這次測試集上最好的是 ${M[best][0]}（${fmt(RES[best][1] * 100, 0)}%）。訓練與測試差距越大，越可能過擬合（黃色標籤）。`));
-      out.append(src('模擬資料（固定亂數種子）：特徵 1、2 為 0–9 標準化分數；藍＝未再入院、紅＝再入院；底色＝模型判定區域。測試集另抽 600 筆。對應講義 M2-2 第 25–26 頁。'));
+      out.append(src('模擬資料（固定亂數種子）：特徵 1、2 為 0–9 標準化分數；藍＝未再入院、紅＝再入院；底色＝模型判定區域。測試集另抽 600 筆。對應講義 M2-2 第 70–71 頁。'));
     }
     el.append(out); draw();
   })();
 
-  /* ========== P06 多元分類 3×3 與 F1（講義第 51–52 頁） ========== */
+  /* ========== P06 多元分類 3×3 與 F1（講義第 32–33 頁） ========== */
   (function () {
     const el = $('#w-cm3'); if (!el) return;
     const M = [[48, 10, 2], [12, 76, 12], [2, 10, 28]], LAB = ['1 級（最急）', '2 級', '3 級'];
@@ -115,12 +115,12 @@
         out.append(h('div', { class: 'row' }, h('span', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, '講義的三個模型：'), ...pre));
         out.append(note(`算術平均 ${fmt(am, 3)}、F1 ${fmt(f1, 3)}。${Math.abs(P - Rr) > .4 ? '兩者差很多時，F1 會被比較低的那個拖下來——高 Precision、低 Recall 的模型「只喊最有把握的、漏掉大半」，算術平均看不出這有多糟。' : 'P 與 R 接近時，F1 與算術平均差不多。'}F1 把漏診與誤報看成一樣重要；醫療上兩者代價通常不相等，此時改看 F2 或直接算期望成本。`));
       }
-      out.append(src('3×3 數字取自講義 M2-2 第 52 頁（行列合計已驗算），F1 三個模型取自第 51 頁。'));
+      out.append(src('3×3 數字取自講義 M2-2 第 33 頁（行列合計已驗算），F1 三個模型取自第 32 頁。'));
     }
     el.append(out); draw();
   })();
 
-  /* ========== P10 巢狀交叉驗證（講義第 81 頁） ========== */
+  /* ========== P10 巢狀交叉驗證（講義第 107 頁） ========== */
   (function () {
     const el = $('#w-nested'); if (!el) return;
     let outer = 0, inner = -1, ncfg = 30; const out = h('div');
@@ -146,12 +146,12 @@
       U.hist(hd, [{ values: ns.map(v => v * 100), color: C.accent }, { values: sg.map(v => v * 100), color: C.bad }], { w: 820, h: 200, min: 60, max: 84, bins: 48, marks: [{ x: 70, label: '真實 70%', color: C.ink }] });
       out.append(h('div', { class: 'kpi', style: { margin: '6px 0' } }, h('div', null, h('div', { class: 'k' }, '單層：報最高的那組（平均）'), h('div', { class: 'v bad' }, fmt(S.mean(sg) * 100, 1) + '%')), h('div', null, h('div', { class: 'k' }, '巢狀：外層測試分數（平均）'), h('div', { class: 'v good' }, fmt(S.mean(ns) * 100, 1) + '%'))));
       out.append(note(`紅色是單層 CV 的報告值、綠色是巢狀 CV 的外層分數，各重複 300 次。候選 ${ncfg} 組時，單層平均報出 ${fmt(S.mean(sg) * 100, 1)}%，比真實的 70% 高了 ${fmt(S.mean(sg) * 100 - 70, 1)} 個百分點——調的參數越多，挑到「運氣好」的機會越大。要對外報告效能，或比較好幾個調過參數的模型時，就要用巢狀。`));
-      out.append(src('模擬：每組超參數的 CV 估計 ＝ 真實 70% ＋ 隨機誤差（標準差 2.5 個百分點），固定亂數種子。AI Studio：兩層 Cross Validation 巢狀擺放。對應講義 M2-2 第 81 頁。'));
+      out.append(src('模擬：每組超參數的 CV 估計 ＝ 真實 70% ＋ 隨機誤差（標準差 2.5 個百分點），固定亂數種子。AI Studio：兩層 Cross Validation 巢狀擺放。對應講義 M2-2 第 107 頁。'));
     }
     el.append(out); draw();
   })();
 
-  /* ========== P11 特徵重要性怎麼被騙（講義第 95–96 頁） ========== */
+  /* ========== P11 特徵重要性怎麼被騙（講義第 67–68 頁） ========== */
   (function () {
     const el = $('#w-fimp'); if (!el) return;
     const OK = [['共病數', .24], ['住院天數', .19], ['年齡', .16], ['出院去向', .14], ['急診次數', .11], ['檢驗值 A', .08], ['性別', .05], ['保險別', .03]];
@@ -170,12 +170,12 @@
       out.append(note(withId
         ? '病歷號和就診序號排在最前面。ID 本來不該有預測力——但病歷號隱含時間順序（越晚來號碼越大），模型抓到的是「什麼時候來的」，不是「病人多重」。這幾乎確定是資料洩漏。按上方按鈕刪掉重跑。'
         : '刪掉 ID 之後，前幾名變成共病數、住院天數、年齡，臨床上說得通。排序大變，代表原本那個模型是假的。另外兩個常見陷阱：類別很多的欄位（例如郵遞區號）容易被不純度重要性高估；兩個高度相關的欄位會互相分走重要性——可改用排列重要性（permutation importance）交叉確認。', withId ? 'bad' : ''));
-      out.append(src('示意數值，取自講義 M2-2 第 96 頁：兩張圖是同一份病人資料，只差右邊多留了兩個 ID 欄位。'));
+      out.append(src('示意數值，取自講義 M2-2 第 68 頁：兩張圖是同一份病人資料，只差右邊多留了兩個 ID 欄位。'));
     }
     el.append(out); draw();
   })();
 
-  /* ========== P12 AdaBoost 每一輪在做什麼＋Bagging vs Boosting（講義第 100、107 頁） ========== */
+  /* ========== P12 AdaBoost 每一輪在做什麼＋Bagging vs Boosting（講義第 115、122 頁） ========== */
   (function () {
     const el = $('#w-ada'); if (!el) return;
     const r = U.rng(107), P = []; for (let i = 0; i < 80; i++) { const a = r() * 9, b = r() * 9; let y = b > 9.6 - a + .9 * Math.sin(a * 1.1) ? 1 : 0; if (r() < .06) y = 1 - y; P.push({ x: [a, b], y }); }
@@ -205,7 +205,7 @@
           card(h('b', null, `這一輪的弱模型（黑色虛線）`), h('div', { style: { fontSize: '14px', marginTop: '4px' } }, st ? `只切一刀：特徵 ${st.j + 1} ${st.pol === 1 ? '≤' : '>'} ${fmt(st.th, 2)} 判為紅。加權錯誤率 ${fmt(st.e, 3)} → 發言權 α = ${fmt(st.al, 2)}。答錯的點下一輪會變大。` : '—')),
           note(t === 1 ? '第 1 輪每個點一樣大（權重都是 1/80）。按「下一輪」。' : t < 4 ? '被分錯的點變大了——下一個弱模型會被迫優先處理它們。底色的邊界開始長出階梯。' : `到第 ${t} 輪，大點集中在交界處，還有幾個是標錯的雜訊（本資料有 6% 標籤是故意翻轉的）。Boosting 會越陷越深去追它們——這是它的弱點。`)));
         out.append(grid);
-        out.append(src('瀏覽器裡實際執行 AdaBoost（弱模型＝只切一刀的決策樹樁），80 筆模擬資料、6% 標籤翻轉。對應講義 M2-2 第 107 頁。'));
+        out.append(src('瀏覽器裡實際執行 AdaBoost（弱模型＝只切一刀的決策樹樁），80 筆模擬資料、6% 標籤翻轉。對應講義 M2-2 第 122 頁。'));
       } else {
         const W = 820, H = 300; const hold = box(); const sv = svgBox(hold, W, H); out.append(hold);
         const ag = arrow(sv, C.accent), aa = arrow(sv, C.amber);
@@ -220,20 +220,20 @@
         R(sv, 730, 122, 84, 34, { f: '#fff', st: C.amber, sw: 2, rx: 8 }); T(sv, 772, 144, '加權相加', { a: 'middle', fs: 12.5, w: 700, c: C.amber });
         T(sv, 620, 276, '後一個要等前一個 → 不能平行、慢', { a: 'middle', fs: 12, c: 'var(--muted)' }); T(sv, 620, 294, '治「學不夠」（高偏誤）→ 梯度提升', { a: 'middle', fs: 12, w: 600, c: C.amber });
         out.append(note('Boosting 不是「更多模型一起投票」：後一個模型是為了補前一個的錯才訓練的，所以必須排隊。模型不穩、想要穩健的基準先試 Bagging（AI Studio：Random Forest）；學不夠、想再提高效能再試 Boosting（Gradient Boosted Trees）——選哪個用交叉驗證分數說話。'));
-        out.append(src('對應講義 M2-2 第 100 頁。'));
+        out.append(src('對應講義 M2-2 第 115 頁。'));
       }
     }
     el.append(out); draw();
   })();
 
-  /* ========== P14 必答思考題（講義第 131 頁） ========== */
+  /* ========== P14 必答思考題（講義第 128 頁） ========== */
   (function () {
     const el = $('#w-think22'); if (!el) return;
     const Q = [
       ['AUC 0.85 的模型和 AUC 0.83 但 Recall 高很多的模型，你部署哪個？', 'AUC 是全門檻的平均表現；你部署時只活在一個門檻上。', '先定下部署時的門檻（例如每天只能追蹤前 10%，或漏診代價是誤報的 5 倍），再在那個門檻上比兩個模型的 Recall、Precision 與期望成本。AUC 差 0.02 往往在信賴區間內；若 0.83 那個在你的操作點上多抓到不少再入院，又不讓追蹤名單爆量，就部署它。'],
       ['你的決策樹第一刀切在哪個變數？臨床上說得通嗎？如果說不通，下一步是什麼？', '說不通的第一刀通常指向資料洩漏或編碼錯誤，而不是「有趣的發現」。', '說得通的例子：共病數、近一年住院次數。說不通的例子：病歷號、就診序號、結案註記、出院後才有的欄位。說不通時先查：這欄在預測當下拿得到嗎？是不是 ID 隱含時間？編碼有沒有把缺失變成某個值？刪掉後重跑，看重要性與測試分數掉多少。'],
       ['隨機森林比單棵樹準，卻更難解釋。你的場域裡，這個交換值得嗎？', '想想誰要為判斷負責、誰需要推翻模型的能力。', '若輸出只是排序名單、最後由個管師訪視判斷，準確度提升可能值得，再搭配特徵重要性或 SHAP 說明個案原因。若輸出會直接觸發給付、拒絕服務等決定，使用者需要看懂並能推翻，單棵淺樹或 Logistic 可能更合適。把「多準多少」和「誰承擔錯誤」一起寫出來再做選擇。'],
-      ['把你的模型從醫院推到社區（盛行率降為 1/5），哪些指標會變、哪些不變？', '敏感度／特異度 vs PPV／NPV 的本質差別——這題就是 PART 07 的核心。', '敏感度（Recall）與特異度只看「實際有病／沒病的人裡判對多少」，理論上不隨盛行率改變（前提是病人組成類似）。PPV（Precision）會大幅下降：陽性變少，誤報占比變高；NPV 會上升。所以同一個模型在社區用，被喊陽性的人裡真的有事的比例會掉很多，門檻與後續流程都要重新設計。']];
+      ['把你的模型從醫院推到社區（盛行率降為 1/5），哪些指標會變、哪些不變？', '敏感度／特異度 vs PPV／NPV 的本質差別——這題就是 PART 05 的核心。', '敏感度（Recall）與特異度只看「實際有病／沒病的人裡判對多少」，理論上不隨盛行率改變（前提是病人組成類似）。PPV（Precision）會大幅下降：陽性變少，誤報占比變高；NPV 會上升。所以同一個模型在社區用，被喊陽性的人裡真的有事的比例會掉很多，門檻與後續流程都要重新設計。']];
     const st = Store.get('m22:think', {}); const out = h('div');
     function draw() {
       out.innerHTML = '';
@@ -249,7 +249,7 @@
           st[k + 'h'] ? h('div', { class: 'note warn', style: { fontSize: '14px' } }, '提示：' + hint) : '',
           st[k + 'a'] ? h('div', { class: 'note', style: { fontSize: '14px' } }, h('b', null, '參考思路：'), ans) : ''));
       });
-      out.append(src('對應講義 M2-2 第 131 頁（寫入作業報告）。參考思路不是標準答案。'));
+      out.append(src('對應講義 M2-2 第 128 頁（寫入作業報告）。參考思路不是標準答案。'));
     }
     el.append(out); draw();
   })();

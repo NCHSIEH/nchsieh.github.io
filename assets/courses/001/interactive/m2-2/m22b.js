@@ -1,4 +1,4 @@
-/* M2-2 互動頁 B：PART 08–14 */
+/* M2-2 互動頁 B：PART 06–10、13–14 */
 (function () {
   'use strict';
   const { h, $, S, fmt, C, rng, randn, Store, seg, slider, check } = U;
