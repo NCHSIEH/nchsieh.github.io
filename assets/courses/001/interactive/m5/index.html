@@ -92,6 +92,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 17–20 頁（PART 03 前段）</p>
     <p class="one">在 AI Studio 設計網路就是拖拉這些層。小型表格資料最實用的檢查：參數量不要超過樣本數——1,000 筆資料配 50 萬參數，那不是在學習，是在背答案。</p>
     <div class="wd"><div class="wh"><h3>疊一個網路，算參數量</h3><span class="tag amber">核心互動</span></div><div id="w-arch"></div></div>
+    <div class="wd"><div class="wh"><h3>層數與寬度怎麼決定：參數量不能比樣本多</h3><span class="tag blue">講義第 19 頁</span></div><p class="hint">切換幾種常見設定、調整樣本數，看總參數有沒有超過樣本數的一半。</p><div id="w-width"></div></div>
     <div class="wd"><div class="wh"><h3>輸出層：Softmax 還是 Sigmoid？</h3><span class="tag amber">互動</span></div><p class="hint">三個輸出神經元的原始分數（logit）。多分類用 Softmax（加總＝1）；多標籤用 Sigmoid（各自獨立）。</p><div id="w-softmax"></div></div>
     <div class="wd"><div class="wh"><h3>這個任務的輸出層怎麼設</h3><span class="tag amber">練習</span></div><div id="w-out"></div></div>
   </section>
@@ -169,6 +170,7 @@
     <div class="wd"><div class="wh"><h3>最大池化 vs 平均池化</h3><span class="tag amber">互動</span></div><div id="w-pool"></div></div>
     <div class="wd"><div class="wh"><h3>自己畫一張圖，看 6 個卷積核各看到什麼</h3><span class="tag amber">核心互動</span></div><p class="hint">在畫布上用滑鼠或手指畫，或點範例。每個核：卷積＋ReLU（26×26）→ 2×2 最大池化（13×13）。</p><div id="w-featmap"></div></div>
     <div class="wd"><div class="wh"><h3>MNIST CNN：每一層的尺寸與參數量</h3><span class="tag amber">核心互動</span></div><div id="w-flow"></div></div>
+    <div class="wd"><div class="wh"><h3>CNN 形狀計算器：影像怎麼逐層變小、變厚</h3><span class="tag blue">講義第 38 頁</span></div><p class="hint">一層一層加上卷積與池化，看每層輸出尺寸與參數量；切換 Same／Valid 看差別。</p><div id="w-cnnshape"></div></div>
   </section>
 
   <section class="part" id="p15" data-t="遷移學習">
@@ -252,5 +254,6 @@
 <script src="m5c.js"></script>
 <script src="m5case.js"></script>
 <script src="m5e.js"></script>
+<script src="m5g.js"></script>
 </body>
 </html>

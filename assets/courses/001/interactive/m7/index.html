@@ -106,6 +106,7 @@
     <div class="wd"><div class="wh"><h3>語意空間與 RAG 召回</h3><span class="tag amber">核心互動</span></div><p class="hint">選一個查詢，調整 Top-K 與 Score 閾值（實務是幾百到幾千維，這裡畫成二維示意）。</p><div id="w-emb"></div></div>
     <div class="wd"><div class="wh"><h3>餘弦相似度手算</h3><span class="tag amber">互動</span></div><p class="hint">預設為講義的 4 維示範向量；可以拖動段落 A 的數值。</p><div id="w-cos"></div></div>
     <div class="wd"><div class="wh"><h3>從 600 句衛教語料，自己學出詞向量</h3><span class="tag blue">600 句衛教語料</span></div><p class="hint">每個詞的向量只來自「它周圍出現哪些詞」（共現次數 + PPMI 加權），在瀏覽器裡即時計算。看看「摔倒」和「跌倒」會不會自己靠在一起。</p><div id="w-ppmi"></div></div>
+    <div class="wd"><div class="wh"><h3>Embedding 的陷阱：「像」不等於「有答案」</h3><span class="tag blue">講義第 29 頁</span></div><p class="hint">同一個問題，切換只取 Top-1、Top-3 與混合檢索，看答案所在的段落有沒有被送給 LLM。</p><div id="w-embtrap"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=H2">H2 詞嵌入與位置編碼</a></p>
     <!--/lab-sec-->
@@ -146,6 +147,7 @@
     <div class="ph"><span class="num">11</span><div><h2>模型規模、選型與推理模型</h2><div class="en">PARAMETERS · CONTEXT · REASONING · MULTIMODAL</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 44–50 頁（PART 07）</p>
     <p class="one">選模型真正該問的四個問題裡，沒有一個是「哪個模型在排行榜上最強」。推理模型會先想再答：思考過程可以被檢視，但成本高 5–20 倍，也不保證結論正確。</p>
+    <div class="wd"><div class="wh"><h3>看懂規格表的五把尺：這個任務該看哪幾把？</h3><span class="tag blue">講義第 44 頁</span></div><p class="hint">選一個任務，表格會標出這題該看的尺，以及三個虛構模型裡哪一個最合適。</p><div id="w-ruler5"></div></div>
     <div class="wd"><div class="wh"><h3>選模型的四道關卡</h3><span class="tag amber">核心互動</span></div><div id="w-pick"></div></div>
     <div class="wd"><div class="wh"><h3>什麼任務值得用推理模型</h3><span class="tag amber">練習</span></div><div id="w-reason"></div></div>
     <div class="wd"><div class="wh"><h3>環境語音病歷的隨機試驗：效益不如宣傳一致</h3><span class="tag blue">講義第 50 頁</span></div><div id="w-ambient"></div></div>
@@ -217,5 +219,6 @@
 <script src="m7c.js"></script>
 <script src="m7case.js"></script>
 <script src="m7e.js"></script>
+<script src="m7g.js"></script>
 </body>
 </html>

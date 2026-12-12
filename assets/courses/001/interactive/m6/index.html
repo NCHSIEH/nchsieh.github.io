@@ -103,6 +103,7 @@
     <div class="wd"><div class="wh"><h3>Unigram、Bigram、Trigram</h3><span class="tag amber">互動</span></div><div id="w-ngram"></div></div>
     <div class="wd"><div class="wh"><h3>否定範圍標記（NegEx 風格）</h3><span class="tag amber">核心互動</span></div><p class="hint">調整視窗大小、邊界、與去停用詞的順序，看哪些詞被加上 NEG_ 前綴。</p><div id="w-neg"></div></div>
     <div class="wd"><div class="wh"><h3>否定偵測的三個容易出錯的地方</h3><span class="tag blue">講義第 31 頁</span></div><div id="w-neg3"></div></div>
+    <div class="wd"><div class="wh"><h3>挽救語序的四階處方：由輕到重</h3><span class="tag blue">講義第 28 頁</span></div><p class="hint">選一句病歷，逐階切換詞袋、N-gram、NegEx、句法、Transformer，看每個症狀被判成有還是無。</p><div id="w-negladder"></div></div>
   </section>
 
   <section class="part" id="p08" data-t="關鍵詞抽取">
@@ -128,6 +129,7 @@
     <p class="one">準確率 93.7% 看起來很好，但全部猜「否」也有 92%。真正該看的是 Recall——漏掉的那幾筆才是風險所在。而係數表才是說服臨床單位的關鍵。</p>
     <div class="wd"><div class="wh"><h3>混淆矩陣、指標與模型看重的詞</h3><span class="tag amber">互動</span></div><div id="w-cm"></div></div>
     <div class="wd"><div class="wh"><h3>放大到 600 筆：五類通報分類器</h3><span class="tag blue">600 筆異常事件通報</span></div><p class="hint">用藥、跌倒、管路、檢驗、其他。前 420 筆訓練、後 180 筆測試，Naive Bayes 在瀏覽器裡即時重訓。通報含套語、否定句與少量標註錯誤，跟真實資料一樣。</p><div id="w-inc"></div></div>
+    <div class="wd"><div class="wh"><h3>交付一份文本分類結果時，該附上什麼</h3><span class="tag blue">講義第 38 頁・可當交件檢核</span></div><p class="hint">逐項勾選你的報告已經附上的內容。</p><div id="w-deliver"></div></div>
     <div class="wd"><div class="wh"><h3>醫療文本分類的兩個提醒；主題模型的三個誤用</h3><span class="tag blue">講義第 39、43 頁</span></div><div id="w-textpit"></div></div>
   </section>
 
@@ -227,5 +229,6 @@
 <script src="m6c.js"></script>
 <script src="m6case.js"></script>
 <script src="m6e.js"></script>
+<script src="m6g.js"></script>
 </body>
 </html>
