@@ -27,7 +27,7 @@
     const b = A.map((r, i) => r[p] / r[i]); const my = y.reduce((a, v) => a + v, 0) / n; let ss = 0, sr = 0;
     for (let i = 0; i < n; i++) { const x = [1, ...Z[i]]; const yh = x.reduce((a, v, j) => a + v * b[j], 0); ss += (y[i] - my) ** 2; sr += (y[i] - yh) ** 2; } return 1 - sr / ss; }
 
-  /* ========== P06 遺失機制：三個問題走到答案，再決定怎麼處理（講義第 34、41 頁） ========== */
+  /* ========== P06 遺失機制：三個問題走到答案，再決定怎麼處理（講義第 35、41 頁） ========== */
   (function () {
     const el = $('#w-mtree'); if (!el) return;
     const CASES = [
@@ -75,7 +75,7 @@
         out.append(card(h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, '結論：' + (c.mech === '—' ? '不必判斷機制' : c.mech)), h('span', { class: 'tag' }, '處理：' + c.strat)), h('div', { style: { fontSize: '14.5px', marginTop: '4px' } }, c.why)));
         out.append(note('先問「為什麼缺」，再決定「怎麼補」。同樣是缺 39% 與 60%，一個用模型填補、一個絕不能填平均——差別不在比例，而在缺失的原因。不論哪一種，填補參數一律只用訓練集計算。'));
       }
-      out.append(src('情境為教學示意。判斷流程與處理策略整理自講義 M1 第 34、41 頁。'));
+      out.append(src('情境為教學示意。判斷流程與處理策略整理自講義 M1 第 35、41 頁。'));
     }
     el.append(out); draw();
   })();
@@ -259,7 +259,7 @@
     el.append(out); draw();
   })();
 
-  /* ========== P14 課後思考題（講義第 86 頁） ========== */
+  /* ========== P14 課後思考題（講義第 92 頁） ========== */
   (function () {
     const el = $('#w-think1'); if (!el) return;
     const Q = [
@@ -281,7 +281,7 @@
           st[k + 'h'] ? h('div', { class: 'note warn', style: { fontSize: '14px' } }, '提示：' + hint) : '',
           st[k + 'a'] ? h('div', { class: 'note', style: { fontSize: '14px' } }, h('b', null, '參考思路：'), ans) : ''));
       });
-      out.append(src('對應講義 M1 第 86 頁。作業報告的四個必答題見第 90 頁。參考思路不是標準答案。'));
+      out.append(src('對應講義 M1 第 92 頁。作業報告的四個必答題見第 89 頁。參考思路不是標準答案。'));
     }
     el.append(out); draw();
   })();

@@ -14,6 +14,6 @@
         { t: '團隊把九成時間花在調參，只用一天看資料。這個比例跟研究的哪個發現一致？', o: ['資料工作最不受重視', '資料量越大越好', '模型越複雜越好'], a: 0, w: '研究標題引用受訪者的話：大家都想做模型，沒人想做資料。' },
         { t: '想提早發現這類問題，最便宜的第一步是？', o: ['先換更大的模型', '先做資料檢查（筆數、遺失、範圍、Join 前後）', '等上線再說'], a: 1, w: 'M1 的每項檢查都是在上線之前花幾分鐘做的「資料單元測試」。' }],
         after: '資料連鎖效應不是某個人的失誤，而是流程缺了資料的檢查點。這就是 M1 要你養成的習慣。' }],
-    src: '資料：Sambasivan et al., “Everyone wants to do the model work, not the data work”, CHI 2021；Google Research 部落格 2021/6/4。三題為本課設計的情境。講義 M1 第 8 頁。'
+    src: '資料：Sambasivan et al., “Everyone wants to do the model work, not the data work”, CHI 2021；Google Research 部落格 2021/6/4。三題為本課設計的情境。講義 M1 第 6 頁。'
   });
 })();
