@@ -46,7 +46,7 @@
 
   <section class="part" id="p02" data-t="生成式 vs 判別式">
     <div class="ph"><span class="num">02</span><div><h2>生成式與判別式：學的東西完全不同</h2><div class="en">P(y|x) vs P(x)</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 8–10 頁（PART 01）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 10–12 頁（PART 01）</p>
     <p class="one">判別式回答「是哪一類」，生成式產生「一個新的東西」。這也是為什麼生成式模型會「編」——它本來就是設計來產生新內容的，產生沒見過的文字是正常運作，不是故障。</p>
     <div class="wd"><div class="wh"><h3>同一份資料：學分界線 vs 學分布</h3><span class="tag amber">核心互動</span></div><div id="w-gvd"></div></div>
     <div class="wd"><div class="wh"><h3>這個醫療場景該用哪一類？</h3><span class="tag amber">練習</span></div><div id="w-scene"></div></div>
@@ -54,7 +54,7 @@
 
   <section class="part" id="p03" data-t="四種生成式架構">
     <div class="ph"><span class="num">03</span><div><h2>四種生成式架構</h2><div class="en">GAN · VAE · DIFFUSION · TRANSFORMER</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 11–13 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 7–8、13 頁</p>
     <p class="one">另外三種在影像與科學資料上仍是主流，但所有主流 LLM 的底層都是 Transformer——本課程接下來全部聚焦在它。</p>
     <div class="concept">
       <div><b>GAN</b>生成器造假、鑑別器抓假，對抗變強。多用於局部影像修補與合成訓練資料</div>
@@ -63,7 +63,7 @@
       <div><b>★ Transformer</b>注意力機制、預測下一個 token。所有主流 LLM 的底層</div>
     </div>
     <div class="wd"><div class="wh"><h3>Diffusion 的直覺：從雜訊一步步還原</h3><span class="tag amber">互動</span></div><div id="w-diff"></div></div>
-    <div class="wd"><div class="wh"><h3>護理與健康科技的六個可行切入點</h3><span class="tag blue">講義第 12 頁</span></div><div id="w-entry"></div></div>
+    <div class="wd"><div class="wh"><h3>護理與健康科技的六個可行切入點</h3><span class="tag blue">講義第 8 頁</span></div><div id="w-entry"></div></div>
   </section>
 
   <section class="part" id="p04" data-t="Token 與成本">
@@ -155,30 +155,30 @@
 
   <section class="part" id="p12" data-t="部署：雲端 vs 本地">
     <div class="ph"><span class="num">12</span><div><h2>模型跑在哪裡：雲端 vs 本地</h2><div class="en">CLOUD API · OLLAMA · PRIVATE CLOUD</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 52–56 頁（PART 08）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 53–57 頁（PART 08）</p>
     <p class="one">這一節決定的不是效能，是資料會不會離開你的機構。★ 課程鐵則：真實病歷、個案紀錄、諮商記錄一律不得送進雲端 API。</p>
     <div class="wd"><div class="wh"><h3>我的電腦跑得動多大的模型？</h3><span class="tag amber">核心互動</span></div><div id="w-ram"></div></div>
     <div class="wd"><div class="wh"><h3>Ollama 十分鐘上手</h3><span class="tag">本模組唯一必做的環境建置</span></div><div id="w-ollama"></div></div>
-    <div class="wd"><div class="wh"><h3>台灣的繁中模型與在地評測：TAIDE × AIEC</h3><span class="tag blue">國科會・數位部 AIEC</span></div><p class="hint">切換兩個視角：TAIDE 怎麼一路換底模型，以及數位部 AIEC 的在地化評測結果。對應講義 M7 第 56 頁。</p><div id="w-taide"></div></div>
+    <div class="wd"><div class="wh"><h3>台灣的繁中模型與在地評測：TAIDE × AIEC</h3><span class="tag blue">國科會・數位部 AIEC</span></div><p class="hint">切換兩個視角：TAIDE 怎麼一路換底模型，以及數位部 AIEC 的在地化評測結果。對應講義 M7 第 57 頁。</p><div id="w-taide"></div></div>
   </section>
 
   <section class="part" id="p13" data-t="Hugging Face 與 AI Studio">
     <div class="ph"><span class="num">13</span><div><h2>Hugging Face 與 AI Studio 生成式範例</h2><div class="en">MODEL HUB · GGUF · HANDS-ON</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 58–62 頁（PART 09）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 59–63 頁（PART 09）</p>
     <p class="one">Hugging Face 是找模型的第一站：看任務標籤、看模型卡（訓練資料、預期用途、已知限制）——授權條款一定要看。Ollama 下載的就是量化（GGUF）版本，所以筆電也跑得動。</p>
     <div class="wd"><div class="wh"><h3>課堂實作</h3><span class="tag">可勾選進度</span></div><div id="w-labs"></div></div>
   </section>
 
   <section class="part" id="p14" data-t="提示詞四層次">
     <div class="ph"><span class="num">14</span><div><h2>提示詞的四個層次</h2><div class="en">PROMPTING FUNDAMENTALS</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 64–66 頁（PART 10）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 65–67 頁（PART 10）</p>
     <p class="one">多數人停在層次 1–2，然後抱怨「AI 不好用」——差別不在模型，在你給了多少約束。層次 3 是「可以放進系統」與「不行」的分界線；層次 4 就是 M8 的四段式 System Prompt。</p>
     <div class="wd"><div class="wh"><h3>一層一層加上約束</h3><span class="tag amber">核心互動</span></div><p class="hint">需求：向 70 歲高血壓長者說明飲食注意事項。右邊是講義的節錄輸出。</p><div id="w-prompt"></div></div>
   </section>
 
   <section class="part" id="p15" data-t="上下文工程">
     <div class="ph"><span class="num">15</span><div><h2>上下文工程：這 5,000 個 token 怎麼分配</h2><div class="en">CONTEXT ENGINEERING · LOST IN THE MIDDLE · RERANK</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 67–69 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 51、68–69 頁</p>
     <p class="one">System Prompt、召回段落、對話歷史、工具結果都在搶同一個空間。放在正中間的資訊最容易被忽略（Liu et al., 2024）——重要的東西放頭尾；召回段落要精不要多。</p>
     <div class="wd"><div class="wh"><h3>上下文預算模擬器</h3><span class="tag amber">核心互動</span></div><div id="w-ctx"></div></div>
   </section>

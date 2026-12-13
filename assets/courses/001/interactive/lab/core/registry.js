@@ -108,8 +108,8 @@
     { id: 'H8', group: 'H', title: 'AI Agent：ReAct 工具呼叫', brief: '逐輪計算工具選擇機率，走過 Thought → Action → Observation 推理迴圈。', module: m('M8 AI Agent', '../m8/'), status: 'live', tier: 'adv' },
     { id: 'H9', group: 'H', title: 'KV 快取、Rerank 與偏好對齊', brief: '解析 KV Cache 降複雜度、Cross-Encoder 二階段精排與 DPO 臨床偏好對齊。', module: m('M7 第 09 節', '../m7/#p09'), status: 'live', tier: 'adv' },
 
-    { id: 'I1', group: 'I', title: 'SHAP 與排列重要度', brief: '三個特徵的所有加入順序，精確算出每個特徵的貢獻。', module: m('M9 第 11 節', '../m9/#p11'), status: 'live' },
-    { id: 'I2', group: 'I', title: 'LIME、PDP 與反事實解釋', brief: '局部微擾線性代理模型、部分依賴曲線，以及找出最小改善目標的反事實處方。', module: m('M9 第 11 節', '../m9/#p11'), status: 'live', tier: 'adv' },
+    { id: 'I1', group: 'I', title: 'SHAP 與排列重要度', brief: '三個特徵的所有加入順序，精確算出每個特徵的貢獻。', module: m('M9 第 12 節', '../m9/#p12'), status: 'live' },
+    { id: 'I2', group: 'I', title: 'LIME、PDP 與反事實解釋', brief: '局部微擾線性代理模型、部分依賴曲線，以及找出最小改善目標的反事實處方。', module: m('M9 第 12 節', '../m9/#p12'), status: 'live', tier: 'adv' },
     { id: 'J1', group: 'J', title: 'Q-learning', brief: '病房送藥路線：走一步、拿獎勵、更新 Q 表。', module: m('延伸參考', ''), status: 'live', tier: 'adv' },
     { id: 'J2', group: 'J', title: '多臂老虎機：UCB 與適應性試驗', brief: '在臨床適應性試驗中比較 ε-Greedy 與 UCB 信賴上界，平衡探索與利用並降低病患遺憾。', module: m('延伸參考', ''), status: 'live', tier: 'adv' }
   ];

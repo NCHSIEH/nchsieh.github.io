@@ -46,7 +46,7 @@
     el.append(out); draw();
   })();
 
-  /* ========== 把 Phase A/B 的模型接進 Dify：三條路徑（講義第 82 頁） ========== */
+  /* ========== 把 Phase A/B 的模型接進 Dify：三條路徑（講義第 85 頁） ========== */
   (function () {
     const el = $('#w-phaseab'); if (!el) return;
     const PATH = [
@@ -67,7 +67,7 @@
       const p = PATH[pi];
       out.append(card(h('b', null, p.n), h('div', { style: { fontSize: '14.5px', marginTop: '4px' } }, h('b', null, '做法：'), p.how), h('div', { style: { fontSize: '14.5px', color: C.good } }, h('b', null, '優勢：'), p.pro), h('div', { style: { fontSize: '14.5px', color: C.bad } }, h('b', null, '取捨：'), p.con), h('div', { style: { fontSize: '14.5px', color: 'var(--accent-ink)' } }, h('b', null, '適合：'), p.fit)));
       out.append(note('別叫 LLM 憑感覺猜風險分。確定性的數值計算與風險分級交給 ML 或 Code 節點；法規檢索、同理心衛教與交班草稿交給 LLM＋RAG。Code 節點還能一併輸出前三大風險因子，讓下游 RAG 針對這位病人的弱點檢索衛教段落。'));
-      out.append(src('對應講義 M8 第 82 頁。'));
+      out.append(src('對應講義 M8 第 85 頁。'));
     }
     el.append(out); draw();
   })();

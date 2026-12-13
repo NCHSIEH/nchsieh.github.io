@@ -1,4 +1,4 @@
-/* n8n 補充教材互動站強化（2026-11-13）：講義第 41、42、46、47、73–74 頁的互動版 */
+/* n8n 補充教材互動站強化（2026-11-13）：講義第 41–42、45–46、73–74 頁的互動版 */
 (function () {
   'use strict';
   const $ = U.$;
@@ -18,7 +18,7 @@
       ['Custom Code Tool', '自己寫 JavaScript／Python 當工具；需要複雜運算或特殊資料處理時。', ''],
       ['Call n8n Workflow Tool', '把另一個完整 workflow 包成一個工具；背後是十幾個節點，Agent 只看到「一個工具」。', '']],
       note: '新手路徑：先用內建工具與 HTTP Request Tool 練熟，需要複雜邏輯時再進階到 Code Tool 或 Workflow Tool。' }
-  ], src: '講義 n8n 第 46 頁。' });
+  ], src: '講義 n8n 第 45 頁。' });
 
   CaseW($('#w-tooldesc'), { tabs: [
     { id: 'p', label: '四個原則', cards: [
@@ -29,7 +29,7 @@
       note: 'Agent 不用你的工具時，九成不是模型笨，而是 Description 寫得不夠清楚。' },
     { id: 'q', label: '判斷', quiz: [
       { t: 'Agent 一直不呼叫天氣工具，工具描述寫「查資料」。最先該怎麼改？', o: ['換更大的模型', '改寫描述：說明做什麼、何時用、不能做什麼，並用使用者會講的詞'], a: 1, w: '多數情況是 Description 不清楚，不是模型不夠強。' }] }
-  ], src: '講義 n8n 第 47 頁。' });
+  ], src: '講義 n8n 第 46 頁。' });
 
   CaseW($('#w-nvd'), { tabs: [
     { id: 'c', label: '全面對照', cards: [

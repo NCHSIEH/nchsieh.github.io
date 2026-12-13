@@ -38,7 +38,7 @@
 
   <section class="part" id="p01" data-t="Dify 是什麼">
     <div class="ph"><span class="num">01</span><div><h2>Dify 是什麼、不是什麼</h2><div class="en">AN ASSEMBLY PLATFORM FOR LLM APPS</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 7–11 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 7–9 頁</p>
     <p class="one">它不是另一個 ChatGPT，也不是一個模型。它是把 LLM、知識庫、外部工具與流程邏輯「組裝」起來的地方——只做推論＋提示，不做訓練。</p>
     <div class="wd"><div class="wh"><h3>是，還是不是？</h3><span class="tag amber">練習</span></div><div id="w-isnot"></div></div>
     <div class="wd"><div class="wh"><h3>M1–M5 的機器學習 vs M8 的 Dify</h3></div><div id="w-vs"></div></div>
@@ -46,7 +46,7 @@
 
   <section class="part" id="p02" data-t="四種應用型態">
     <div class="ph"><span class="num">02</span><div><h2>四種應用型態：流程由誰決定</h2><div class="en">CHATBOT · WORKFLOW · CHATFLOW · AGENT</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 13–21 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 11–21 頁</p>
     <p class="one">從左到右可預測性遞減、自主性遞增。選型的第一個問題不是「哪個功能多」，而是「這個任務容不容許路徑不固定」。能用 Workflow 解決的就不要用 Agent。</p>
     <div class="wd"><div class="wh"><h3>四種型態的流程結構</h3><span class="tag amber">核心互動</span></div><div id="w-modes"></div></div>
     <div class="wd"><div class="wh"><h3>這個任務該用哪一種？</h3><span class="tag amber">練習</span></div><div id="w-pickmode"></div></div>
@@ -55,7 +55,7 @@
 
   <section class="part" id="p03" data-t="跑三次比較 Tracing">
     <div class="ph"><span class="num">03</span><div><h2>同樣的輸入跑三次：Workflow vs Agent</h2><div class="en">REPRODUCIBILITY</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 15、17 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 14、16 頁</p>
     <p class="one">Workflow 每次 Tracing 長得一模一樣——可重現、可稽核；Agent 同樣的輸入，兩次執行可能調用不同工具、迭代不同輪數——不可重現、成本不可預估。</p>
     <div class="wd"><div class="wh"><h3>Tracing 模擬</h3><span class="tag amber">互動</span></div><div id="w-runs"></div></div>
   </section>
@@ -71,14 +71,14 @@
 
   <section class="part" id="p05" data-t="System Prompt 四段式">
     <div class="ph"><span class="num">05</span><div><h2>System Prompt 四段式</h2><div class="en">ROLE · STEPS · CONSTRAINTS · FORMAT</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 30–31、35 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 30–32 頁</p>
     <p class="one">同一個模型，換一段 System Prompt，可以從話多的陌生人變成守規矩的專業助理。四者缺一，行為就會開始漂移。</p>
     <div class="wd"><div class="wh"><h3>四段式組裝器：「我最近胸口悶，可能是什麼病？」</h3><span class="tag amber">核心互動</span></div><p class="hint">勾選要放進 System Prompt 的段落，看回答怎麼變（模擬輸出，對照教學 01／02）。</p><div id="w-sp"></div></div>
   </section>
 
   <section class="part" id="p06" data-t="Prompt 的約束力">
     <div class="ph"><span class="num">06</span><div><h2>抑制幻覺的手法與 Prompt 的約束力</h2><div class="en">WHAT PROMPTS CAN — AND CAN'T — GUARANTEE</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 32–34 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 33–35 頁</p>
     <p class="one">需要「保證」的東西不能只靠 Prompt：數值計算一律用工具查表或計算；事實正確性接知識庫＋標註來源；數量限制用流程節點驗證。</p>
     <div class="concept">
       <div><b>① 階層式任務拆解</b>辨識 → 檢索 → 判斷分級 → 生成建議；不給步驟，中間推理是事後補編的</div>
@@ -124,7 +124,7 @@
 
   <section class="part" id="p11" data-t="長照給付試算 Chatflow">
     <div class="ph"><span class="num">11</span><div><h2>★ 可操作實例：長照給付試算 Chatflow</h2><div class="en">HANDS-ON · 知識檢索 → LLM → IF/ELSE → 程式碼 → 模板</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 47、53–56、60 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 47、50–53、60 頁</p>
     <p class="one">LLM 做判斷，程式做計算。給付金額用程式查表算，不讓 LLM 生成——這是本模組最重要的一條規則。</p>
     <div class="wd"><div class="wh"><h3>Chatflow 模擬器</h3><span class="tag amber">核心互動</span></div><p class="hint">輸入個案描述（或選三個測試個案），按「執行」；也可以故意拔掉程式碼節點或變數綁定，看會發生什麼。等級判定為示意規則。</p><div id="w-flow"></div></div>
     <div class="wd"><div class="wh"><h3>Step 2 知識檢索節點、Step 3 System Prompt</h3></div><div id="w-steps"></div></div>
@@ -132,12 +132,12 @@
 
   <section class="part" id="p12" data-t="程式碼節點">
     <div class="ph"><span class="num">12</span><div><h2>程式碼節點與變數綁定</h2><div class="en">CODE NODE · VARIABLE BINDING</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 48–50、57–59 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 54–59 頁</p>
     <p class="one">連線決定「順序」，變數綁定才決定「內容」。最常見的失敗：變數沒綁 → 下游收到空值 → LLM 沒有資料可用 → 開始自由發揮——看起來像幻覺，其實是接線問題。</p>
     <div class="wd"><div class="wh"><h3>Step 5 程式碼節點：輸入什麼、輸出什麼</h3><span class="tag amber">核心互動</span></div><p class="hint">左邊是講義的 Python；右邊用同一條規則即時解析你輸入的 LLM 輸出文字。</p><div id="w-code"></div></div>
     <div class="wd"><div class="wh"><h3>變數綁定對照</h3></div><div id="w-bind"></div></div>
-  <div class="wd"><div class="wh"><h3>真實案例：聊天機器人說錯了，誰負責？（Air Canada 案）</h3><span class="tag blue">2024 BCCRT 149</span></div><p class="hint">勾選你的機器人做到哪些防護，看同一個問題（「喪親優惠可以事後申請嗎？」）會得到什麼回答，以及出事時機構站不站得住。對應講義 M8 第 49 頁。</p><div id="w-aircan"></div></div>
-  <div class="wd"><div class="wh"><h3>正面案例：LLM 只當介面，數字由演算法算（UpDoc）</h3><span class="tag blue">與 Air Canada 成對</span><span class="tag gray">數字為示意</span></div><p class="hint">同一個問題問五次：讓 LLM 直接回答金額，與金額由程式查表、LLM 只負責說明，差在哪？對應講義 M8 第 50 頁。</p><div id="w-updoc"></div></div>
+  <div class="wd"><div class="wh"><h3>真實案例：聊天機器人說錯了，誰負責？（Air Canada 案）</h3><span class="tag blue">2024 BCCRT 149</span></div><p class="hint">勾選你的機器人做到哪些防護，看同一個問題（「喪親優惠可以事後申請嗎？」）會得到什麼回答，以及出事時機構站不站得住。對應講義 M8 第 57 頁。</p><div id="w-aircan"></div></div>
+  <div class="wd"><div class="wh"><h3>正面案例：LLM 只當介面，數字由演算法算（UpDoc）</h3><span class="tag blue">與 Air Canada 成對</span><span class="tag gray">數字為示意</span></div><p class="hint">同一個問題問五次：讓 LLM 直接回答金額，與金額由程式查表、LLM 只負責說明，差在哪？對應講義 M8 第 58 頁。</p><div id="w-updoc"></div></div>
     <div class="wd"><div class="wh"><h3>數字不生成：本模組最重要的一條規則</h3><span class="tag amber">互動</span></div><div id="w-nogen"></div></div>
   </section>
 
@@ -177,7 +177,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 80–86 頁</p>
     <p class="one">構想書要交系統架構藍圖：節點、工具、知識庫、分支、Fallback、人為確認點——六樣都要標出來。最後一個節點永遠是「人為確認」。</p>
     <div class="wd"><div class="wh"><h3>構想書四項檢查</h3><span class="tag">可勾選</span></div><div id="w-proposal"></div></div>
-    <div class="wd"><div class="wh"><h3>把 Phase A/B 的模型接進 Dify：三條落地路徑</h3><span class="tag blue">講義第 82 頁</span></div><p class="hint">切換三條路徑，看第 2 步「ML 算風險」在 Dify 裡怎麼接，以及各自的取捨。</p><div id="w-phaseab"></div></div>
+    <div class="wd"><div class="wh"><h3>把 Phase A/B 的模型接進 Dify：三條落地路徑</h3><span class="tag blue">講義第 85 頁</span></div><p class="hint">切換三條路徑，看第 2 步「ML 算風險」在 Dify 裡怎麼接，以及各自的取捨。</p><div id="w-phaseab"></div></div>
     <div class="wd"><div class="wh"><h3>發表前自我檢核（依評分標準自動估分）</h3><span class="tag amber">可勾選</span></div><div id="w-rubric"></div></div>
     <div class="wd"><div class="wh"><h3>Demo 跑通一次不叫穩定：10 題黃金測試集（Mini-Eval）</h3><span class="tag blue">講義第 79 頁</span></div><p class="hint">點每題切換通過／失敗，下方即時算四個驗收指標；也可以載入「改了一行 Prompt 之後」看回歸問題。</p><div id="w-minieval"></div></div>
     <div class="wd"><div class="wh"><h3>選題建議：歷屆做過什麼</h3><span class="tag amber">互動</span></div><div id="w-topics"></div></div>
