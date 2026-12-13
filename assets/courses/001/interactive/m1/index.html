@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M1 資料工程：從原始資料到可建模 · 互動學習</title>
 <link rel="stylesheet" href="../assets/style.css">
-</head>
+<style>
+@media(max-width:640px){
+ :is(#w-type,#w-agg,#w-impute,#w-rslider) :is(.grid2,.grid2>*,.row>*,.ctl){min-width:0;max-width:100%}
+ :is(#w-type,#w-agg,#w-impute,#w-rslider)>div{max-width:100%;overflow-x:auto;overflow-wrap:anywhere}
+ :is(#w-type,#w-agg,#w-impute,#w-rslider) input{max-width:100%;min-width:0}
+}
+</style></head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
@@ -25,7 +31,7 @@
     <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
         <li>做 Join 前後比對筆數，並說明一對多為什麼會讓筆數暴增而不報錯　<a href="#p05">第 05 節</a></li>
-        <li>判斷遺失值是 MCAR、MAR 還是 MNAR，並選出處理方式　<a href="#p06">第 06 節</a></li>
+        <li>提出 MCAR、MAR 或 MNAR 假設，說明依據及處理方法　<a href="#p06">第 06 節</a></li>
         <li>面對極端值，在保留、標記、修正、移除之間做決定並說出理由　<a href="#p07">第 07 節</a></li>
         <li>說出哪些演算法需要縮放，且縮放參數只從訓練集計算　<a href="#p10">第 10 節</a></li>
         <li>逐欄判斷預測當下拿不到的欄位，避開五種資料洩漏　<a href="#p12">第 12 節</a></li>
@@ -100,7 +106,7 @@
     <p class="one">筆數不對不會報錯，只會讓後面的分析全部建在錯的資料上。每做一次 Join，就在旁邊接一個 Statistics。</p>
     <div class="wd"><div class="wh"><h3>Join 實驗台</h3><span class="tag amber">互動</span></div>
       <p class="hint">切換 Join 類型與資料狀況，觀察筆數與「不重複病人數」是否一致。</p><div id="w-join"></div></div>
-    <div class="wd"><div class="wh"><h3>放大到整份資料：751 次就診 Join 397 筆檢驗</h3><span class="tag blue">用貫穿資料即時計算</span></div><p class="hint">每一格是主檔的一次就診，顏色是 Join 之後它變成幾列。切換 Join 類型，再試試「先 Aggregate 再 Join」。</p><div id="w-joinbig"></div></div>
+    <div class="wd"><div class="wh"><h3>放大到整份資料：751 次就診 Join 397 筆檢驗</h3><span class="tag blue">用貫穿資料即時計算</span></div><p class="hint">每一格是主檔的一次就診，顏色是 Join 之後它變成幾列。切換 Join 類型，再試試「先 Aggregate 再 Join」。</p><p class="hint">流程 2｜765 列原始資料先去重，保留 751 次就診。直接左合併得到 1,383 列。先按病歷號統計檢驗筆數再合併，仍有 751 列。用於預測時，還須排除預測時間之後的檢驗。</p><div id="w-joinbig"></div></div>
     <div class="wrong"><b>這一步做錯會怎樣：</b>一對多 Join 後直接 count，會以為病人變多；Inner Join 因鍵值有空白而悄悄丟掉一半資料，模型照樣訓練完成。</div>
     <div id="q05"></div>
   </section>
@@ -111,14 +117,14 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 32–43 頁（PART 06）</p>
     <p class="one">「這欄有 30% 缺失，要刪還是補？」沒有標準答案——要先判斷遺失機制。</p>
     <div class="concept">
-      <div><b>MCAR 完全隨機遺失</b>缺不缺與任何變數都無關。刪除只損失樣本數，不偏。</div>
+      <div><b>MCAR 完全隨機遺失</b>缺失與已觀測及未觀測值無關。先核對收集流程與刪列影響。</div>
       <div><b>MAR 隨機遺失</b>缺不缺與<em>其他看得到的欄位</em>有關。可用其他欄位建模填補。</div>
       <div><b>MNAR 非隨機遺失</b>缺不缺與<em>那個看不到的值本身</em>有關。資料無法自證，靠領域知識。</div>
     </div>
     <div class="wd"><div class="wh"><h3>遺失機制模擬器</h3><span class="tag amber">核心互動</span></div>
       <p class="hint">600 位病人的空腹血糖。切換機制與缺失比例，看「留在資料裡的人」的平均偏了多少，以及判別步驟 1 會看到什麼。</p><div id="w-mech"></div></div>
     <div class="wd"><div class="wh"><h3>情境分類：這是哪一種機制？</h3></div><div id="w-sort"></div></div>
-    <div class="wd"><div class="wh"><h3>遺失機制：三個問題走到答案，再決定怎麼補</h3><span class="tag blue">講義第 35、41 頁</span></div><p class="hint">選一個情境，逐題回答「是／否」，看流程圖亮到哪一格、最後該用哪一種處理方式。</p><div id="w-mtree"></div></div>
+    <div class="wd"><div class="wh"><h3>遺失機制：用三個問題提出假設</h3><span class="tag blue">講義第 35、41 頁</span></div><p class="hint">選一個情境，逐題回答「是／否」，看流程圖亮到哪一格、最後該用哪一種處理方式。</p><div id="w-mtree"></div></div>
     <div class="wd"><div class="wh"><h3>遺失值模式圖</h3></div><p class="hint">紅色＝缺失。把病人依年齡排序後，糖化血色素的規律就浮現了。</p><div id="w-pattern"></div></div>
     <div class="wd"><div class="wh"><h3>偽裝成 0 的遺失（Pima 資料集）</h3></div><div id="w-zero"></div></div>
     <div class="wd"><div class="wh"><h3>「有沒有驗」比「驗出幾分」更會預測：病歷的流程偏誤</h3><span class="tag blue">BMJ 2018・669,452 位病人</span></div><p class="hint">缺不缺值、幾點驗，記錄的是醫師的判斷。看研究數字，再做三題判斷。</p><div id="w-process"></div></div>
@@ -208,7 +214,7 @@
     <div class="wd"><div class="wh"><h3>五種洩漏：分別在流程的哪一步混進來</h3><span class="tag blue">講義第 74 頁</span></div><p class="hint">點紅色標籤看每一種洩漏怎麼混入、後果多嚴重、在 AI Studio 怎麼擋。</p><div id="w-leak5"></div></div>
     <div class="wd"><div class="wh"><h3>時間洩漏：預測那一刻拿得到嗎？</h3><span class="tag amber">互動</span></div><p class="hint">預測時點＝出院。點每個欄位，標成「可以用」或「洩漏」。</p><div id="w-time"></div></div>
     <div class="wd"><div class="wh"><h3>流程排序挑戰</h3></div><p class="hint">用 ↑↓ 排出正確順序。規律：所有會用到整份資料統計量的動作，都要在切分之後。</p><div id="w-order"></div></div>
-    <div class="wd"><div class="wh"><h3>AI Studio 實戰接線：pre 埠把訓練集參數帶到測試集</h3><span class="tag blue">講義第 78 頁</span></div><p class="hint">寫法 A 勾選「模擬接錯」看最常見的錯誤接法；寫法 B 看交叉驗證怎麼每一折自動防洩漏。</p><div id="w-preport"></div></div>
+    <div class="wd"><div class="wh"><h3>AI Studio 實戰接線：pre 埠把訓練集參數帶到測試集</h3><span class="tag blue">講義第 78 頁</span></div><p class="hint">寫法 A 勾選「模擬接錯」看最常見的錯誤接法；寫法 B 看交叉驗證怎麼每一折自動防洩漏。</p><p class="hint">流程 5｜未填補檔依病歷號排序。P0001–P0211 為訓練集，P0212–P0300 為測試集。換資料後請重新依病人分組，核對交集為空。</p><div id="w-preport"></div></div>
     <div class="wd"><div class="wh"><h3>同一位病人不能同時出現在訓練與測試</h3></div><div id="w-group"></div></div>
     <div class="wd"><div class="wh"><h3>實測：洩漏誘餌讓 Accuracy 變多少？</h3><span class="tag blue">用貫穿資料即時計算</span></div><div id="w-leakdemo"></div></div>
     <div class="note warn"><b>三個「好到不合理」的警訊：</b>① Accuracy／AUC 超過 0.98　② 某一個特徵的重要性遠高於其他　③ 訓練與測試分數幾乎一樣好且異常高。</div>
@@ -241,14 +247,14 @@
 
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
-<script src="data.js"></script>
-<script src="m1a.js"></script>
-<script src="m1b.js"></script>
-<script src="m1c.js"></script>
-<script src="m1d.js"></script>
-<script src="m1case.js"></script>
-<script src="m1e.js"></script>
-<script src="m1f.js"></script>
-<script src="m1g.js"></script>
+<script src="data.js?v=8f92b4cf80"></script>
+<script src="m1a.js?v=9ac63f954b"></script>
+<script src="m1b.js?v=17804ca349"></script>
+<script src="m1c.js?v=3dea68b155"></script>
+<script src="m1d.js?v=f1ae93e097"></script>
+<script src="m1case.js?v=f774e1f9fb"></script>
+<script src="m1e.js?v=6f4ede2074"></script>
+<script src="m1f.js?v=c272337538"></script>
+<script src="m1g.js?v=d354edb3db"></script>
 </body>
 </html>

@@ -154,7 +154,7 @@
       if (step === 3) { line(`PC1 解釋 ${fmt(lam[0] / tot * 100, 1)}%、PC2 解釋 ${fmt(lam[1] / tot * 100, 1)}%`, { c: C.bad, w: 700 }); line('特徵值＝那個方向上的變異量', { fs: 12, c: 'var(--muted)' }); }
       if (step >= 4) line(`PC1 = (${fmt(v1[0], 3)}, ${fmt(v1[1], 3)})　PC2 = (${fmt(v2[0], 3)}, ${fmt(v2[1], 3)})`, { fs: 12.5, w: step === 4 ? 700 : 400, c: step === 4 ? 'var(--ink)' : 'var(--muted)' });
       if (step === 4) { line(`PC1 ＝ ${fmt(v1[0])} × 特徵1 ＋ ${fmt(v1[1])} × 特徵2`, { fs: 12.5, c: C.bad }); line('新軸是原始特徵的線性組合——這就是難解釋的原因', { fs: 12, c: 'var(--muted)' }); }
-      if (step >= 5) { line('每個點垂直投影到 PC1（橘點）＝PC1 分數'); line(`保留 PC1：維度減半，只丟掉 ${fmt(lam[1] / tot * 100, 1)}% 的資訊`, { c: C.bad, w: 700 }); }
+      if (step >= 5) { line('每個點垂直投影到 PC1（橘點）＝PC1 分數'); line(`保留 PC1：維度減半，只丟掉 ${fmt(lam[1] / tot * 100, 1)}% 的變異`, { c: C.bad, w: 700 }); }
       if (step >= 3) { const bw = 330; R(sv, rx, 270, bw, 22, { f: '#ebe7de', st: 'none', rx: 4 }); R(sv, rx, 270, bw * lam[0] / tot, 22, { f: C.bad, st: 'none', rx: 4 }); T(sv, rx + 8, 286, `PC1 ${fmt(lam[0] / tot * 100, 1)}%`, { fs: 12, w: 700, c: '#fff' }); T(sv, rx + bw + 6, 286, `PC2 ${fmt(lam[1] / tot * 100, 1)}%`, { fs: 11.5, w: 700, c: C.blue }); }
       const nx = h('button', { class: 'btn sm primary', disabled: step >= 5 }, '下一步 →'); nx.onclick = () => { step++; draw(); };
       out.append(h('div', { class: 'row', style: { marginTop: '6px' } }, nx));

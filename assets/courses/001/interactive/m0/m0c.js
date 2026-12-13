@@ -87,14 +87,18 @@
     const VARS = [[4, '車重（磅）'], [3, '馬力'], [2, '排氣量'], [6, '年份'], [5, '0–60 加速（秒）'], [1, '汽缸數']];
     let vx = 4, logY = false, sel = null;
     const ols1 = (xs, ys) => { const mx = S.mean(xs), my = S.mean(ys); let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; }); const b = sxy / sxx, a = my - b * mx; const pred = xs.map(x => a + b * x); const sse = S.sum(ys.map((y, i) => (y - pred[i]) ** 2)), sst = S.sum(ys.map(y => (y - my) ** 2)); return { a, b, r2: 1 - sse / sst }; };
-    // 多元迴歸（全部 6 個數值欄位＋產地虛擬變數），80/20 固定切分
+    // 多元迴歸（全部 6 個數值欄位＋產地虛擬變數），每五筆取首筆測試
     const multi = (() => {
-      const r = U.rng(392), idx = D.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-      const ntr = Math.round(D.length * .8), tr = idx.slice(0, ntr), te = idx.slice(ntr);
+      const tr = [], te = [];
+      D.forEach((_, i) => (i % 5 === 0 ? te : tr).push(i));
+      const weight = ols1(tr.map(i => D[i][4]), tr.map(i => D[i][0]));
+      const mse = S.mean(te.map(i => (D[i][0] - weight.a - weight.b * D[i][4]) ** 2));
+      const avg = S.mean(te.map(i => D[i][0]));
+      const single = {rmse: Math.sqrt(mse), r2: 1 - mse / S.mean(te.map(i => (D[i][0]-avg)**2))};
       const row = d => [1, d[1], d[2], d[3], d[4], d[5], d[6], d[7] === 1 ? 1 : 0, d[7] === 2 ? 1 : 0];
       const fit = (yf) => { const X = tr.map(i => row(D[i])), y = tr.map(i => yf(D[i][0])), p = X[0].length; const A = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => S.sum(X.map(x => x[a] * x[b])))), bb = Array.from({ length: p }, (_, a) => S.sum(X.map((x, i) => x[a] * y[i]))); const w = window.ML ? ML.solve(A, bb) : null; return w; };
       const ev = (yf, inv) => { const w = fit(yf); if (!w) return null; const pr = i => inv(S.sum(row(D[i]).map((x, k) => x * w[k]))); const rmse = Math.sqrt(S.mean(te.map(i => (D[i][0] - pr(i)) ** 2))); const my = S.mean(te.map(i => D[i][0])); const r2 = 1 - S.sum(te.map(i => (D[i][0] - pr(i)) ** 2)) / S.sum(te.map(i => (D[i][0] - my) ** 2)); return { rmse, r2 }; };
-      return { lin: ev(y => y, v => v), log: ev(y => Math.log(y), v => Math.exp(v)), base: Math.sqrt(S.mean(te.map(i => (D[i][0] - S.mean(tr.map(j => D[j][0]))) ** 2))) };
+      return { single, lin: ev(y => y, v => v), log: ev(y => Math.log(y), v => Math.exp(v)), base: Math.sqrt(S.mean(te.map(i => (D[i][0] - S.mean(tr.map(j => D[j][0]))) ** 2))) };
     })();
     const out = h('div');
     function draw() {
@@ -102,7 +106,7 @@
       out.append(h('div', { class: 'row', style: { gap: '10px', flexWrap: 'wrap', marginBottom: '10px' } }, lab('橫軸'), seg(VARS.map(([k, n]) => [k, n.replace(/（.*）/, '')]), () => vx, v => { vx = v; sel = null; }, draw), check('縱軸取 log（mpg）', () => logY, v => logY = v, draw)));
       const xs = D.map(d => d[vx]), ys = D.map(d => logY ? Math.log(d[0]) : d[0]), f = ols1(xs, ys);
       const all = VARS.map(([k, n]) => ({ n, r2: ols1(D.map(d => d[k]), D.map(d => logY ? Math.log(d[0]) : d[0])).r2 })).sort((a, b) => b.r2 - a.r2);
-      out.append(h('div', { class: 'kpi', style: { marginBottom: '10px' } }, kpi('資料', '392 輛真實車款（1970–82）'), kpi(`只用${VARS.find(v => v[0] === vx)[1].replace(/（.*）/, '')}的 R²`, f.r2.toFixed(3)), kpi('全部欄位的多元迴歸（測試集 R²）', (logY ? multi.log : multi.lin).r2.toFixed(3), 'good'), kpi('測試集 RMSE', (logY ? multi.log : multi.lin).rmse.toFixed(2) + ' mpg'), kpi('瞎猜平均值的 RMSE', multi.base.toFixed(2) + ' mpg')));
+      out.append(h('div', { class: 'kpi', style: { marginBottom: '10px' } }, kpi('資料', '392 輛真實車款（1970–82）'), kpi(`只用${VARS.find(v => v[0] === vx)[1].replace(/（.*）/, '')}的全資料 R²`, f.r2.toFixed(3)), kpi('全部欄位的多元迴歸（測試集 R²）', (logY ? multi.log : multi.lin).r2.toFixed(3), 'good'), kpi('測試集 RMSE', (logY ? multi.log : multi.lin).rmse.toFixed(2) + ' mpg'), kpi('訓練集平均值的 RMSE', multi.base.toFixed(2) + ' mpg')));
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
       const sc = h('div'); sc.append(sub('每一點是一輛車（顏色＝產地）；點一下看車名'));
       const ch = h('div'); sc.append(ch);
@@ -128,7 +132,8 @@
       });
       g.append(sc, rt); out.append(g);
       const yr = ols1(D.map(d => d[6]), D.map(d => d[0]));
-      let msg = `這是真實資料，不是模擬的。車重單獨就能解釋 ${pc(all.find(z => z.n.startsWith('車重')).r2)} 的油耗差異；把 6 個欄位加上產地一起放進多元迴歸，測試集 R² 到 ${(logY ? multi.log : multi.lin).r2.toFixed(2)}，RMSE 從瞎猜的 ${multi.base.toFixed(1)} 降到 ${(logY ? multi.log : multi.lin).rmse.toFixed(1)} mpg。`;
+      out.append(note(`講義第 39 頁｜按原順序取第 1、6、11… 筆測試，313 筆訓練、79 筆測試。只用車重預測原始 mpg，測試 RMSE 為 ${multi.single.rmse.toFixed(2)} mpg，測試 R² 為 ${multi.single.r2.toFixed(3)}。散點圖與單欄排名使用全部 392 筆，切換橫軸不會改變測試樣本。`));
+      let msg = `多元迴歸使用六個數值欄位與產地。以${logY ? ' log(mpg) 擬合後轉回' : ''}原始 mpg 評估，測試集 R² 為 ${(logY ? multi.log : multi.lin).r2.toFixed(3)}，RMSE 從平均值基準的 ${multi.base.toFixed(2)} 降至 ${(logY ? multi.log : multi.lin).rmse.toFixed(2)} mpg。`;
       if (vx === 6) msg = `年份越新越省油：每晚一年平均多 ${yr.b.toFixed(2)} mpg——1973、1979 年兩次石油危機後，美國實施燃油經濟標準（CAFE），車廠被迫把車做小做輕。年份本身不會讓車省油，它是「法規與車重變化」的代理變數：相關不等於因果。`;
       else if (!logY && (vx === 4 || vx === 3 || vx === 2)) msg += ' 但仔細看：點雲是一條彎的曲線，直線在兩端都低估——試試勾選「log（mpg）」，關係會變直，R² 也會提高。';
       else if (logY) msg += ' 取 log 後彎曲變直，模型的假設（線性）更符合資料，這是 M2 會再談的「轉換」。';

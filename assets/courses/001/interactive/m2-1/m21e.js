@@ -83,11 +83,11 @@
   addDetails('w-eda', '延伸閱讀：本模組 Car Sales（n = 428）EDA 實算（講義第 10 頁）', [
     ['① 目標右偏', '車價 MSRP 偏態 2.80（平均 $32,775 > 中位數 $27,635，極大值 $192,465 為 Porsche 911 GT2）；取對數 ln(MSRP) 後偏態降為 0.46。'],
     ['② 最強相關', '與車價最強相關為馬力 Horsepower（r = +0.827）。'],
-    ['③ 共線性與洩漏', 'MPG_City × Highway（r = 0.941）、EngineSize × Cylinders（r = 0.908）、Wheelbase × Length（r = 0.889）；批發價 Invoice 與 MSRP 相關達 r = 0.999 為目標洩漏欄，建模前必刪！']
+    ['③ 共線性與洩漏', 'MPG_City × Highway（r = 0.941）、EngineSize × Cylinders（r = 0.908）、Wheelbase × Length（r = 0.889）；批發價 Invoice 與 MSRP 相關達 r = 0.999 。本題預測時還拿不到 Invoice，因此排除。']
   ]);
-  addDetails('w-net', '延伸閱讀：University Admission（n = 1,000）淨效果實算（講義第 26 頁）', [
-    ['簡單 vs 多元迴歸', '單放學校評級 University_Rating 係數 b = +0.0852（每升一級錄取率 +8.5%）；納入 CGPA、GRE、TOEFL 等 7 個變數後，淨效果驟降 14 倍至 b = +0.0060。'],
-    ['調整後 R² 的意義', '刪除不顯著的 SOP（t = 0.50, p = 0.62）後，R² 維持 0.8218，而 Adjusted R² 由 0.8206 微升至 0.8207。']
+  addDetails('w-net', '延伸閱讀：University Admission（n = 503）條件關聯實算（講義第 26 頁）', [
+    ['簡單 vs 多元迴歸', '學校評級每高一級，單變量估計差 8.52 個百分點，調整其餘六欄後差 0.61 個百分點。這是關聯，不能推斷因果。'],
+    ['調整後 R² 的意義', '移除 SOP 後，訓練 R² 四捨五入皆為 0.8203，調整後 R² 由 0.8178 微升至 0.8182，仍須驗證預測表現。']
   ]);
   addDetails('w-ridge', '延伸閱讀：從幾何限制域看懂 Ridge vs Lasso（講義第 59 頁）', [
     ['Ridge（L2 圓形限制域 b₁² + b₂² ≤ t）', '沒有尖角，等高線切在圓周上，把共線雙胞胎係數一起等比例壓小但不歸零。'],
@@ -100,12 +100,12 @@
   ]);
   addDetails('w-labs', '延伸閱讀：University Admission 殘差圖接線與全模型實算（講義第 69 頁）', [
     ['AI Studio 殘差圖接線', 'Set Role（Chance_of_Admission → label）→ Split / CV → Linear Regression（feature selection 先改設 none 關閉預設 M5 prime 自動刪欄）→ Apply Model → Generate Attributes 新增 residual = Chance_of_Admission − [prediction(Chance_of_Admission)] → Scatter 圖 X 軸放 prediction、Y 軸放 residual。'],
-    ['全模型實算（n = 1,000）', 'R² = 0.8218、Adjusted R² = 0.8206、RMSE = 0.0595；最強驅動為 CGPA（b = +0.1184, t = +17.32, p < 0.001, VIF = 4.78），而 SOP 讀書計畫不顯著（p = 0.620），剔除後 Adjusted R² 微升至 0.8207。注意比較重要性前要先看變數尺度（如 GRE 滿分 340）。']
+    ['全模型實算（n = 503）', '503 列全樣本 OLS：R² = 0.8203，調整後 R² = 0.8178，RMSE = 0.0597。CGPA 係數 +0.1185，SOP 的 p = 0.861。']
   ]);
   addDetails('w-rounds', '延伸閱讀：Car Sales（n = 428）五輪改良與對數還原實算對照（講義第 72 頁）', [
-    ['抓漏第一關（必刪 Invoice）', '原始 Car_sales.rmp 未剔除批發價 Invoice（與 MSRP 相關 r = 0.999），跑出假神準 RMSE = $818（R² = 0.998）——建模前必先刪 Invoice！'],
-    ['10-fold CV 五輪演進', '常數基準線 RMSE $19,437（MAE $14,449）→ 第 0 輪 8 數值欄 RMSE $10,369（R² = 0.716）→ 第 1 輪折內補值＋類別 Dummy $9,651（R² = 0.753）→ 第 2 輪檢核極端超跑（>$150k 保時捷 GT2）$8,001（R² = 0.799）→ 第 3 輪取 ln(MSRP) 並指數還原 $7,196（MAE $4,577, R² = 0.837）→ 第 4 輪加 HP² 與交互項 $7,165（R² = 0.838，誠實呈現邊際效益遞減）。'],
-    ['對數還原平滑校正', '直接算 exp(ŷ) 估的是條件中位數（MAE 最低）；若要不偏估計平均車價，需乘上訓練集殘差修正因子 E[e^ε] ≈ 1.019（Duan, 1983 Smearing Estimate）。']
+    ['抓漏第一關（必刪 Invoice）', '預測時尚無 Invoice，因此先排除。高相關本身不代表洩漏。'],
+    ['10-fold CV 五輪演進', '以相同十折評分。第 0 到第 4 輪 RMSE 依序為 10,459、10,322、9,656、8,492、8,810 美元。'],
+    ['對數還原平滑校正', '每折以 exp(預測值) 乘上訓練折 exp(殘差) 的平均。十個因子平均約 1.014。用原始美元評估誤差（Duan, 1983）。']
   ]);
   CaseLinks('w-log', [
     ['Duan (JASA 1983)：Smearing Estimate 對數迴歸還原偏差修正原始論文（DOI）', 'https://doi.org/10.1080/01621459.1983.10478017']

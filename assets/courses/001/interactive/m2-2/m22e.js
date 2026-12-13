@@ -87,7 +87,7 @@
     ['縮放分工', 'k-NN、SVM、正則化 Logistic 與神經網路必先做 Normalize；決策樹、隨機森林、梯度提升與 Naive Bayes 則不需要縮放。']
   ]);
   addDetails('w-roc', '延伸閱讀：為什麼盛行率 6% 時 ROC 會報喜不報憂？（講義第 36 頁）', [
-    ['ROC 被大量 TN 稀釋', 'FPR = FP / (FP + TN) 的分母包含 94% 沒事的真陰性（11,280 人），就算誤報 1,128 人，FPR 也只有 10%，AUC 仍高達 0.85。'],
+    ['FPR 的分母是所有實際陰性','11,280 位實際陰性中有 1,128 位誤報，TN 為 10,152，FPR 為 10%。單一操作點無法決定 AUC。'],
     ['PR 直接揭露誤報海嘯', 'Precision = TP / (TP + FP) 完全不看 TN，基準線為盛行率 0.06。口訣：用 ROC 選模型排序力，用 PR 定不平衡場域門檻。']
   ]);
   addDetails('w-calib', '延伸閱讀：在 AI Studio 做出校準圖的四步驟（講義第 42 頁）', [
@@ -109,10 +109,10 @@
     ['藍圖 B｜多模型同場對決', 'Multiply 分流乾淨資料 → Compare ROCs（stratified，內放 4–6 個分類器同基準疊圖）＋Create Lift Chart（檢驗前 20% 名單涵蓋率）。'],
     ['藍圖 C｜決策門檻與代價矩陣', 'Create Threshold（或 Find Threshold）→ Apply Threshold 套用新門檻 τ → Performance (Costs) 填入代價矩陣算平均每筆期望成本。切記門檻也算超參數，不可看著最終測試集調！']
   ]);
-  addDetails('w-loan', '延伸閱讀：實作 3 Customer Churn（n = 900）六模型與門檻成本實算（講義第 82 頁）', [
-    ['先濾除待預測列', '原始 customer-churn-data.xlsx 共 996 列，其中 96 列 Churn 為空白（供 03-apply the model.rmp 預測用），評估前必先用 Filter Examples 濾除，得有效樣本 n = 900（流失 35.8% vs 忠誠 64.2%）。'],
-    ['5-Fold 分層 CV 六模型對照', '多數類基準 Accuracy 64.2% → k-NN (k=9, Z-Score) 82.6% (AUC 0.853) → Naive Bayes 82.6% (AUC 0.867) → Logistic 84.0% (AUC 0.869) → Decision Tree (depth=4) 84.9% (F1 0.788, AUC 0.867) → Random Forest 84.6% (AUC 0.864) → GBT 84.8% (AUC 0.862)。4 層決策樹直接抓出「女性且年齡 >31 歲流失率 79.1%」的強交互規則！'],
-    ['Accuracy 下降反而省 $31,500', '設漏失流失客 FN 損失 $3,000、挽留券 FP 成本 $500（代價比 6:1）：Random Forest 門檻由預設 0.50 降至成本最佳 τ = 0.25 時，Accuracy 雖從 84.6% 降為 78.8%，Recall 卻升至 85.1%（多攔住 23 位流失客），總成本由 $247,000 降至 $215,500！']
+  addDetails('w-loan', '實作 3｜Customer Churn 決策樹的門檻與成本（講義第 82 頁）', [
+    ['重現結果','執行 05-cross-validation.rmp，合併五折的測試預測，以 confidence(churn) 評分。996 筆中 96 筆無標籤，僅供 03 預測。其餘 900 筆含 322 筆流失。'],
+    ['排序固定','折外 ROC-AUC 0.823，前 20% Lift 2.19（同分按比例分配）。門檻 0.65、0.50、0.40 選到相同的 285 人。'],
+    ['錯誤成本 = 3000 × FN + 500 × FP','門檻 0.50 時 TP 221、FP 64、FN 101，成本 $335,000。降至 0.25 時 TP 268、FP 139、FN 54，成本 $231,500，為六個候選中最低。這是驗證集試算，仍須獨立測試。']
   ]);
   CaseLinks('w-calib', [
     ['Van Calster et al. BMC Medicine 2019：Calibration — The Achilles heel of predictive analytics（開放全文）', 'https://bmcmedicine.biomedcentral.com/articles/10.1186/s12916-019-1466-7']

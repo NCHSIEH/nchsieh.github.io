@@ -82,7 +82,7 @@
       const best = R.reduce((a, b) => b.ms > a.ms ? b : a), neg = cur.sil.filter(v => v < 0).length;
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, h('span', { style: { fontSize: '14px', color: 'var(--muted)' } }, '選擇 K'), seg(KS.map((k, i) => [i, String(k)]), () => ki, v => ki = v, draw)), h('div', { class: 'grid3' }, e, s, d),
         h('div', { class: 'grid2', style: { marginTop: '10px' } }, h('div', null, h('b', { style: { fontSize: '13.5px' } }, `K = ${cur.k} 的分群`), cap(sc, 340)), h('div', null, h('b', { style: { fontSize: '13.5px' } }, '每一點的 Silhouette（依群排序）'), cap(sb, 340), h('div', { style: { fontSize: '12.5px', color: neg ? 'var(--bad)' : 'var(--muted)' } }, neg ? `有 ${neg} 個點 s < 0（紅色）——離另一群反而更近，很可能分錯。` : '沒有 s < 0 的點。'))),
-        h('div', { class: 'note', style: { fontSize: '14px' } }, `Silhouette 最高在 K = ${best.k}（${best.ms.toFixed(3)}）；DB 最低在 K = ${R.reduce((a, b) => b.db < a.db ? b : a).k}；手肘轉折也在 3。Inertia 隨 K 一定下降，不能直接選最小的；Silhouette：> 0.7 強、0.5–0.7 合理、≤ 0.25 無明顯結構（Kaufman & Rousseeuw, 1990）。三者不一致時，以業務可解釋性拍板——例如 Silhouette 最高在 6，但你只能設計 3 種照護方案，就選 3。`)); }
+        h('div', { class: 'note', style: { fontSize: '14px' } }, `Silhouette 最高在 K = ${best.k}（${best.ms.toFixed(3)}）；DB 最低在 K = ${R.reduce((a, b) => b.db < a.db ? b : a).k}；手肘轉折也在 3。全域最小 Inertia 隨 K 增加不會上升，實測可能受初始化影響，不能直接選最小的；Silhouette：> 0.7 強、0.5–0.7 合理、≤ 0.25 無明顯結構（Kaufman & Rousseeuw, 1990）。三者不一致時，以業務可解釋性拍板——例如 Silhouette 最高在 6，但你只能設計 3 種照護方案，可比較三群方案與六群共用三種方案的效果。`)); }
     $('#w-k').append(out); draw();
   })();
   (function () {

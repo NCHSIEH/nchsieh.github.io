@@ -108,8 +108,8 @@
           : h('div', { class: 'legend', style: { marginTop: '4px' } }, h('span', null, h('i', { style: { background: C.gray } }), '無標籤資料點'));
       const bt = h('button', { class: 'btn sm' }, km ? '清除分群' : '讓演算法分群（K-Means, k=2）'); bt.onclick = () => { km = km ? null : kmeans(); draw(); };
       const tb = h('table', { class: 'dt' }, h('tr', null, d.cols.map(c => h('th', null, c)), mode === 'sup' ? h('th', { style: { background: 'var(--amber-soft)', color: 'var(--amber)' } }, d.yCol) : ''), d.rows.map(r => h('tr', null, r.slice(0, 4).map((v, j) => h('td', { class: j === 1 || j === 3 || (ctx === 'med' && j === 2) ? 'num' : '' }, v)), mode === 'sup' ? h('td', { class: 'hl' }, r[4]) : '')));
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, seg([['sup', '監督式：有標籤 y'], ['uns', '非監督式：沒有標籤']], () => mode, v => { mode = v; km = null; }, draw), seg([['sub', DS.sub.label], ['med', DS.med.label]], () => ctx, v => ctx = v, draw), mode === 'uns' ? bt : ''),
-        h('div', { class: 'grid2' }, h('div', null, cap(ch, 420), leg), h('div', null, h('div', { class: 'tscroll' }, tb), h('div', { class: 'note', style: { fontSize: '14px' } }, mode === 'sup' ? d.supMsg : km ? d.unsKm : '全部同色。沒有答案可學，只能問「哪些點自然聚在一起」。'))));
+      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, seg([['sup', '監督式：使用 y'], ['uns', '非監督式：不使用 y']], () => mode, v => { mode = v; km = null; }, draw), seg([['sub', DS.sub.label], ['med', DS.med.label]], () => ctx, v => ctx = v, draw), mode === 'uns' ? bt : ''),
+        h('div', { class: 'grid2' }, h('div', null, cap(ch, 420), leg), h('div', null, h('div', { class: 'tscroll' }, tb), h('div', { class: 'note', style: { fontSize: '14px' } }, mode === 'sup' ? d.supMsg : km ? d.unsKm : '全部同色。不使用目標 y，只能問「哪些點自然聚在一起」。'))));
     }
     $('#w-sup').append(out); draw();
   })();
@@ -128,7 +128,7 @@
     ['把病人依生活型態與共病狀況分成幾個族群', '非監督式', '沒有預先定義的族群（分群）'],
     ['依檢驗值預測住院天數', '監督式', '住院天數是已知答案（迴歸）'],
     ['在生理訊號中找出不像其他人的異常片段', '非監督式', '異常的定義本身不明確（異常偵測）'],
-  ], ['監督式', '非監督式'], '判斷方式只有一個：你的資料裡有沒有「答案」那一欄。');
+  ], ['監督式', '非監督式'], '判斷訓練時是否使用目標 y。');
 
   // ================= P03 時間軸 =================
   (function () {
@@ -338,7 +338,7 @@
       ['AI', 175, 125, 170, 115, '#eef3f2', '人工智慧 AI', '包含所有讓機器展現智慧的方法（規則系統、搜尋等）'],
       ['ML', 200, 140, 125, 85, '#d9ebe8', '機器學習 ML', '從資料中自動學規律（迴歸、決策樹、分群）'],
       ['DL', 222, 152, 82, 58, '#bfddd8', '深度學習 DL', '多層神經網路自動學特徵（CNN、BERT）'],
-      ['生成式', 240, 160, 42, 30, C.accent, '生成式 AI', '能產生新內容的深度學習（LLM、Diffusion）']
+
     ];
     const ITEMS = [
       ['規則式專家系統（if-then 規則寫死）', 'AI', '不需要從資料學習，但仍屬人工智慧'],
@@ -348,8 +348,8 @@
       ['線性迴歸', 'ML', '最基本的監督式機器學習'],
       ['CNN 影像分類', 'DL', '多層神經網路，但輸出的是類別而非新內容'],
       ['BERT 文字分類', 'DL', 'Transformer 編碼器，做分類不做生成'],
-      ['GPT 類大型語言模型', '生成式', '能產生新文字內容'],
-      ['擴散模型（Diffusion）影像生成', '生成式', '能產生新影像'],
+      ['GPT 類大型語言模型', 'DL', '能產生新文字內容'],
+      ['擴散模型（Diffusion）影像生成', 'DL', '能產生新影像'],
     ];
     let activeRing = null, counts = { AI: 0, ML: 0, DL: 0, '生成式': 0 };
     const diagWrap = h('div'), info = h('div', { class: 'ai', style: { textAlign: 'center', minHeight: '22px' } }, '點左圖任一圈或答右題，觀察層層包含關係');
@@ -366,12 +366,12 @@
     }
     drawDiag();
     const box = $('#w-nest'); const wrap = h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, cap(diagWrap, 340), info), h('div', { id: 'w-nest-q' })); box.append(wrap);
-    sorter('#w-nest-q', ITEMS, ['AI', 'ML', 'DL', '生成式'], '選「最小」的那一圈。生成式 AI 擅長的是不同的事，不是最好的事。', (choice, ok, idx, ans) => {
+    sorter('#w-nest-q', ITEMS, ['AI', 'ML', 'DL'], '選最具體的方法類別。再想想它是否生成內容。', (choice, ok, idx, ans) => {
       activeRing = ITEMS[idx][1];
       counts = { AI: 0, ML: 0, DL: 0, '生成式': 0 };
       ITEMS.forEach((it, i) => { if (ans[i] === it[1]) counts[it[1]]++; });
       const rg = RINGS.find(r => r[0] === activeRing);
-      info.textContent = `${ok ? '✓ ' : '正確歸屬 → '}${rg[6]}：${rg[7]}`;
+      info.textContent = `${ok ? '✓ ' : '正確歸屬 → '}${rg[6]}：${ITEMS[idx][2]}`;
       drawDiag();
     });
   })();

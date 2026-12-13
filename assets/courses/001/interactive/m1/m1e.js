@@ -38,7 +38,7 @@
   CaseLinks('w-cascade', [
     ['Sambasivan et al. 論文頁（Google Research）', 'https://research.google/pubs/pub49953/'],
     ['Google Research 部落格：Data Cascades', 'https://research.google/blog/data-cascades-in-machine-learning/']],
-    '用本模組資料想一次（情境示意）：身高欄位約 5.5% 填成公尺（1.62）→ 清理時沒人檢查單位 → 算 BMI 時 65 公斤變成約 25 萬 → 模型把怪 BMI 當訊號。每一步都看起來正常，問題到上線才現形。講義 M1 第 6 頁。');
+    '用本模組資料想一次（情境示意）：身高欄位約 5.6% 填成公尺（1.62）→ 清理時沒人檢查單位 → 算 BMI 時 65 公斤變成約 25 萬 → 模型把怪 BMI 當訊號。每一步都看起來正常，問題到上線才現形。講義 M1 第 6 頁。');
 
   if (window.CaseLinks) {
     CaseLinks('w-fhir', [
@@ -68,7 +68,7 @@
       let leftN = 0, innerN = 0;
       uniqM.forEach(r => { const k = lCnt[r[pidI].trim()] || 0; if (k) { leftN += k; innerN += k; } else leftN += 1; });
       return { base: uniqM.length, leftN, innerN, labPats: Object.keys(lCnt).length };
-    } catch (e) { return { base: 751, leftN: 1383, innerN: 1039, labPats: 160 }; }
+    } catch (e) { return { base: 751, leftN: 1383, innerN: 1055, labPats: 160 }; }
   })();
   addDetails('w-type', '延伸閱讀：貫穿資料 765 筆的三個匯入坑（實算數字，講義第 12 頁）', [
     ['① 編碼', 'Big5 檔用 UTF-8 硬讀，縣市與科別變亂碼。'],
@@ -89,7 +89,7 @@
   addDetails('w-mech', '延伸閱讀：三種遺失機制的因果方向與處理（講義第 36 頁）', [
     ['① MCAR（完全隨機）', '如血壓計當機半天：缺失與 X、Y 皆無關，缺失少時直接刪列不偏。'],
     ['② MAR（隨機遺失）', '如年輕人較少常規驗骨密度：缺失受「年齡 X」影響，直接刪除會讓樣本偏向年長者，可用年齡等已觀測欄位建模填補。'],
-    ['③ MNAR（非隨機遺失）', '如病情輕微者不排檢驗：缺失受「看不到的值本身 Y」影響，只看有驗者平均會高估，「有沒有做這項檢查」本身就是強訊號，必加 is_missing 指示欄。']
+    ['③ MNAR（非隨機遺失）', '如病情輕微者不排檢驗：缺失受「看不到的值本身 Y」影響，只看有驗者平均會高估，「有沒有做這項檢查」本身就是強訊號，可評估缺失指標並做敏感度分析。']
   ]);
   addDetails('w-dup', '延伸閱讀：貫穿資料的三種重複（765 筆實算，講義第 52 頁）', [
     ['① 完全重複', '765 筆中有 14 筆整列完全相同（重送），用 Remove Duplicates（all）降為 751 筆。'],
@@ -109,7 +109,7 @@
     ['③ 檔案面', '關掉 AI Studio 重開 .rmp 確認無斷線與絕對路徑錯誤、嚴禁使用真實病歷個資。']
   ]);
   addDetails('w-order', '延伸閱讀：AI Studio 實戰接線——用 pre 埠與 Group Models 鎖死防洩漏（講義第 78 頁）', [
-    ['寫法 A｜單次切分（Split Data 70/30）', 'par 1（70% 訓練集）依序接 Replace Missing Values（算中位數）→ Normalize（算 μ, σ），兩者的 pre（前處理模型埠）用 Group Models 打包後，連進 Apply Model 的 mod 埠，並把 par 2（30% 測試集）連進 unl 埠！切記別把縮放後的訓練集誤連 unl，否則測試集消失且訓練集被縮放兩次。'],
+    ['寫法 A｜醫療流程 5：依病歷號排序，在病人間切分', 'par 1（525 列訓練集）依序接 Replace Missing Values（算平均值）→ Normalize（算 μ, σ），兩者的 pre（前處理模型埠）用 Group Models 打包後，連進 Apply Model 的 mod 埠，並把 par 2（226 列測試集）連進 unl 埠！切記別把縮放後的訓練集誤連 unl，否則測試集消失且訓練集被縮放兩次。'],
     ['寫法 B｜交叉驗證黃金標準（Cross Validation）', '雙擊進入雙欄子流程：左側 Training 將「補值 pre ＋ 縮放 pre ＋ 預測模型 mod」透過 Group Models 綁成單一組合模型送到右側；右側 Testing 只需一顆 Apply Model 即可對驗證折自動完成補值→縮放→預測，且部署上線面對單一新病人時可直接重用同一顆組合模型（呼應 TRIPOD+AI 27a）。']
   ]);
   if (window.CaseLinks) {

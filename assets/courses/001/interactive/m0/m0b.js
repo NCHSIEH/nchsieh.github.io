@@ -48,7 +48,7 @@
   (function () {
     const T = [['AI Studio（RapidMiner）', '主軸工具', 'W1–W11', '視覺化流程、不需程式基礎；課程既有流程檔最完整。原名 Altair AI Studio，Altair 併入 Siemens 後正式名稱為 RapidMiner AI Studio。', 'must'], ['Ollama', '輔助', 'W12 起', '本地端執行 LLM，資料不出你的機器（勿選 -cloud 雲端模型）。處理健康資料時是必要條件。', 'try'], ['Dify', 'Phase C 專屬', 'W13–W15、期末', '把模型變成可部署、可分享的應用；支援多家模型供應商。', 'later'], ['Anaconda／Jupyter', '延伸自學', '選讀', 'Python 延伸自學的配套教材；不列入評量。', 'opt'], ['n8n', '延伸自學', '補充教材', '把 Dify 應用接進排程與批次自動化。Dify 管知識與對話，n8n 管流程與整合。', 'opt']];
     const TAG = { must: ['今天必裝', 'good'], try: ['今天可試裝', 'amber'], later: ['W13 前準備', 'blue'], opt: ['選讀', 'gray'] };
-    const g = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '10px' } });
+    const g = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(300px,100%),1fr))', gap: '10px' } });
     T.forEach(([n, r, w, d, k]) => g.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 12px', background: '#fff' } }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, n), h('span', { class: 'tag ' + TAG[k][1] }, TAG[k][0])), h('div', { style: { fontSize: '12.5px', color: 'var(--accent)', margin: '2px 0' } }, `${r}　·　${w}`), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d))));
     $('#w-tools').append(g);
   })();
@@ -60,7 +60,7 @@
     function draw() { out.innerHTML = ''; const n = I.filter((_, i) => st[i]).length;
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, h('div', { class: 'pbar', style: { width: '200px' } }, h('i', { style: { width: (n / I.length * 100) + '%' } })), h('span', { style: { fontSize: '13px', color: 'var(--muted)' } }, `${n} / ${I.length}（前兩項為今天的重點）`)));
       I.forEach(([t, how, cmd, fix], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m0:install', st); draw(); };
-        const cp = cmd ? h('button', { class: 'btn sm' }, '複製指令') : null; if (cp) cp.onclick = () => { try { navigator.clipboard.writeText(cmd); cp.textContent = '已複製'; } catch (e) { cp.textContent = cmd; } };
+        const cp = cmd ? h('button', { class: 'btn sm' }, '複製指令') : null; if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(cmd); cp.textContent = '已複製'; } catch (e) { cp.textContent = cmd; } };
         out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '8px 4px', borderBottom: '1px solid var(--line)', alignItems: 'flex-start', cursor: 'pointer' } }, c, h('div', { style: { flex: 1 } }, h('b', { style: { textDecoration: st[i] ? 'line-through' : 'none' } }, t), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, how, cmd ? h('code', { style: { marginLeft: '6px' } }, cmd) : ''), h('div', { style: { fontSize: '12.5px', color: 'var(--faint)' } }, '裝不起來：' + fix)), cp)); });
     }
     $('#w-install').append(out); draw();
@@ -117,7 +117,7 @@
 
   // ================= P09 流程組裝 =================
   (function () {
-    const R = ['Retrieve：MPG dataset', 'Set Role：mpg → label', 'Split Data：0.8 / 0.2', 'Linear Regression（接訓練集）', 'Apply Model（model＋unl 測試集）', 'Performance (Regression)：RMSE、squared correlation', '接到 res 埠並執行'];
+    const R = ['Retrieve：MPG dataset', 'Set Role：mpg → label', 'Split Data：0.8 / 0.2', 'Linear Regression（接訓練集）', 'Apply Model（model＋unl 測試集）', 'Performance (Regression)：RMSE、squared correlation', '將 per 接到 res 並執行（非運算節點）'];
     const STEP = ['2 蒐集資料', '3 清理資料', '5 建立模型', '5 建立模型', '5 建立模型', '5 建立模型', '6 溝通部署（看結果）'];
     let order = null, checked = false, dragIdx = -1; const out = h('div');
     const shuffle = () => { const r = rng(Date.now() % 1e6), b = R.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[b[i], b[j]] = [b[j], b[i]]; } return b.join() === R.join() ? shuffle() : b; };
@@ -150,7 +150,7 @@
 
   // ================= P10 技術選擇 =================
   (function () {
-    const TREE = { q: '你的資料裡，有沒有一欄是想預測的「答案」？', o: [['有', { q: '那一欄是數值還是類別？', o: [['數值（住院天數、費用）', { r: ['監督式　迴歸', 'M2-1', '有明確的數值答案可以學'] }], ['類別（是否再入院、風險等級）', { r: ['監督式　分類', 'M2-2', '有明確的類別答案可以學'] }]] }], ['沒有', { q: '你想做的是？', o: [['把對象分成幾個群體', { r: ['非監督式　分群', 'M3', '沒有預先定義的群體'] }], ['找出資料中的異常', { r: ['非監督式　異常偵測', 'M4', '異常的定義本身不明確'] }], ['理解文字內容在說什麼', { r: ['NLP 文字探勘', 'M6', '輸入是非結構化文字'] }], ['把知識與規則組成決策支援', { r: ['生成式 AI ＋ RAG', 'M7、M8', '需要語言理解與知識檢索'] }], ['一張交叉分析表就能回答', { r: ['其實不需要模型', '—', '統計描述或流程改善就夠了'] }]] }]] };
+    const TREE = { q: '訓練模型時，有使用目標變數 y 嗎？', o: [['有', { q: '那一欄是數值還是類別？', o: [['數值（住院天數、費用）', { r: ['監督式　迴歸', 'M2-1', '有明確的數值答案可以學'] }], ['類別（是否再入院、風險等級）', { r: ['監督式　分類', 'M2-2', '有明確的類別答案可以學'] }]] }], ['沒有', { q: '你想做的是？', o: [['把對象分成幾個群體', { r: ['非監督式　分群', 'M3', '沒有預先定義的群體'] }], ['找出資料中的異常', { r: ['非監督式　異常偵測', 'M4', '異常的定義本身不明確'] }], ['理解文字內容在說什麼', { r: ['NLP 文字探勘', 'M6', '輸入是非結構化文字'] }], ['把知識與規則組成決策支援', { r: ['生成式 AI ＋ RAG', 'M7、M8', '需要語言理解與知識檢索'] }], ['一張交叉分析表就能回答', { r: ['其實不需要模型', '—', '統計描述或流程改善就夠了'] }]] }]] };
     let path = []; const out = h('div');
     function draw() { out.innerHTML = ''; let node = TREE; const crumbs = [];
       path.forEach(i => { crumbs.push(node.o[i][0]); node = node.o[i][1]; });
@@ -186,7 +186,7 @@
       F.forEach(([k, l, ph]) => { let inp; if (k === 'tech') { inp = h('select', null, h('option', { value: '' }, '— 選擇 —'), TECH.map(t => h('option', null, t))); inp.value = st[k] || ''; inp.onchange = () => { st[k] = inp.value; Store.set('m0:scope', st); render(); }; } else { inp = h(k === 'now' || k === 'feat' || k === 'err' ? 'textarea' : 'input', { type: 'text', placeholder: ph, rows: 2, style: { width: '100%', font: 'inherit', fontSize: '14px', padding: '5px 7px', border: '1px solid var(--line2)', borderRadius: '6px' } }); inp.value = st[k] || ''; inp.oninput = () => { st[k] = inp.value; Store.set('m0:scope', st); render(); }; } form.append(h('label', { style: { fontSize: '13px', color: 'var(--muted)' } }, l, h('div', null, inp))); });
       const ex = h('button', { class: 'btn sm' }, '載入範例'); ex.onclick = () => { Object.assign(st, EX); Store.set('m0:scope', st); draw(); };
       const cl = h('button', { class: 'btn sm' }, '清空'); cl.onclick = () => { Object.keys(st).forEach(k => delete st[k]); Store.set('m0:scope', st); draw(); };
-      const cp = h('button', { class: 'btn sm' }, '複製 Markdown'); cp.onclick = () => { try { navigator.clipboard.writeText(buildMd()); cp.textContent = '✓ 已複製'; setTimeout(() => cp.textContent = '複製 Markdown', 1600); } catch (e) { cp.textContent = '請使用下載'; } };
+      const cp = h('button', { class: 'btn sm' }, '複製 Markdown'); cp.onclick = async () => { try { await navigator.clipboard.writeText(buildMd()); cp.textContent = '✓ 已複製'; setTimeout(() => cp.textContent = '複製 Markdown', 1600); } catch (e) { cp.textContent = '請使用下載'; } };
       const dl = h('button', { class: 'btn primary sm' }, '下載（Markdown）'); dl.onclick = () => { const url = URL.createObjectURL(new Blob([buildMd()], { type: 'text/markdown' })); const a = h('a', { href: url, download: 'M0_問題陳述.md' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
       out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, ex, cl, cp, dl), h('div', { class: 'grid2' }, form, prev)); render(); }
     $('#w-scope').append(out); draw();
@@ -217,11 +217,11 @@
   U.quiz('#q06', { q: '要預測住院天數，下列哪個最合適？', opts: ['GPT 類大型語言模型', '擴散模型', '迴歸或決策樹', '規則式聊天機器人'], a: 2, ex: '生成式 AI 不是「最進階所以最好」，它只是擅長不同的事。' });
 
   // ================= P12 =================
-  U.flashcards('#w-cards', [['資料科學', 'Data Science', '用資料回答「接下來會怎樣、該怎麼做」'], ['資料探勘', 'Data Mining', '從大量資料中找出先前未知的模式'], ['知識發現', 'KDD', '資料 → 知識的完整流程（Fayyad 等人，1996）'], ['商業智慧', 'Business Intelligence, BI', '回答「過去發生了什麼」的報表與儀表板'], ['描述性分析', 'Descriptive Analytics', '發生了什麼事'], ['預測性分析', 'Predictive Analytics', '接下來會發生什麼'], ['指示性分析', 'Prescriptive Analytics', '我們該怎麼做'], ['監督式學習', 'Supervised Learning', '資料有標準答案，學輸入到答案的對應'], ['非監督式學習', 'Unsupervised Learning', '沒有答案，只找資料本身的結構'], ['強化學習', 'Reinforcement Learning', '從互動與回饋中學策略（本課程不含）'], ['標籤', 'Label / Target / y', '你想預測的那一欄'], ['特徵', 'Feature / Input / x', '餵給模型的欄位'], ['人工智慧', 'AI', '讓機器展現智慧行為的所有方法'], ['機器學習', 'Machine Learning', '從資料自動學規律，不寫死規則'], ['深度學習', 'Deep Learning', '以多層神經網路自動學特徵表示'], ['生成式 AI', 'Generative AI', '能產生新內容的深度學習模型'], ['自然語言處理', 'NLP', '讓電腦處理人類語言'], ['電腦視覺', 'Computer Vision', '讓電腦「看懂」影像'], ['基礎模型', 'Foundation Model', '大規模預訓練、可適應多種任務的通用模型'], ['檢索增強生成', 'RAG', '先檢索文件再生成，可標註來源'], ['提示詞工程', 'Prompt Engineering', '以指令設計引導模型行為'], ['專案界定', 'Scoping', '動手前先定義問題、使用者與資料需求'], ['最小可行產品', 'MVP', '先做出最小可用版本再擴充'], ['混淆因子', 'Confounder', '同時影響兩個變數，造成假性相關的第三者'], ['推理模型', 'Reasoning Model', '先產生思考步驟再作答'], ['模型上下文協定', 'MCP', '讓 AI 以統一方式連接外部工具與資料的開放標準'], ['資料洩漏', 'Data Leakage', '測試資料的資訊混進訓練過程，使評估過度樂觀']]);
+  U.flashcards('#w-cards', [['資料科學', 'Data Science', '用資料回答「接下來會怎樣、該怎麼做」'], ['資料探勘', 'Data Mining', '從大量資料中找出先前未知的模式'], ['知識發現', 'KDD', '資料 → 知識的完整流程（Fayyad 等人，1996）'], ['商業智慧', 'Business Intelligence, BI', '回答「過去發生了什麼」的報表與儀表板'], ['描述性分析', 'Descriptive Analytics', '發生了什麼事'], ['預測性分析', 'Predictive Analytics', '接下來會發生什麼'], ['指示性分析', 'Prescriptive Analytics', '我們該怎麼做'], ['監督式學習', 'Supervised Learning', '資料有標準答案，學輸入到答案的對應'], ['非監督式學習', 'Unsupervised Learning', '不使用目標 y，探索資料本身的結構'], ['強化學習', 'Reinforcement Learning', '從互動與回饋中學策略（本課程不含）'], ['標籤', 'Label / Target / y', '你想預測的那一欄'], ['特徵', 'Feature / Input / x', '餵給模型的欄位'], ['人工智慧', 'AI', '讓機器展現智慧行為的所有方法'], ['機器學習', 'Machine Learning', '從資料自動學規律，不寫死規則'], ['深度學習', 'Deep Learning', '以多層神經網路自動學特徵表示'], ['生成式 AI', 'Generative AI', '能產生新內容的深度學習模型'], ['自然語言處理', 'NLP', '讓電腦處理人類語言'], ['電腦視覺', 'Computer Vision', '讓電腦「看懂」影像'], ['基礎模型', 'Foundation Model', '大規模預訓練、可適應多種任務的通用模型'], ['檢索增強生成', 'RAG', '先檢索文件再生成，可標註來源'], ['提示詞工程', 'Prompt Engineering', '以指令設計引導模型行為'], ['專案界定', 'Scoping', '動手前先定義問題、使用者與資料需求'], ['最小可行產品', 'MVP', '先做出最小可用版本再擴充'], ['混淆因子', 'Confounder', '同時影響兩個變數，造成假性相關的第三者'], ['推理模型', 'Reasoning Model', '先產生思考步驟再作答'], ['模型上下文協定', 'MCP', '讓 AI 以統一方式連接外部工具與資料的開放標準'], ['資料洩漏', 'Data Leakage', '測試資料的資訊混進訓練過程，使評估過度樂觀']]);
   U.finalQuiz('#w-final', [
     ['會寫程式又懂領域、卻缺統計，落在文氏圖的哪一區？', ['機器學習', '傳統研究', '危險區', '資料科學'], 2, '做得出東西，卻可能誤讀結果。', 'p01'],
     ['「依預測結果建議下週護理人力配置」屬於哪種分析？', ['描述性', '診斷性', '預測性', '指示性'], 3, '指示性回答「我們該怎麼做」。', 'p01'],
-    ['「把病人依生活型態與共病分成幾個族群」是？', ['監督式分類', '監督式迴歸', '非監督式分群', '強化學習'], 2, '沒有預先定義的族群 → 沒有 y。', 'p02'],
+    ['「把病人依生活型態與共病分成幾個族群」是？', ['監督式分類', '監督式迴歸', '非監督式分群', '強化學習'], 2, '分群時不使用目標 y。', 'p02'],
     ['1990 年代 KDD 的核心主張是？', ['人提出假設、電腦驗證', '電腦從資料中找出假設', '以神經網路取代統計', '把資料存進資料倉儲'], 1, '這是從統計推論走向資料探勘的轉折。', 'p03'],
     ['推動 AI 演進的三個力量不包含？', ['資料變多', '算力變便宜', '演算法突破', '法規放寬'], 3, '三個推力：資料、算力、演算法。', 'p03'],
     ['多數 AI 專案失敗最常卡在哪裡？', ['演算法不夠新', '拿不到可用資料、做出來沒人用', '模型參數太少', 'GPU 不夠'], 1, '技術只佔漏斗中間三層，而那正是最容易的部分。', 'p04'],

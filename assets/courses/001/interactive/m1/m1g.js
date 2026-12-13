@@ -31,12 +31,12 @@
   (function () {
     const el = $('#w-mtree'); if (!el) return;
     const CASES = [
-      { t: '健檢資料的「收入」欄缺了 8%', d: '問卷系統當機兩天，那兩天所有人的收入欄都是空的。', a: [true], mech: 'MCAR', strat: '整列刪除（缺失 < 5% 時）或集中量數填補', why: '缺失只跟「哪兩天」有關，跟收入高低、年齡都無關。比例若壓到 5% 以下可直接刪列；8% 則用中位數填補較保險。' },
+      { t: '健檢資料的「收入」欄缺了 8%', d: '模擬系統以固定機率隨機漏存收入，與所有欄位無關。', a: [true], mech: 'MCAR', strat: '比較完整個案與填補結果', why: '本例由隨機漏存機制支持 MCAR。缺失率本身不能決定刪列是否無偏。' },
       { t: '急診的「體重」欄缺了 39%', d: '急診檢傷常來不及量體重；年長、臥床、由救護車送來的病人特別容易缺。', a: [false, true], mech: 'MAR', strat: '模型填補（k-NN／迴歸／MICE）', why: '有值組與缺失組的年齡、到院方式明顯不同（第 1 問：否），而且用年齡、到院方式就能預測誰會缺（第 2 問：是）。用這些可見欄位去推估體重。' },
       { t: '門診的「HbA1c」缺了 60%', d: '醫師覺得沒有糖尿病風險就不開單，所以沒驗的人多半血糖正常。', a: [false, false, true], mech: 'MNAR', strat: '新增 is_missing 指示欄＋敏感度分析', why: '開不開單取決於那個看不到的真實值本身（第 3 問：是）。「有沒有驗」本身就是訊號，填平均會把沒驗的人當成有糖尿病風險的人。' },
       { t: '「家中寵物數」缺了 72%', d: '只有長照評估表有這一欄，而且跟你要預測的再就診無關。', a: [null], mech: '—', strat: '整欄刪除', why: '缺失超過 50% 且這欄不關鍵，第一步就可以整欄刪除，不必判斷機制。但若它其實是重要預測因子，就不能刪。' }];
     const Q = ['① 有值組與缺失組，在其他欄位的分布幾乎相近嗎？', '② 用其他可見欄位，預測得出「誰會缺」嗎？', '③ 開不開單／填不填，取決於那個看不到的真實值本身嗎？'];
-    const OUT = [['傾向 MCAR（完全隨機遺失）', C.good, '缺失 < 5% 可直接刪列'], ['傾向 MAR（隨機遺失）', C.blue, '用其他欄位做模型填補'], ['傾向 MNAR（非隨機遺失）', C.bad, '加 is_missing 指示欄、做敏感度分析']];
+    const OUT = [['傾向 MCAR（完全隨機遺失）', C.good, '評估刪列後的代表性與樣本量'], ['傾向 MAR（隨機遺失）', C.blue, '用其他欄位做模型填補'], ['傾向 MNAR（非隨機遺失）', C.bad, '加 is_missing 指示欄、做敏感度分析']];
     let cur = 1, step = 0; const out = h('div');
     function draw() {
       out.innerHTML = '';
@@ -222,7 +222,7 @@
       if (view === 'A') {
         const ag = arrow(sv, C.accent), ab = arrow(sv, C.blue), ar = arrow(sv, C.bad);
         node(sv, 10, 110, 110, 'Split Data', '70 / 30');
-        node(sv, 170, 30, 140, 'Replace Missing', '訓練集算中位數'); node(sv, 350, 30, 130, 'Normalize', '訓練集算 μ、σ'); node(sv, 530, 30, 130, '模型', '如邏輯斯迴歸');
+        node(sv, 170, 30, 140, 'Replace Missing', '訓練集算平均值'); node(sv, 350, 30, 130, 'Normalize', '訓練集算 μ、σ'); node(sv, 530, 30, 130, '模型', '如邏輯斯迴歸');
         node(sv, 350, 130, 130, 'Group Models', '打包 pre', { st: C.blue, c: C.blue });
         node(sv, 530, 210, 130, 'Apply Model', '套到測試集', { st: C.blue, c: C.blue }); node(sv, 700, 210, 110, 'Performance', '真實泛化指標');
         // par1 → 訓練鏈
@@ -237,10 +237,10 @@
         L(sv, 660, 235, 696, 235, { c: C.accent, w: 2, m: ag });
         if (!wrong) { s('path', { d: 'M120,145 C200,145 200,250 526,250', fill: 'none', stroke: C.accent, 'stroke-width': 2, 'marker-end': ag }, sv); T(sv, 124, 166, 'par 2 (30%) → unl', { fs: 10.5, w: 700, c: C.accent }); }
         else { s('path', { d: 'M415,30 C415,4 700,4 700,120 C700,190 520,190 526,250', fill: 'none', stroke: C.bad, 'stroke-width': 2.5, 'stroke-dasharray': '6 4', 'marker-end': ar }, sv); T(sv, 805, 16, '✗ 誤把 Normalize 的輸出（訓練集）接進 unl', { a: 'end', fs: 11.5, w: 700, c: C.bad }); port(sv, 120, 145, 'par 2 沒接', C.bad); }
-        T(sv, 10, 292, '藍線＝訓練集算出的參數（中位數、μ、σ）與模型權重，打包後一起套到測試集', { fs: 11.5, c: C.blue, w: 600 });
+        T(sv, 10, 292, '藍線＝訓練集算出的參數（補值平均、μ、σ）與模型權重，打包後一起套到測試集', { fs: 11.5, c: C.blue, w: 600 });
         out.append(note(wrong
           ? '接錯時程式不會報錯：測試集（par 2）整包沒用到，Apply Model 拿到的是已經縮放過的訓練集，再被 pre 縮放第二次——Performance 量的是「模型考訓練題」，分數漂亮但毫無意義。'
-          : 'pre（preprocessing model）埠裡裝的就是「訓練集算出的中位數、平均 μ、標準差 σ」。Group Models 把前處理和模型綁成一顆，測試集只「套用」不「重算」。上線時醫院進來 1 位新病人，沒辦法算整批平均，照樣能用這顆模型推論。', wrong ? 'bad' : ''));
+          : 'pre（preprocessing model）埠裡裝的就是「訓練集算出的補值平均、平均 μ、標準差 σ」。Group Models 把前處理和模型綁成一顆，測試集只「套用」不「重算」。上線時醫院進來 1 位新病人，沒辦法算整批平均，照樣能用這顆模型推論。', wrong ? 'bad' : ''));
       } else {
         const ag = arrow(sv, C.accent);
         R(sv, 10, 10, 800, 230, { f: '#fbfaf6', st: C.line2 || '#d3ccbe', rx: 10 }); T(sv, 24, 32, 'Cross Validation（雙擊進入）— 每一折自動重做一次', { fs: 13, w: 700 });

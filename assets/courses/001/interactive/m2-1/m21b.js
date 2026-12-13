@@ -7,7 +7,7 @@
 
   // ================= P08 五個假設 =================
   (function () {
-    const A = [['線性 Linearity', '殘差圖有無彎曲', '系統性高估／低估某些區間', 'x²、log(x)、樣條'], ['誤差獨立 Independence', '殘差有無週期；Durbin-Watson', '標準誤低估、p 值過度樂觀', '納入時間／群組結構；混合效應模型'], ['誤差常態 Normality', '殘差直方圖、Q-Q 圖', '小樣本時 p 值不可信（大樣本影響小）', '對 y 取對數；bootstrap 信賴區間'], ['等變異 Equal Variance', '殘差圖有無喇叭狀', '預測區間在高值區失準', '對 y 取對數；加權最小平方；穩健標準誤'], ['無完美共線性', '相關矩陣、VIF', '係數不穩、正負翻轉，無法解釋因素', '刪變數、合成變數、Ridge']];
+    const A = [['線性 Linearity', '殘差圖有無彎曲', '系統性高估／低估某些區間', 'x²、log(x)、樣條'], ['誤差獨立 Independence', '殘差有無週期；Durbin-Watson', '標準誤低估、p 值過度樂觀', '納入時間／群組結構；混合效應模型'], ['誤差常態 Normality', '殘差直方圖、Q-Q 圖', '小樣本時 p 值不可信（大樣本影響小）', '若 y 為正，可嘗試取對數；bootstrap 信賴區間'], ['等變異 Equal Variance', '殘差圖有無喇叭狀', '預測區間在高值區失準', '若 y 為正，可嘗試取對數；加權最小平方；穩健標準誤'], ['無完美共線性', '相關矩陣、VIF', '係數不穩、正負翻轉，無法解釋因素', '刪變數、合成變數、Ridge']];
     const t = h('table', { class: 'dt' }, h('tr', null, ['假設', '檢查方法', '違反的後果', '處理'].map(c => h('th', null, c))), A.map((r, i) => h('tr', null, r.map((v, j) => h('td', { style: { whiteSpace: 'normal', fontWeight: j === 0 ? 600 : 400 }, class: (i === 3 || i === 4) && j === 0 ? 'hl' : '' }, v)))));
     $('#w-assume').append(h('div', { class: 'tscroll' }, t), h('p', { class: 'ai' }, '黃底：醫療資料最常違反的兩項（費用、天數右偏；生理指標成群相關）。'));
   })();
@@ -156,27 +156,27 @@
 
   // ================= P13 實作 =================
   (function () {
-    const L = [['實作 1｜University Admission', '入門', '基準與檢定：記錄 R²、RMSE；找 p > 0.05 的特徵移除後重跑；比較調整後 R²；畫殘差圖；用一句話解讀係數。', '4.1 University Admission / university_admission.csv'], ['實作 2｜Car Sales ★ 本週核心', '中', '漸進改良五輪：原始 → 遺失值 → 離群值 → 對數（注意還原）→ 多項式或交互作用。先讀「資料品質檢查.docx」。', '4.2 Car Sales / car_sales_data.csv'], ['實作 3｜Car Purchasing', '進階', '特徵選擇與交叉驗證：Forward Selection 包住迴歸；比較全變數與選擇後的 CV RMSE；fold 10 → 5；用領域知識覆核入選變數。', 'AI Studio Repository ▸ 4.3.1 Car Purchasing']];
+    const L = [['實作 1｜University Admission','入門','1,000 列去除完全重複後有 503 種紀錄。用 402 列訓練、101 列測試，檢查 residual。測試 RMSE 約 0.0602。','4.1 University Admission / M21_admission_503.csv'],['實作 2｜Car Sales','核心','基礎版用七個數值欄，單次測試 RMSE 約 15,086 美元。五輪十折比較另用 M21_verify.py 重算。','4.2 Car Sales / M21_sales_428.csv'],['實作 3｜Car Purchasing','進階','先確認 Local Repository 中有 Car_Purchasing_Data。在相同十折內比較 none 與 M5 prime，檢查入選欄位與潛在偏誤。','4.3.1 Car Purchasing']];
     const g = h('div', { class: 'grid3' }); L.forEach(([t, lv, d, f]) => g.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 12px', background: '#fff' } }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, t), h('span', { class: 'tag ' + (lv === '入門' ? 'good' : lv === '中' ? 'amber' : 'bad') }, lv)), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)', margin: '4px 0' } }, d), h('code', { style: { fontSize: '11.5px' } }, f))));
     $('#w-labs').append(g);
   })();
 
   // ================= P13 五輪表 =================
   (function () {
-    const R = ['第 0 輪：原始', '第 1 輪：處理遺失值', '第 2 輪：處理離群值', '第 3 輪：價格取對數（已還原）', '第 4 輪：多項式／交互作用'], K = [['mae', 'MAE'], ['rmse', 'RMSE'], ['r2', 'R²'], ['adj', '調整後 R²']];
-    const st = Store.get('m21:rounds', {}); const out = h('div');
+    const R = ['第 0 輪：七個數值欄', '第 1 輪：加入汽缸數', '第 2 輪：加入類別欄', '第 3 輪：價格取對數（已還原）', '第 4 輪：多項式／交互作用'], K = [['mae', 'MAE'], ['rmse', 'RMSE'], ['r2', 'R²'], ['n', '樣本數']];
+    const st = Store.get('m21:rounds:2027cv', {}); const out = h('div');
     function draw() { out.innerHTML = '';
       const t = h('table', { class: 'dt' }, h('tr', null, h('th', null, '輪次'), K.map(k => h('th', null, k[1])), h('th', null, 'RMSE 變化'), h('th', null, '這輪做了什麼／觀察')), R.map((rn, i) => { const row = st[i] || {}; const prev = i ? (st[i - 1] || {}).rmse : null, cur = row.rmse; const d = prev != null && cur != null && prev !== '' && cur !== '' ? (cur - prev) / prev * 100 : null;
-        return h('tr', null, h('td', { style: { fontWeight: 600 } }, rn), K.map(([k]) => { const inp = h('input', { type: 'number', step: 'any', value: row[k] ?? '', style: { width: '74px' } }); inp.onchange = () => { st[i] = { ...(st[i] || {}), [k]: inp.value === '' ? '' : +inp.value }; Store.set('m21:rounds', st); draw(); }; return h('td', null, inp); }), h('td', { class: 'num ' + (d == null ? '' : d < 0 ? 'ok' : 'hl') }, d == null ? '—' : (d > 0 ? '+' : '') + d.toFixed(1) + '%'), h('td', null, (() => { const i2 = h('input', { type: 'text', value: row.note || '', style: { width: '220px' } }); i2.onchange = () => { st[i] = { ...(st[i] || {}), note: i2.value }; Store.set('m21:rounds', st); }; return i2; })())); }));
-      const dl = h('button', { class: 'btn primary sm' }, '下載 CSV'); dl.onclick = () => { const csv = '﻿輪次,MAE,RMSE,R2,調整後R2,說明\n' + R.map((rn, i) => { const r = st[i] || {}; return [rn, r.mae ?? '', r.rmse ?? '', r.r2 ?? '', r.adj ?? '', `"${(r.note || '').replace(/"/g, '""')}"`].join(','); }).join('\n'); const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); const a = h('a', { href: url, download: 'M2-1_五輪改良表.csv' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
-      const cl = h('button', { class: 'btn sm' }, '清空'); cl.onclick = () => { Object.keys(st).forEach(k => delete st[k]); Store.set('m21:rounds', st); draw(); };
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, dl, cl), h('div', { class: 'tscroll' }, t), h('p', { class: 'ai' }, '取對數那一輪通常改善最明顯；某一輪變差是正常的——寫下原因與證據。這張表就是 Task 1 的方法論骨架。')); }
+        return h('tr', null, h('td', { style: { fontWeight: 600 } }, rn), K.map(([k]) => { const inp = h('input', { type: 'number', step: 'any', value: row[k] ?? '', style: { width: '74px' } }); inp.onchange = () => { st[i] = { ...(st[i] || {}), [k]: inp.value === '' ? '' : +inp.value }; Store.set('m21:rounds:2027cv', st); draw(); }; return h('td', null, inp); }), h('td', { class: 'num ' + (d == null ? '' : d < 0 ? 'ok' : 'hl') }, d == null ? '—' : (d > 0 ? '+' : '') + d.toFixed(1) + '%'), h('td', null, (() => { const i2 = h('input', { type: 'text', value: row.note || '', style: { width: '220px' } }); i2.onchange = () => { st[i] = { ...(st[i] || {}), note: i2.value }; Store.set('m21:rounds:2027cv', st); }; return i2; })())); }));
+      const dl = h('button', { class: 'btn primary sm' }, '下載 CSV'); dl.onclick = () => { const csv = '﻿輪次,MAE,RMSE,R2,樣本數,RMSE變化,說明\n' + R.map((rn, i) => { const r = st[i] || {}; return [rn, r.mae ?? '', r.rmse ?? '', r.r2 ?? '', r.n ?? '', i && st[i-1]?.rmse > 0 && r.rmse != null && r.rmse !== '' ? ((r.rmse/st[i-1].rmse-1)*100).toFixed(1)+'%' : '', `"${(r.note || '').replace(/"/g, '""')}"`].join(','); }).join('\n'); const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); const a = h('a', { href: url, download: 'M2-1_五輪改良表.csv' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+      const cl = h('button', { class: 'btn sm' }, '清空'); cl.onclick = () => { Object.keys(st).forEach(k => delete st[k]); Store.set('m21:rounds:2027cv', st); draw(); };
+      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, dl, cl), h('div', { class: 'tscroll' }, t), h('p', { class: 'ai' }, '本次十折比較中，第 3 輪 RMSE 最低。請記錄第 4 輪的變化與可能原因。這張表就是 Task 1 的方法論骨架。')); }
     $('#w-rounds').append(out); draw();
   })();
 
   // ================= P13 作業任務 =================
   (function () {
-    const T = [['EDA 與轉換決策', '檢視目標分布，判斷是否取對數，附直方圖與理由', 'P2'], ['基準線', 'MAE 用中位數、RMSE 用平均值的常數基準', 'P7'], ['漸進改良五輪表', '每輪記錄 MAE、RMSE、R²、調整後 R²', 'P13'], ['係數與檢定解讀', '解讀三個係數（含一個不顯著的）、F 檢定；取對數者以百分比解讀', 'P3、P8'], ['假設檢查', '殘差圖診斷四種形狀；相關矩陣最高 |r| 與處理', 'P5、P6'], ['交叉驗證', '5-fold CV 的 RMSE 平均與標準差，並與單次切分比較', 'P9']];
+    const T = [['EDA 與轉換決策', '檢視目標分布，判斷是否取對數，附直方圖與理由', 'P2'], ['基準線', 'MAE 用中位數、RMSE 用平均值的常數基準', 'P7'], ['漸進改良五輪表', '每輪記錄 MAE、RMSE、R²、樣本數', 'P13'], ['係數與檢定解讀', '解讀三個係數（含一個不顯著的）、F 檢定；取對數者以百分比解讀', 'P3、P8'], ['假設檢查', '殘差圖診斷四種形狀；相關矩陣最高 |r| 與處理', 'P5、P6'], ['交叉驗證', '5-fold CV 的 RMSE 平均與標準差，並與單次切分比較', 'P9']];
     const st = Store.get('m21:tasks', {}); const out = h('div');
     function draw() { out.innerHTML = ''; T.forEach(([t, d, p], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m21:tasks', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '7px 4px', borderBottom: '1px solid var(--line)', cursor: 'pointer' } }, c, h('div', { style: { flex: 1 } }, h('b', { style: { textDecoration: st[i] ? 'line-through' : 'none' } }, `任務 ${i + 1}　${t}`), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d)), h('span', { class: 'tag gray' }, p))); });
       out.append(h('div', { class: 'note', style: { fontSize: '14px' } }, h('b', null, '必答思考題：'), 'Q1 模型贏過常數基準多少？值得部署嗎？　Q2 只能留三個變數，留哪三個？p 值、係數大小、領域知識怎麼取捨？　Q3 違反了哪些假設？沒處理的話該怎麼誠實聲明？')); }
@@ -192,16 +192,16 @@
   })();
   U.flashcards('#w-cards', [['迴歸', 'Regression', '預測連續數值'], ['最小平方法', 'OLS', '讓殘差平方和最小的擬合方法'], ['係數', 'Coefficient', '自變數每增一單位，目標變動多少'], ['截距', 'Intercept', '所有自變數為 0 時的預測值'], ['殘差', 'Residual', '實際值 − 預測值'], ['決定係數', 'R²', '目標變異被模型解釋的比例'], ['調整後 R²', 'Adjusted R²', '對變數個數施加懲罰後的 R²'], ['平均絕對誤差', 'MAE', '誤差絕對值的平均；對大誤差不敏感'], ['均方根誤差', 'RMSE', 'MSE 開根號；與目標同單位'], ['平均絕對百分比誤差', 'MAPE', '百分比誤差，便於跨尺度比較'], ['基準線', 'Baseline', '一律預測平均值的模型；比較的起點'], ['等變異', 'Homoscedasticity', '殘差的散布程度處處相同'], ['異質變異', 'Heteroscedasticity', '殘差呈喇叭狀'], ['過擬合', 'Overfitting', '記住訓練資料的雜訊，新資料表現差'], ['欠擬合', 'Underfitting', '模型太簡單，訓練集就學不好'], ['偏誤-變異取捨', 'Bias-Variance Tradeoff', '太簡單＝高偏誤，太複雜＝高變異'], ['交叉驗證', 'Cross Validation', '切成 k 份輪流驗證，取平均'], ['多項式項', 'Polynomial Term', '加入 x² 以捕捉曲線關係'], ['交互作用', 'Interaction Term', '一個變數的效果依另一個變數而不同'], ['正則化', 'Regularization', '對係數施加懲罰以抑制過擬合'], ['脊迴歸', 'Ridge (L2)', '壓小係數但不歸零；對共線性有效'], ['套索迴歸', 'Lasso (L1)', '把不重要的係數壓到 0'], ['彈性網', 'Elastic Net', 'Ridge 與 Lasso 的混合'], ['變異數膨脹因子', 'VIF', '共線性指標，> 10 警戒']]);
   U.finalQuiz('#w-final', [
-    ['「年齡每多一歲，住院天數增加多少？」屬於迴歸的哪種目標？', ['預測', '解釋', '情境模擬', '分類'], 1, '在乎係數本身的意義與顯著性。', 'p01'],
-    ['手算例 ŷ = −6.53 + 0.206x，截距 −6.53 天代表什麼？', ['0 歲病人住院 −6.53 天', '數學上的必要項，沒有現實意義', '模型錯了', '平均住院天數'], 1, '而且 0 歲遠在資料範圍外。', 'p03'],
-    ['樣本很大時 BMI 係數 0.04 變得顯著，該怎麼解讀？', ['BMI 是最重要的因素', '統計顯著但臨床上可能不重要', '應該刪掉 BMI', '模型過擬合'], 1, '顯著 ≠ 效果大。', 'p04'],
-    ['殘差圖呈喇叭狀（越右越寬），最可能的處方是？', ['加入 x²', '對 y 取對數', '刪掉離群值', '增加變數'], 1, '異質變異——醫療費用的典型。', 'p05'],
-    ['身高與體重同時放入，身高係數從 +0.42 翻成 −0.18，R² 幾乎不變。代表？', ['身高讓住院變短', '共線性讓係數不可信', '模型預測力變差', '資料錯誤'], 1, '受害的是解釋，不是預測。', 'p06'],
-    ['兩模型 MAE 相同，B 的 RMSE 明顯較大，代表？', ['B 比較好', 'B 有少數大誤差', '兩者一樣好', 'A 過擬合'], 1, 'RMSE 用平方放大大誤差。', 'p07'],
-    ['ln(費用) 對共病數的係數 0.18，正確解讀是？', ['每多一項共病，費用多 0.18 元', '每多一項共病，費用約增加 19.7%', '費用增加 18 倍', '無法解讀'], 1, 'e^0.18 ≈ 1.197。', 'p08'],
-    ['九次多項式訓練 RMSE ≈ 0、測試 RMSE 爆炸，這是？', ['欠擬合', '過擬合', '剛好', '資料洩漏'], 1, '它記住了雜訊。', 'p09'],
-    ['Lasso 與 Ridge 最大的差別是？', ['Lasso 不需標準化', 'Lasso 會把部分係數壓到 0', 'Ridge 會刪變數', '兩者完全一樣'], 1, 'L1 懲罰＝自動變數選擇。', 'p11'],
-    ['要告訴病人「像你這樣的人可能住幾天」，應該用？', ['信賴區間', '預測區間', 'R²', 'p 值'], 1, '個人的不確定性大得多。', 'p12'],
+    ['「年齡每多一歲，住院天數增加多少？」屬於迴歸的哪種目標？', ['預測', '情境模擬', '解釋', '分類'], 2, '在乎係數本身的意義與顯著性。', 'p01'],
+    ['手算例 ŷ = −6.53 + 0.206x，截距 −6.53 天代表什麼？', ['數學上的必要項，沒有現實意義', '0 歲病人住院 −6.53 天', '模型錯了', '平均住院天數'], 0, '而且 0 歲遠在資料範圍外。', 'p03'],
+    ['樣本很大時 BMI 係數 0.04 變得顯著，該怎麼解讀？', ['BMI 是最重要的因素', '模型過擬合', '應該刪掉 BMI', '統計顯著但臨床上可能不重要'], 3, '顯著 ≠ 效果大。', 'p04'],
+    ['殘差圖呈喇叭狀（越右越寬），最可能的處方是？', ['加入 x²', '若 y 為正，可嘗試取對數', '刪掉離群值', '增加變數'], 1, '異質變異——醫療費用的典型。', 'p05'],
+    ['身高與體重同時放入，身高係數從 +0.42 翻成 −0.18，R² 幾乎不變。代表？', ['身高讓住院變短', '模型預測力變差', '先檢查共線性與調整前後的條件差異', '資料錯誤'], 2, '係數翻號本身不足以證明共線性，應再核對 VIF 和樣本外表現。', 'p06'],
+    ['兩模型 MAE 相同，B 的 RMSE 明顯較大，代表？', ['B 有少數大誤差', 'B 比較好', '兩者一樣好', 'A 過擬合'], 0, 'RMSE 用平方放大大誤差。', 'p07'],
+    ['ln(費用) 對共病數的係數 0.18，正確解讀是？', ['每多一項共病，費用多 0.18 元', '其他條件固定時，每多一項共病，費用的條件幾何平均約增加 19.7%', '費用增加 18 倍', '無法解讀'], 1, 'e^0.18 ≈ 1.197。', 'p08'],
+    ['九次多項式訓練 RMSE ≈ 0、測試 RMSE 爆炸，這是？', ['欠擬合', '資料洩漏', '剛好', '過擬合'], 3, '它記住了雜訊。', 'p09'],
+    ['Lasso 與 Ridge 最大的差別是？', ['Lasso 不需標準化', 'Ridge 會刪變數', 'Lasso 可將部分係數壓到 0', '兩者完全一樣'], 2, 'L1 懲罰＝自動變數選擇。', 'p11'],
+    ['要告訴病人「像你這樣的人可能住幾天」，應該用？', ['預測區間', '信賴區間', 'R²', 'p 值'], 0, '個人的不確定性大得多。', 'p12'],
   ]);
   (function () {
     const R = [['三種目標', '預測、解釋、模擬——係數不代表因果。', 'p01'], ['先殘差圖再 R²', '形式對不對，再看解釋力夠不夠。', 'p05'], ['MAE 與 RMSE 併報', '差距大提示少數大誤差，回查個案。', 'p07'], ['淨效果與共線性', '多元迴歸係數是其他不變下的淨效果；共線性讓它不可信。', 'p06'], ['過擬合與正則化', '訓練/測試差距大＝過擬合；正則化給係數加韁繩。', 'p09'], ['永遠跟基準線比', '沒有比較的 RMSE 是沒有意義的數字。', 'p07']];

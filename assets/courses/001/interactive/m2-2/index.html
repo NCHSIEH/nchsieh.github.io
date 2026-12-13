@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M2-2 分類：從 k-NN 到集成方法 · 互動學習</title>
 <link rel="stylesheet" href="../assets/style.css">
-</head>
+<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style></head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
@@ -21,7 +21,7 @@
     <div class="code">MODULE 2-2 · 第 5 週 · PHASE A</div>
     <h1>分類：從 k-NN 到集成方法</h1>
     <p class="lead">本課程份量最重的單元：五種演算法、完整評估體系、不平衡處理、集成方法。每一節都用同一個情境——出院準備服務的風險分層——並讓你親手調門檻、k 值、樹的深度與森林的大小。</p>
-    <div class="chips"><span class="tag">貫穿案例：30 天非計畫性再入院（盛行率約 6%）</span><span class="tag amber">AI Studio：Loan Risk 六步 · HR Churn · 自動模型選擇</span><span class="tag gray">圖表為教學用模擬資料</span></div>
+    <div class="chips"><span class="tag">貫穿案例：30 天非計畫性再入院（盛行率約 6%）</span><span class="tag amber">AI Studio：Loan Risk 六門檻 · HR Churn · 自動模型選擇</span><span class="tag gray">圖表為教學用模擬資料</span></div>
     <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
         <li>把「預測再入院」寫成清楚的目標定義：時間窗、事件、分母、預測時點　<a href="#p02">第 02 節</a></li>
@@ -193,7 +193,7 @@
   <section class="part" id="p14" data-t="實作、作業與回顧">
     <div class="ph"><span class="num">14</span><div><h2>實作、作業與回顧</h2><div class="en">HANDS-ON · TAKE-HOME · REVIEW</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 26、75–83、123–130、138–150 頁（PART 10、15、術語對照、重點回顧與參考文獻）</p>
-    <div class="wd"><div class="wh"><h3>Loan Risk 六步紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">依序執行 Ref 5.1–5.6，每步記錄四個指標，看哪一步提升最多。</p><div id="w-loan"></div></div>
+    <div class="wd"><div class="wh"><h3>Loan Risk 六門檻紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">執行 4.3.3 Loan Risk/M22_Loan_CV.rmp，取第二輸出的折外預測。確認哪一類代表違約，以該類分數 ≥ 門檻判陽性。填入 0 至 1 的指標，無預測陽性時 Precision 留白。AUC 一律用原始分數計算。</p><div id="w-loan"></div></div>
     <div class="wd"><div class="wh"><h3>作業任務（分類篇）</h3></div><div id="w-tasks"></div></div>
     <div class="wd"><div class="wh"><h3>必答思考題（寫入報告）</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think22"></div></div>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
@@ -206,12 +206,12 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m22a.js"></script>
-<script src="m22b.js"></script>
-<script src="m22c.js"></script>
-<script src="m22case.js"></script>
-<script src="m22e.js"></script>
-<script src="m22f.js"></script>
-<script src="m22g.js"></script>
+<script src="m22a.js?v=a0015388c3"></script>
+<script src="m22b.js?v=8717367a68"></script>
+<script src="m22c.js?v=5acf52c079"></script>
+<script src="m22case.js?v=08cbc05e55"></script>
+<script src="m22e.js?v=cd1eb2ef2c"></script>
+<script src="m22f.js?v=62ea05a484"></script>
+<script src="m22g.js?v=eb8aee0949"></script>
 </body>
 </html>

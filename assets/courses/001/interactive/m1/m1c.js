@@ -283,7 +283,7 @@
       { label: '結案註記', value: stumpCat(col('結案註記')), color: C.bad },
     ];
     const box = $('#w-leakdemo'); const ch = h('div'); U.hbars(ch, items, { w: 560, lw: 140, rowH: 26, max: 1, fmt: v => (v * 100).toFixed(1) + '%' });
-    box.append(h('p', { class: 'hint' }, `去重後 ${D.length} 筆。每一列是「只用這一個欄位」做最佳單一切分（決策樹樹樁）能達到的 Accuracy，用整份資料即時計算。`), ch,
+    box.append(h('p', { class: 'hint' }, `去重後 ${D.length} 筆。年齡用 743 列、收縮壓用 691 列，其餘用 751 列。數值欄選切點，類別欄取組內多數。這是樣本內的洩漏檢查，不能當成測試集正確率。`), ch,
       h('div', { class: 'note bad', style: { fontSize: '14px' } }, `兩個洩漏誘餌單獨就能達到 ${(items[6].value * 100).toFixed(0)}%——結案註記是由目標推導而來，出院後門診次數則是預測當下還沒發生的事。正常欄位只比基準 ${(base * 100).toFixed(1)}% 多一點點，這才是真實醫療預測的樣子。拿掉它們重跑，指標暴跌，就代表模型完全靠它。`));
   })();
 
@@ -363,7 +363,7 @@
         ['縣市剩 4 類', g('縣市').uq === 4],
         ['科別 5 類（無尾空白）', g('科別').uq === 5],
         ['就診日為 date 型態', g('就診日').type === 'date'],
-        ['身高誤填公尺（約 5.5%）已修正', g('身高cm').issues.indexOf('誤填公尺') < 0],
+        ['身高誤填公尺（約 5.6%）已修正', g('身高cm').issues.indexOf('誤填公尺') < 0],
         ['0 不再偽裝成有效值', !['身高cm', '體重kg', '收縮壓', '舒張壓'].some(c => g(c).issues.includes('以 0 代表未量測'))],
         ['出生年不合理值（約 1%）→ 遺失', g('出生年').issues.length === 0],
         ['洩漏誘餌已移除', !Hd.includes('出院後30天門診次數') && !Hd.includes('結案註記')],
@@ -394,7 +394,7 @@
             h('div', { class: 'kpi', style: { marginTop: '10px' } }, h('div', null, h('div', { class: 'k' }, '列數'), h('div', { class: 'v' }, B.length)), h('div', null, h('div', { class: 'k' }, '欄位數'), h('div', { class: 'v' }, Hd.length))))),
         h('div', { class: 'wd' }, h('div', { class: 'wh' }, h('h3', null, 'Statistics：逐欄品質檢查表'), h('span', { class: 'tag' }, '作業任務 1 就是做出這張表')), h('div', { class: 'tscroll' }, pt)),
         h('div', { class: 'grid2' },
-          h('div', { class: 'wd', style: { margin: 0 } }, h('div', { class: 'wh' }, h('h3', null, '體重未量測率（依科別）')), mar, h('p', { class: 'ai' }, '急診明顯偏高、其他科 2–5%：缺失可由看得到的「科別」解釋 → MAR。分組看遺失率就看得出來。')),
+          h('div', { class: 'wd', style: { margin: 0 } }, h('div', { class: 'wh' }, h('h3', null, '體重未量測率（依科別）')), mar, h('p', { class: 'ai' }, '急診明顯偏高、其他科 2–5%：缺失本例假設給定科別後，缺失不再取決於實際體重。觀測比例不足以證明 MAR → MAR。分組看遺失率就看得出來。')),
           h('div', { class: 'wd', style: { margin: 0 } }, h('div', { class: 'wh' }, h('h3', null, 'Join 與 Pivot 檢驗結果')),
             h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '檢驗結果'), h('div', { class: 'v' }, LB.length), h('div', { class: 'k' }, `屬 ${pats} 位病人`)), h('div', null, h('div', { class: 'k' }, '主檔 Left Join 檢驗'), h('div', { class: 'v bad' }, leftJoin.toLocaleString()), h('div', { class: 'k' }, `一對多：${B.length} → ${leftJoin}`)), h('div', null, h('div', { class: 'k' }, '先 Pivot 成寬表再 Join'), h('div', { class: 'v good' }, B.length), h('div', { class: 'k' }, `寬表 ${pats} 列 × ${items.length + 1} 欄`))),
             h('p', { class: 'ai' }, `檢驗項目：${items.join('、')}。300 位病人中 ${300 - pats} 位沒有檢驗——Left Join 後是「?」，不是錯誤。`))),
@@ -425,7 +425,7 @@
     ['病歷號「P0007」在 AI Studio 中應如何設定？', ['integer + regular', 'polynominal + id', 'real + label', 'binominal + regular'], 1, '識別碼是文字、有前導零；不參與建模但保留追溯。', 'p03'],
     ['「科別」（內科／外科／急診）最適合的編碼方式？', ['序數編碼 1/2/3', 'One-Hot', '直接刪除', 'Min-Max'], 1, '類別間沒有大小順序；序數編碼會讓模型以為急診 = 內科的三倍。', 'p03'],
     ['主檔 751 筆 Left Join 檢驗結果後變成 1,383 筆，原因是？', ['鍵值有空白', '一對多關係', 'Inner Join 用錯', '資料有遺失值'], 1, '同一病人有多筆檢驗，主檔那一列被複製。Join 前先 Aggregate 或 Pivot。', 'p05'],
-    ['急診體重未量測率 39%、其他科 2–5%，最可能是？', ['MCAR', 'MAR', 'MNAR', '不是遺失'], 1, '缺失可由看得到的「科別」解釋。', 'p06'],
+    ['急診體重未量測率 39%、其他科 2–5%，最可能是？', ['MCAR', 'MAR', 'MNAR', '不是遺失'], 1, '缺失本例假設給定科別後，缺失不再取決於實際體重。觀測比例不足以證明 MAR。', 'p06'],
     ['右偏的胰島素有 45% 缺失，若要用集中量數填補，較佳選擇？', ['平均數', '中位數', '0', '最大值'], 1, '偏態時平均被長尾拉高；中位數較貼近多數人。仍建議加 is_missing 欄。', 'p06'],
     ['預測高風險病人的模型中，舒張壓 138 的病人應該？', ['直接移除', '標記保留，建模後單獨檢視', '改成平均值', '視為遺失'], 1, '生理上可能但罕見——可能正是你要找的重症個案。', 'p07'],
     ['r = 0.8 代表兩個變數共享多少變異？', ['80%', '64%', '40%', '8%'], 1, 'r² = 0.64。', 'p09'],

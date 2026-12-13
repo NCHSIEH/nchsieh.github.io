@@ -128,13 +128,13 @@
   ], '對應講義 M3 第 57、81 頁參考文獻 [8][9][12]。');
 
   addDetails('w-labs', '延伸閱讀：AI Studio 三條標準接線藍圖與除錯錦囊（講義第 61 頁）', [
-    ['管線 ① K=2..6 自動掃描', 'Select Attributes（排除 ID）→ Normalize（Z-transformation）→ Optimize Parameters (Grid: k=2..6) 內包 k-Means (runs=10)＋Cluster Distance Performance（main criterion 選 Davies Bouldin）＋Log。注意：若勾 maximize，AI Studio 會把 DBI 加上負號（如 −1.32），報告請取絕對值並註明越接近 0 越好。'],
-    ['管線 ② X-Means＋決策樹側寫', 'Data Prep 子流程 → X-Means（k_min=3, k_max=20 以 BIC 自動搜尋群數）→ 將 cluster 設為 label → 接 Decision Tree（criterion 必選 gain_ratio、depth=4，選 least_square 會因類別標籤報錯）自動萃取出白話分群規則。'],
-    ['管線 ③ 降維雙軌（HR Churn A2 / A3）', '必先 Normalize！A2 特徵萃取：接 PCA (variance=0.80) 產出 pc_1, pc_2 消除共線；A3 特徵選擇：接 Weight by PCA＋Select by Weights 保留原始欄位名稱，臨床最好解釋。']
+    ['管線 ①｜比較 K=2..6', '固定欄位與縮放，逐一記錄 K、起始種子和指標。DBI 越小越好。若軟體回傳負 DBI，確認定義後再轉回正值。平均距離與平方和 SSE 請分開記錄。'],
+    ['管線 ②｜延伸練習', 'X-Means 在 3 到 20 群間搜尋。可另將群號設為類別標籤，用淺層分類樹描述規則。重現群號的準確率無法證明群組有實際價值。'],
+    ['管線 ③｜降維', 'HR Churn 是資料夾名稱。A2 用 Polynomial 練習 PCA，A3 用 Sonar 示範欄位加權與篩選，A4 使用 Iris。要比較方法，請先統一資料與前處理。']
   ]);
 
   addDetails('w-labs', '延伸閱讀：商業資料集實算對照——信用卡客群與精釀啤酒分群（講義第 63 頁）', [
-    ['實證 A｜信用卡 Marketing_data（n=8,950，17 欄）', '未縮放時額度（29.9%）＋還款（18.9%）＋最低應繳（12.6%）吃掉 61.4% 變異，K=3 切成 6,526 / 2,294 / 130 人（僅切出超高額戶）；Z-Score 後 PC1（27.2% 刷卡活躍度）＋PC2（20.4% 預借現金傾向），K=3 均衡切出「分期常客 6,119／預借高息族 1,596／高額全額繳 VIP 1,235 人」（Silhouette = 0.251）。'],
-    ['實證 B｜精釀啤酒 CraftBeer（n=300，12 道 1–5 分量表 Z-Score）', 'K=2 雖有最高 Silhouette（0.315），但只切出「愛喝 vs 不愛喝」；選定 K=3（Sil 0.228、DBI 1.59）拆出 ① 熱衷品飲社交派 46.7%（外部驗證：IPA 偏好 85%）、② 清爽解渴日常派 42.7%（偏好 Blonde 70%）、③ 低涉入價格敏感派 10.7%（IPA 僅 18%），完美示範「統計指標縮小範圍＋業務行動拍板＋外部欄位驗證」！']
+    ['實證 A｜信用卡 Marketing_data', '執行 M3_Market.rmp。8,950 列移除 CUST_ID，以各欄中位數補缺後標準化。17 欄的前兩個主成分分別解釋 27.3% 與 20.3% 的變異。K = 3 的人數為 1,250、1,592、6,108。'],
+    ['實證 B｜精釀啤酒 CraftBeer', '執行 Segmentation_Clustering_CraftBeerConsumers_FullProcess.rmp。只用 300 人的 12 個 beerpref 欄位，標準化後分三群，分別為 128、32、140 人。SSE 2,507.17，Silhouette 0.147，DBI 1.977，群界重疊。酒款偏好只用於同一樣本的群組描述，不能當作獨立外部驗證。']
   ]);
 })();

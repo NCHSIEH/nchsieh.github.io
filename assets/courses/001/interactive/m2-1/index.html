@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M2-1 迴歸：預測連續數值 · 互動學習</title>
 <link rel="stylesheet" href="../assets/style.css">
-</head>
+<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style></head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
@@ -26,9 +26,9 @@
       <ol style="margin:6px 0 4px 1.3em;padding:0">
         <li>讀懂迴歸輸出（R²、係數、p 值），並說明 R² 為什麼要跟基準線比　<a href="#p04">第 04 節</a></li>
         <li>用殘差圖判斷模型形式對不對，先看殘差圖再看 R²　<a href="#p05">第 05 節</a></li>
-        <li>解釋多元迴歸係數是「其他不變下的淨效果」，並看出共線性讓它不可信　<a href="#p06">第 06 節</a></li>
+        <li>解釋多元迴歸的條件關聯，檢查共線性如何影響係數　<a href="#p06">第 06 節</a></li>
         <li>用訓練／驗證／測試與交叉驗證判斷分數可不可信，辨認過擬合　<a href="#p09">第 09 節</a></li>
-        <li>在 AI Studio 做五輪漸進改良，每輪和常數基準比較，MAE 與 RMSE 併報　<a href="#p13">第 13 節</a></li>
+        <li>實跑 AI Studio 基礎模型，以相同十折比較五輪車價誤差　<a href="#p13">第 13 節</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M1 的遺失值與離群值處理、縮放與資料洩漏。</span>
     </div>
@@ -101,10 +101,10 @@
   <section class="part" id="p06" data-t="多元迴歸與共線性">
     <div class="ph"><span class="num">06</span><div><h2>多元迴歸與共線性</h2><div class="en">MULTIPLE REGRESSION · COLLINEARITY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 26–30 頁（PART 05）</p>
-    <p class="one">加入更多變數，係數就從「總效果」變成「其他不變下的淨效果」。但若兩個變數講的是同一件事，係數會不穩甚至翻正負。</p>
+    <p class="one">固定其他欄位後，係數描述條件關聯，不能單憑它判定因果。但若兩個變數講的是同一件事，係數會不穩甚至翻正負。</p>
     <div class="concept">
-      <div><b>係數：總效果 → 淨效果</b>給定其他納入變數後的條件關聯</div>
-      <div><b>R² 只升不降</b>變數多的模型互比，改看調整後 R² 或交叉驗證</div>
+      <div><b>係數：單純關聯與條件關聯</b>給定其他納入變數後的條件關聯</div>
+      <div><b>同樣本巢狀 OLS 的訓練 R² 不降</b>變數多的模型互比，改看調整後 R² 或交叉驗證</div>
       <div><b>變數選擇</b>前向、後向、全放、領域先驗——醫學研究以領域先驗為主</div>
       <div><b>共線性診斷</b>相關矩陣、VIF &gt; 10、係數單獨 vs 同時納入翻正負</div>
     </div>
@@ -188,7 +188,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 68–77 頁（PART 11、12）</p>
     <p class="one">三個案例是刻意設計的難度階梯。記錄每一步的指標變化，比最後的數字更重要。作業與分類篇合併一份報告，第 6 週前繳交。</p>
     <div class="wd"><div class="wh"><h3>三個實作</h3></div><div id="w-labs"></div></div>
-    <div class="wd"><div class="wh"><h3>Car Sales 五輪改良紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">邊做邊填，右側自動算出每輪相對前一輪的改善（實證基準可對照講義第 72 頁）。內容只存在你的瀏覽器。</p><div id="w-rounds"></div></div>
+    <div class="wd"><div class="wh"><h3>Car Sales 五輪比較紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">邊做邊填，右側自動算出每輪相對前一輪的改善（實證基準可對照講義第 72 頁）。內容只存在你的瀏覽器。</p><div id="w-rounds"></div><details><summary>核對第 72 頁｜428 輛車的十折結果</summary><p>合併折外預測後評分。基準 MAE 用各訓練折中位數，RMSE 與 R² 用平均值。單次切分不適用這張表。</p><div class="tscroll"><table class="dt"><tr><th>設定</th><th>MAE（美元）</th><th>RMSE（美元）</th><th>R²</th></tr><tr><td>常數</td><td>12,605</td><td>19,475</td><td>-0.007</td></tr><tr><td>0　七個數值欄</td><td>6,859</td><td>10,459</td><td>0.710</td></tr><tr><td>1　加入汽缸數</td><td>6,745</td><td>10,322</td><td>0.717</td></tr><tr><td>2　加入類別欄</td><td>5,974</td><td>9,656</td><td>0.752</td></tr><tr><td>3　對數還原校正</td><td>4,903</td><td>8,492</td><td>0.809</td></tr><tr><td>4　平方與交互項</td><td>4,956</td><td>8,810</td><td>0.794</td></tr></table></div><p>重算程式位於 4.2 Car Sales／M21_verify.py。第 4 輪誤差上升，請說明如何查明原因。</p></details></div>
     <div class="wd"><div class="wh"><h3>作業任務（迴歸篇）</h3></div><div id="w-tasks"></div></div>
     <div class="wd"><div class="wh"><h3>必答思考題（寫入報告）</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think21"></div></div>
   </section>
@@ -206,12 +206,12 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m21a.js"></script>
-<script src="m21b.js"></script>
-<script src="m21c.js"></script>
-<script src="m21case.js"></script>
-<script src="m21e.js"></script>
-<script src="m21f.js"></script>
-<script src="m21g.js"></script>
+<script src="m21a.js?v=b575e0ce77"></script>
+<script src="m21b.js?v=ff8d2d7173"></script>
+<script src="m21c.js?v=6d6f7da1e0"></script>
+<script src="m21case.js?v=eaf9b280ab"></script>
+<script src="m21e.js?v=e6f4e3f78d"></script>
+<script src="m21f.js?v=c4399f6c33"></script>
+<script src="m21g.js?v=c3dfe9c40c"></script>
 </body>
 </html>
