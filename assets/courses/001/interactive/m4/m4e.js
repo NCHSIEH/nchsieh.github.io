@@ -146,20 +146,20 @@
 
   addNote('w-ask', '臨床落地黃金三部曲與最佳門檻公式（講義 M4 第 48–49 頁）', [
     '公式實例：敗血症漏報代價 C_FN = 200、誤報代價 C_FP = 3 → 理論最佳門檻 p* = 3 ÷ (3 + 200) ≈ 1.5%。',
-    '落地三部曲：① 訓練模型（排風險高低）→ ② 獨立校準集做機率校準（對準真實發病率）→ ③ 套用 p* 調低門檻（免重訓模型，總代價由 2,445 大砍 67% 至 819；AI Studio 亦可用 MetaCost 嵌入代價矩陣）。'
+    '落地三部曲：① 訓練模型（排風險高低）→ ② 獨立校準集做機率校準（對準真實發病率）→ ③ 套用 p* 調低門檻（免重訓模型，第 47 頁兩種情境的成本為 2,445 與 820，不能僅憑門檻推定成效；AI Studio 亦可用 MetaCost 嵌入代價矩陣）。'
   ]);
 
   addNote('w-labs', '實戰接線：AI Studio 四大主題與校準代價標準管線（講義 M4 第 51 頁）', [
-    '管線 ① 集成比較：Retrieve → Set Role (label) → Cross Validation (10-Fold Stratified)，訓練子流程內嵌 Bagging / AdaBoost / Vote / Stacking（Stacking 內建 K-Fold 折外預測防洩漏）。',
+    '管線 ①｜Titanic：先選登船前欄位。外層十折比較模型，另檢查第二層的訓練特徵是否來自折外預測。',
     '管線 ② 異常偵測：Select Attributes（純特徵、移除 ID）→ Normalize（Z-Score，距離法必做）→ Detect Outlier (LOF) 或 Isolation Forest → Sort (outlier 降冪) → Filter Example Range (1..50 依每日覆核人力截斷)。',
-    '管線 ③ 關聯規則：Aggregate / Pivot（轉購物籃寬表）→ Numerical to Binominal（0/1 轉 true/false，FP-Growth 必備前置！）→ FP-Growth (min_support = 0.01) → Create Association Rules → Filter (Lift ≥ 1.2)。',
-    '管線 ④ 時間序列與代價門檻：Sort (日期升冪) → Windowing / Lag（造滯後特徵）→ Sliding Window Validation（嚴禁隨機 K-Fold！）；代價敏感可用 MetaCost 包住分類器，或 Create Threshold (p*) → Apply Threshold。'
+    '管線 ③｜確認交易格式。寬表可先轉成真假欄位，長表先按交易彙整。檢查支持度、信賴度與提升度。',
+    '管線 ④｜時間預測依日期排序，利用過去資料預測未來。以相同預測期比較 MAE。分類校準與成本門檻另做。'
   ]);
 
-  addNote('w-t1', '實證對照：顧客流失、門診異常與 1,200 張處方實算基準（講義 M4 第 52 頁）', [
-    '表 A｜顧客流失（customer-churn-data，N = 900）分層 10-Fold CV：單一決策樁 66.6% ± 3.9% → 深決策樹 78.4% ± 3.8% → Bagging 80.6% ± 3.4% → 隨機森林 80.9% ± 2.8%（標準差最小）→ AdaBoost 78.9% ± 3.2% → GBDT 81.3% ± 3.4% → Soft Voting 81.8% ± 3.1% → OOF Stacking 82.0% ± 3.0%（反觀未做折外預測的 Leaky Stacking 訓練 99.8%、測試崩跌至 74.2%！）。',
-    '表 B｜門診主檔乾淨版（N = 751，5 項生理指標）Isolation Forest：contamination 設 0.01 / 0.05 / 0.10 分別抓出 8 / 38 / 75 筆；5 組亂數種子重跑 Top-5% 重疊率 86.2%，與單欄 IQR 交集 26 筆（68%），多抓出 12 筆「單欄正常但組合異常」個案。',
-    '表 C｜1,200 張處方關聯規則：按 Confidence 排名前段全被「→ 制酸劑（Lift ≈ 1.00）」霸榜；改篩 Lift ≥ 1.2 後，止咳藥 → 抗組織胺（Lift = 5.10）、Metformin → Statin（Lift = 2.02）與出血交互作用警示 Warfarin → NSAID（Lift = 1.48）才浮現。'
+  addNote('w-t1', '第 52 頁｜Titanic 與兩個計算練習', [
+    '表 A｜Titanic（1,309 人）十折測試預測合併準確率。多數類基準 61.80%、單一決策樹 78.99%、Bagging 78.76%、AdaBoost 78.00%、Vote 79.30%、Stacking 79.37%。合併值依各折人數加權，折間標準差須另看 Performance。',
+    '表 B｜751 筆的覆核名額。若一律向上取整，1%、5%、10% 分別為 8、38、76 筆。這些是名額，並非經確認的異常數。',
+    '表 C｜假設 1,200 筆交易中有 300 筆含 A、660 筆含 B、168 筆兩者皆有。支持度 14%，信賴度 56%，Lift 約 1.018。即使信賴度超過一半，也可能只略高於基準。'
   ]);
 
   CaseLinks('w-bag', [['Breiman (Machine Learning 2001)：Random Forests 隨機森林與 OOB 原始論文', 'https://doi.org/10.1023/A:1010933404324']],

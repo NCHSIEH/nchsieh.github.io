@@ -195,7 +195,7 @@
         const ensAcc = isStack ? R.accStack : (p.soft ? R.accSoft : R.accHard);
         const bottom = {
           type: 'bars', slot: 'bottom',
-          title: '單一模型 vs 集成準確率比較',
+          title: '單一模型與集成的訓練準確率',
           max: 1, digits: 3,
           items: [
             { id: 'l', label: 'Logistic', value: st.s1 ? R.accLog : 0, cls: 'c0' },
@@ -251,7 +251,7 @@
       add(6, '硬投票 vs 軟機率投票', '硬投票只看 0/1 票數；軟投票平均預測機率，保留「高信心 vs 勉強過半」的差異。' + (R.accSoft > R.accHard + 1e-9 ? '本例軟投票較準。' : R.accSoft < R.accHard - 1e-9 ? '本例硬投票反而較準（只有 ' + rows.length + ' 筆，差一筆就差 ' + LAB.pct(1 / rows.length, 0) + '）。' : '本例兩者一樣準。'), [
         'Hard Voting = ' + LAB.pct(R.accHard, 1) + '｜Soft Voting = ' + LAB.pct(R.accSoft, 1)
       ]);
-      add(6, '防過擬合：折外預測', '注意：本示範在訓練集直接算 3-NN 會含自身點而偏高！實務 Stacking 必用 K-Fold 折外預測（Out-of-Fold）訓練 Meta-Learner。', [
+      add(6, '防過擬合：折外預測', '本例以訓練集示範，3-NN 也包含自身。實務上用折外預測訓練第二層，再以獨立測試集評估。', [
         'Stacking Meta 權重 w = (' + R.mw.map(v => f(v, 2)).join(', ') + ')'
       ]);
       add(6, '三種集成策略總結', 'Bagging（B7）用同質多樹降變異；Boosting（B8/B9）串行修殘差；Voting/Stacking 則結合異質強模型互補！', [
@@ -273,7 +273,7 @@
       const R = fitModels(rows);
       return [
         '三個單一基模型準確率分別為 Logistic ' + LAB.pct(R.accLog, 1) + '、決策樹 ' + LAB.pct(R.accTree, 1) + '、3-NN ' + LAB.pct(R.accKnn, 1) + '。',
-        'Voting 軟投票達 ' + LAB.pct(R.accSoft, 1) + '，而 Stacking 透過第二層 Meta-Learner 自動給較準的模型更高權重（' + R.mw.map(v => f(v, 2)).join(', ') + '），準確率達 ' + LAB.pct(R.accStack, 1) + '。',
+        'Voting 軟投票達 ' + LAB.pct(R.accSoft, 1) + '，而 Stacking 透過第二層 Meta-Learner 學習各模型係數，係數大小不能直接當作單模排名（' + R.mw.map(v => f(v, 2)).join(', ') + '），準確率達 ' + LAB.pct(R.accStack, 1) + '。',
         '集成要有效，關鍵在於基模型「準度不能太差」且「犯錯位置互補（多樣性）」。'
       ];
     },

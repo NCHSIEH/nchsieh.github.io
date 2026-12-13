@@ -164,7 +164,7 @@
           type: 'note', slot: 'bottom',
           tone: st.mode === 'neg' ? 'warn' : (st.useNull && st.metric === 'lift' ? 'warn' : 'info'),
           text: st.mode === 'neg'
-            ? '負關聯規則（Negative Rule A → ¬B）：當開立 A 時幾乎不開 B（正向 Lift ≪ 1），在臨床上常對應「同類藥品不重複開立」或「配伍禁忌」。'
+            ? '負關聯規則（Negative Rule A → ¬B）：當開立 A 時幾乎不開 B（正向 Lift ≪ 1），只代表同時出現較少，不能據此推論用藥禁忌。'
             : (st.useNull && st.metric === 'lift'
               ? '零交易失真警告！加入 ' + R.nullAdd + ' 張無關門診處方後，A 與 B 一起出現的次數完全沒變，但「' + top0.text + '」的 Lift 卻從 ' + f(top0.lift, 2) + ' 暴漲到 ' + f(topAfter.lift, 2) + '！'
               : '零不變性（Null-Invariance）：Kulczynski 只依賴條件機率 P(B|A) 與 P(A|B)，不管門診資料庫多塞入幾萬張無關處方，數值永遠恆定為 ' + f(top0.kulc, 2) + '。')
@@ -202,14 +202,14 @@
         top0.text + '：Conviction = ' + f(top0.conv, 2) + '（數值越大代表「有 A 卻沒有 B」的反例越少）'
       ]);
 
-      add(4, '有界對稱指標 Zhang', 'Zhang 指標將關聯強度正規化到 [-1, +1]：+1 為完美正相關、0 為獨立、-1 為完美互斥，方便跨資料集比較。', [
+      add(4, '有方向性的 Zhang 指標', 'Zhang 指標將關聯強度正規化到 [-1, +1]：正值代表正關聯，負值代表負關聯。交換前件與後件，數值可能改變。', [
         top0.text + '：Zhang = ' + f(top0.zhang, 2)
       ]);
 
       st.mode = 'neg';
       const topNeg = R.negRules[0];
       add(5, '探勘負關聯規則 A → ¬B', '除了找「常一起開的藥」，臨床上更關心「開了 A 就不會開 B」的負關聯（如抗生素與慢性降脂藥分屬急慢性病程，或同類互斥藥）。', [
-        topNeg ? '最強互斥：' + topNeg.text + '｜P(¬B|A) = ' + f(topNeg.conf, 2) + ', 正向 Lift = ' + f(topNeg.liftAB, 2) : '無顯著互斥規則'
+        topNeg ? '最強互斥：' + topNeg.text + '｜P(¬B|A) = ' + f(topNeg.conf, 2) + ', 正向 Lift = ' + f(topNeg.liftAB, 2) : '無符合門檻的負關聯規則'
       ]);
 
       add(5, '正向關聯 vs 負向關聯', '正向關聯（Lift > 1, Kulc > 0.6）用於套餐推薦與合併處方提示；負向關聯（A → ¬B）則用於處方衝突稽核與替代藥品分析。', [
@@ -247,7 +247,7 @@
       return [
         '在加入 ' + R.nullAdd + ' 筆零交易（Null Transactions）後，規則「' + top0.text + '」的 Lift 由 ' + f(top0.lift, 2) + ' 膨脹至 ' + f(topAfter.lift, 2) + '，證明 Lift 不具備零不變性。',
         '反觀零不變性指標 Kulczynski 在加入零交易前後皆維持 ' + f(top0.kulc, 2) + '，適合稀疏的大型醫療與電商資料庫。',
-        '同時挖出 ' + R.negRules.length + ' 條負關聯規則（A → ¬B），可識別臨床互斥用藥或不同病程之處方分流。'
+        '同時挖出 ' + R.negRules.length + ' 條負關聯規則（A → ¬B），需再查核樣本組成與資料來源，不能直接推論因果。'
       ];
     },
 

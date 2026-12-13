@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M4 進階監督式學習：集成、異常、關聯與時間序列 · 互動學習</title>
 <link rel="stylesheet" href="../assets/style.css">
-</head>
+<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style></head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
@@ -101,7 +101,7 @@
   <section class="part" id="p07" data-t="投票與 Stacking">
     <div class="ph"><span class="num">07</span><div><h2>投票與 Stacking：組合異質模型</h2><div class="en">HARD / SOFT VOTING · STACKING · OUT-OF-FOLD</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 24–26 頁</p>
-    <p class="one">只要成員能輸出（可比較的）機率，優先用軟投票；Stacking 組合潛力最高，但第一層的預測必須用交叉驗證的 out-of-fold 值，否則嚴重洩漏。</p>
+    <p class="one">先檢查機率校準，再用相同驗證集比較軟、硬投票；Stacking 組合潛力最高，但第一層的預測必須用交叉驗證的 out-of-fold 值，否則嚴重洩漏。</p>
     <div class="wd"><div class="wh"><h3>硬投票 vs 軟投票：同一位病人，相反的結論</h3><span class="tag amber">互動</span></div><div id="w-vote"></div></div>
     <div class="wd"><div class="wh"><h3>Stacking 的洩漏實驗</h3><span class="tag amber">核心互動</span></div><p class="hint">第一層：1-NN 與邏輯斯迴歸；第二層：邏輯斯迴歸。比較用「訓練時的預測」與「out-of-fold 預測」餵第二層。</p><div id="w-stack"></div></div>
   </section>
@@ -157,7 +157,7 @@
   <section class="part" id="p18" data-t="AI Studio 實作">
     <div class="ph"><span class="num">14</span><div><h2>AI Studio 實作：四個主題各一個範例</h2><div class="en">HANDS-ON LABS · OPERATOR WIRING</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M4：第 29、42、50–52、60、70 頁（各實作、算子接線藍圖與實證對照）</p>
-    <p class="one">範例皆位於 AI Studio 內建 Repository（Samples）：3. Outlier and Ensemble、6. Association Rules、4. Case Studies。</p>
+    <p class="one">從課程範例 / ML (AI Studio) / M4. 進階監督式學習開啟流程。資料主要來自 Local Repository/data，WineData 來自 Samples。</p>
     <div class="wd"><div class="wh"><h3>四個實作</h3><span class="tag">可勾選進度</span></div><div id="w-labs"></div></div>
   </section>
   <section class="part" id="p12" data-t="關聯規則三指標">
@@ -177,7 +177,7 @@
     <div class="wd"><div class="wh"><h3>Apriori 逐層剪枝</h3><span class="tag amber">互動</span></div><p class="hint">用上一節的 10 筆交易，調整最小支持度。</p><div id="w-apriori"></div></div>
     <div class="wd"><div class="wh"><h3>FP-Growth：把 10 筆處方壓成一棵前綴樹</h3><span class="tag blue">講義第 57 頁</span></div><p class="hint">按「下一步」：第 1 次掃描算次數、剪掉不頻繁的品項；第 2 次掃描把每筆處方一筆一筆掛上樹。</p><div id="w-fptree"></div></div>
     <div class="wd"><div class="wh"><h3>「一筆交易」是什麼？</h3><span class="tag amber">練習</span></div><div id="w-unit"></div></div>
-    <div class="wd"><div class="wh"><h3>1,200 張處方：挖出真正有意義的用藥組合</h3><span class="tag blue">1,200 張處方 × 15 種藥</span></div><p class="hint">調整 support 與 confidence 門檻，切換排序方式；點任一條規則（散布圖或表格），看它在臨床上代表什麼。</p><div id="w-rx"></div></div>
+    <div class="wd"><div class="wh"><h3>1,200 張模擬處方：比較共現頻率與提升度</h3><span class="tag blue">1,200 張處方 × 15 種藥</span></div><p class="hint">調整 support 與 confidence 門檻，切換排序方式；點任一條規則（散布圖或表格），看它在臨床上代表什麼。</p><div id="w-rx"></div></div>
     <div class="note warn"><b>三個常見誤用：</b>① 把關聯當成因果　② 支持度門檻設得太低（起點：support ≥ 0.01、lift ≥ 1.2，規則控制在幾十條）　③ 忽略品項粒度（品項名、成分、ATC 分類，結果完全不同——要跟臨床討論）。</div>
     <div class="wd"><div class="wh"><h3>關聯規則：六個醫護應用與三個常見誤用</h3><span class="tag blue">講義第 58–59 頁</span></div><div id="w-armis"></div></div>
     <!--lab-sec-->
@@ -222,11 +222,11 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m4a.js"></script>
-<script src="m4b.js"></script>
-<script src="m4c.js"></script>
-<script src="m4case.js"></script>
-<script src="m4e.js"></script>
-<script src="m4g.js"></script>
+<script src="m4a.js?v=0f15309911"></script>
+<script src="m4b.js?v=e64782bf17"></script>
+<script src="m4c.js?v=1739dcad16"></script>
+<script src="m4case.js?v=10c6e9dbca"></script>
+<script src="m4e.js?v=300bd7a698"></script>
+<script src="m4g.js?v=9138865f77"></script>
 </body>
 </html>
