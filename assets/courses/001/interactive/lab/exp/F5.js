@@ -146,7 +146,7 @@
         const curRanked = rows.map((r, i) => ({ id: r.id, i, err: sn.fwd[i].err })).sort((a, b) => b.err - a.err);
         const bars = {
           type: 'bars', slot: 'bottom',
-          title: '重建誤差排名（當輪前 6 名，越大越異常）',
+          title: '重建誤差排名（當輪前 6 名，越大越值得覆核）',
           max: Math.max(1, M.max(R.snaps[0].fwd.map(o => o.err)), M.max(R.fin.fwd.map(o => o.err))), digits: 3,
           items: st.showOut
             ? curRanked.slice(0, 6).map((o, rank) => ({ id: 'rk' + o.id, label: '#' + o.id, value: o.err, cls: (st.done && rank === 0) ? 'bad' : (o.i === st.ptIdx ? 'hl' : (rank === 0 ? 'c4' : 'c0')), hl: (st.done && rank === 0) || o.i === st.ptIdx }))
@@ -182,7 +182,7 @@
 
       st.done = true; st.ptIdx = R.ranked[0].i;
       add(7, '重建誤差最大＝異常', '訓練完成！大部分正常病人都能順利還原，重建誤差最高的是 #' + R.ranked[0].id + '，代表他偏離主群模式。', [
-        '最高異常：#' + R.ranked[0].id + '（誤差 = ' + f(R.ranked[0].err, 3) + '）',
+        '最高重建誤差：#' + R.ranked[0].id + '（誤差 = ' + f(R.ranked[0].err, 3) + '）',
         '次高：#' + R.ranked[1].id + '（誤差 = ' + f(R.ranked[1].err, 3) + '）'
       ]);
 
@@ -190,8 +190,8 @@
         '編碼權重方向 = (' + R.wEnc.map(v => f(v, 3)).join(', ') + ')'
       ]);
 
-      add(7, '異常門檻與 VAE 延伸', '臨床部署會「只用正常病人訓練」並取驗證集誤差 95%/99% 分位數作告警門檻；加 ReLU 可學非線性流形，進階則為去噪 DAE 與生成式 VAE。', [
-        '最終平均 MSE = ' + f(R.fin.mse, 4) + '｜最高異常 #' + R.ranked[0].id + ' = ' + f(R.ranked[0].err, 3)
+      add(7, '異常門檻與 VAE 延伸', '可在正常樣本上訓練，再用獨立驗證集選擇門檻。重建誤差大只提示需要覆核，不能直接判定為異常。', [
+        '最終平均 MSE = ' + f(R.fin.mse, 4) + '｜最高重建誤差 #' + R.ranked[0].id + ' = ' + f(R.ranked[0].err, 3)
       ]);
       return steps;
     },

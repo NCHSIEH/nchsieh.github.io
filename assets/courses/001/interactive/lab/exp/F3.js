@@ -152,7 +152,7 @@
       const add = (line, title, say, calc, extra) => steps.push(Object.assign({ line, title, say, calc: calc || [], views: views(st), focus: [] }, extra));
 
       add(0, '題目', '用 3×3「' + R.ker.name + '」卷積核掃描 6×6 的「' + R.imgObj.name + '」圖，再經 ReLU 與 2×2 池化。', [
-        '卷積核功用：' + R.ker.what + '（權重共享僅 9+1=10 參數）',
+        '卷積核功用：' + R.ker.what + '（本例固定 9 個核值。若全部可學習，另加 1 個偏置才是 10 個參數）',
         '輸出尺寸 O = ⌊(W−K+2P)/S⌋+1 = ' + R.outSize + '×' + R.outSize + (R.pad ? '（P=1）' : '（P=0）')
       ]);
 

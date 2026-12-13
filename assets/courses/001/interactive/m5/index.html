@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M5 深度學習：從神經網路到 CNN · 互動學習</title>
 <link rel="stylesheet" href="../assets/style.css">
-</head>
+<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style></head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
@@ -90,7 +90,7 @@
   <section class="part" id="p06" data-t="層堆疊與輸出層">
     <div class="ph"><span class="num">06</span><div><h2>Layers 設計：層堆疊與輸出層</h2><div class="en">DENSE · RELU · DROPOUT · OUTPUT LAYER</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 18–21 頁（PART 03 前段）</p>
-    <p class="one">在 AI Studio 設計網路就是拖拉這些層。小型表格資料最實用的檢查：參數量不要超過樣本數——1,000 筆資料配 50 萬參數，那不是在學習，是在背答案。</p>
+    <p class="one">在 AI Studio 設計網路就是拖拉這些層。小型表格資料最實用的檢查：參數量只反映容量。固定資料切分後，比較訓練與驗證損失，判斷加深網路是否有幫助。</p>
     <div class="wd"><div class="wh"><h3>疊一個網路，算參數量</h3><span class="tag amber">核心互動</span></div><div id="w-arch"></div></div>
     <div class="wd"><div class="wh"><h3>層數與寬度怎麼決定：參數量不能比樣本多</h3><span class="tag blue">講義第 20 頁</span></div><p class="hint">切換幾種常見設定、調整樣本數，看總參數有沒有超過樣本數的一半。</p><div id="w-width"></div></div>
     <div class="wd"><div class="wh"><h3>輸出層：Softmax 還是 Sigmoid？</h3><span class="tag amber">互動</span></div><p class="hint">三個輸出神經元的原始分數（logit）。多分類用 Softmax（加總＝1）；多標籤用 Sigmoid（各自獨立）。</p><div id="w-softmax"></div></div>
@@ -149,7 +149,7 @@
   <section class="part" id="p12" data-t="H2O 與 AI Studio">
     <div class="ph"><span class="num">12</span><div><h2>AI Studio 的三種實作與 H2O 參數</h2><div class="en">NEURAL NET · H2O DEEP LEARNING · DL4J</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 31–33 頁</p>
-    <p class="one">W8 用 H2O 建立直覺（表格資料），W9 用 DL4J 做 CNN（MNIST 影像）。H2O 會自動標準化、用平均數補缺值——但別讓自動化替你做決定。</p>
+    <p class="one">W8 用 H2O 建立直覺（表格資料），W9 用 DL4J 做 CNN（MNIST 影像）。使用 H2O 前，先確認標準化與補缺設定，避免與外部前處理重複。</p>
     <div class="wd"><div class="wh"><h3>H2O 參數逐項解釋</h3><span class="tag">點參數展開</span></div><div id="w-h2o"></div></div>
   </section>
 
@@ -230,6 +230,7 @@
 
   <section class="part" id="p21" data-t="實作與作業二">
     <div class="ph"><span class="num">21</span><div><h2>AI Studio 實作與作業二</h2><div class="en">HANDS-ON LABS · WIRING &amp; BENCHMARKS · ASSIGNMENT 2（15%）</div></div></div>
+    <p><a class="btn primary" href="./M5_AI_Studio.zip" download>下載 M5 AI Studio 範例（ZIP）</a> 含流程、驗算程式與說明。請另備資料與預訓練權重，並設定影像路徑。</p>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 33、44、54、71、76–80 頁（實作、接線實證與作業二）</p>
     <p class="one">作業二：深度學習分類器設計。W8 發布、W12 繳交。任務三（判斷與論述）分數最重。不得使用任何真實醫療影像或病歷資料。</p>
     <div class="wd"><div class="wh"><h3>四個實作</h3><span class="tag">可勾選進度</span></div><div id="w-labs"></div></div>
@@ -249,11 +250,11 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m5a.js"></script>
-<script src="m5b.js"></script>
-<script src="m5c.js"></script>
-<script src="m5case.js"></script>
-<script src="m5e.js"></script>
-<script src="m5g.js"></script>
+<script src="m5a.js?v=f59cff8f21"></script>
+<script src="m5b.js?v=5de5beabcd"></script>
+<script src="m5c.js?v=67eb26c4bf"></script>
+<script src="m5case.js?v=324868dbc3"></script>
+<script src="m5e.js?v=718c8786aa"></script>
+<script src="m5g.js?v=214cb28a3c"></script>
 </body>
 </html>

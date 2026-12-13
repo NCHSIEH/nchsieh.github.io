@@ -267,7 +267,7 @@
         ];
         const bottom = {
           type: 'line', slot: 'bottom',
-          title: st.showTransfer ? '驗證集 Val Loss 下降曲線（越低泛化越好）' : '反向傳播深度 L 與殘餘梯度比較（ResNet 不消失）',
+          title: st.showTransfer ? '驗證集 Val Loss 下降曲線（同一驗證集與損失函數下比較）' : '反向傳播深度 L 與殘餘梯度比較（捷徑提供額外梯度路徑）',
           axes: st.showTransfer
             ? { x: { label: '訓練輪數 Epoch', min: 0, max: R.epochs }, y: { label: 'Val Loss', min: 0, max: maxY } }
             : { x: { label: '跨越層數 L', min: 1, max: 4 }, y: { label: '相對梯度強度', min: 0, max: 1.05 } },
@@ -350,7 +350,7 @@
       return [
         '4 層深層網路反向傳播時，Plain 連乘梯度衰減至 ' + f(R.plainGrad4, 4) + '，而 ResNet 藉助 y = F(x)+x 的「+1」恆等捷徑保持梯度為 ' + f(R.resGrad4, 3) + '（強 ' + f(R.gradRatio, 0) + ' 倍）。',
         '在僅有 ' + R.nTr + ' 筆訓練資料的小樣本上跑 ' + R.epochs + ' 輪：Scratch 驗證損失 ' + f(R.resScratch.vaLoss, 3) + '，凍結骨幹 Freeze 為 ' + f(R.resFreeze.vaLoss, 3) + '，小學習率微調 Fine-Tune 為 ' + f(R.resFinetune.vaLoss, 3) + '。',
-        '實務醫療影像（X 光、眼底鏡、病理切片）幾乎全面採用「兩階段遷移學習」：先凍結預訓練 ResNet/ViT 骨幹訓分類頭，再以 1/10 學習率解凍頂層微調。'
+        '可先凍結預訓練骨幹訓練分類頭，再解凍頂層、降低學習率微調。請在同一驗證集比較各策略。'
       ];
     },
 

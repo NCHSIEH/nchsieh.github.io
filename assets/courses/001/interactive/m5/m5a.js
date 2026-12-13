@@ -128,7 +128,7 @@
         h('div', { style: { padding: '7px 14px', background: C.bad, color: '#fff', borderRadius: '8px', fontSize: '13px' } }, `輸出 Dense (1) ＋ Sigmoid　·　${pc[pc.length - 1]} 參數`));
       const ctrls = h('div', null, h('div', { class: 'row', style: { marginBottom: '6px' } }, h('button', { class: 'btn sm', disabled: L.length >= 5, onclick: () => { L.push(Math.max(4, Math.round(L[L.length - 1] / 2))); draw(); } }, '＋ 加一層'), h('button', { class: 'btn sm', disabled: L.length <= 1, onclick: () => { L.pop(); draw(); } }, '－ 減一層'), h('button', { class: 'btn sm', onclick: () => { L = L.map(n => n * 2); draw(); } }, '每層 ×2'), h('button', { class: 'btn sm', onclick: () => { L = L.map(n => Math.max(2, Math.round(n / 2))); draw(); } }, '每層 ÷2')));
       out.append(ctrls, h('div', { class: 'grid2', style: { alignItems: 'center' } }, stack, h('div', null, kpi(['總參數量', tot.toLocaleString()], ['訓練樣本數', N.toLocaleString()], ['參數 ÷ 樣本', ratio.toFixed(1) + ' 倍', ratio > 1 ? 'bad' : 'good']),
-        nt(ratio > 10 ? `參數是樣本的 ${ratio.toFixed(0)} 倍——這不是在學習，是在背答案。先減少層數或每層神經元。` : ratio > 1 ? '參數量超過樣本數：小型表格資料幾乎必定過擬合。' : '參數量在樣本數以內。經驗法則：從 2–3 層隱藏層開始；第一層約為特徵數的 1–2 倍，之後逐層減半；表格資料很少需要超過 5 層。', ratio > 1 ? 'warn' : '')))); }
+        nt('參數量與樣本數的比值只描述模型規模。固定資料切分，比較較小網路與目前網路的驗證損失。', ratio > 1 ? 'warn' : '')))); }
     ctl.append(row(slider('特徵數', 3, 50, 1, () => nin, v => nin = v, draw), slider('Dropout', 0, .5, .1, () => dp, v => dp = +v.toFixed(1), draw), slider('訓練樣本數', 200, 20000, 200, () => N, v => N = v, draw, v => v.toLocaleString())));
     $('#w-arch').append(ctl, out); draw();
   })();

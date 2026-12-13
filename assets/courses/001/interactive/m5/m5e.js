@@ -1,4 +1,4 @@
-/* M5 互動站強化（2026-11-25）：對應 95 頁進階優化版講義（含 p71 接線藍圖、p72 Pima/Titanic 5-Fold 實證與 [1]–[12] 文獻） */
+/* M5 互動站強化（2026-11-25）：對應 95 頁進階優化版講義（含 p76 接線藍圖、p77 Pima 5-Fold 實證與 [1]–[12] 文獻） */
 (function () {
   'use strict';
   const $ = U.$;
@@ -106,8 +106,8 @@
     '現代處方：① 隱藏層用 ReLU＋He 初始化 ② 加 Batch Normalization ③ 超深網路用 ResNet 殘差捷徑 y = F(x)+x ④ 梯度爆炸加 Gradient Clipping 並降學習率。'
   ]);
   addNote('w-arch', '乳癌 WDBC（N≈512、10 特徵）參數規模震撼教育（講義 p19）', [
-    'H2O 預設隱藏層 [200, 200]：總參數達 42,802 個（樣本數的 84 倍，必死背雜訊）。',
-    '務實漏斗型 [8, 4]：總參數僅 134 個（約樣本數的 1/4，低於 1/2 護欄），收斂穩定且不易過擬合。'
+    'H2O 預設隱藏層 [200, 200]：總參數達 42,802 個（樣本數的 約 84 倍，需檢查泛化）。',
+    '務實漏斗型 [8, 4]：總參數僅 134 個（約樣本數的 1/4，計算成本較低），仍需檢查是否欠擬合。'
   ]);
   addNote('w-init', '為什麼訓練前必做標準化與對稱破除？（講義 p21）', [
     '未做 Z-score 標準化（如年收入 50 萬 vs 肌酸酐 1.2）：加權和瞬間落入飽和區（梯度 ≈ 0），損失曲面成極端峽谷。',
@@ -145,15 +145,15 @@
     '3×3 網格在重要參數上只試到 3 個值，另外 6 次浪費在不重要的參數。',
     '隨機搜尋 9 次可在重要參數上試到 9 個不同值（Bergstra & Bengio 2012 [11]）。'
   ]);
-  addNote('w-labs', '實戰接線藍圖：AI Studio 四大標準管線（講義 p71）', [
+  addNote('w-labs', '實戰接線藍圖：AI Studio 四大標準管線（講義 p76）', [
     '管線 A（表格 H2O）：Retrieve → Set Role → Cross Validation（折內獨立 Replace Missing + Normalize + H2O Deep Learning [32,16] 對決 GBT）。',
     '管線 B（DL4J 疊積木與 Loss 監控）：Nominal to Numerical → Normalize → DL4J Sequential（內嵌 Dense + Dropout + Output Layer）→ 開啟 Training UI 截圖 Loss 曲線。',
     '管線 C（DL4J 影像 CNN）：Read Image Meta Data → Pre-Process Images（縮放 0..1）→ DL4J Tensor（Conv→Pool→FC）→ Group Models 綁定前處理與 CNN → Apply Model (Generic)。',
     '管線 D（預訓練微調與自動調參）：載入預訓練架構 → Fine-Tune Model（凍結前段、小學習率續訓）＋ Optimize Parameters（Grid vs Evolutionary）。'
   ]);
-  addNote('w-t1', '實證對照：Pima（N=768）與 Titanic（N=891）分層 5-Fold CV 實算（講義 p72）', [
-    'Pima 糖尿病（偽裝 0 轉缺失折內補中位數）：Logistic 迴歸 CV 77.2%±1.7%（AUC 0.837，差距僅 +0.4%）最穩；淺層 MLP [16] 達 76.2%±1.7%（AUC 0.838）唯一追平基準。',
-    '容量過大與漏做標準化慘況：4 層深網 [200×4]（12.3 萬參數）訓練衝上 96.5%、CV 卻崩跌至 70.1%（差距 +26.4%）；漏做 Z-score 標準化時 MLP [32,16] 的 AUC 從 0.826 摔至 0.704！',
-    'Titanic（N=891）結論完全一致：GBT 達 83.3%±1.5%（AUC 0.873）奪冠，MLP 由 [10] 加深至 [200×4] 時訓練升至 91.2%、CV 反退至 80.9%；唯獨換成 MNIST 影像時 2 層 CNN 逾 98.5% 逆轉勝。'
+  addNote('w-t1', '第 77 頁｜Pima 五折分層交叉驗證（768 筆）', [
+    '驗證準確率：Logistic 77.2%、GBT 76.3%、MLP [10] 76.4%、MLP [50,50] 74.1%、MLP [200,200] 71.1%、MLP [200×4] 70.2%、MLP [16] 76.2%。',
+    'scikit-learn 1.6.1，種子 42。五個指定欄位的 0 視為缺值，只用各訓練折估計中位數及標準化參數。MLP 最多 150 輪，部分折達上限。這組數字不代表 AI Studio 預設模型。',
+    'Titanic 與 MNIST 另做流程演練。請記錄自己使用的資料與測試結果，不可跨資料集比較準確率。'
   ]);
 })();

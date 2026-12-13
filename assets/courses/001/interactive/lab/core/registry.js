@@ -89,7 +89,7 @@
     { id: 'F2', group: 'F', title: '優化器比較', brief: 'SGD、Momentum、Adam 在同一個損失曲面上各走出什麼路線。', module: m('M5 第 05 節', '../m5/#p05'), status: 'live' },
     { id: 'F3', group: 'F', title: 'CNN：卷積與池化', brief: '卷積核一格一格滑過影像，再經 ReLU 與池化。', module: m('M5 第 13 節', '../m5/#p13'), status: 'live' },
     { id: 'F4', group: 'F', title: 'RNN 與 LSTM', brief: '沿時間展開，遺忘閘、輸入閘、輸出閘各算出什麼。', module: m('M5 深度學習', '../m5/'), status: 'live', tier: 'adv' },
-    { id: 'F5', group: 'F', title: 'Autoencoder', brief: '壓縮再還原，還原不回來的就是異常。', module: m('M5 第 17 節', '../m5/#p17'), status: 'live', tier: 'adv' },
+    { id: 'F5', group: 'F', title: 'Autoencoder', brief: '壓縮再還原，用重建誤差篩選待覆核樣本。', module: m('M5 第 17 節', '../m5/#p17'), status: 'live', tier: 'adv' },
     { id: 'F6', group: 'F', title: '激活函數、BN 與 Dropout', brief: '對比 Sigmoid 梯度消失與 ReLU，透視 BatchNorm 穩定分布與 Inverted Dropout 抗過擬合。', module: m('M5 第 08 節', '../m5/#p08'), status: 'live', tier: 'adv' },
     { id: 'F7', group: 'F', title: '殘差連接與遷移學習', brief: '透視 ResNet 捷徑 y=F(x)+x 打通深層梯度，並對照小樣本醫療資料的 Scratch、凍結骨幹與微調策略。', module: m('M5 深度架構與遷移', '../m5/#p13'), status: 'live', tier: 'adv' },
 

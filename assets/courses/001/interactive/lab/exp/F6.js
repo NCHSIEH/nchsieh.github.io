@@ -90,7 +90,7 @@
   LAB.register({
     id: 'F6', group: 'F', title: '激活函數、BN 與 Dropout',
     module: { name: 'M5 第 08 節', url: '../m5/#p08' },
-    goal: '看懂深度神經網路三大核心組件：ReLU / Leaky ReLU 如何解決 Sigmoid 梯度消失、Batch Normalization 如何把每層輸入拉回標準常態，以及 Inverted Dropout 如何隨機遮罩神經元防止過擬合。',
+    goal: '看懂深度神經網路三大核心組件：ReLU / Leaky ReLU 如何減緩梯度衰減、Batch Normalization 如何用批次統計量調整尺度，以及 Inverted Dropout 如何隨機遮罩神經元防止過擬合。',
     data: {
       name: 'clinic_regnn',
       scenario: '門診健檢：8 位病人的 BMI 與血糖通過 2-4-1 神經網路，觀察批次正規化、激活導數與隨機丟棄遮罩',
@@ -226,13 +226,13 @@
         ? 'Sigmoid 把數值壓進 (0,1)，但導數 a(1−a) 最大只有 0.25，在兩端更趨近 0！'
         : (R.actType === 'relu'
           ? 'ReLU 正數直接通過（導數恆為 1）、負數歸零（導數為 0，若長期為負會變 Dead ReLU）。'
-          : 'Leaky ReLU 讓負數保留 0.1 斜率，既解決梯度消失又避免神經元永久死亡！'), [
+          : 'Leaky ReLU 讓負數保留 0.1 斜率，使負半軸也有梯度，但無法保證深層梯度穩定。'), [
         '激活輸出 a = (' + R.act0.map(o => f(o.a, 2)).join(', ') + ')',
         "局部導數 f'(z̃) = (" + R.act0.map(o => f(o.d, 2)).join(', ') + ')'
       ]);
 
       st.stage = 3;
-      add(3, '深層連乘梯度消失對比', '看下方折線圖：反向傳播每往回傳 1 層就要乘一次局部導數。Sigmoid 連乘 5 層後只剩 0.22⁵ = 0.0005，前幾層完全學不到東西！', [
+      add(3, '深層連乘梯度消失對比', '此圖只比較激活函數的局部導數。假設每層為 0.22，五層連乘約 0.000515。實際梯度也受權重影響。', [
         '5 層後梯度保留率：Sigmoid = ' + f(R.depthGrads[4].sigGrad, 4) + ' vs ReLU = ' + f(R.depthGrads[4].reluGrad, 3)
       ]);
 
@@ -285,9 +285,9 @@
     explain(steps, rows, p) {
       const R = runRegNN(rows, p);
       return [
-        '切換激活函數可見：Sigmoid 最大導數僅 0.25，連乘 5 層衰減至 0.0005；ReLU 與 Leaky ReLU 在正區間導數恆為 1，徹底解決深層梯度消失。',
-        R.useBN ? '開啟 BatchNorm 後，每個隱藏神經元跨批次平均值固定為 0、標準差為 1，避免權重更新時各層輸入分布劇烈飄移（Internal Covariate Shift）。' : '關閉 BatchNorm 時，隱藏層輸入易落入極端正負區間。',
-        'Inverted Dropout 在訓練期以機率 p = ' + f(R.dropRate, 2) + ' 遮罩神經元並將存活者放大 ' + f(R.scale, 2) + ' 倍，推論期全開預測 ŷ = ' + f(R.outInfer, 3) + '，有效抑制過擬合。'
+        'Sigmoid 最大導數為 0.25，五次連乘上限約為 0.000977。本圖取 0.22 示範。ReLU 正半軸的導數為 1，仍須考慮權重與負半軸。',
+        R.useBN ? '訓練時 BatchNorm 依小批次估計均值和變異，再做可學習的縮放與位移。輸出不保證是標準常態。' : '關閉 BatchNorm 時，隱藏層輸入易落入極端正負區間。',
+        'Inverted Dropout 在訓練期以機率 p = ' + f(R.dropRate, 2) + ' 遮罩神經元並將存活者放大 ' + f(R.scale, 2) + ' 倍，推論期全開預測 ŷ = ' + f(R.outInfer, 3) + '，是否改善泛化需看驗證結果。'
       ];
     },
 

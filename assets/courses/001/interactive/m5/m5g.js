@@ -30,8 +30,8 @@
       const rx = W - 200; T(sv, rx, 40, '總參數', { fs: 12, c: 'var(--muted)' }); T(sv, rx, 66, n0(tot), { fs: 22, w: 700, c: ratio > .5 ? C.bad : C.good });
       T(sv, rx, 100, '樣本數 N', { fs: 12, c: 'var(--muted)' }); T(sv, rx, 122, n0(N), { fs: 18, w: 700 });
       T(sv, rx, 156, '參數 ÷ 樣本', { fs: 12, c: 'var(--muted)' }); T(sv, rx, 182, ratio >= 1 ? ratio.toFixed(1) + ' 倍' : '1/' + (1 / ratio).toFixed(1), { fs: 18, w: 700, c: ratio > .5 ? C.bad : C.good });
-      T(sv, rx, 206, ratio > .5 ? '✗ 超過護欄（N 的 1/2）' : '✓ 在護欄內', { fs: 12.5, w: 700, c: ratio > .5 ? C.bad : C.good });
-      const msg = ratio > 1 ? `總參數 ${n0(tot)} 是樣本數的 ${ratio.toFixed(0)} 倍——沒有極強的 Dropout／L2，網路會淪為「查表死背機」，驗證 Loss 很快反彈。H2O 的 [200, 200] 是為百萬筆資料設計的預設值，跑幾百筆醫療資料時請手動改小。` : ratio > .5 ? `總參數 ${n0(tot)}，超過樣本數的一半。先縮小網路，或固定 [64, 32] 再加 Dropout 0.2–0.3 與早停。` : `總參數 ${n0(tot)}，低於樣本數的一半。表格資料 2–3 層、漏斗型遞減（例如 32 → 16）就夠；先確認能收斂，欠擬合再加寬。`;
+      T(sv, rx, 206, '請用驗證曲線檢查泛化', { fs: 12.5, w: 700, c: C.accent });
+      const msg = `總參數 ${n0(tot)}，是樣本數的 ${ratio.toFixed(2)} 倍。這個比值無法單獨判定過擬合。請比較訓練與驗證曲線，並與小網路對照。`;
       out.append(note(msg + (hid.length > 3 ? ' 另外，表格資料超過 3 層幾乎不會更準，反而容易梯度消失。' : '')));
       out.append(src('預設數字對應講義 M5 第 20 頁的乳癌 WDBC 例（訓練集約 512 筆、10 個特徵、2 類輸出：[200, 200] 共 42,802 個參數，[8, 4] 共 134 個）。全連接層參數＝輸入×輸出＋偏置。'));
     }
