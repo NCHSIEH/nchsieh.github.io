@@ -102,10 +102,10 @@
     { id: 'H2', group: 'H', title: '詞嵌入與位置編碼', brief: '查表得到向量，再加上位置資訊。', module: m('M7 第 07 節', '../m7/#p07'), status: 'live' },
     { id: 'H3', group: 'H', title: 'Self-Attention', brief: 'Query、Key、Value、分數、softmax、加權和，逐格算。', module: m('M7 第 05 節', '../m7/#p05'), status: 'live' },
     { id: 'H5', group: 'H', title: '生成解碼', brief: 'Greedy、Temperature、Top-k、Top-p 如何決定下一個字。', module: m('M7 第 09 節', '../m7/#p09'), status: 'live' },
-    { id: 'H6', group: 'H', title: 'RAG 檢索', brief: '切塊、關鍵字與向量檢索取前 K 段，再組成提示詞。', module: m('M8 第 07 節', '../m8/#p07'), status: 'live' },
+    { id: 'H6', group: 'H', title: 'RAG 檢索', brief: '比較前 K 段與標註答案，檢查證據是否完整。', module: m('M8 第 07 節', '../m8/#p07'), status: 'live' },
     { id: 'H4', group: 'H', title: 'Transformer 一層', brief: '注意力、殘差連接、層正規化、前饋網路，完整走一遍。', module: m('M7 第 06 節', '../m7/#p06'), status: 'live', tier: 'adv' },
     { id: 'H7', group: 'H', title: 'LoRA 微調', brief: '比較秩與可訓練參數量。', module: m('M7 第 08 節', '../m7/#p08'), status: 'live', tier: 'adv' },
-    { id: 'H8', group: 'H', title: 'AI Agent：ReAct 工具呼叫', brief: '逐輪計算工具選擇機率，走過 Thought → Action → Observation 推理迴圈。', module: m('M8 AI Agent', '../m8/'), status: 'live', tier: 'adv' },
+    { id: 'H8', group: 'H', title: 'AI Agent：ReAct 工具呼叫', brief: '逐輪計算工具選擇機率，走過 Thought → Action → Observation 推理迴圈。', module: m('M8 第 14 節', '../m8/#p14'), status: 'live', tier: 'adv' },
     { id: 'H9', group: 'H', title: 'KV 快取、Rerank 與偏好對齊', brief: '解析 KV Cache 內積次數、Cross-Encoder 二階段精排與 DPO 臨床偏好對齊。', module: m('M7 第 09 節', '../m7/#p09'), status: 'live', tier: 'adv' },
 
     { id: 'I1', group: 'I', title: 'SHAP 與排列重要度', brief: '三個特徵的所有加入順序，精確算出每個特徵的貢獻。', module: m('M9 第 12 節', '../m9/#p12'), status: 'live' },

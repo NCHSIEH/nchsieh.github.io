@@ -4,13 +4,13 @@
   const { h, $, s, svgBox, rng, seg, slider, check, Store } = U;
   const { cap, row, lbl, nt, ttl, kpi, tok, tbl, pre, box, fmt } = window.M8;
   const TABLE = { 2: 10020, 3: 15460, 4: 18580, 5: 24100, 6: 28070, 7: 32090, 8: 36180 };
-  const RE = /第\s*([2-8])\s*級|CMS[^0-9]{0,4}([2-8])|^\s*([2-8])\s*$/;
-  const parseLv = t => { const m = RE.exec(t || ''); if (!m) return { amount: 0, level: '無法判定', note: '個案資訊不足，無法判定等級，請洽照管專員' }; const lv = m[1] || m[2] || m[3]; return { amount: TABLE[lv], level: `第 ${lv} 級`, note: '本金額為每月給付上限，實際核定以照管中心評估為準' }; };
+  const RE = /^\s*(?:第\s*([2-8])\s*級|CMS\s*([2-8])|([2-8]))\s*$/;
+  const parseLv = t => { const m = RE.exec(t || ''); if (!m) return { amount: 0, level: '無法判定', note: '轉人工覆核' }; const lv = m[1] || m[2] || m[3]; return { amount: TABLE[lv], level: `第 ${lv} 級`, note: '教學查表' }; };
   const SP = `# 角色
 你是長照服務諮詢助理，服務對象為長照個案家屬與照顧服務員。
 # 步驟
 1. 先閱讀【參考資料】中召回的段落。
-2. 判斷個案描述對應的 CMS 等級（第 2 級至第 8 級）。
+2. 只讀已確認的模擬等級，缺少時轉人工。
 3. 說明該等級可申請的服務類別。
 4. 給付金額由後續程式節點計算，你「不要」自行寫出任何金額數字。
 # 限制
@@ -27,7 +27,7 @@
 
   // ================= P11 =================
   (function () {
-    const CASES = { A: '78 歲女性，中風後右側偏癱，無法自行如廁與沐浴，家屬白天需上班。', B: '老人家最近比較沒力氣。', C: '請問我可以申請國民年金嗎？' };
+    const CASES = { A: '模擬評估已確認第 4 級。78 歲女性，中風後右側偏癱，無法自行如廁與沐浴，家屬白天需上班。', B: '老人家最近比較沒力氣。', C: '請問我可以申請國民年金嗎？' };
     const ADL = [['偏癱', '肢體功能'], ['如廁', '如廁'], ['沐浴', '沐浴'], ['臥床', '移位'], ['進食', '進食'], ['輪椅', '行走'], ['失智', '認知'], ['走路', '行走'], ['穿衣', '穿脫衣物']];
     const RED = ['跌倒', '昏倒', '意識', '胸痛', '呼吸困難', '褥瘡'];
     const P = { txt: CASES.A, code: true, bind: true, tpl: true, run: 0 }; const ctl = h('div'), out = h('div'), hist = [];
@@ -48,8 +48,8 @@
       if (!ctx.length) {
         if (!P.bind) { lv = 3 + Math.floor(R() * 4); const amt = [18580, 18850, 19580, 21000, 24100][Math.floor(R() * 5)]; llm = `【判定等級】第 ${lv} 級　【判定理由】依描述長者需要相當程度的協助…　【可申請服務】居家服務、日間照顧、喘息服務等，每月約可補助 ${fmt(amt)} 元。（語氣流暢，沒有引用任何來源）`; nodes.push(['LLM', `context 長度 = 0（變數沒綁）→ 自由發揮`, 'bad']); nodes.llmAmt = amt; }
         else { llm = '查無相關資料，建議洽詢當地照管中心。'; nodes.push(['LLM', 'context 長度 = 0 → 依限制回覆「查無相關資料」', 'ok']); }
-      } else if (!hits.length) { llm = '【判定等級】無法判定　【還需要知道哪些資訊】① 日常活動（進食、如廁、沐浴、移位）哪些需要協助？② 是否有失智或認知問題？③ 行走與跌倒狀況？④ 目前照顧者是誰？'; nodes.push(['LLM', `context ${fmt(ctx.length * 290)} tokens → 資訊不足，列出缺少項目`, 'ok']); }
-      else { lv = Math.min(8, 1 + hits.length + (txt.includes('臥床') ? 1 : 0)); const amt = [TABLE[lv], TABLE[lv] + 270, TABLE[lv] - 80, TABLE[lv] + 1000][Math.floor(R() * 4)]; nodes.llmAmt = amt; llm = `【判定等級】第 ${lv} 級　【判定理由】${hits.map(x => x[1] + '需協助').join('、')}　【可申請服務】居家服務、日間照顧、喘息服務　【資料來源】${ctx.map(x => x[0]).join('、')}`; nodes.push(['LLM', `context ${fmt(ctx.length * 290)} tokens → 判定第 ${lv} 級`, 'ok']); }
+      } else if (txt.trim() !== CASES.A) { llm = '【判定等級】無法判定　【還需要知道哪些資訊】① 日常活動（進食、如廁、沐浴、移位）哪些需要協助？② 是否有失智或認知問題？③ 行走與跌倒狀況？④ 目前照顧者是誰？'; nodes.push(['LLM', `context ${fmt(ctx.length * 290)} tokens → 資訊不足，列出缺少項目`, 'ok']); }
+      else { lv = 4; const amt = [TABLE[lv], TABLE[lv] + 270, TABLE[lv] - 80, TABLE[lv] + 1000][Math.floor(R() * 4)]; nodes.llmAmt = amt; llm = `【判定等級】第 ${lv} 級　【判定理由】${hits.map(x => x[1] + '需協助').join('、')}　【可申請服務】居家服務、日間照顧、喘息服務　【資料來源】${ctx.map(x => x[0]).join('、')}`; nodes.push(['LLM', `context ${fmt(ctx.length * 290)} tokens → 判定第 ${lv} 級`, 'ok']); }
       nodes.push(['IF/ELSE', red.length ? `含警訊「${red.join('、')}」→ 高風險分支：最前段紅字＋通報督導` : '不含警訊 → 一般流程', red.length ? 'warn' : 'ok']);
       const code = P.code ? parseLv(llm.match(/【判定等級】([^　]*)/)?.[1] || '') : null;
       nodes.push(['程式碼', P.code ? `cms_level = "${(llm.match(/【判定等級】([^　]*)/)?.[1] || '').trim()}" → return ${JSON.stringify(code)}` : '（節點沒接上，未執行）', P.code ? 'ok' : 'bad']);
@@ -58,7 +58,7 @@
       else if (nodes.llmAmt) { amount = nodes.llmAmt; from = 'LLM 生成的數字'; }
       nodes.push(['模板轉換', P.tpl && P.code ? '引用 {{#程式碼.amount#}}' : '引用 LLM 的 text（數字由 LLM 寫）', P.tpl && P.code ? 'ok' : 'bad']);
       nodes.push(['直接回覆', '輸出給使用者', 'ok']);
-      const ans = h('div', null, red.length && lv ? h('div', { style: { color: 'var(--bad)', fontWeight: 700 } }, `⚠ 偵測到警訊（${red.join('、')}）：請立即通知護理師／個管師。`) : '', h('div', null, llm.replace(/，每月約可補助 [\d,]+ 元/, P.tpl && P.code ? '' : '$&')), amount && (P.tpl && P.code || !P.bind || !P.code || !P.tpl) && lv ? h('div', { style: { marginTop: '4px' } }, h('b', null, '【每月給付上限】'), `${fmt(amount)} 元`, lbl(`　← 來源：${from}`)) : '', h('div', { style: { fontSize: '12.5px', color: 'var(--muted)', marginTop: '4px' } }, '本回覆僅供參考，實際給付以照管專員評估結果為準。'));
+      const ans = h('div', null, red.length ? h('div', { style: { color: 'var(--bad)', fontWeight: 700 } }, `⚠ 偵測到警訊（${red.join('、')}）：請立即通知護理師／個管師。`) : '', h('div', null, llm.replace(/，每月約可補助 [\d,]+ 元/, P.tpl && P.code ? '' : '$&')), amount && (P.tpl && P.code || !P.bind || !P.code || !P.tpl) && lv ? h('div', { style: { marginTop: '4px' } }, h('b', null, '【每月給付上限】'), `${fmt(amount)} 元`, lbl(`　← 來源：${from}`)) : '', h('div', { style: { fontSize: '12.5px', color: 'var(--muted)', marginTop: '4px' } }, '本回覆僅供參考，實際給付以照管專員評估結果為準。'));
       return { nodes, ans, amount, lv };
     }
     function go(n) { for (let i = 0; i < n; i++) { P.run++; hist.push(sim(P.txt, P.run * 131 + 7)); } draw(); }
@@ -79,24 +79,22 @@
 
   // ================= P12 =================
   (function () {
-    const PY = `def main(cms_level: str) -> dict:
-    TABLE = {"2": 10020, "3": 15460, "4": 18580, "5": 24100,
-             "6": 28070, "7": 32090, "8": 36180}
+    const PY = String.raw`def main(cms_level: str) -> dict:
     import re
-    m = re.search(r"第\\s*([2-8])\\s*級|CMS[^0-9]{0,4}([2-8])|^\\s*([2-8])\\s*$",
-                  cms_level or "")
+    table = {"2":10020, "3":15460, "4":18580, "5":24100,
+             "6":28070, "7":32090, "8":36180}
+    text = cms_level.strip() if isinstance(cms_level, str) else ""
+    m = re.fullmatch(r"第\s*([2-8])\s*級|CMS\s*([2-8])|([2-8])", text)
     if not m:
-        return {"amount": 0, "level": "無法判定",
-                "note": "個案資訊不足，無法判定等級，請洽照管專員"}
-    lv = m.group(1) or m.group(2) or m.group(3)
-    return {"amount": TABLE[lv], "level": f"第 {lv} 級",
-            "note": "本金額為每月給付上限，實際核定以照管中心評估為準"}`;
-    let v = '【判定等級】第 4 級'; const out = h('div');
+        return {"amount":0, "level":"無法判定", "note":"轉人工覆核"}
+    lv = next(x for x in m.groups() if x)
+    return {"amount":table[lv], "level":f"第 {lv} 級", "note":"教學查表"}`;
+    let v = '第 4 級'; const out = h('div');
     const inp = h('input', { type: 'text', value: v, style: { width: '100%', fontSize: '14.5px', padding: '6px 8px' } }); inp.oninput = () => { v = inp.value; draw(); };
-    const EX = ['【判定等級】第 4 級', 'CMS 4', '4', '依描述約需 3 種協助，屬第 5 級', '應屬四級', '第 9 級', '年齡 78 歲，等級待評估'];
+    const EX = ['第 4 級','CMS 40','不是第 4 級','第2級或第3級', 'CMS 4', '4', '依描述約需 3 種協助，屬第 5 級', '應屬四級', '第 9 級', '年齡 78 歲，等級待評估'];
     function draw() { out.innerHTML = ''; const r = parseLv(v), m = RE.exec(v || '');
       out.append(pre('return ' + JSON.stringify(r, null, 2)), nt(!m ? (/[四五六七八二三]級/.test(v) ? '國字「四級」不符合規則 → 無法判定。這就是為什麼 System Prompt 要固定「第 N 級」的格式，或先在程式碼裡做轉換。' : /9/.test(v) ? '第 9 級不在 2–8 範圍 → 無法判定，回傳 amount 0 而不是亂給數字。' : '沒有符合的等級寫法 → 回傳「無法判定」，下游會提示洽照管專員。') : `比對到「${m[0].trim()}」→ 查表 ${fmt(r.amount)} 元。${v.includes('3 種') ? '句中的「3 種」沒有被誤抓——規則只接受「第 N 級」「CMS N」或單獨的數字。' : ''}`, m ? '' : 'warn')); }
-    $('#w-code').append(h('div', { class: 'grid2' }, h('div', null, ttl('Python（Dify 程式碼節點）'), pre(PY)), h('div', null, ttl('LLM 輸出的等級文字（cms_level）'), inp, h('div', { style: { margin: '6px 0' } }, EX.map(e => h('button', { class: 'btn sm', style: { margin: '2px' }, onclick: () => { inp.value = v = e; draw(); } }, e))), out)),
+    $('#w-code').append(h('div', { class: 'grid2' }, h('div', null, ttl('Python（Dify 程式碼節點）'), pre(PY)), h('div', null, ttl('已確認的等級文字（cms_level）'), inp, h('div', { style: { margin: '6px 0' } }, EX.map(e => h('button', { class: 'btn sm', style: { margin: '2px' }, onclick: () => { inp.value = v = e; draw(); } }, e))), out)),
       nt('法規調整時只要改 TABLE 這幾行，不用重寫 Prompt 也不用重測全流程。任何「不能算錯」的數值（劑量、金額、天數、分數）都應該離開 LLM。'));
     draw();
   })();

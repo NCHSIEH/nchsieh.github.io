@@ -32,7 +32,7 @@
   LAB.register({
     id: 'S9', group: 'S', title: 'AI Agent 工作流程',
     module: { name: 'M8 生成式 AI 應用', url: '../m8/' },
-    goal: '透過動畫架構圖看懂 AI Agent 如何從單純「一問一答」進化成能自主規劃、呼叫工具、多代理協作與人工把關的智能工作流程。',
+    goal: '追蹤模擬流程，核對停止條件與人工覆核點。觀察 AI Agent 如何從單純「一問一答」進化成能自主規劃、呼叫工具、多代理協作與人工把關的智能工作流程。',
     data: {
       name: 'agent_flow',
       scenario: '門診輔助情境：查詢病人糖化血色素並比對衛教指引，追蹤 Agent 3 輪思考與呼叫工具紀錄',

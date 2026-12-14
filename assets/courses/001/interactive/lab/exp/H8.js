@@ -99,7 +99,7 @@
     id: 'H8', group: 'H', title: 'AI Agent：ReAct 工具呼叫',
     wideMain: true,
     module: { name: 'M8 AI Agent', url: '../m8/' },
-    goal: '看懂 AI Agent 如何在每一輪對候選工具計算 Softmax 選擇機率，透過 Thought → Action → Observation 把外部真實資料寫回上下文完成任務。',
+    goal: '看懂 AI Agent 如何在每一輪對候選工具計算 Softmax 選擇機率，透過 Thought → Action → Observation 把模擬回傳寫入上下文。工具選擇分數只作教學示意。',
     data: {
       name: 'react_agent',
       scenario: '門診智能助理：依據問題動態挑選 SQL 查詢、Python 計算或 RAG 衛教工具',
@@ -144,7 +144,7 @@
             hl: activeTool === t.key,
             dim: activeTool && activeTool !== t.key
           })),
-          [{ id: 'obs', label: '4. 觀察 Obs', value: isObs ? (isFin ? '準備彙整' : '取得真實回傳') : '等待工具', shape: 'box', w: 148, cls: isObs && !isFin ? 'hl' : (isFin ? 'good' : 'c5'), hl: isObs && !isFin, sub: isObs ? curT.obs.slice(0, 16) + '…' : '決定繼續或結束' }],
+          [{ id: 'obs', label: '4. 觀察 Obs', value: isObs ? (isFin ? '準備彙整' : '取得模擬回傳') : '等待工具', shape: 'box', w: 148, cls: isObs && !isFin ? 'hl' : (isFin ? 'good' : 'c5'), hl: isObs && !isFin, sub: isObs ? curT.obs.slice(0, 16) + '…' : '決定繼續或結束' }],
           [{ id: 'fin', label: '5. Final Answer', value: isFin ? st.usedTok + ' tok' : '未完成', shape: 'box', w: 148, cls: isFin ? 'good' : 'c5', hl: isFin, sub: '附數據與指引回覆' }]
         ];
         const edges = [
