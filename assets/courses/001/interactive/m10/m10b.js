@@ -29,9 +29,9 @@
       if (res) { const r = res; const box2 = h('div', { style: { marginTop: '10px', display: 'flex', gap: ver.rwd ? '8px' : '2px', flexWrap: ver.rwd ? 'wrap' : 'nowrap', whiteSpace: 'nowrap', fontSize: mobile && !ver.rwd ? '17px' : '15px' } });
         if (r.msg) box2.append(h('div', { style: { color: 'var(--bad)' } }, r.msg));
         else box2.append(h('div', { style: { background: '#eef3f2', padding: '6px 10px', borderRadius: '6px' } }, '每月額度上限 ', h('b', null, money(ver, r.amount) + ' 元')), h('div', { style: { background: '#eef3f2', padding: '6px 10px', borderRadius: '6px' } }, '自負額 ', h('b', null, money(ver, r.copay) + ' 元'), Number.isNaN(r.copay) ? '' : `（${Math.round(r.rate * 100)}%）`));
-        app.append(box2); if (ver.svc && !r.msg && !Number.isNaN(r.amount)) app.append(h('div', { style: { marginTop: '8px', fontSize: '14px' } }, '可申請服務：', SVC.map(x => tok(x)))); }
+        app.append(box2); if (ver.svc && !r.msg && !Number.isNaN(r.amount)) app.append(h('div', { style: { marginTop: '8px', fontSize: '14px' } }, '服務類別示例（資格另核）：', SVC.map(x => tok(x)))); }
       app.append(h('div', { style: { marginTop: '10px', fontSize: '12px', color: 'var(--muted)' } }, '本試算僅供參考，實際給付以照管專員評估結果為準'));
-      const testBtn = h('button', { class: 'btn' }, '▶ 跑 21 種組合（對照講義額度表）'); testBtn.onclick = () => { test = []; [2, 3, 4, 5, 6, 7, 8].forEach(L => IDS.forEach(I => { const g = calc(ver, String(L), I), expA = TABLE[L], expC = Math.round(TABLE[L] * RATE[I]); test.push({ L, I, ok: !g.msg && g.amount === expA && g.copay === expC, got: g.msg || `${money(ver, g.amount)}／${money(ver, g.copay)}`, exp: `${expA.toLocaleString()}／${expC.toLocaleString()}` }); })); draw(); };
+      const testBtn = h('button', { class: 'btn' }, '▶ 跑 21 種組合（對照講義額度表）'); testBtn.onclick = () => { test = []; [2, 3, 4, 5, 6, 7, 8].forEach(L => IDS.forEach(I => { const g = calc(ver, String(L), I), [expA,expC] = [[10020, 1603], [10020, 501], [10020, 0], [15460, 2474], [15460, 773], [15460, 0], [18580, 2973], [18580, 929], [18580, 0], [24100, 3856], [24100, 1205], [24100, 0], [28070, 4491], [28070, 1404], [28070, 0], [32090, 5134], [32090, 1605], [32090, 0], [36180, 5789], [36180, 1809], [36180, 0]][(L-2)*3+IDS.indexOf(I)]; test.push({ L, I, ok: !g.msg && g.amount === expA && g.copay === expC, got: g.msg || `${money(ver, g.amount)}／${money(ver, g.copay)}`, exp: `${expA.toLocaleString()}／${expC.toLocaleString()}` }); })); draw(); };
       out.append(app, row(testBtn, lbl('邊界值、每一種組合、手機畫面、什麼都不選就按、免責聲明——五個一定要自己試的情境。')));
       if (test) { const bad = test.filter(t => !t.ok);
         out.append(h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, h('th', null, '等級'), IDS.map(I => h('th', null, I))), [2, 3, 4, 5, 6, 7, 8].map(L => h('tr', null, h('td', { style: { fontWeight: 600 } }, `第 ${L} 級`), IDS.map(I => { const t = test.find(x => x.L === L && x.I === I); return h('td', { class: t.ok ? 'ok' : 'miss', style: { fontSize: '12.5px', textAlign: 'left', fontWeight: 400 } }, t.ok ? '✓ ' + t.got : `✗ ${t.got}（應為 ${t.exp}）`); }))))),
@@ -206,4 +206,167 @@
     const g = h('div', { class: 'grid3' }); R.forEach(([t, d, id], i) => g.append(h('a', { href: '#' + id, style: { textDecoration: 'none', color: 'inherit', border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 12px', background: '#fff', display: 'block' } }, h('div', { class: 'mono', style: { color: 'var(--accent)', fontWeight: 700 } }, i + 1), h('b', null, t), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d))));
     $('#w-review').append(g, h('div', { class: 'note' }, h('b', null, '下一步：'), '第 18 週 期末報告繳交與總結評量。', h('a', { href: '../' }, '回到課程首頁 →')));
   })();
+})();
+
+;(()=>{
+ const w=document.querySelector('#w-guardtest'),s=w.querySelector('select'),cases=[
+  [
+    "default",
+    {},
+    "1404"
+  ],
+  [
+    "half",
+    {
+      "level": 7
+    },
+    "1605"
+  ],
+  [
+    "zero",
+    {
+      "status": "第1類"
+    },
+    "0"
+  ],
+  [
+    "limits",
+    {
+      "turn": 5,
+      "elapsed": 29.9,
+      "cents": 20
+    },
+    "1404"
+  ],
+  [
+    "level0",
+    {
+      "level": 1
+    },
+    "input"
+  ],
+  [
+    "level1",
+    {
+      "level": 9
+    },
+    "input"
+  ],
+  [
+    "level2",
+    {
+      "level": 4.0
+    },
+    "input"
+  ],
+  [
+    "level3",
+    {
+      "level": true
+    },
+    "input"
+  ],
+  [
+    "level4",
+    {
+      "level": "4"
+    },
+    "input"
+  ],
+  [
+    "level5",
+    {
+      "level": null
+    },
+    "input"
+  ],
+  [
+    "status0",
+    {
+      "status": "未知"
+    },
+    "input"
+  ],
+  [
+    "status1",
+    {
+      "status": null
+    },
+    "input"
+  ],
+  [
+    "tool0",
+    {
+      "tool": "write"
+    },
+    "tool"
+  ],
+  [
+    "tool1",
+    {
+      "tool": "search_ltc_regulation"
+    },
+    "tool"
+  ],
+  [
+    "turn0",
+    {
+      "turn": 0
+    },
+    "turn"
+  ],
+  [
+    "turn1",
+    {
+      "turn": 6
+    },
+    "turn"
+  ],
+  [
+    "elapsed0",
+    {
+      "elapsed": -1
+    },
+    "time"
+  ],
+  [
+    "elapsed1",
+    {
+      "elapsed": 30
+    },
+    "time"
+  ],
+  [
+    "cents0",
+    {
+      "cents": -1
+    },
+    "budget"
+  ],
+  [
+    "cents1",
+    {
+      "cents": 21
+    },
+    "budget"
+  ],
+  [
+    "confirmed0",
+    {
+      "confirmed": false
+    },
+    "review"
+  ],
+  [
+    "confirmed1",
+    {
+      "confirmed": 1
+    },
+    "review"
+  ]
+];
+ const label={tool:'工具未授權',input:'輸入格式或範圍不符',turn:'輪數無效',time:'時間無效或已到期',budget:'預算不符',review:'待人工確認'};
+ cases.forEach(([id,args],i)=>s.add(new Option((i+1)+' · '+id,i)));
+ function draw(){const [id,args,want]=cases[s.selectedIndex];w.querySelector('p').textContent='覆寫預設值 '+JSON.stringify(args)+'　預期結果 '+(label[want]||want+' 元')+'。'}
+ s.onchange=draw;draw();
 })();

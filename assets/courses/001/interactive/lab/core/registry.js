@@ -26,7 +26,7 @@
     { id: 'S6', group: 'S', title: '時間序列預測流程', brief: '統計 ARIMA／指數平滑、STL＋滯後特徵 ML 與 LSTM 序列 3 條滾動驗證流程（G1–G4）。', module: m('M4 時間序列', '../m4/#p15'), status: 'live' },
     { id: 'S7', group: 'S', title: '關聯與序列探勘流程', brief: '比較 Apriori、FP-Growth 與 PrefixSpan 序列 3 條管線，結合 Kulczynski 與負關聯（D1–D4）。', module: m('M4 關聯規則', '../m4/#p12'), status: 'live', tier: 'adv' },
     { id: 'S8', group: 'S', title: '可解釋性與上線監控', brief: 'SHAP／LIME／反事實與門檻比較、上線飄移監控、重訓與 UCB 適應性驗證（I1–I2, J2）。', module: m('M9 可解釋性', '../m9/#p11'), status: 'live', tier: 'adv' },
-    { id: 'S9', group: 'S', title: 'AI Agent 工作流程', brief: 'ReAct 工具迴圈、Multi-Agent 協作與 Guardrail 混合工作流 3 條主流管線（H8）。', module: m('M8 生成式 AI 應用', '../m8/'), status: 'live', tier: 'adv' },
+    { id: 'S9', group: 'S', title: 'AI Agent 工作流程', brief: 'ReAct 工具迴圈、Multi-Agent 協作與 Guardrail 混合工作流 3 條管線，搭配 M10 的停止條件測試。', module: m('M8 生成式 AI 應用', '../m8/'), status: 'live', tier: 'adv' },
 
     { id: 'A1', group: 'A', title: '遺失值補值', brief: '平均數、中位數、k-NN 三種補法，逐格算給你看。', module: m('M1 第 06 節', '../m1/#p06'), status: 'live' },
     { id: 'A2', group: 'A', title: '標準化與正規化', brief: 'Z 分數與 Min-Max 逐欄計算，看距離怎麼被單位左右。', module: m('M1 第 10 節', '../m1/#p10'), status: 'live' },
@@ -105,7 +105,7 @@
     { id: 'H6', group: 'H', title: 'RAG 檢索', brief: '比較前 K 段與標註答案，檢查證據是否完整。', module: m('M8 第 07 節', '../m8/#p07'), status: 'live' },
     { id: 'H4', group: 'H', title: 'Transformer 一層', brief: '注意力、殘差連接、層正規化、前饋網路，完整走一遍。', module: m('M7 第 06 節', '../m7/#p06'), status: 'live', tier: 'adv' },
     { id: 'H7', group: 'H', title: 'LoRA 微調', brief: '比較秩與可訓練參數量。', module: m('M7 第 08 節', '../m7/#p08'), status: 'live', tier: 'adv' },
-    { id: 'H8', group: 'H', title: 'AI Agent：ReAct 工具呼叫', brief: '逐輪計算工具選擇機率，走過 Thought → Action → Observation 推理迴圈。', module: m('M8 第 14 節', '../m8/#p14'), status: 'live', tier: 'adv' },
+    { id: 'H8', group: 'H', title: 'AI Agent：ReAct 工具呼叫', brief: '對照 M10 的輪數限制，觀察工具呼叫、回傳和提前停止。', module: m('M8 第 14 節', '../m8/#p14'), status: 'live', tier: 'adv' },
     { id: 'H9', group: 'H', title: 'KV 快取、Rerank 與偏好對齊', brief: '解析 KV Cache 內積次數、Cross-Encoder 二階段精排與 DPO 臨床偏好對齊。', module: m('M7 第 09 節', '../m7/#p09'), status: 'live', tier: 'adv' },
 
     { id: 'I1', group: 'I', title: 'SHAP 與排列重要度', brief: '三個特徵的所有加入順序，精確算出每個特徵的貢獻。', module: m('M9 第 12 節', '../m9/#p12'), status: 'live' },

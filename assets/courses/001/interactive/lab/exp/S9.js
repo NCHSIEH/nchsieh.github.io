@@ -275,14 +275,14 @@
         '第 2 輪 Action → Observation：取得衛教第 3 段建議'
       ]);
       st.loopBack = false; st.stage = 4; st.traceIdx = 5;
-      add(5, '6. 安全輸出最終答案', '資訊齊全並通過護欄檢查後，才生成附帶數據與指南出處的最終回覆。', [
+      add(5, '6. 安全輸出最終答案', '資料不足或未確認時停止並轉人工。請用 M10 的 03_Agent_Guards.rmp 核對 22 筆案例。', [
         '總耗用 ≈ ' + R.totTokens + ' tokens｜共 ' + R.nTurns + ' 輪完成'
       ]);
       add(5, '實作體驗：H8 工具呼叫', '想看每一輪 LLM 如何用 Softmax(z/τ) 挑選 SQL / RAG / Python 工具，請直接點開下方或目錄的 H8 互動實驗！', [
         '對應實驗：H8 AI Agent：ReAct 工具呼叫'
       ]);
       add(5, '常見踩雷：無窮迴圈', '若外部 API 失敗或 RAG 查無資料，沒設 max_steps 上限的 Agent 會不斷重試燒光 Token 預算，且高風險動作絕不可跳過人工審核。', [
-        '醫療護欄三要素：低溫 τ (0–0.2) · max_steps 上限 · Human-in-the-Loop'
+        'M10 驗證項目：工具權限、輪數、時間、預算、輸入與人工確認'
       ]);
       add(5, '三種架構選用速查', '單純固定流程用「混合工作流 (Workflow+Guardrail)」最穩；開放式多步查詢用「ReAct」；跨科別複雜報告再用「Multi-Agent」。', [
         '目前管線：' + pipeName

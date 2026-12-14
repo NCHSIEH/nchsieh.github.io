@@ -64,10 +64,6 @@
     };
 
     const actualPlan = plan.slice(0, maxSteps);
-    if (actualPlan[actualPlan.length - 1] !== 'finish' && maxSteps >= 2) {
-      actualPlan[actualPlan.length - 1] = 'finish';
-    }
-
     const turns = actualPlan.map((winKey, idx) => {
       const logits = TOOLS.map((t, ti) => {
         if (t.key === winKey) return 2.8 + (idx === 0 ? 0.2 : 0.1);
@@ -99,7 +95,7 @@
     id: 'H8', group: 'H', title: 'AI Agent：ReAct 工具呼叫',
     wideMain: true,
     module: { name: 'M8 AI Agent', url: '../m8/' },
-    goal: '看懂 AI Agent 如何在每一輪對候選工具計算 Softmax 選擇機率，透過 Thought → Action → Observation 把模擬回傳寫入上下文。工具選擇分數只作教學示意。',
+    goal: '看懂 AI Agent 如何在每一輪對候選工具計算 Softmax 選擇機率，透過 Thought → Action → Observation 把模擬回傳寫入上下文。M10 實作請把上限改為 2，觀察流程如何停止。分數只作教學示意。',
     data: {
       name: 'react_agent',
       scenario: '門診智能助理：依據問題動態挑選 SQL 查詢、Python 計算或 RAG 衛教工具',
@@ -219,7 +215,7 @@
         st.phase = 'act'; st.showAct = true;
         st.ctxLines = st.ctxLines.concat([{ role: 'Action #' + tr.turn, cls: 'hl', msg: tr.winName + '｜' + tr.arg, tk: Math.round(tr.tokCost * 0.4) }]);
         st.usedTok += Math.round(tr.tokCost * 0.4);
-        add(4, 'R' + tr.turn + '：Action 執行', tr.winKey === 'finish' ? '判斷資訊已足夠，呼叫 finish 彙整輸出最終回答。' : '暫停文字生成，改為呼叫外部工具「' + tr.winName + '」取得真實結果。', [
+        add(4, 'R' + tr.turn + '：Action 執行', tr.winKey === 'finish' ? '判斷資訊已足夠，呼叫 finish 彙整輸出最終回答。' : '暫停文字生成，改為呼叫外部工具「' + tr.winName + '」取得模擬結果。', [
           '呼叫指令：' + tr.arg,
           '消耗上下文：+' + Math.round(tr.tokCost * 0.4) + ' tokens（累計 ' + st.usedTok + '）'
         ], { phase: '第 ' + tr.turn + ' 輪' });
@@ -233,7 +229,7 @@
         ], { phase: '第 ' + tr.turn + ' 輪' });
       });
 
-      add(6, '步數上限與無窮迴圈防護', '設定 max_steps = ' + R.maxSteps + ' 可防止 Agent 在工具回傳失敗時陷入無窮迴圈；本實驗的工具回傳與 logit 是預先寫好的模擬資料；真實系統的數據來自工具的實際回傳，且要驗證回傳格式。', [
+      add(6, R.turns.at(-1).winKey==='finish'?'完成模擬流程':'已達步數上限，停止並轉人工', (R.turns.at(-1).winKey==='finish'?'':'仍缺步驟，不輸出最終答案。')+'設定 max_steps = ' + R.maxSteps + ' 可防止 Agent 在工具回傳失敗時陷入無窮迴圈；本實驗的工具回傳與 logit 是預先寫好的模擬資料；真實系統的數據來自工具的實際回傳，且要驗證回傳格式。', [
         '共執行 ' + R.turns.length + ' 輪｜累計消耗 ' + st.usedTok + ' tokens'
       ]);
       add(6, '低溫度與結構化工具護欄', '生產環境呼叫 SQL／計算機等工具時，務必將溫度 τ 設低（0–0.2）並搭配 JSON Schema 驗證參數格式，防止語法錯誤與越權查詢。', [
@@ -250,7 +246,7 @@
         n_turns: R.turns.length,
         tot_tokens: R.totTokens,
         t0_win_prob: R.turns[0].probs[TOOLS.findIndex(t => t.key === R.turns[0].winKey)],
-        last_win_prob: R.turns[R.turns.length - 1].probs[3],
+        last_win_prob: R.turns[R.turns.length-1].probs[TOOLS.findIndex(t=>t.key===R.turns[R.turns.length-1].winKey)],
         max_steps: R.maxSteps
       };
     },
