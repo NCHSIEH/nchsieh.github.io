@@ -113,20 +113,20 @@
 
   // ================= P19 =================
   (function () {
-    const steps = ['開啟「1 Creating Text objects」，看 Text 物件怎麼建立', '執行「7 Processing Text and Document Objects」', '★ 逐一開關 Tokenize／Filter Stopwords／Stem，觀察詞表變化', '執行 Case Study 1：讀檔 → 前處理 → 向量化 → 分類', 'Process Documents 的向量化從 TF-IDF 改成 Term Occurrences，比較準確率', '★ 檢查混淆矩陣：正負評論數量是否平衡？Recall 各是多少？', 'Case Study 3 加了 Lemmatizer，比較提升多少（對英文有效、對中文無效）'];
+    const steps = ['開啟「1 Creating Text objects」，看 Text 物件怎麼建立', '執行「7 Processing Text and Document Objects」', '★ 逐一開關 Tokenize／Filter Stopwords／Stem，觀察詞表變化', '執行 Case Study 1：讀檔 → 前處理 → 向量化 → 分類', 'Process Documents 的向量化從 TF-IDF 改成 Term Occurrences，比較準確率', '★ 檢查混淆矩陣：正負評論數量是否平衡？Recall 各是多少？', '重跑 verify_M6.py，比較保留否定詞及詞形合併後的差評 F1'];
     const st = Store.get('m6:labs', {}); const out = h('div');
     function draw() { out.innerHTML = ''; steps.forEach((s, i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m6:labs', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '8px', padding: '4px 0', fontSize: '14px', cursor: 'pointer' } }, c, h('span', { style: { textDecoration: c.checked ? 'line-through' : 'none' } }, `${i + 1}. ${s}`))); });
-      out.append(h('div', { class: 'mono', style: { fontSize: '12px', color: 'var(--muted)' } }, 'Repository ▸ 7. Text Mining/ 1 Creating Text objects.rmp、1.2 amazon_alexa.csv、7 Processing Text and Document Objects.rmp、Case Study 1／3；另有 Spam Email Classification.rmp（4. Case Studies，對應 P09 手算）、3 Document Similarity and Clustering.rmp（對應 P15）'), nt('預期：前處理每開一個運算子，詞表會明顯變小；TF-IDF 通常略優於單純詞頻；類別若不平衡，準確率會虛高。')); }
+      out.append(h('div', { class: 'mono', style: { fontSize: '12px', color: 'var(--muted)' } }, '範例 ▸ ML (AI Studio) ▸ M6. NLP 與文字探勘/ 1 Creating Text objects.rmp、Alexa.csv、7 Processing Text and Document Objects.rmp、Case Study 1／3；另有 Spam Email Classification.rmp（比較 P09 的二元特徵手算）、3 Document Similarity and Clustering.rmp（對應文件相似度）'), nt('預期：比較詞表大小與差評指標，觀察不同處理的影響；類別若不平衡，準確率會虛高。')); }
     $('#w-labs').append(out); draw();
   })();
   (function () {
-    const M = ['(a) 完全不做前處理', '(b) 只斷詞', '(c) 斷詞＋去停用詞', '(d) 斷詞＋去停用詞＋詞形還原'], st = Store.get('m6:t1', {}); const out = h('div');
+    const M = ['(a) 空白切分', '(b) 小寫與斷詞', '(c) 去停用詞，保留否定', '(d) 同 c＋小詞典'], st = Store.get('m6:t1', {}); const out = h('div');
     function draw() { out.innerHTML = ''; const v = (i, k) => { const x = (st[i] || {})[k]; return x === '' || x == null ? null : +x; };
-      const t = h('table', { class: 'dt' }, h('tr', null, ['設定', '準確率', 'Recall', 'F1', '與前一組相比（F1）'].map(c => h('th', null, c))), M.map((m, i) => { const inp = k => { const e = h('input', { type: 'number', step: 'any', value: (st[i] || {})[k] ?? '', style: { width: '84px' } }); e.onchange = () => { st[i] = { ...(st[i] || {}), [k]: e.value }; Store.set('m6:t1', st); draw(); }; return h('td', null, e); }; const d = i && v(i, 'f1') != null && v(i - 1, 'f1') != null ? v(i, 'f1') - v(i - 1, 'f1') : null;
+      const t = h('table', { class: 'dt' }, h('tr', null, ['設定', '準確率', 'Recall', 'F1', '與前一組相比（F1）'].map(c => h('th', null, c))), M.map((m, i) => { const inp = k => { const e = h('input', { type: 'number', step: 'any', min:0, max:1, 'aria-label':M[i]+' '+k, value: (st[i] || {})[k] ?? '', style: { width: '84px' } }); e.onchange = () => { if(!e.checkValidity()){e.reportValidity();return;} st[i] = { ...(st[i] || {}), [k]: e.value }; Store.set('m6:t1', st); draw(); }; return h('td', null, e); }; const d = i && v(i, 'f1') != null && v(i - 1, 'f1') != null ? v(i, 'f1') - v(i - 1, 'f1') : null;
         return h('tr', null, h('td', { style: { fontWeight: 600 } }, m), inp('acc'), inp('rec'), inp('f1'), h('td', { class: 'num ' + (d == null ? '' : d < 0 ? 'hl' : '') }, d == null ? '—' : (d > 0 ? '+' : '') + d.toFixed(3))); }));
       const ds = [1, 2, 3].map(i => v(i, 'f1') != null && v(i - 1, 'f1') != null ? [i, v(i, 'f1') - v(i - 1, 'f1')] : null).filter(Boolean);
-      const msg = ds.length ? (() => { const b = ds.reduce((a, c) => c[1] > a[1] ? c : a), w = ds.filter(c => c[1] < 0); return `提升最大的一步：${M[b[0]]}（F1 ${b[1] >= 0 ? '+' : ''}${b[1].toFixed(3)}）。${w.length ? `反而變差的：${w.map(c => M[c[0]]).join('、')}——想想為什麼（例如停用詞表刪掉了否定詞？）。` : ''}寫進那 200 字。`; })() : '填入四組實驗的結果（0–1）。其他條件固定，只改前處理。';
-      const btn = h('button', { class: 'btn primary sm', onclick: () => dl('M6_任務一_前處理實驗.csv', '設定,準確率,Recall,F1\n' + M.map((m, i) => { const r = st[i] || {}; return [`"${m}"`, r.acc ?? '', r.rec ?? '', r.f1 ?? ''].join(','); }).join('\n')) }, '下載 CSV');
+      const msg = ds.length ? (() => { const b = ds.reduce((a, c) => c[1] > a[1] ? c : a), w = ds.filter(c => c[1] < 0); return `相鄰設定的 F1 差值最高：${M[b[0]]}（F1 ${b[1] >= 0 ? '+' : ''}${b[1].toFixed(3)}）。${w.length ? `反而變差的：${w.map(c => M[c[0]]).join('、')}——想想為什麼（例如停用詞表刪掉了否定詞？）。` : ''}寫進那 200 字。`; })() : '填入四組實驗的結果（0–1）。其他條件固定，只改前處理。';
+      const btn = h('button', { class: 'btn primary sm', onclick: () => dl('M6_任務一_前處理實驗.csv', '設定,準確率,差評 Recall,差評 F1\n' + M.map((m, i) => { const r = st[i] || {}; return [`"${m}"`, r.acc ?? '', r.rec ?? '', r.f1 ?? ''].join(','); }).join('\n')) }, '下載 CSV');
       out.append(row(btn, h('button', { class: 'btn sm', onclick: () => { M.forEach((_, i) => delete st[i]); Store.set('m6:t1', st); draw(); } }, '清除')), h('div', { class: 'tscroll' }, t), nt(msg)); }
     $('#w-t1').append(out); draw();
   })();
@@ -140,7 +140,7 @@
     $('#w-t2').append(h('div', { class: 'grid2' }, h('label', { style: { fontSize: '13px' } }, '句子（一行一句，虛構）', ts), h('label', { style: { fontSize: '13px' } }, '自訂詞典（一行一詞）', td)), out); draw();
   })();
   (function () {
-    const T = [['任務一　前處理的影響實驗（40%）', 'amazon_alexa.csv（或公開中文評論）：讀檔 → 前處理 → TF-IDF → Naive Bayes；四組只改前處理；記錄準確率、Recall、F1；200 字', 'P02、P09'], ['任務二　中文斷詞與自訂詞典（35%）', '自寫 10 句含醫護術語的虛構句子 → jieba 預設斷詞 → 自訂詞典至少 15 個詞重新斷詞 → 前後對照表＋150 字', 'P03'], ['任務三　主題模型探索（25%）', '公開中文評論或問卷開放題（≥ 300 筆）→ NMF（Python）或 AI Studio LDA，主題數 3、5、8 → 人工命名並說明依據 → 150 字', 'P11']];
+    const T = [['任務一　前處理的影響實驗（40%）', 'Alexa.csv 和 verify_M6.py。用相同五折切分比較四組前處理，記錄準確率、差評 Recall 與 F1，寫 200 字分析。', 'P02、P09'], ['任務二　中文斷詞與自訂詞典（35%）', '自寫 10 句含醫護術語的虛構句子 → jieba 預設斷詞 → 自訂詞典至少 15 個詞重新斷詞 → 前後對照表＋150 字', 'P03'], ['任務三　主題模型探索（25%）', '公開中文評論或問卷開放題（≥ 300 筆）→ NMF（Python）或 AI Studio LDA，主題數 3、5、8 → 人工命名並說明依據 → 150 字', 'P11']];
     const st = Store.get('m6:tasks', {}); const out = h('div');
     function draw() { out.innerHTML = ''; T.forEach(([t, d, p], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m6:tasks', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '8px 4px', borderBottom: '1px solid var(--line)', cursor: 'pointer' } }, c, h('div', { style: { flex: 1 } }, h('b', { style: { textDecoration: st[i] ? 'line-through' : 'none' } }, t), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d)), h('span', { class: 'tag gray', style: { alignSelf: 'flex-start' } }, p))); });
       out.append(h('p', { class: 'ai' }, `已完成 ${T.filter((_, i) => st[i]).length} / 3。繳交：PDF 一份（流程截圖與結果表），檔名 M6_學號_姓名.pdf；W12 上課前。★ 一律使用公開資料集或虛構資料。`)); }
@@ -157,7 +157,7 @@
     ['四篇病歷中「病人」出現在 3 篇，用 sklearn 公式 idf = ?', ['ln(5/4)+1 = 1.223', 'ln(4/3) = 0.288', '3/4', '1.916'], 0, '出現越多篇，權重越低。', 'p05'],
     ['詞袋模型最大的限制是？', ['太慢', '丟失語序', '不能用中文', '需要 GPU'], 1, '「否認胸痛」的「否認」只是袋子裡的一顆球。', 'p04'],
     ['否定範圍標記沒有設邊界，「否認胸痛，主訴頭痛」會？', ['正確', '把頭痛也標成否定', '把否認刪掉', '無法執行'], 1, '標點與轉折詞是天然邊界。', 'p07'],
-    ['Naive Bayes 例子中 P(spam)=0.4，P(免費|spam)=0.667，P(會議|spam)=0.167，不含會議時 spam 分數 = ?', ['0.0445', '0.2222', '0.2668', '0.798'], 1, '0.4 × 0.667 × (1 − 0.167) = 0.2222。', 'p09'],
+    ['Naive Bayes 例子中 P(spam)=0.4，P(免費|spam)=0.667，P(會議|spam)=0.167，不含會議時 spam 分數 = ?', ['0.0445', '0.2222', '0.2668', '0.798'], 1, '0.4 × (4/6) × (5/6) ≈ 0.2222。', 'p09'],
     ['異常事件分類準確率 93.7%，但全猜「否」也有 92%，應優先看？', ['準確率', 'Recall', '訓練時間', '詞彙量'], 1, '漏掉的才是風險所在。', 'p10'],
     ['主題模型跑出「疼痛 止痛 不適 部位 加劇」，主題名稱由誰決定？', ['演算法', '你（領域知識）', 'TF-IDF', '隨機'], 1, '演算法只給詞的組合。', 'p11'],
     ['病人滿意度開放題最適合哪種情感分析？', ['整句字典法', '面向情感分析', '不用分析', '只看星等'], 1, '一句話裡通常同時誇跟罵。', 'p12'],

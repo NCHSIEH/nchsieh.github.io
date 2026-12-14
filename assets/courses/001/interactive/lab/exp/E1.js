@@ -42,8 +42,8 @@
 
     const tf = docs.map(d => vocab.map(w => d.filter(t => t === w).length));
     const df = vocab.map(w => docs.filter(d => d.includes(w)).length);
-    // 對齊 sklearn TfidfVectorizer(smooth_idf=False): idf = ln(N / df) + 1
-    const idf = df.map(d => Math.log(N / d) + 1);
+    // 對齊 sklearn TfidfVectorizer(smooth_idf=True): idf = ln((1+N)/(1+df)) + 1
+    const idf = df.map(d => Math.log((N+1) / (d+1)) + 1);
 
     const normRows = mat => mat.map(row => {
       const nrm = Math.sqrt(M.sum(row.map(v => v * v))) || 1;
@@ -176,7 +176,7 @@
         '範例詞「' + R.vocab[0] + '」出現次數：' + R.tf.map(r => r[0]).join(', ')
       ]);
 
-      add(4, '計算文件頻率與 IDF', '詞越常在各句出現（df 越大），IDF = ln(N/df) + 1 就越小，代表越不稀有。', [
+      add(4, '計算文件頻率與 IDF', '詞越常在各句出現（df 越大），IDF = ln((1+N)/(1+df)) + 1 就越小，代表越不稀有。', [
         R.vocab.slice(0, 3).map((w, j) => w + '(df=' + R.df[j] + ', idf=' + f(R.idf[j], 2) + ')').join('｜')
       ]);
 
@@ -230,7 +230,7 @@
       const R = runTFIDF(rows, p);
       return [
         '以正向最大匹配斷詞' + (p.stop ? '並去除停用詞' : '') + '後，共建立 ' + R.vocab.length + ' 個不重複詞彙的詞表。',
-        '套用 IDF = ln(N/df) + 1（對齊 scikit-learn smooth_idf=False）與 L2 正規化後，與查詢「' + R.qText + '」最相關的是 #' + R.ranked[0].id + '（餘弦相似度 ' + f(R.ranked[0].sim, 3) + '）。',
+        '套用 IDF = ln((1+N)/(1+df)) + 1（對齊 scikit-learn smooth_idf=True）與 L2 正規化後，與查詢「' + R.qText + '」最相關的是 #' + R.ranked[0].id + '（餘弦相似度 ' + f(R.ranked[0].sim, 3) + '）。',
         'TF-IDF 能自動壓低每句都出現的常見詞、凸顯少數句子特有的關鍵症狀詞。'
       ];
     },
@@ -245,7 +245,7 @@
         const R = runTFIDF(rows, p);
         return ['最相關紀錄：#' + R.ranked[0].id + '（餘弦相似度 ' + f(R.ranked[0].sim, 3) + '）'];
       },
-      python: `from sklearn.feature_extraction.text import TfidfVectorizer\nvec = TfidfVectorizer(tokenizer=str.split, token_pattern=None, smooth_idf=False, norm='l2')\nX = vec.fit_transform(docs_tok)`,
+      python: `from sklearn.feature_extraction.text import TfidfVectorizer\nvec = TfidfVectorizer(tokenizer=str.split, token_pattern=None, smooth_idf=True, norm='l2')\nX = vec.fit_transform(docs_tok)`,
       confirmed: false
     }
   });

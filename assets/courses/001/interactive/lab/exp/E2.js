@@ -36,7 +36,7 @@
     docs.forEach(d => d.forEach(t => vocabSet.add(t)));
     const vocab = Array.from(vocabSet).sort();
     const V = vocab.length;
-    const alpha = p.laplace || 0;
+    const alpha = Math.max(1, p.laplace || 1);
     const n = rows.length;
 
     const cCounts = [0, 1, 2].map(c => rows.filter(r => r.label === c).length);
@@ -81,7 +81,7 @@
   LAB.register({
     id: 'E2', group: 'E', title: '文本分類：詞袋 Naive Bayes',
     module: { name: 'M6 第 09 節', url: '../m6/#p09' },
-    goal: '看懂多項式 Naive Bayes 如何統計各類詞頻並做 Laplace 平滑，把測試句每個詞的條件機率取對數累加來分類護理紀錄。',
+    goal: '第 35 頁以出現與否計分。本實驗看懂多項式 Naive Bayes 如何統計各類詞頻並做 Laplace 平滑，把測試句每個詞的條件機率取對數累加來分類護理紀錄。',
     data: {
       name: 'notes_nb',
       scenario: '護理紀錄分類：12 句分為「跌倒風險／疼痛／傷口照護」三類，預測測試句類別',
@@ -89,7 +89,7 @@
       small: seed => LAB.data.notes(seed, 12)
     },
     params: [
-      { key: 'laplace', label: 'Laplace 平滑 α', type: 'int', min: 0, max: 2, step: 1, value: 1 },
+      { key: 'laplace', label: '加法平滑 α', type: 'int', min: 1, max: 2, step: 1, value: 1 },
       { key: 'query', label: '測試句', type: 'choice', value: '0', options: QUERIES }
     ],
     pseudo: [
@@ -193,7 +193,7 @@
       add(7, '為何用 log 相加防下溢', '一句話若有 20 個詞，20 個小機率連乘會小到 10⁻³⁰ 造成浮點數歸零下溢；取對數改成加法數值就非常穩定。', [
         '預測：「' + CLAB[R.pred] + '」（信心 ' + LAB.pct(R.post[R.pred], 1) + '）'
       ]);
-      add(7, '不平衡用補集貝氏', '當各類病歷句數懸殊時，MultinomialNB 容易偏向多數類；sklearn 的 ComplementNB 改用「非該類語料」估計權重更穩健！', [
+      add(7, '不平衡用補集貝氏', '當各類病歷句數懸殊時，MultinomialNB 容易偏向多數類；sklearn 的 ComplementNB 改用「非該類語料」估計權重，可作為比較基準。', [
         'sklearn：ComplementNB(alpha=1.0)'
       ]);
       add(7, '詞袋的否定詞盲點', '詞袋模型忽略詞序，「無疼痛」與「疼痛」只看詞頻極易誤判，臨床病歷實務需搭配 Bigram (E5) 或否定偵測 (E6)！', [
