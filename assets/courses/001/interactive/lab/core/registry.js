@@ -25,7 +25,7 @@
     { id: 'S5', group: 'S', title: 'NLP 與 LLM 處理流程', brief: '傳統 TF-IDF／BM25、Word2Vec 詞向量與現代 LLM＋RAG＋Rerank 3 條文字管線（E1–E6, H1–H9）。', module: m('M6 文字探勘', '../m6/'), status: 'live' },
     { id: 'S6', group: 'S', title: '時間序列預測流程', brief: '統計 ARIMA／指數平滑、STL＋滯後特徵 ML 與 LSTM 序列 3 條滾動驗證流程（G1–G4）。', module: m('M4 時間序列', '../m4/#p15'), status: 'live' },
     { id: 'S7', group: 'S', title: '關聯與序列探勘流程', brief: '比較 Apriori、FP-Growth 與 PrefixSpan 序列 3 條管線，結合 Kulczynski 與負關聯（D1–D4）。', module: m('M4 關聯規則', '../m4/#p12'), status: 'live', tier: 'adv' },
-    { id: 'S8', group: 'S', title: '可解釋性與上線監控', brief: 'SHAP／LIME／反事實與門檻校正、上線飄移監控、重訓與 UCB 適應性驗證（I1–I2, J2）。', module: m('M9 可解釋性', '../m9/#p11'), status: 'live', tier: 'adv' },
+    { id: 'S8', group: 'S', title: '可解釋性與上線監控', brief: 'SHAP／LIME／反事實與門檻比較、上線飄移監控、重訓與 UCB 適應性驗證（I1–I2, J2）。', module: m('M9 可解釋性', '../m9/#p11'), status: 'live', tier: 'adv' },
     { id: 'S9', group: 'S', title: 'AI Agent 工作流程', brief: 'ReAct 工具迴圈、Multi-Agent 協作與 Guardrail 混合工作流 3 條主流管線（H8）。', module: m('M8 生成式 AI 應用', '../m8/'), status: 'live', tier: 'adv' },
 
     { id: 'A1', group: 'A', title: '遺失值補值', brief: '平均數、中位數、k-NN 三種補法，逐格算給你看。', module: m('M1 第 06 節', '../m1/#p06'), status: 'live' },
@@ -109,7 +109,7 @@
     { id: 'H9', group: 'H', title: 'KV 快取、Rerank 與偏好對齊', brief: '解析 KV Cache 內積次數、Cross-Encoder 二階段精排與 DPO 臨床偏好對齊。', module: m('M7 第 09 節', '../m7/#p09'), status: 'live', tier: 'adv' },
 
     { id: 'I1', group: 'I', title: 'SHAP 與排列重要度', brief: '三個特徵的所有加入順序，精確算出每個特徵的貢獻。', module: m('M9 第 12 節', '../m9/#p12'), status: 'live' },
-    { id: 'I2', group: 'I', title: 'LIME、PDP 與反事實解釋', brief: '局部微擾線性代理模型、部分依賴曲線，以及找出最小改善目標的反事實處方。', module: m('M9 第 12 節', '../m9/#p12'), status: 'live', tier: 'adv' },
+    { id: 'I2', group: 'I', title: 'LIME、PDP 與反事實解釋', brief: '局部微擾線性代理模型、部分依賴曲線，以及沿固定路徑比較模型分數的反事實試算。', module: m('M9 第 12 節', '../m9/#p12'), status: 'live', tier: 'adv' },
     { id: 'J1', group: 'J', title: 'Q-learning', brief: '病房送藥路線：走一步、拿獎勵、更新 Q 表。', module: m('延伸參考', ''), status: 'live', tier: 'adv' },
     { id: 'J2', group: 'J', title: '多臂老虎機：UCB 與適應性試驗', brief: '在臨床適應性試驗中比較 ε-Greedy 與 UCB 信賴上界，平衡探索與利用並降低病患遺憾。', module: m('延伸參考', ''), status: 'live', tier: 'adv' }
   ];

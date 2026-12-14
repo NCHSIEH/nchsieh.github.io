@@ -133,9 +133,9 @@
       [0, .25, .5, .75, 1].forEach(t => { s('line', { x1: 40, x2: W - 10, y1: y(t), y2: y(t), class: 'grid' }, sv); s('text', { x: 34, y: y(t) + 4, 'text-anchor': 'end', 'font-size': 11, text: t.toFixed(2) }, sv); });
       M.forEach(([n, k], i) => { const x0 = 70 + i * 220; [[a, '#2a7f78', 'A'], [b, '#c0392b', 'B']].forEach(([o, c, g], j) => { const v = o[k], x = x0 + j * 70; s('rect', { x, y: y(v), width: 56, height: 190 - y(v), fill: c, rx: 3 }, sv); s('text', { x: x + 28, y: y(v) - 5, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, text: v.toFixed(3) }, sv); s('text', { x: x + 28, y: 206, 'text-anchor': 'middle', 'font-size': 11.5, text: g + ' 群' }, sv); });
         const eq = Math.abs(a[k] - b[k]) < .02; s('text', { x: x0 + 63, y: 224, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, style: 'fill:' + (eq ? '#2f7d4f' : '#c0392b'), text: `${n} ${eq ? '○ 相同' : '× 不同'}` }, sv); });
-      const msg = { dp: `兩群都選 ${a.n} 人，選出率相同。但 B 群精確率只有 ${b.prec.toFixed(3)}——被標記的人超過一半其實不會再入院。`, pp: `兩群精確率都約 ${a.prec.toFixed(3)}。但 B 群召回率只有 ${b.rec.toFixed(3)}——有更多真正需要的人被漏掉。`, eo: `兩群召回率都約 ${a.rec.toFixed(3)}：真正需要的人在每一群被抓到的比例一樣。代價是 B 群精確率 ${b.prec.toFixed(3)}、選出率也不同。`, free: '試著讓三根長條同時相等——盛行率不同時做不到。' }[P.mode];
+      const msg = { dp: `兩群都選 ${a.n} 人，選出率相同。但 B 群精確率只有 ${b.prec.toFixed(3)}——被標記的人超過一半其實不會再入院。`, pp: `兩群精確率都約 ${a.prec.toFixed(3)}。但 B 群召回率只有 ${b.rec.toFixed(3)}——陽性者被漏掉的比例較高。`, eo: `兩群召回率都約 ${a.rec.toFixed(3)}：真正需要的人在每一群被抓到的比例一樣。代價是 B 群精確率 ${b.prec.toFixed(3)}、選出率也不同。`, free: '試著讓三根長條同時相等——盛行率不同時做不到。' }[P.mode];
       out.append(cap(sv.parentNode, 720), tbl(['', '選出人數', '命中（真的會再入院）', '盛行率'], [['A 群', Math.round(a.n), Math.round(a.tp), '20%'], ['B 群', Math.round(b.n), Math.round(b.tp), '10%']]), nt(msg, P.mode === 'eo' ? '' : 'warn'),
-        nt('不可能定理：盛行率不同時，除非模型完美預測，三種定義無法同時滿足。所以不能說「我們的模型是公平的」，要說「我們選擇以 ○○ 為準，因為……」，並把選擇寫進文件、由能負責的人拍板。')); }
+        nt('不可能定理：盛行率不同、召回率為正時，選出率、召回率和精確率不能全部相同。所以不能說「我們的模型是公平的」，要說「我們選擇以 ○○ 為準，因為……」，並把選擇寫進文件、由能負責的人拍板。')); }
     build(); $('#w-fair').append(ctl, out); draw();
   })();
   U.sorter('#w-fairpick', [
@@ -147,7 +147,7 @@
 
   // ================= P09 =================
   (function () {
-    const D = [['整體', 5000, .842, .781, .664, .184], ['65 歲以下', 1800, .861, .812, .690, .142], ['65–79 歲', 2100, .848, .795, .671, .191], ['80 歲以上', 1100, .771, .684, .598, .238], ['男性', null, .851], ['女性', null, .833], ['都會區', 3900, .858, .803, .682, .176], ['非都會區', 1100, .782, .701, .611, .212]];
+    const D = [['整體', 5000, .842, .781, .664, .184], ['未滿 65 歲', 1800, .861, .812, .690, .142], ['65–79 歲', 2100, .848, .795, .671, .191], ['80 歲以上', 1100, .771, .684, .598, .238], ['男性', null, .851], ['女性', null, .833], ['都會區', 3900, .858, .803, .682, .176], ['非都會區', 1100, .782, .701, .611, .212]];
     let met = 2, gap = .07; const ctl = h('div'), out = h('div');
     ctl.append(row(seg([[2, 'AUC'], [3, 'Recall'], [4, 'Precision']], () => met, v => met = v, draw), slider('與整體差距超過多少就標記', .02, .1, .01, () => gap, v => gap = +v.toFixed(2), draw, v => (+v).toFixed(2))));
     function draw() { out.innerHTML = ''; const rows = D.filter(r => r[met] != null), all = D[0][met];
@@ -171,4 +171,10 @@
     ['跨機構合作，把高齡族群樣本補到可靠的最低量', '流程', '最根本的解法，也是最少人做的。'],
     ['在模型卡寫明「本模型在 80 歲以上族群表現顯著較差，不建議單獨依賴」', '流程', '明訂適用範圍並誠實揭露——這不是承認失敗，這是專業。'],
   ], ['前處理', '訓練中', '後處理', '流程'], '對 80 歲以上用較低門檻，是「補償他們資料少」還是「差別待遇」？這正是本模組要練的判斷。');
+})();
+
+;(()=>{
+const w=document.querySelector('#w-fold'),sel=w.querySelector('select'),rows=[[109, 174], [149, 273]];
+function draw(){const [tp,n]=rows[sel.selectedIndex];w.querySelector('p').textContent='選出 '+n+' 人，真陽性 '+tp+' 人，漏報 '+(240-tp)+' 人，誤報 '+(n-tp)+' 人。召回率 '+(tp/240).toFixed(3)+'，精確率 '+(tp/n).toFixed(3)+'。'}
+sel.onchange=draw;draw();
 })();

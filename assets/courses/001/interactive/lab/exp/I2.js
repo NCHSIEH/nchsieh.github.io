@@ -88,10 +88,10 @@
     for (let step = 1; step <= 25; step++) {
       const tryB = isHigh ? Math.max(18.5, pt.bmi - step * 0.35) : Math.min(36, pt.bmi + step * 0.35);
       const tryG = isHigh ? Math.max(85, pt.glu - step * 2.2) : Math.min(185, pt.glu + step * 2.2);
-      const pTry = blackBoxProb(pt.age, tryB, tryG);
+      
       cfBmi = Math.round(tryB * 10) / 10;
       cfGlu = Math.round(tryG);
-      cfProb = pTry;
+      const pTry = blackBoxProb(pt.age, cfBmi, cfGlu); cfProb = pTry;
       if ((isHigh && pTry < 0.42) || (!isHigh && pTry >= 0.58)) break;
     }
 
@@ -106,10 +106,10 @@
   LAB.register({
     id: 'I2', group: 'I', title: 'LIME、PDP 與反事實解釋',
     module: { name: 'M9 第 11 節', url: '../m9/#p11' },
-    goal: '除了 I1 SHAP 之外，掌握臨床可解釋 AI 另外三大支柱：LIME 局部加權線性代理模型、PDP / ICE 部分依賴曲線，以及告訴病人「至少要減多少體重與血糖才能翻轉風險」的反事實解釋（Counterfactuals）。',
+    goal: '比較 LIME、PDP、ICE 與反事實。沿固定路徑試算模型輸入，結果不代表全域最小改變或治療效果。',
     data: {
       name: 'clinic_xai2',
-      scenario: '門診健檢：12 位病人與非線性黑盒風險模型，對指定病人執行 LIME 局部解釋、PDP 曲線與反事實處方建議',
+      scenario: '門診健檢：12 位病人與非線性黑盒風險模型，對指定病人執行 LIME 局部解釋、PDP 曲線與反事實試算',
       columns: COLS,
       editable: ['age', 'bmi', 'glu'],
       small: seed => LAB.data.clinic(seed, 12).map(pick)
@@ -124,7 +124,7 @@
       '擬合局部加權線性模型得局部斜率',
       'PDP/ICE：掃描血糖繪製邊際曲線',
       '反事實：固定年齡微調可介入因子',
-      '輸出跨越決策門檻的最小改變處方'
+      '比較調整前後的模型分數'
     ],
     build(rows, p) {
       const R = runXAI(rows, p), steps = [];
@@ -141,17 +141,17 @@
             ...(st.showPDP ? [{ id: 'ice_l', label: '低BMI年輕人 ICE', pts: R.iceLowPts, cls: 'good', dash: true, dots: false }] : [])
           ],
           marker: st.showCF
-            ? { x: R.cfGlu, y: R.cfProb, label: '反事實目標 (' + R.cfGlu + ')' }
+            ? { x: R.cfGlu, y: R.cfProb, label: '反事實輸入 (' + R.cfGlu + ')' }
             : { x: R.pt.glu, y: R.origProb, label: '#' + R.tid + ' 現況 (' + R.pt.glu + ')' }
         };
 
         const side = {
           type: 'table', slot: 'side',
-          title: st.showCF ? '反事實處方對照（Counterfactual）' : 'LIME 局部微擾樣本與核權重（σ=' + f(R.sigma, 1) + '）',
+          title: st.showCF ? '反事實試算對照（Counterfactual）' : 'LIME 局部微擾樣本與核權重（σ=' + f(R.sigma, 1) + '）',
           cols: st.showCF ? [
             { key: 'ft', label: '臨床因子' },
             { key: 'cur', label: '目前數值', num: true, digits: 1 },
-            { key: 'cf', label: '反事實目標', num: true, digits: 1 },
+            { key: 'cf', label: '反事實輸入', num: true, digits: 1 },
             { key: 'act', label: '可執行建議' }
           ] : [
             { key: 'id', label: '微擾#' },
@@ -161,9 +161,9 @@
           ],
           rows: st.showCF ? [
             { id: 'age', cells: ['年齡 (不可改)', R.pt.age, R.pt.age, '固定不變（不可逆因子）'] },
-            { id: 'bmi', cells: ['BMI (kg/m²)', R.pt.bmi, { v: f(R.cfBmi, 1), cls: 'good' }, (R.cfBmi < R.pt.bmi ? '減重 Δ=' : '調整 Δ=') + f(R.cfBmi - R.pt.bmi, 1)], hl: true },
-            { id: 'glu', cells: ['空腹血糖', R.pt.glu, { v: String(R.cfGlu), cls: 'good' }, (R.cfGlu < R.pt.glu ? '控糖 Δ=' : '調整 Δ=') + (R.cfGlu - R.pt.glu) + ' mg/dL'], hl: true },
-            { id: 'prob', cells: ['預測風險 p̂', { v: f(R.origProb, 3), cls: R.isHigh ? 'bad' : 'good' }, { v: f(R.cfProb, 3), cls: !R.isHigh ? 'bad' : 'good' }, R.isHigh ? '成功翻轉為低風險 (<0.5)' : '跨過陽性門檻 (>0.5)'] }
+            { id: 'bmi', cells: ['BMI (kg/m²)', R.pt.bmi, { v: f(R.cfBmi, 1), cls: 'good' }, (R.cfBmi < R.pt.bmi ? 'BMI Δ=' : '調整 Δ=') + f(R.cfBmi - R.pt.bmi, 1)], hl: true },
+            { id: 'glu', cells: ['空腹血糖', R.pt.glu, { v: String(R.cfGlu), cls: 'good' }, (R.cfGlu < R.pt.glu ? '血糖 Δ=' : '調整 Δ=') + (R.cfGlu - R.pt.glu) + ' mg/dL'], hl: true },
+            { id: 'prob', cells: ['預測風險 p̂', { v: f(R.origProb, 3), cls: R.isHigh ? 'bad' : 'good' }, { v: f(R.cfProb, 3), cls: !R.isHigh ? 'bad' : 'good' }, (R.cfProb>=0.5)!==R.isHigh ? '已跨過門檻' : '未跨過門檻'] }
           ] : R.limeSamples.slice(0, 8).map(s => ({
             id: 's' + s.idx,
             cells: [s.idx === 0 ? '原點 x*' : 'z' + s.idx, s.dist, { v: f(s.wt, 2), cls: s.wt > 0.6 ? 'good' : undefined }, s.pr],
@@ -221,17 +221,17 @@
       ]);
 
       st.showCF = true;
-      add(4, '3. 臨床反事實解釋', '病人最想問：「我至少要改變多少，預測才會跨過 0.5？」這是反事實解釋。' + (R.isHigh ? '本例找降低風險的最小改變。' : '本例原為低風險，找的是升高風險的最小改變（警示用）。'), [
+      add(4, '3. 反事實解釋', '沿指定路徑調整兩個欄位，最多試算 25 次。觀察模型分數是否越過門檻。', [
         '反事實規則：鎖定不可改變的「年齡 = ' + R.pt.age + '」，只搜尋可介入的 BMI 與血糖'
       ]);
 
-      add(5, '輸出最小改變行動處方', '見右側對照表：只要 #' + R.tid + ' 的 BMI 變為 ' + f(R.cfBmi, 1) + '、空腹血糖變為 ' + R.cfGlu + ' mg/dL，預測風險就會從 ' + f(R.origProb, 3) + ' 翻轉至 ' + f(R.cfProb, 3) + '！', [
-        '最小可行改變：BMI ' + R.pt.bmi + ' → ' + f(R.cfBmi, 1) + '，血糖 ' + R.pt.glu + ' → ' + R.cfGlu,
-        '風險跨越 0.5 門檻：' + f(R.origProb, 3) + ' → ' + f(R.cfProb, 3)
+      add(5, '檢視模型敏感度', '見右側對照表：只要 #' + R.tid + ' 的 BMI 變為 ' + f(R.cfBmi, 1) + '、空腹血糖變為 ' + R.cfGlu + ' mg/dL，預測風險就會從 ' + f(R.origProb, 3) + ' 變為 ' + f(R.cfProb, 3) + '！', [
+        '本次試算：BMI ' + R.pt.bmi + ' → ' + f(R.cfBmi, 1) + '，血糖 ' + R.pt.glu + ' → ' + R.cfGlu,
+        '模型分數（門檻 0.5）：' + f(R.origProb, 3) + ' → ' + f(R.cfProb, 3)
       ]);
 
       add(5, '可解釋性四大工具分工', '實務口訣：全域排名看排列重要度（I1）、全域曲線看 PDP（I2）、單人公平歸因看 SHAP（I1）、給病人的衛教行動目標看反事實解釋（I2）！', [
-        '#' + R.tid + ' LIME 血糖斜率 = ' + f(R.limeCoefs[3], 3) + '｜反事實目標機率 = ' + f(R.cfProb, 3)
+        '#' + R.tid + ' LIME 血糖斜率 = ' + f(R.limeCoefs[3], 3) + '｜反事實輸入機率 = ' + f(R.cfProb, 3)
       ]);
 
       add(5, '實驗總結', '結合 I1 與 I2，就能將任何複雜黑盒模型轉化為醫師敢簽核、病人聽得懂且可具體執行的臨床決策支援系統。', [
@@ -260,7 +260,7 @@
       return [
         'LIME 在病人 #' + R.tid + ' 周圍透過核寬度 σ = ' + f(R.sigma, 1) + ' 建立局部加權線性代理模型，得出局部邊際斜率為年齡 ' + f(R.limeCoefs[1], 3) + '、BMI ' + f(R.limeCoefs[2], 3) + '、血糖 ' + f(R.limeCoefs[3], 3) + '。',
         'PDP 與 ICE 曲線展示了空腹血糖從 80 升至 185 mg/dL 時的非線性風險跳升（平均風險由 ' + f(R.pdpPts[0][1], 3) + ' 升至 ' + f(R.pdpPts[7][1], 3) + '）。',
-        '反事實解釋固定不可變的年齡（' + R.pt.age + ' 歲），找出只需將 BMI 調至 ' + f(R.cfBmi, 1) + '、血糖調至 ' + R.cfGlu + '，即可將風險由 ' + f(R.origProb, 3) + ' 翻轉為 ' + f(R.cfProb, 3) + '。'
+        '反事實解釋固定不可變的年齡（' + R.pt.age + ' 歲），試算將 BMI 調至 ' + f(R.cfBmi, 1) + '、血糖調至 ' + R.cfGlu + '，模型分數由 ' + f(R.origProb, 3) + ' 變為 ' + f(R.cfProb, 3) + '。'
       ];
     },
 
@@ -273,7 +273,7 @@
       note: 'AI Studio 的 Explain Predictions 運算子即採用 LIME 局部代理模型；Model Simulator 則支援固定年齡並拖曳滑桿尋找反事實翻轉點。',
       expect: (steps, rows, p) => {
         const R = runXAI(rows, p);
-        return ['#' + R.tid + ' LIME 血糖局部斜率 = ' + f(R.limeCoefs[3], 3) + '，反事實目標血糖 = ' + R.cfGlu];
+        return ['#' + R.tid + ' LIME 血糖局部斜率 = ' + f(R.limeCoefs[3], 3) + '，反事實輸入血糖 = ' + R.cfGlu];
       },
       python: 'from sklearn.inspection import PartialDependenceDisplay\nimport lime.lime_tabular\nimport dice_ml\n# PartialDependenceDisplay.from_estimator(model, X, features=["glu"], kind="both")',
       confirmed: false

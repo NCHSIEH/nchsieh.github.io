@@ -90,7 +90,7 @@
   <section class="part" id="p08" data-t="公平性與不可能定理">
     <div class="ph"><span class="num">08</span><div><h2>公平性的三種定義，與不可能定理</h2><div class="en">DEMOGRAPHIC PARITY · EQUAL OPPORTUNITY · PREDICTIVE PARITY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 21–24 頁</p>
-    <p class="one">盛行率不同時，除非模型完美預測，三種定義無法同時滿足（Kleinberg, 2016）。這不是演算法不夠好，是數學上的必然。所以「這個模型公平嗎」不是技術問題，是價值選擇。</p>
+    <p class="one">選出率 × 精確率＝盛行率 × 召回率。若盛行率不同且召回率大於零，三項指標無法同時相等。即使預測全對，各群的選出率仍等於各自的盛行率。</p>
     <div class="wd"><div class="wh"><h3>再入院風險模型：A 群盛行率 20%、B 群 10%，各 1,000 人</h3><span class="tag amber">核心互動</span></div><p class="hint">選一種公平定義，系統替你調整 B 群的選出人數；或自己拉。模型的命中曲線為示意，數字對應講義例子。</p><div id="w-fair"></div></div>
     <div class="wd"><div class="wh"><h3>真實資料：COMPAS 再犯風險分數的公平性爭議</h3><span class="tag blue">COMPAS 5,278 人（ProPublica 2016）</span></div><p class="hint">美國法院使用的再犯風險工具。ProPublica 公開的佛州資料（依其篩選條件，非裔與白人被告）。移動門檻，看兩種公平定義各說了什麼。</p><div id="w-compas"></div></div>
     <div class="wd"><div class="wh"><h3>這個場景該優先哪一種？</h3><span class="tag amber">練習</span></div><div id="w-fairpick"></div></div>
@@ -98,7 +98,13 @@
   <section class="part" id="p09" data-t="子群體稽核">
     <div class="ph"><span class="num">09</span><div><h2>子群體稽核：交付前一定要做的一張表</h2><div class="en">SUBGROUP AUDIT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 25–26、52–53 頁</p>
-    <p class="one">整體 AUC 0.842 看起來不錯，但 80 歲以上只有 0.771、非都會區只有 0.782——而這兩群往往正是最需要這個模型的人。這張表不難做，但很少人做。</p>
+    <p class="one">第 25–26 頁用 5,000 筆示意數字練習讀表。下方 12,000 筆模擬展示 24 組的抽樣變異，與第 53 頁的資料分開計算。</p>
+<div class="wd"><div class="wh"><h3>第 53 頁｜調整門檻後，多找出多少人？</h3><span class="tag">2,000 筆模擬資料</span></div>
+<p>五折驗證中，每筆只採用未見過該筆資料的模型分數。36 個交叉分組由年齡、性別、城鄉及保險組成。下表單看非都會區 600 人，其中 240 人為陽性。</p>
+<div id="w-fold"><label>選擇判定門檻　<select aria-label="非都會區門檻"><option>0.50</option><option>0.35</option></select></label><p aria-live="polite"></p></div>
+<p>先比較漏報與誤報，再討論可用資源。兩種門檻用同一組分數，AUC 均為 0.707。此處只做課堂比較。</p>
+<p><a class="btn primary" download href="M9_AI_Studio.zip">AI Studio 範例</a> <a class="btn" download href="../downloads/M9_Data.zip">實作資料</a></p>
+<p>將兩包解壓至同一個 M9 資料夾。依 README 設定 Python Scripting，再跑 01 子群體稽核、02 歸因與門檻、03 公平性比較。</p></div>
     <div class="wd"><div class="wh"><h3>拆到子群體看</h3><span class="tag amber">核心互動</span></div><div id="w-audit"></div></div>
     <div class="wd"><div class="wh"><h3>放大到 24 個子群體：最差的那組是真的差嗎？</h3><span class="tag blue">12,000 位病人 × 24 個子群體</span></div><p class="hint">性別 × 年齡層 × 地區。比較「模型對每群都一樣好」與「對某一群真的較差」兩種情境下，點估計和信賴區間各告訴你什麼。</p><div id="w-subaudit"></div></div>
   </section>
@@ -184,10 +190,10 @@
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
-<script src="m9a.js"></script>
-<script src="m9b.js"></script>
-<script src="m9c.js"></script>
-<script src="m9case.js"></script>
-<script src="m9e.js"></script>
+<script src="m9a.js?v=20261214"></script>
+<script src="m9b.js?v=20261214"></script>
+<script src="m9c.js?v=20261214"></script>
+<script src="m9case.js?v=20261214"></script>
+<script src="m9e.js?v=20261214"></script>
 </body>
 </html>
