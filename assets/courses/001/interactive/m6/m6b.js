@@ -116,7 +116,7 @@
     const steps = ['開啟「1 Creating Text objects」，看 Text 物件怎麼建立', '執行「7 Processing Text and Document Objects」', '★ 逐一開關 Tokenize／Filter Stopwords／Stem，觀察詞表變化', '執行 Case Study 1：讀檔 → 前處理 → 向量化 → 分類', 'Process Documents 的向量化從 TF-IDF 改成 Term Occurrences，比較準確率', '★ 檢查混淆矩陣：正負評論數量是否平衡？Recall 各是多少？', '重跑 verify_M6.py，比較保留否定詞及詞形合併後的差評 F1'];
     const st = Store.get('m6:labs', {}); const out = h('div');
     function draw() { out.innerHTML = ''; steps.forEach((s, i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m6:labs', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '8px', padding: '4px 0', fontSize: '14px', cursor: 'pointer' } }, c, h('span', { style: { textDecoration: c.checked ? 'line-through' : 'none' } }, `${i + 1}. ${s}`))); });
-      out.append(h('div', { class: 'mono', style: { fontSize: '12px', color: 'var(--muted)' } }, '範例 ▸ ML (AI Studio) ▸ M6. NLP 與文字探勘/ 1 Creating Text objects.rmp、Alexa.csv、7 Processing Text and Document Objects.rmp、Case Study 1／3；另有 Spam Email Classification.rmp（比較 P09 的二元特徵手算）、3 Document Similarity and Clustering.rmp（對應文件相似度）'), nt('預期：比較詞表大小與差評指標，觀察不同處理的影響；類別若不平衡，準確率會虛高。')); }
+      out.append(h('div', { class: 'mono', style: { fontSize: '12px', color: 'var(--muted)' } }, '範例 ▸ ML (AI Studio) ▸ M6. NLP 與文字探勘/ M6_01_建立文字物件_example.rmp、Alexa.csv、M6_08_文字物件處理_JobPosts.rmp、Case Study 1／3；另有 M6_15_郵件分類_maildemo.rmp（比較 P09 的二元特徵手算）、M6_03_文件相似與分群_JobPosts.rmp（對應文件相似度）'), nt('預期：比較詞表大小與差評指標，觀察不同處理的影響；類別若不平衡，準確率會虛高。')); }
     $('#w-labs').append(out); draw();
   })();
   (function () {

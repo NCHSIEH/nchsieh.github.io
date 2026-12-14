@@ -103,7 +103,8 @@
 <p>五折驗證中，每筆只採用未見過該筆資料的模型分數。36 個交叉分組由年齡、性別、城鄉及保險組成。下表單看非都會區 600 人，其中 240 人為陽性。</p>
 <div id="w-fold"><label>選擇判定門檻　<select aria-label="非都會區門檻"><option>0.50</option><option>0.35</option></select></label><p aria-live="polite"></p></div>
 <p>先比較漏報與誤報，再討論可用資源。兩種門檻用同一組分數，AUC 均為 0.707。此處只做課堂比較。</p>
-<p><a class="btn primary" download href="M9_AI_Studio.zip">AI Studio 範例</a> <a class="btn" download href="../downloads/M9_Data.zip">實作資料</a></p>
+<p><a href="../rmp.html?m=M9" class="btn">查詢 M9 流程新舊檔名與所需資料</a></p>
+    <p><a class="btn primary" download href="M9_AI_Studio.zip">AI Studio 範例</a> <a class="btn" download href="../downloads/M9_Data.zip">實作資料</a></p>
 <p>將兩包解壓至同一個 M9 資料夾。依 README 設定 Python Scripting，再跑 01 子群體稽核、02 歸因與門檻、03 公平性比較。</p></div>
     <div class="wd"><div class="wh"><h3>拆到子群體看</h3><span class="tag amber">核心互動</span></div><div id="w-audit"></div></div>
     <div class="wd"><div class="wh"><h3>放大到 24 個子群體：最差的那組是真的差嗎？</h3><span class="tag blue">12,000 位病人 × 24 個子群體</span></div><p class="hint">性別 × 年齡層 × 地區。比較「模型對每群都一樣好」與「對某一群真的較差」兩種情境下，點估計和信賴區間各告訴你什麼。</p><div id="w-subaudit"></div></div>
