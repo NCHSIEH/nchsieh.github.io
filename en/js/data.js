@@ -1,8 +1,8 @@
-// EarFlow 3分鐘微單元完整課程庫 (32 個核心場景單元 + 12 個預選權威語料來源)
+// EarFlow 3分鐘微單元完整課程庫 (38 個核心場景單元 + 12 個預選權威語料來源)
 // 每單元設計為「約 3 分鐘訓練量」（8 句完整來回交鋒對話：盲聽 45 秒 + 弱讀聽寫 60 秒 + 連音解剖與跟讀 75 秒 ≈ 3 分鐘）
 
 window.EARFLOW_CATEGORIES = [
-  { id: "all", name: "全部課程 (32)" },
+  { id: "all", name: "全部課程 (38)" },
   { id: "meeting", name: "💼 會議英語專區" },
   { id: "academic", name: "🎓 學術與國際研討會" },
   { id: "reduction", name: "⚡ 連音與弱讀急救" },
@@ -977,7 +977,7 @@ window.EARFLOW_DEFAULT_UNITS = [
     ]
   },
 
-  // ==================== ⚡ 連音與弱讀急救 (Connected Speech & Reductions · 4 Units) ====================
+  // ==================== ⚡ 連音與弱讀急救 (Connected Speech & Reductions · 6 Units) ====================
   {
     id: "red-01",
     category: "reduction",
@@ -1311,7 +1311,7 @@ window.EARFLOW_DEFAULT_UNITS = [
         ear: "Yep, they rʌn every [fif-TEEN] minutes between se-vən ən [nain-THIR-dee].",
         cloze: ["every fifteen", "nine-thirty"],
         chunks: [
-          { orig: "nine-thirty", sound: "nain-THIR-dee", tip: "thirty 的 두 번째 t 必唸彈舌 d (thir-dee)" }
+          { orig: "nine-thirty", sound: "nain-THIR-dee", tip: "thirty 的第二個 t 必唸彈舌 d (thir-dee)" }
         ]
       },
       {
@@ -1357,7 +1357,211 @@ window.EARFLOW_DEFAULT_UNITS = [
     ]
   },
 
-  // ==================== ☕ 日常寒暄與社交 (Small Talk & Social · 4 Units) ====================
+  {
+    id: "red-05",
+    category: "reduction",
+    categoryName: "⚡ 連音與弱讀急救",
+    title: "Reduction 05｜gonna / wanna / gotta / hafta：助動詞縮讀大集合 (Going to / Want to / Have to)",
+    focus: "母語者幾乎不會把 going to、want to、got to、have to 唸完整；聽懂縮讀版才跟得上日常對話",
+    duration: "約 3 分鐘 · 8 句",
+    lines: [
+      {
+        speaker: "A",
+        en: "Are you going to grab lunch with us, or do you want to eat at your desk?",
+        zh: "你要跟我們一起去吃午餐，還是想在座位上吃？",
+        ear: "Ar-yə [gʌ-nə] grab lunch with-əs, er [də-yə-wɑ-nə] eat [ə-cher] desk?",
+        cloze: ["going to", "want to"],
+        chunks: [
+          { orig: "going to", sound: "gʌ-nə (gonna)", tip: "表『將要』的 going to 縮成 gonna；但表『去某地』如 going to the office 不能縮" },
+          { orig: "do you want to", sound: "də-yə-wɑ-nə", tip: "do you 弱化成 də-yə，want to 的 t 被 n 吞掉成 wanna" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "I'd love to, but I've got to finish these slides before two.",
+        zh: "我很想去，但我兩點前得把這些投影片做完。",
+        ear: "Aid [lʌ-və], bət [aiv-gɑ-də] finish these slides before two.",
+        cloze: ["love to", "got to"],
+        chunks: [
+          { orig: "love to", sound: "lʌ-və", tip: "to 弱讀成 /tə/，快的時候只剩 /ə/" },
+          { orig: "I've got to", sound: "aiv-gɑ-də (gotta)", tip: "got to → gotta，t 彈舌成 d；I've 常輕到聽不見，只剩 I gotta" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Do you have to present it to the whole team?",
+        zh: "你得在全組面前報告嗎？",
+        ear: "[Də-yə] [hæf-tə] [pri-zen-i-də] the whole team?",
+        cloze: ["have to", "present it to"],
+        chunks: [
+          { orig: "have to", sound: "hæf-tə (hafta)", tip: "表『必須』時 v 被後面的 t 同化成清音 f，聽起來像 hafta" },
+          { orig: "present it to", sound: "pri-zen-i-də", tip: "nt 後的 t 常省略，it to 的 t 彈舌" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Yeah, and the director is going to be there, so I ought to make it look good.",
+        zh: "對，而且總監也會在場，所以我應該把它弄得好看一點。",
+        ear: "Yeah, ən the director'z [gʌ-nə-bee] there, so I [aw-də] [mei-ki'-lʊk] good.",
+        cloze: ["going to be", "ought to"],
+        chunks: [
+          { orig: "ought to", sound: "aw-də (oughta)", tip: "ought to 縮成 oughta，t 彈舌成 d；意思接近 should" },
+          { orig: "make it look", sound: "mei-ki'-lʊk", tip: "make + it 連音，it 的 t 只停頓不爆破" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Let me know if you need a hand; I could give you some feedback.",
+        zh: "需要幫忙的話跟我說，我可以給你一些意見。",
+        ear: "[Le-mee] know [i-fyə] [nee-də-hand]; I kʊd [gi-vyə] səm feedback.",
+        cloze: ["Let me know", "need a hand"],
+        chunks: [
+          { orig: "Let me", sound: "le-mee (lemme)", tip: "let 的 t 被 m 吞掉 → lemme" },
+          { orig: "need a hand", sound: "nee-də-hand", tip: "need + a 連音；need a hand = 需要幫忙" },
+          { orig: "give you", sound: "gi-vyə", tip: "you 弱讀成 yə" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Thanks! Could you give me ten minutes to send you the draft?",
+        zh: "謝謝！可以給我十分鐘把草稿傳給你嗎？",
+        ear: "Thanks! [Kʊ-jə] [gi-mee] ten minutes tə [sen-jə] the draft?",
+        cloze: ["give me", "send you"],
+        chunks: [
+          { orig: "Could you", sound: "kʊ-jə", tip: "d + y 顎化成 j 音" },
+          { orig: "give me", sound: "gi-mee (gimme)", tip: "v 幾乎消失 → gimme" },
+          { orig: "send you", sound: "sen-jə", tip: "d + y 同樣顎化成 j" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Sure, but we've got to leave by twelve-thirty or we're going to miss the special.",
+        zh: "好啊，不過我們十二點半得出發，不然會錯過今日特餐。",
+        ear: "Sure, bət [wiv-gɑ-də] leave by twelve-[THIR-dee] er wer [gʌ-nə] [mi-sthə] special.",
+        cloze: ["got to leave", "going to miss"],
+        chunks: [
+          { orig: "we've got to", sound: "wiv-gɑ-də", tip: "we've 弱到幾乎只剩 w，gotta 是重點" },
+          { orig: "twelve-thirty", sound: "twelve-THIR-dee", tip: "thirty 的 t 彈舌成 d" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Got it. I'm going to try to wrap it up before then.",
+        zh: "了解，我會盡量在那之前收尾。",
+        ear: "[Gɑ-dit]. [Aim-ə-nə] [trai-də] [ræ-pi-dʌp] before then.",
+        cloze: ["try to", "wrap it up"],
+        chunks: [
+          { orig: "I'm going to", sound: "aim-ə-nə (I'mma)", tip: "最極端的縮讀：I'm gonna 再壓成 I'mma" },
+          { orig: "try to", sound: "trai-də", tip: "to 彈舌弱讀" },
+          { orig: "wrap it up", sound: "ræ-pi-dʌp", tip: "三字連音；wrap up = 收尾、結束" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "red-06",
+    category: "reduction",
+    categoryName: "⚡ 連音與弱讀急救",
+    title: "Reduction 06｜消失的 T 與 D：子音群省略與 nt 鼻音化 (twenty → twenny / last night → las' night)",
+    focus: "三個子音擠在一起時中間的 t/d 會被省略，nt 後的 t 也常消失；抓不到這些『隱形字母』就會聽成別的字",
+    duration: "約 3 分鐘 · 8 句",
+    lines: [
+      {
+        speaker: "A",
+        en: "Did you watch the interview with the CEO last night?",
+        zh: "你昨晚有看執行長的那個專訪嗎？",
+        ear: "[Di-jə] watch the [IN-ner-view] with the CEO [læs-nait]?",
+        cloze: ["interview", "last night"],
+        chunks: [
+          { orig: "interview", sound: "IN-ner-view", tip: "nt 在重音後、母音前時 t 常消失 → inner-view" },
+          { orig: "last night", sound: "læs-nait", tip: "s-t-n 三子音相連，中間的 t 被省略" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Yeah, I watched about twenty minutes of it before I went to bed.",
+        zh: "有，我睡前看了大概二十分鐘。",
+        ear: "Yeah, I [wɑch-tə-bou'] [twen-nee] minutes [ə-vit] before I [wen-tə] bed.",
+        cloze: ["twenty minutes", "went to"],
+        chunks: [
+          { orig: "twenty", sound: "TWEN-nee (twenny)", tip: "nt 的 t 脫落，美式口語幾乎都唸 twenny" },
+          { orig: "watched about", sound: "wɑch-tə-bou'", tip: "-ed 唸 /t/ 連到 about，about 字尾 t 只停頓" },
+          { orig: "went to", sound: "wen-tə", tip: "兩個 t 相遇只唸一次" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "He mentioned they're planning to hire seventy new engineers next month.",
+        zh: "他提到他們下個月打算招募七十名新工程師。",
+        ear: "He [men-shənd] they're [plæ-ning-tə] hire [SE-vən-nee] new engineers [neks-mʌnth].",
+        cloze: ["seventy", "next month"],
+        chunks: [
+          { orig: "seventy", sound: "SE-vən-nee", tip: "同樣是 nt 省 t；重音在前，跟 seventeen (se-vən-TEEN) 區分" },
+          { orig: "next month", sound: "neks-mʌnth", tip: "k-s-t-m 子音群，t 被省略，next 只剩 neks" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "I couldn't believe it, honestly. Most people expected layoffs.",
+        zh: "老實說我不敢相信，大部分人原本預期會裁員。",
+        ear: "I [kʊd-n'] [bə-lee-vit], honestly. [Mos' pee-pəl] [ik-spek-tid] layoffs.",
+        cloze: ["couldn't believe it", "Most people"],
+        chunks: [
+          { orig: "couldn't", sound: "kʊd-n'", tip: "n't 的 t 只剩喉塞，要靠鼻音 n 判斷是否定句" },
+          { orig: "believe it", sound: "bə-lee-vit", tip: "v 直接黏上 it" },
+          { orig: "most people", sound: "mos' pee-pəl", tip: "st + 子音時 t 消失" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Same here. I just assumed they didn't have the budget for it.",
+        zh: "我也是，我原本以為他們沒有那個預算。",
+        ear: "Same here. I [jʌs-ə-soomd] they [did-n'-hæv] the budget [fer-it].",
+        cloze: ["just assumed", "didn't have"],
+        chunks: [
+          { orig: "just assumed", sound: "jʌs-ə-soomd", tip: "just 的 t 被省略，s 直接連到 assumed" },
+          { orig: "didn't have", sound: "did-n'-hæv", tip: "didn't 的 t 不爆破，聽起來只剩 did-n'" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Apparently the new product line is selling much better than they planned.",
+        zh: "看來新產品線賣得比他們預期好很多。",
+        ear: "[Ə-PÆ-rən-lee] the new [prɑ-dʌk-lain] iz selling much [be-der-thən] they planned.",
+        cloze: ["Apparently", "product line"],
+        chunks: [
+          { orig: "apparently", sound: "ə-PÆ-rən-lee", tip: "n-t-l 子音群，t 消失" },
+          { orig: "product line", sound: "prɑ-dʌk-lain", tip: "c-t-l：t 被省略" },
+          { orig: "better than", sound: "be-der-thən", tip: "tt 彈舌成 d" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "That's good news. Do you think they'll want internal candidates first?",
+        zh: "好消息。你覺得他們會先找內部人選嗎？",
+        ear: "Thæts good news. [Də-yə] think they'll [wɑ-nin-ner-nəl] [KÆN-nə-dits] first?",
+        cloze: ["want internal", "candidates"],
+        chunks: [
+          { orig: "want internal", sound: "wɑ-nin-ner-nəl", tip: "want 的 t 在母音前脫落，n 直接連 internal；internal 自己的 nt 也省 t" },
+          { orig: "candidates", sound: "KÆN-nə-dits", tip: "nd 的 d 弱化到幾乎聽不見" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Probably. I'd send them your résumé by the end of the week if I were you.",
+        zh: "大概吧。如果我是你，這週結束前就把履歷寄給他們。",
+        ear: "[Prɑ-blee]. Aid [sen-əm] yer résumé by the [en-də-thə] week [i-fai] wer yü.",
+        cloze: ["send them", "end of the"],
+        chunks: [
+          { orig: "probably", sound: "PRɑ-blee", tip: "中間的 -ba- 音節被吞掉" },
+          { orig: "send them", sound: "sen-əm", tip: "d 省略，them 弱讀成 'em (əm)" },
+          { orig: "end of the", sound: "en-də-thə", tip: "d 連 of，of 弱讀 /ə/" }
+        ]
+      }
+    ]
+  },
+
+  // ==================== ☕ 日常寒暄與社交 (Small Talk & Social · 5 Units) ====================
   {
     id: "small-01",
     category: "smalltalk",
@@ -1724,7 +1928,106 @@ window.EARFLOW_DEFAULT_UNITS = [
     ]
   },
 
-  // ==================== ✈️ 機場航空與交通移動 (Airport, Flights & Transit · 4 Units) ====================
+  {
+    id: "small-05",
+    category: "smalltalk",
+    categoryName: "☕ 日常寒暄與社交",
+    title: "Small Talk 05｜同事驚喜派對、湊錢送禮與保密任務 (Office Surprise Party)",
+    focus: "辦公室社交高頻句：邀約加入、湊錢分攤、保密與分工，句句都是 H 脫落與三字連音",
+    duration: "約 3 分鐘 · 8 句",
+    lines: [
+      {
+        speaker: "A",
+        en: "Hey, we're throwing a surprise party for Lisa on Friday. Are you in?",
+        zh: "嘿，我們週五要幫 Lisa 辦驚喜派對，你要參加嗎？",
+        ear: "Hey, wer [throw-wing-ə] surprise party fer Lisa ən Friday. [Ar-yü-win]?",
+        cloze: ["throwing a", "Are you in"],
+        chunks: [
+          { orig: "throwing a", sound: "throw-wing-ə", tip: "throw a party = 辦派對；o 與 ing 之間滑入 w" },
+          { orig: "Are you in?", sound: "ar-yü-win", tip: "要不要加入？you 與 in 之間滑入 w" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Count me in! Is it her birthday or her work anniversary?",
+        zh: "算我一份！是她生日還是到職週年？",
+        ear: "[Coun-mee-in]! [I-zi'] [er-BIRTH-day] er [er-wɜrk] anniversary?",
+        cloze: ["Count me in", "birthday"],
+        chunks: [
+          { orig: "Count me in", sound: "coun-mee-in", tip: "count 的 t 被省略；算我一份" },
+          { orig: "her", sound: "'er", tip: "代名詞 her 的 h 脫落，黏在前字後面" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Both, actually. She's been here five years, and she turns thirty.",
+        zh: "其實兩者都是。她在這裡滿五年，而且要滿三十歲了。",
+        ear: "Both, [æk-chə-lee]. Sheez [bi-nhere] five years, ən she [tɜrnz-THɜR-dee].",
+        cloze: ["been here", "turns thirty"],
+        chunks: [
+          { orig: "actually", sound: "æk-chə-lee", tip: "t + u 顎化成 ch，ual 縮成 ə" },
+          { orig: "turns thirty", sound: "tɜrnz-THɜR-dee", tip: "turn + 年齡 = 滿幾歲；thirty 的 t 彈舌" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Wow. Should we chip in for a gift? Maybe a nice bottle of wine?",
+        zh: "哇。我們要不要湊錢送禮？也許一瓶好酒？",
+        ear: "Wow. Should we [chi-pin] [fer-ə] gift? Maybe ə nice [bɑ-dl-əv] wine?",
+        cloze: ["chip in", "bottle of"],
+        chunks: [
+          { orig: "chip in", sound: "chi-pin", tip: "大家湊錢、分攤；p 直接連 in" },
+          { orig: "bottle of", sound: "bɑ-dl-əv", tip: "tt 彈舌 + 成音節 l，of 弱讀 əv" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Good idea. I'm collecting twenty dollars from everyone by Wednesday.",
+        zh: "好主意。我週三前跟每個人收 20 美元。",
+        ear: "[Gʊ-dai-DEE-ə]. Aim collecting [twen-nee] dollars frəm everyone by [WENZ-day].",
+        cloze: ["Good idea", "twenty dollars"],
+        chunks: [
+          { orig: "good idea", sound: "gʊ-dai-dee-ə", tip: "good 的 d 連到 idea" },
+          { orig: "Wednesday", sound: "WENZ-day", tip: "第一個 d 不發音，只有兩個音節" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "No problem. Just make sure she doesn't find out about it.",
+        zh: "沒問題，只是千萬別讓她發現。",
+        ear: "No problem. [Jʌs'] make sure she [dʌz-n'] [fain-dou-də-bou-dit].",
+        cloze: ["make sure", "find out about it"],
+        chunks: [
+          { orig: "find out about it", sound: "fain-dou-də-bou-dit", tip: "四字連音；t 全部彈舌成 d" },
+          { orig: "doesn't", sound: "dʌz-n'", tip: "t 只剩喉塞" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Don't worry, we'll keep it on the down-low. Can you get her to the lounge at four?",
+        zh: "別擔心，我們會保密。你能在四點把她帶到休息室嗎？",
+        ear: "Don' worry, wee'll [kee-pi-dɑn-the] down-low. [Kə-nyə] [ge-der-tə] the lounge ət four?",
+        cloze: ["down-low", "get her to"],
+        chunks: [
+          { orig: "keep it on the down-low", sound: "kee-pi-dɑn-the down-low", tip: "俚語：低調、保密" },
+          { orig: "get her to", sound: "ge-der-tə", tip: "her 的 h 脫落，get 的 t 彈舌連上去" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Leave it to me. I'll tell her we need to go over the budget.",
+        zh: "交給我。我就跟她說我們要討論預算。",
+        ear: "[Lee-vi-tə-mee]. Aill [te-ler] we [nee-də] [go-wo-ver] the budget.",
+        cloze: ["Leave it to me", "go over"],
+        chunks: [
+          { orig: "Leave it to me", sound: "lee-vi-tə-mee", tip: "交給我；四字連成一氣" },
+          { orig: "tell her", sound: "te-ler", tip: "h 脫落，聽起來像 teller" }
+        ]
+      }
+    ]
+  },
+
+  // ==================== ✈️ 機場航空與交通移動 (Airport, Flights & Transit · 5 Units) ====================
   {
     id: "trav-01",
     category: "travel",
@@ -2087,6 +2390,106 @@ window.EARFLOW_DEFAULT_UNITS = [
         cloze: ["Right here", "have a good one"],
         chunks: [
           { orig: "Have a good one", sound: "Ha-və-gʊ-dwʌn", tip: "美加地區下車或離開商店最常講的道別語（不分早晚皆可用）" }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "trav-05",
+    category: "travel",
+    categoryName: "✈️ 機場航空與交通",
+    title: "Travel 05｜火車站月台變更、趕車與錯過轉乘 (Train Station & Missed Connection)",
+    focus: "車站廣播與站務員的快語速：月台改變、發車時間、轉乘補救與加價與否",
+    duration: "約 3 分鐘 · 8 句",
+    lines: [
+      {
+        speaker: "A",
+        en: "Excuse me, is this the right platform for the express train to Boston?",
+        zh: "不好意思，往波士頓的特快車是在這個月台嗎？",
+        ear: "[Skyooz-mee], iz this the [rai' plæt-form] fer the [ik-spres-train] tə Boston?",
+        cloze: ["right platform", "express train"],
+        chunks: [
+          { orig: "Excuse me", sound: "skyooz-mee", tip: "開頭的 ex 常被吞掉，只聽到 'scuse me" },
+          { orig: "right platform", sound: "rai' plæt-form", tip: "right 的 t 只停頓不爆破" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "It used to be, but they just switched it to track nine.",
+        zh: "原本是，但他們剛把它改到第九月台了。",
+        ear: "It [yoos-tə] be, bət they [jʌs' swich-di-də] track nine.",
+        cloze: ["used to", "switched it to"],
+        chunks: [
+          { orig: "used to", sound: "yoos-tə", tip: "d 不發音，s 唸清音 /s/" },
+          { orig: "switched it to", sound: "swich-di-də", tip: "-ed 唸 /t/ 再與 it 連音並彈舌" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Oh no, I thought I'd have more time. When does it pull out?",
+        zh: "糟糕，我以為還有時間。它什麼時候開？",
+        ear: "Oh no, I [thɔ-dai-də] more time. When [dʌ-zi'] [pʊ-lout]?",
+        cloze: ["thought I'd", "pull out"],
+        chunks: [
+          { orig: "thought I'd have", sound: "thɔ-dai-də", tip: "thought 的 t 彈舌，I'd have 壓成 ai-də" },
+          { orig: "pull out", sound: "pʊ-lout", tip: "火車駛離月台；l 直接連 out" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "In about five minutes, so you'd better hurry. It's down the stairs and to your left.",
+        zh: "大概五分鐘後，你最好快點。下樓梯後左轉。",
+        ear: "In [ə-bou'] five minutes, so [yə-be-der] hurry. Its down the stairs ən [tə-yer-left].",
+        cloze: ["you'd better", "to your left"],
+        chunks: [
+          { orig: "you'd better", sound: "yə-be-der", tip: "'d 幾乎聽不到，聽起來像 you better；tt 彈舌" },
+          { orig: "to your left", sound: "tə-yer-left", tip: "to 與 your 都弱讀" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Thanks! Also, my ticket says I transfer at New Haven. What if I miss the connection?",
+        zh: "謝謝！另外我的票寫在紐哈芬轉車，如果我錯過轉乘怎麼辦？",
+        ear: "Thanks! Also, my ticket [sez-ai] transfer ət New Haven. [Wʌ-di-fai] [mi-sthə] connection?",
+        cloze: ["What if I", "miss the connection"],
+        chunks: [
+          { orig: "What if I", sound: "wʌ-di-fai", tip: "三字連音，what 的 t 彈舌" },
+          { orig: "says", sound: "sez", tip: "says 唸 /sez/，不是 /seiz/" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Just show your ticket to the conductor; they'll put you on the next one.",
+        zh: "把票給列車長看就好，他們會讓你搭下一班。",
+        ear: "[Jʌs'] show yer ticket tə the conductor; they'll [pʊ-chə-wɑn] the [neks-wʌn].",
+        cloze: ["put you on", "next one"],
+        chunks: [
+          { orig: "put you on", sound: "pʊ-chə-wɑn", tip: "t + y 顎化成 ch" },
+          { orig: "next one", sound: "neks-wʌn", tip: "子音群中的 t 省略" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Is there an extra charge for that, or is it covered?",
+        zh: "那需要額外付費嗎，還是包含在內？",
+        ear: "[Iz-thɛr-ə-nek-strə] charge fer thæt, er [i-zi'] covered?",
+        cloze: ["an extra charge", "covered"],
+        chunks: [
+          { orig: "is there an extra", sound: "iz-thɛr-ə-nek-strə", tip: "an 的 n 黏到 extra 前面" },
+          { orig: "is it", sound: "i-zi'", tip: "it 的 t 只停頓" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "It should be covered as long as the delay wasn't your fault. Have a safe trip!",
+        zh: "只要延誤不是你的錯，應該都包含在內。旅途平安！",
+        ear: "It [shʊ-bee] covered [ə-zlɔng-ə-zə] delay [wʌz-n-cher] fault. [Hæ-və] safe trip!",
+        cloze: ["as long as", "Have a safe trip"],
+        chunks: [
+          { orig: "as long as", sound: "ə-zlɔng-əz", tip: "只要……就；as 弱讀 əz" },
+          { orig: "wasn't your", sound: "wʌz-n-cher", tip: "t + y 顎化成 ch" },
+          { orig: "should be", sound: "shʊ-bee", tip: "d 不爆破" }
         ]
       }
     ]
@@ -2458,7 +2861,7 @@ window.EARFLOW_DEFAULT_UNITS = [
     ]
   },
 
-  // ==================== 🏥 醫療看診與健康生活 (Medical, Pharmacy & Wellness · 3 Units) ====================
+  // ==================== 🏥 醫療看診與健康生活 (Medical, Pharmacy & Wellness · 4 Units) ====================
   {
     id: "med-01",
     category: "medical",
@@ -2732,7 +3135,106 @@ window.EARFLOW_DEFAULT_UNITS = [
     ]
   },
 
-  // ==================== 🛒 購物消費、客服與銀行電信 (Shopping, Customer Service & Errands · 3 Units) ====================
+  {
+    id: "med-04",
+    category: "medical",
+    categoryName: "🏥 醫療看診與藥局",
+    title: "Medical 04｜牙痛預約、症狀描述與保險給付 (Dentist Appointment & Insurance)",
+    focus: "打電話約牙醫：描述疼痛位置與誘因、約時間、確認保險（in-network / copay）與先止痛",
+    duration: "約 3 分鐘 · 8 句",
+    lines: [
+      {
+        speaker: "A",
+        en: "Hi, I'm calling because I've got a really bad toothache on my lower left side.",
+        zh: "你好，我打來是因為我左下邊的牙齒痛得很厲害。",
+        ear: "Hi, aim [kɔ-ling-bə-kʌz] [aiv-gɑ-də] really bad [TOOTH-ake] ən my lower left side.",
+        cloze: ["I've got a", "toothache"],
+        chunks: [
+          { orig: "calling because", sound: "kɔ-ling-bə-kʌz", tip: "because 弱讀成 bə-kʌz，甚至只剩 'cuz" },
+          { orig: "I've got a", sound: "aiv-gɑ-də", tip: "got + a 連音，t 彈舌" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "I'm sorry to hear that. How long has it been bothering you?",
+        zh: "很遺憾聽到這個。它困擾你多久了？",
+        ear: "Aim [sɑ-ree-də] hear thæt. How long [hæ-zi'-bin] [bɑ-ther-ing-yə]?",
+        cloze: ["has it been", "bothering you"],
+        chunks: [
+          { orig: "has it been", sound: "hæ-zi'-bin", tip: "it 的 t 不爆破，been 弱讀成 bin" },
+          { orig: "sorry to", sound: "sɑ-ree-də", tip: "to 彈舌弱讀" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "About three days. It gets worse when I drink anything cold.",
+        zh: "大約三天了，喝冰的東西時會更痛。",
+        ear: "[Ə-bou'] three days. It [ge'-swɜrs] when I [drin-ke-nee-thing] cold.",
+        cloze: ["gets worse", "drink anything"],
+        chunks: [
+          { orig: "gets worse", sound: "ge'-swɜrs", tip: "t 停頓，s 連到 worse" },
+          { orig: "drink anything", sound: "drin-ke-nee-thing", tip: "k 連到 anything" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "It sounds like it could be a cavity. Can you come in tomorrow at ten-fifteen?",
+        zh: "聽起來可能是蛀牙。你明天 10:15 能過來嗎？",
+        ear: "It [soun-zlai-ki'] [kʊd-bee-ə] cavity. [Kə-nyə] [cʌ-min] tə-morrow ət ten-[fif-TEEN]?",
+        cloze: ["sounds like it", "come in"],
+        chunks: [
+          { orig: "sounds like it", sound: "soun-zlai-ki'", tip: "d 省略，like 與 it 連音" },
+          { orig: "ten-fifteen", sound: "ten-fif-TEEN", tip: "fifteen 重音在後，跟 fifty (FIF-dee) 區分" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "That works. Do you take Blue Shield, or should I pay up front?",
+        zh: "可以。你們收 Blue Shield 保險嗎，還是我要先付錢？",
+        ear: "That works. [Də-yə] take Blue Shield, er [shʊ-dai] [pay-ʌp-frʌnt]?",
+        cloze: ["Do you take", "pay up front"],
+        chunks: [
+          { orig: "Do you take ~?", sound: "də-yə take", tip: "問診所『收不收某家保險』的固定問法" },
+          { orig: "pay up front", sound: "pay-ʌp-frʌnt", tip: "預先付款；y 滑音連 up" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "We're in-network, so you'll only need to cover the copay.",
+        zh: "我們是特約診所，你只需要付部分負擔就好。",
+        ear: "Wer [in-NET-wɜrk], so yool only [nee-də] cover the [KOH-pay].",
+        cloze: ["in-network", "copay"],
+        chunks: [
+          { orig: "in-network", sound: "in-NET-wɜrk", tip: "美國保險『特約網內』，費用低很多" },
+          { orig: "copay", sound: "KOH-pay", tip: "每次看診自付的固定部分負擔" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Great. In the meantime, is there anything I can take for the pain?",
+        zh: "太好了。在那之前，有什麼可以止痛的嗎？",
+        ear: "Great. [In-thə-MEEN-taim], iz there [e-nee-thing-ai-kən] take fer the pain?",
+        cloze: ["In the meantime", "anything I can"],
+        chunks: [
+          { orig: "in the meantime", sound: "in-thə-meen-taim", tip: "在此期間" },
+          { orig: "I can", sound: "ai-kən", tip: "肯定句的 can 弱讀成 kən；重讀 CAN'T 才是否定" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Ibuprofen should help, and try to chew on the other side until we take a look.",
+        zh: "布洛芬應該有幫助，在我們檢查之前試著用另一邊咀嚼。",
+        ear: "[Ai-byoo-PROH-fən] [shʊd-help], ən [trai-də] [choo-wɑn-thee-ʌ-ther] side until we [tei-kə-lʊk].",
+        cloze: ["the other side", "take a look"],
+        chunks: [
+          { orig: "chew on the other", sound: "choo-wɑn-thee-ʌ-ther", tip: "the 在母音前唸 thee" },
+          { orig: "take a look", sound: "tei-kə-lʊk", tip: "k 連 a" }
+        ]
+      }
+    ]
+  },
+
+  // ==================== 🛒 購物消費、客服與銀行電信 (Shopping, Customer Service & Errands · 4 Units) ====================
   {
     id: "shop-01",
     category: "shopping",
@@ -3001,6 +3503,105 @@ window.EARFLOW_DEFAULT_UNITS = [
         cloze: ["extended warranty", "change your mind"],
         chunks: [
           { orig: "change your mind", sound: "chayn-jer-mind", tip: "改變心意" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "shop-04",
+    category: "shopping",
+    categoryName: "🛒 購物消費與電話客服",
+    title: "Shopping 04｜超市結帳、會員點數與優惠券折抵 (Grocery Checkout & Coupons)",
+    focus: "收銀員的固定台詞超快：有沒有找到、會員卡、輸入電話、優惠券沒過、要不要袋子",
+    duration: "約 3 分鐘 · 8 句",
+    lines: [
+      {
+        speaker: "A",
+        en: "Hi there! Did you find everything you were looking for today?",
+        zh: "你好！今天要找的東西都有找到嗎？",
+        ear: "Hi there! [Di-jə] [fain-de-vree-thing] [yə-wer] [lʊ-king-fer] tə-day?",
+        cloze: ["find everything", "looking for"],
+        chunks: [
+          { orig: "Did you", sound: "di-jə", tip: "d + y 顎化成 j" },
+          { orig: "find everything", sound: "fain-de-vree-thing", tip: "d 連到 everything，ev-ery 縮成兩音節" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Mostly, but I couldn't find any oat milk. Are you out of it?",
+        zh: "大部分有，但我找不到燕麥奶，你們賣完了嗎？",
+        ear: "[Mos-lee], bət I [kʊd-n'] [fain-de-nee] oat milk. [Ar-yə] [ow-də-vit]?",
+        cloze: ["find any", "out of it"],
+        chunks: [
+          { orig: "mostly", sound: "mos-lee", tip: "st + l：t 省略" },
+          { orig: "out of it", sound: "ow-də-vit", tip: "三字連音；out of = 賣完、用完" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "I think we're out, but we restock on Thursdays. Do you have a rewards card?",
+        zh: "應該賣完了，我們週四補貨。你有會員卡嗎？",
+        ear: "I think wer out, bət we [ree-STɑK-ɑn] Thursdays. [Də-yə] [hæ-və] rewards card?",
+        cloze: ["restock", "rewards card"],
+        chunks: [
+          { orig: "restock", sound: "ree-STɑK", tip: "補貨" },
+          { orig: "have a", sound: "hæ-və", tip: "v 連 a" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "I do, but I left it at home. Can I just give you my phone number?",
+        zh: "有，但我放在家裡。我可以直接給你電話號碼嗎？",
+        ear: "I do, bət I [lef-ti-də'] home. [Kə-nai] [jʌs' gi-vyə] my phone number?",
+        cloze: ["left it at home", "give you"],
+        chunks: [
+          { orig: "left it at", sound: "lef-ti-də'", tip: "三字連音，it 的 t 彈舌" },
+          { orig: "Can I", sound: "kə-nai", tip: "can 弱讀並連到 I" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Sure, go ahead and punch it in on the keypad.",
+        zh: "當然，直接在鍵盤上輸入就好。",
+        ear: "Sure, [go-wə-hed] ən [pʌn-chi-di-nɑn] the keypad.",
+        cloze: ["go ahead", "punch it in"],
+        chunks: [
+          { orig: "go ahead", sound: "go-wə-hed", tip: "o 與 a 之間滑入 w" },
+          { orig: "punch it in on", sound: "pʌn-chi-di-nɑn", tip: "輸入（號碼）；四字連成一串" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "Hmm, it says the coupon for the cereal didn't go through.",
+        zh: "嗯，上面說穀片的優惠券沒有成功折抵。",
+        ear: "Hmm, it sez the [KOO-pɑn] fer the cereal [did-n' go-through].",
+        cloze: ["coupon", "didn't go through"],
+        chunks: [
+          { orig: "coupon", sound: "KOO-pɑn / KYOO-pɑn", tip: "兩種念法都很常見" },
+          { orig: "go through", sound: "go-through", tip: "成功處理、通過（刷卡、優惠券、申請都用）" }
+        ]
+      },
+      {
+        speaker: "A",
+        en: "Ah, that one's for the family size. Want me to swap it out real quick?",
+        zh: "啊，那張是家庭號才能用的。要我幫你快速換一下嗎？",
+        ear: "Ah, [thæt-wʌnz] fer the family size. [Wɑn-mee-də] [swɑ-pi-dout] [reel-kwik]?",
+        cloze: ["Want me to", "swap it out"],
+        chunks: [
+          { orig: "Want me to", sound: "wɑn-mee-də", tip: "want 的 t 消失；開頭的 Do you 常被整個省略" },
+          { orig: "swap it out", sound: "swɑ-pi-dout", tip: "換掉；三字連音" },
+          { orig: "real quick", sound: "reel-kwik", tip: "口語：很快地（= really quickly）" }
+        ]
+      },
+      {
+        speaker: "B",
+        en: "No, that's okay. I'll just leave it. Could I get a bag, please?",
+        zh: "不用了，沒關係，那我就不買了。可以給我一個袋子嗎？",
+        ear: "No, thæts okay. Aill [jʌs' lee-vit]. [Kʊ-dai] [ge-də] bag, please?",
+        cloze: ["leave it", "get a bag"],
+        chunks: [
+          { orig: "Could I", sound: "kʊ-dai", tip: "d 連到 I" },
+          { orig: "get a", sound: "ge-də", tip: "t 彈舌" }
         ]
       }
     ]

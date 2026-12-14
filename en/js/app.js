@@ -20,6 +20,7 @@
     availableVoices: [],
     isPlaying: false,
     loopMode: "unit", // "off" | "sentence" | "unit" | "trispeed"
+    playAll: null, // { ids: [unitId...], category } when continuously playing every unit in a category
     activeLineIndex: 0,
     abSelection: new Set(),
     clozeState: {}, // { "lineIdx-slotIdx": { filled: string, correct: boolean } }
@@ -225,7 +226,8 @@
     return pool[0];
   }
 
-  function stopPlayback() {
+  function stopPlayback(opts = {}) {
+    if (!opts.keepPlayAll) state.playAll = null;
     playSessionId++;
     state.isPlaying = false;
     if (synthTimer) {
@@ -295,7 +297,7 @@
     const unit = getCurrentUnit();
     if (!unit || !unit.lines.length) return;
 
-    stopPlayback();
+    stopPlayback({ keepPlayAll: true });
     const mySession = ++playSessionId;
     state.isPlaying = true;
     state.activeLineIndex = startIdx;
@@ -336,7 +338,7 @@
     function advancePointer() {
       if (mySession !== playSessionId || !state.isPlaying) return;
 
-      if (state.loopMode === "sentence") {
+      if (state.loopMode === "sentence" && !state.playAll) {
         synthTimer = setTimeout(stepNext, 550);
         return;
       }
@@ -344,6 +346,9 @@
       pointer++;
       if (pointer < abIndices.length) {
         synthTimer = setTimeout(stepNext, 450);
+      } else if (state.playAll) {
+        addStudyMinuteCredit(1.0);
+        advanceToNextPlayAllUnit(mySession);
       } else if (state.loopMode === "unit" || state.loopMode === "trispeed" || state.abSelection.size > 0) {
         addStudyMinuteCredit(1.0);
         pointer = 0;
@@ -356,6 +361,49 @@
     }
 
     stepNext();
+  }
+
+  // ===== 連播本類全部單元 (Play every unit in the selected category back-to-back) =====
+  function getPlayAllScopeUnits() {
+    const cat = state.currentCategory || "all";
+    return cat === "all" ? state.units.slice() : state.units.filter((u) => u.category === cat);
+  }
+
+  function startPlayAllUnits() {
+    const pool = getPlayAllScopeUnits();
+    if (!pool.length) return;
+    const ids = pool.map((u) => u.id);
+    const startId = ids.includes(state.currentUnitId) ? state.currentUnitId : ids[0];
+    state.playAll = { ids, category: state.currentCategory || "all" };
+    selectUnit(startId, { keepPlayAll: true });
+    switchTopView("trainer");
+    startPlaybackSequence(0);
+  }
+
+  function advanceToNextPlayAllUnit(mySession) {
+    const pa = state.playAll;
+    if (!pa) return;
+    let nextIdx = pa.ids.indexOf(state.currentUnitId) + 1;
+    if (nextIdx >= pa.ids.length) {
+      if (state.loopMode === "off") {
+        state.playAll = null;
+        state.isPlaying = false;
+        updatePlaybackUI();
+        return;
+      }
+      nextIdx = 0; // 循環模式下，整類播完從第一個單元重新開始
+    }
+    const nextId = pa.ids[nextIdx];
+    synthTimer = setTimeout(() => {
+      if (mySession !== playSessionId || !state.isPlaying || state.playAll !== pa) return;
+      if (!state.units.some((u) => u.id === nextId)) {
+        stopPlayback();
+        return;
+      }
+      selectUnit(nextId, { keepPlayAll: true });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      startPlaybackSequence(0);
+    }, 1400);
   }
 
   function addStudyMinuteCredit(mins) {
@@ -500,6 +548,7 @@
       };
       container.appendChild(btn);
     });
+    updatePlaybackUI();
   }
 
   function renderCatalogWall() {
@@ -635,8 +684,8 @@
     });
   }
 
-  function selectUnit(unitId) {
-    stopPlayback();
+  function selectUnit(unitId, opts = {}) {
+    stopPlayback(opts);
     state.currentUnitId = unitId;
     state.activeLineIndex = 0;
     state.abSelection.clear();
@@ -1139,7 +1188,24 @@
   function updatePlaybackUI() {
     const mainBtn = document.getElementById("playMainBtn");
     if (mainBtn) {
-      mainBtn.innerHTML = state.isPlaying ? "⏸ 暫停循環" : "▶ 播放單元循環";
+      mainBtn.innerHTML = state.isPlaying
+        ? (state.playAll ? "⏸ 暫停連播" : "⏸ 暫停循環")
+        : "▶ 播放單元循環";
+    }
+    const playAllBtn = document.getElementById("playAllUnitsBtn");
+    if (playAllBtn) {
+      if (state.playAll && state.isPlaying) {
+        const pos = state.playAll.ids.indexOf(state.currentUnitId) + 1;
+        playAllBtn.textContent = `⏹ 停止連播 (${pos}/${state.playAll.ids.length})`;
+        playAllBtn.classList.add("active");
+      } else {
+        const cat = state.currentCategory || "all";
+        const count = getPlayAllScopeUnits().length;
+        const label = cat === "all" ? "全部" : (SHORT_CAT_LABELS[cat] || "本類").replace(/^\S+\s*/, "");
+        playAllBtn.textContent = `⏯ 連播${label} ${count} 單元`;
+        playAllBtn.title = `從目前單元開始，依序連續播放「${label}」的全部 ${count} 個單元`;
+        playAllBtn.classList.remove("active");
+      }
     }
     const loopBtn = document.getElementById("loopModeBtn");
     if (loopBtn) {
@@ -1272,6 +1338,17 @@
           stopPlayback();
         } else {
           startPlaybackSequence(state.activeLineIndex);
+        }
+      };
+    }
+
+    const playAllUnitsBtn = document.getElementById("playAllUnitsBtn");
+    if (playAllUnitsBtn) {
+      playAllUnitsBtn.onclick = () => {
+        if (state.playAll && state.isPlaying) {
+          stopPlayback();
+        } else {
+          startPlayAllUnits();
         }
       };
     }
