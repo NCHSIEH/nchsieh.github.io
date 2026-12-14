@@ -80,8 +80,8 @@
   <section class="part" id="p05" data-t="Attention">
     <div class="ph"><span class="num">05</span><div><h2>Attention：一句話說完它在做什麼</h2><div class="en">ATTENTION IS ALL YOU NEED</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 19–21 頁（PART 03）</p>
-    <p class="one">對句子中每一個詞算一個權重，權重高＝關聯強。舊做法（RNN）一個字一個字讀，讀到「他」時前面的「病人」已經模糊；Attention 一次看全部，距離多遠都不衰減。代價：計算量隨長度平方成長。</p>
-    <div class="wd"><div class="wh"><h3>「他」指的是誰？</h3><span class="tag amber">核心互動</span></div><p class="hint">點任一個字，看它把注意力放在哪裡（講義的示意權重）。</p><div id="w-attn"></div></div>
+    <p class="one">每個查詢位置都有一列分數。逐列套用 softmax 後，用權重加總各位置的值向量。完整注意力矩陣的元素數與序列長度的平方成正比。</p>
+    <div class="wd"><div class="wh"><h3>「他」指的是誰？</h3><span class="tag amber">核心互動</span></div><p class="hint">點任一個字，看它把注意力放在哪裡（第 19 頁示意分數經 softmax 後的權重）。</p><div id="w-attn"></div></div>
     <div class="wd"><div class="wh"><h3>為什麼上下文有上限：長度的平方</h3><span class="tag amber">互動</span></div><div id="w-quad"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=H3">H3 Self-Attention</a></p>
@@ -124,7 +124,7 @@
   <section class="part" id="p09" data-t="Temperature 與 Top-p">
     <div class="ph"><span class="num">09</span><div><h2>推論參數：Temperature 與 Top-p</h2><div class="en">SAMPLING · NUCLEUS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 36–37、39 頁（PART 06 前段）</p>
-    <p class="one">它在調「下一個 token 的機率分布」：溫度低 → 分布尖銳、幾乎總選最高的；溫度高 → 分布拉平、什麼都可能被選中。醫療應用一律用低溫（0–0.3）。</p>
+    <p class="one">它在調「下一個 token 的機率分布」：溫度低 → 分布尖銳、幾乎總選最高的；溫度高 → 分布拉平、什麼都可能被選中。降低溫度不能保證正確，仍須核對來源。</p>
     <div class="wd"><div class="wh"><h3>「這位病人的病情⋯」下一個詞</h3><span class="tag amber">核心互動</span></div><div id="w-temp"></div></div>
     <div class="wd"><div class="wh"><h3>在瀏覽器裡訓練一個迷你語言模型</h3><span class="tag blue">600 句衛教語料</span></div><p class="hint">n-gram 語言模型：數「前面是這幾個詞時，下一個詞出現幾次」。原理和大型語言模型一樣都是預測下一個詞，只是看的前文很短。</p><div id="w-lm"></div></div>
     <div class="wd"><div class="wh"><h3>其他常見推論參數：醫療建議值與調錯後果</h3><span class="tag blue">講義第 37 頁</span></div><div id="w-params"></div></div>
@@ -138,7 +138,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 38、40–42 頁</p>
     <p class="one">它挑的是「最像下一個字的東西」，不是「事實上正確的東西」。你不可能用提示詞「關掉」幻覺——只能用 RAG 提供事實、用程式碼接管數值、用人工覆核把關。這正是 M8 整個模組在做的事。</p>
     <div class="wd"><div class="wh"><h3>「病人的血糖值為 ___」</h3><span class="tag amber">核心互動</span></div><div id="w-hall"></div></div>
-    <div class="wd"><div class="wh"><h3>同一個問題問 5 次：自我一致性能抓幻覺嗎？</h3><span class="tag blue">600 句衛教語料</span></div><p class="hint">用上面的 3-gram 模型，每個開頭各生成 5 次，算 5 個答案彼此用詞的重疊程度（Jaccard）。其中兩個詞語料裡完全沒有。</p><div id="w-self"></div></div>
+    <div class="wd"><div class="wh"><h3>同一個問題問 5 次：自我一致性能抓幻覺嗎？</h3><span class="tag blue">600 句衛教語料</span></div><p class="hint">用上面的 3-gram 模型，每個開頭各生成 5 次，算 5 個答案彼此用詞的重疊程度（Jaccard）。其中兩個詞語料裡完全沒有。</p><div id="w-self" style="overflow-x:auto"></div></div>
     <div class="wd"><div class="wh"><h3>醫療幻覺的四個樣態</h3><span class="tag amber">練習</span></div><div id="w-htype"></div></div>
     <div class="wd"><div class="wh"><h3>語音轉文字也會幻覺：沒人說話時編出句子</h3><span class="tag blue">FAccT 2024</span></div><p class="hint">13,140 段音檔的實驗結果、放在醫療場域的風險，與抽查方式。對應講義 M7 第 41 頁。</p><div id="w-whisper"></div></div>
   </section>
@@ -166,7 +166,7 @@
     <div class="ph"><span class="num">13</span><div><h2>Hugging Face 與 AI Studio 生成式範例</h2><div class="en">MODEL HUB · GGUF · HANDS-ON</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 59–63 頁（PART 09）</p>
     <p class="one">Hugging Face 是找模型的第一站：看任務標籤、看模型卡（訓練資料、預期用途、已知限制）——授權條款一定要看。Ollama 下載的就是量化（GGUF）版本，所以筆電也跑得動。</p>
-    <div class="wd"><div class="wh"><h3>課堂實作</h3><span class="tag">可勾選進度</span></div><div id="w-labs"></div></div>
+    <div class="wd"><div class="wh"><h3>課堂實作</h3><span class="tag">可勾選進度</span></div><p><a class="btn primary" download href="M7_AI_Studio.zip">下載 M7 AI Studio 範例</a> <a class="btn" download href="../downloads/M7_Data.zip">下載 M7 實作資料</a></p><p>兩包解壓到同一個 M7 資料夾，先讀 README。小模型從頭訓練，不使用預訓練權重。餐廳練習用檢索和範本回答。</p><div id="w-labs"></div></div>
   </section>
 
   <section class="part" id="p14" data-t="提示詞四層次">
@@ -214,11 +214,11 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m7a.js"></script>
-<script src="m7b.js"></script>
-<script src="m7c.js"></script>
-<script src="m7case.js"></script>
-<script src="m7e.js"></script>
-<script src="m7g.js"></script>
+<script src="m7a.js?v=20261214"></script>
+<script src="m7b.js?v=20261214"></script>
+<script src="m7c.js?v=20261214"></script>
+<script src="m7case.js?v=20261214"></script>
+<script src="m7e.js?v=20261214"></script>
+<script src="m7g.js?v=20261214"></script>
 </body>
 </html>

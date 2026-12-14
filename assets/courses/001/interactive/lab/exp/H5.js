@@ -80,7 +80,7 @@
   LAB.register({
     id: 'H5', group: 'H', title: '生成解碼',
     module: { name: 'M7 第 09 節', url: '../m7/#p09' },
-    goal: '看懂 LLM 如何把輸出 logits 經由 Temperature 縮放、Softmax、Top-k 與 Top-p 過濾，決定下一個生成的 token。',
+    goal: '看懂 LLM 如何把輸出 logits 經由 Temperature 縮放、Softmax、Top-k 與 Top-p 過濾，取得候選分布。選最高機率詞是貪婪解碼，按分布抽樣則可能選到其他詞。',
     data: {
       name: 'llm_decode',
       scenario: '提示「病人頭暈下床…」後，示意模型給出 8 個下一個詞的 logits，逐步示範解碼參數的影響',

@@ -3,9 +3,10 @@
   'use strict';
   const { h, $, S, C, rng, seg, slider, check, lc, Store } = U;
   const { cap, row, lbl, nt, ttl, kpi, tok, tbl } = window.M7;
+  const cell=x=>'"'+String(x??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
   const dl = (name, csv) => { const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })); const a = h('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
   const bars = (items, o = {}) => h('div', null, items.map(([n, p, hi, dim]) => h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', margin: '4px 0', opacity: dim ? .35 : 1 } }, h('div', { style: { width: o.lw || '56px', fontWeight: 600, fontSize: '14px' } }, n), h('div', { style: { flex: 1, height: '16px', background: 'var(--line)', borderRadius: '8px', overflow: 'hidden' } }, h('div', { style: { width: p * 100 + '%', height: '100%', background: hi ? C.bad : C.accent } })), h('span', { class: 'mono', style: { width: '48px' } }, p.toFixed(2)))));
-  const softT = (z, T) => { if (T <= 0.001) { const m = Math.max(...z); return z.map(v => v === m ? 1 : 0); } const e = z.map(v => Math.exp(v / T)), s = S.sum(e); return e.map(v => v / s); };
+  const softT = (z, T) => { if (T <= 0.001) { const m = Math.max(...z); return z.map((v,i) => i === z.indexOf(m) ? 1 : 0); } const e = z.map(v => Math.exp((v-Math.max(...z)) / T)), s = S.sum(e); return e.map(v => v / s); };
   const samp = (p, r) => { let u = r(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (u <= c) return i; } return p.length - 1; };
 
   // ================= P09 Temperature =================
@@ -14,7 +15,7 @@
     function draw() { out.innerHTML = ''; const p = softT(Z, T), ord = p.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]); let c = 0; const nuc = new Set(); ord.forEach(([v, i]) => { if (c < P - 1e-9) { nuc.add(i); c += v; } }); const pn = p.map((v, i) => nuc.has(i) ? v : 0), sn = S.sum(pn), pf = pn.map(v => v / sn);
       const r = rng(seed * 97 + Math.round(T * 100)), draws = Array.from({ length: 20 }, () => W[samp(pf, r)]), uniq = new Set(draws).size;
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, ttl(`Temperature ${T.toFixed(1)}、Top-p ${P.toFixed(2)} 之下的機率`), bars(W.map((w, i) => [w, p[i], i === 0, !nuc.has(i)]))), h('div', null, ttl('「這位病人的病情 ___」抽樣 20 次'), h('div', { style: { margin: '6px 0' } }, draws.map(d => tok(d, { bg: d === '穩定' ? '#d7ece9' : d === '惡化' ? '#fbe3df' : undefined }))), kpi(['出現幾種不同的詞', String(uniq), uniq > 3 ? 'bad' : 'good'], ['候選池（Top-p 內）', nuc.size + ' 個']))),
-        nt(T <= .3 ? '低溫：分布尖銳，幾乎總選「穩定」——可重現、適合結構化輸出。★ 醫療應用一律用這一段（0–0.3）。' : T < 1 ? '中溫：仍偏好「穩定」，但偶爾換詞——一般對話的預設值。' : `高溫：分布被拉平，連「惡化」都可能被選到——同一位病人，報告可能寫成相反的意思。醫療場域不要用。${P < 1 ? 'Top-p 把冷僻的候選（灰色）排除在外，是另一道保險。' : '試著調低 Top-p。'}`, T >= 1 ? 'bad' : ''),
+        nt(T <= .3 ? '低溫：分布尖銳，幾乎總選「穩定」——低溫仍可能抽到其他詞，也可能重複錯誤。' : T < 1 ? '中溫：仍偏好「穩定」，但偶爾換詞——一般對話的預設值。' : `高溫：分布被拉平，連「惡化」都可能被選到——同一位病人，報告可能寫成相反的意思。醫療場域不要用。${P < 1 ? 'Top-p 把冷僻的候選（灰色）排除在外，是另一道保險。' : '試著調低 Top-p。'}`, T >= 1 ? 'bad' : ''),
         h('div', { class: 'note warn', style: { fontSize: '14px' } }, h('b', null, '★ 重要限制：'), 'Temperature 只影響「從候選中怎麼挑」，不影響「候選本身對不對」。設 0 只是讓它每次都挑同一個最高機率的答案；那個答案本來就錯的話，它會穩定地錯下去。擋內容編造要靠 RAG。')); }
     ctl.append(row(slider('Temperature', 0, 2, .1, () => T, v => T = +v.toFixed(1), draw, v => (+v).toFixed(1)), slider('Top-p', .1, 1, .05, () => P, v => P = +v.toFixed(2), draw, v => (+v).toFixed(2)), h('button', { class: 'btn sm', onclick: () => { seed++; draw(); } }, '再抽 20 次')));
     $('#w-temp').append(ctl, out, tbl(['參數', '作用', '醫療應用建議值', '調錯會怎樣'], [['Temperature', '控制隨機性', '0 – 0.3', '太高 → 用詞飄移、格式不穩'], ['Top-p（核採樣）', '只從累積機率前 p 的候選中挑', '0.1 – 0.5', '太高 → 冷僻詞被選中的機會上升'], ['Max tokens', '限制輸出長度', '依格式估算，留 20% 餘裕', '太小 → 答案被截斷'], ['Frequency penalty', '抑制重複用詞', '0 – 0.3', '太高 → 該重複的術語被迫換詞'], ['Seed', '固定隨機種子以求可重現', '測試時固定', '不設 → 兩次答案不同，難以除錯']]), h('p', { class: 'ai' }, '本頁的候選詞機率為示意。課堂練習：把 Temperature 設 0 與 1.2，同一個問題各跑五次，比較答案的差異程度。')); draw();
@@ -52,22 +53,74 @@
     function draw() { out.innerHTML = ''; const p = PS[pi], need = p * bits / 8 * 1.15 + 1, ok = need <= ram * .75;
       const b = h('div'); U.hbars(b, PS.map(q => ({ label: q + 'B', value: q * bits / 8 * 1.15 + 1, color: q === p ? (ok ? C.accent : C.bad) : q * bits / 8 * 1.15 + 1 <= ram * .75 ? '#8fc4bf' : '#d8b3ad' })), { w: 400, rowH: 22, lw: 44, fmt: v => v.toFixed(1) + ' GB', max: Math.max(ram, 70 * bits / 8 * 1.15 + 1) });
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, ttl(`${bits} 位元量化時各尺寸需要的記憶體（約略）`), cap(b, 420)), h('div', null, kpi([`${p}B 模型（${bits} 位元）`, '≈ ' + need.toFixed(1) + ' GB'], ['你的記憶體', ram + ' GB'], ['跑得動嗎', ok ? '可以' : '不建議', ok ? 'good' : 'bad']),
-        nt(bits === 16 ? '16 位元（未量化）：7B 模型就要 16 GB 以上。量化把權重精度降低（16 → 4 位元），檔案變小、記憶體需求降低，代價是能力略降——多數任務感受不明顯。Ollama 下載的就是量化（GGUF）版本。' : ok ? `可以跑。7B–8B 模型約需 8 GB 可用 RAM；有獨立顯卡會快很多，沒有顯卡也能跑，只是慢（每秒數個 token）。` : '記憶體不夠：換小一點的模型（gemma2:2b 約 1.6 GB），或改用私有雲／雲端（但要先確認資料能不能出機構）。', ok ? '' : 'warn')))); }
+        nt(bits === 16 ? '7B 的 16 位元權重約 14 GB，加上本例假設開銷約 17.1 GB。降低精度後，請再測任務表現。' : ok ? '估值在預算內。請實測不同上下文長度的記憶體用量與速度。' : '估值超過預算。可嘗試較小的模型或降低精度。', ok ? '' : 'warn')))); }
     ctl.append(row(slider('模型參數量', 0, PS.length - 1, 1, () => pi, v => pi = v, draw, v => PS[v] + 'B'), lbl('量化'), seg([[16, '16 位元'], [8, '8 位元'], [4, '4 位元（GGUF 常見）']], () => bits, v => bits = v, draw), lbl('電腦記憶體'), seg([[8, '8 GB'], [16, '16 GB'], [32, '32 GB'], [64, '64 GB']], () => ram, v => ram = v, draw)));
     $('#w-ram').append(ctl, out, tbl(['', '雲端 API', '本地（Ollama）', '私有雲／地端企業版'], [['代表', 'OpenAI、Anthropic、Google', 'Ollama＋開源權重模型', 'Azure OpenAI、院內 GPU 叢集'], ['能力', '最強', '中等（8B–70B）', '強'], ['成本', '按 token 計費', '電費＋一次性硬體', '高（授權＋維運）'], ['資料', h('b', { style: { color: C.bad } }, '★ 送出機構外'), h('b', { style: { color: C.good } }, '★ 完全不出機房'), '合約內不外流'], ['適合', '一般應用、課堂練習', '★ 病歷等敏感資料', '醫院正式導入']])); draw();
   })();
   (function () {
     const CMD = [['① 安裝', '到 https://ollama.com 下載對應作業系統的安裝檔（Windows／macOS／Linux）'], ['② 下載並執行模型', 'ollama run qwen2.5:7b      # 中文表現較佳，約 4.4 GB\nollama run llama3.1:8b     # 通用，約 4.7 GB\nollama run gemma2:2b       # 最輕量，約 1.6 GB'], ['③ 直接對話', '>>> 請用三點說明高血壓的飲食注意事項'], ['④ 用 API 呼叫（Dify 本地部署時就是接這個）', 'curl http://localhost:11434/api/generate -d \'{\n  "model": "qwen2.5:7b",\n  "prompt": "請用三點說明高血壓的飲食注意事項",\n  "stream": false\n}\''], ['⑤ 常用指令', 'ollama list   # 看已下載的模型\nollama ps     # 看目前載入記憶體的模型\nollama rm gemma2:2b   # 刪除模型釋放空間']];
-    $('#w-ollama').append(...CMD.map(([t, c]) => { const pre = h('pre', { class: 'mono', style: { background: '#1c2430', color: '#e8eef0', padding: '10px 12px', borderRadius: '8px', fontSize: '13px', overflowX: 'auto', margin: '4px 0 10px', whiteSpace: 'pre' } }, c); const b = h('button', { class: 'btn sm', onclick: () => { try { navigator.clipboard.writeText(c); b.textContent = '已複製'; } catch (e) { } } }, '複製'); return h('div', null, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, t), b), pre); }), nt('型號更新快，以 ollama.com/library 為準。本地 8B 模型做得好：格式轉換、摘要既有文本、分類與抽取，搭配 RAG 明顯提升；做不好：廣泛世界知識、多步推理、長文一致性、繁體中文醫療術語。'));
+    $('#w-ollama').append(...CMD.map(([t, c]) => { const pre = h('pre', { class: 'mono', style: { background: '#1c2430', color: '#e8eef0', padding: '10px 12px', borderRadius: '8px', fontSize: '13px', overflowX: 'auto', margin: '4px 0 10px', whiteSpace: 'pre' } }, c); const b = h('button', { class: 'btn sm', onclick: async () => { try { await navigator.clipboard.writeText(c); b.textContent = '已複製'; } catch (e) { b.textContent='請手動複製下方指令'; } } }, '複製'); return h('div', null, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, t), b), pre); }), nt('型號更新快，以 ollama.com/library 為準。本地 8B 模型做得好：格式轉換、摘要既有文本、分類與抽取，搭配 RAG 明顯提升；做不好：廣泛世界知識、多步推理、長文一致性、繁體中文醫療術語。'));
   })();
 
   // ================= P13 =================
   (function () {
-    const steps = ['開啟「Basic LLMs.rmp」，觀察它接的是哪個 Hugging Face 模型', '執行「1 Generating Text with GPT2」，改變 temperature 各跑三次', '比較同一個提示詞在不同溫度下的輸出差異', '開啟「Generative Models -T5 Base」，注意這是 Encoder-Decoder', '★ 執行「RAG - restaurant suggestion」——M8 的預告', '把 new data.csv 換成自己的資料，觀察召回結果變化', '記錄：同一個問題，有無 RAG 的回答差在哪'];
+    const steps = ['跑 Basic LLMs，核對六組示範','用 GPT-2 比較兩種溫度與三組種子','用 SentiWordNet 為 200 筆模擬影評評分','檢查小型 T5 英荷翻譯','比較文法微調前後的輸出','核對餐廳查詢的地區、菜名與來源列','執行 bpe_m7.py，重算第 63 頁的 token 數'];
     const st = Store.get('m7:labs', {}); const out = h('div');
     function draw() { out.innerHTML = ''; steps.forEach((s, i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m7:labs', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '8px', padding: '4px 0', fontSize: '14px', cursor: 'pointer' } }, c, h('span', { style: { textDecoration: c.checked ? 'line-through' : 'none' } }, `${i + 1}. ${s}`))); });
-      out.append(h('div', { class: 'mono', style: { fontSize: '12px', color: 'var(--muted)' } }, 'Repository ▸ Generative Model/（需安裝 Generative Models 擴充）'), nt('預期：溫度越高，同一提示詞的輸出差異越大；T5 適合轉換任務、GPT2 適合續寫；RAG 範例能引用 csv 裡的實際資料，無 RAG 時模型會「編」出不存在的餐廳。'), h('div', { class: 'concept' }, h('div', null, h('b', null, '挑模型：看任務標籤'), 'text-generation、text-classification、sentence-similarity'), h('div', null, h('b', null, '看模型卡'), '訓練資料、預期用途、已知限制'), h('div', null, h('b', null, '★ 看授權條款'), '有些禁止商用，有些要求標註來源'), h('div', null, h('b', null, '量化版本 GGUF'), '16 → 4 位元，檔案小、能力略降'))); }
+      out.append(h('div', { class: 'mono', style: { fontSize: '12px', color: 'var(--muted)' } }, 'M7 本機教學版 · Python Scripting 與 Operator Toolbox'), nt('同一提示在不同溫度下也可能產生相同文字。練習只驗證訓練範例，無法估計新資料的表現。'), h('div', { class: 'concept' }, h('div', null, h('b', null, '挑模型：看任務標籤'), 'text-generation、text-classification、sentence-similarity'), h('div', null, h('b', null, '看模型卡'), '訓練資料、預期用途、已知限制'), h('div', null, h('b', null, '★ 看授權條款'), '有些禁止商用，有些要求標註來源'), h('div', null, h('b', null, '量化版本 GGUF'), '16 → 4 位元，檔案小、能力略降'))); }
     $('#w-labs').append(out); draw();
+ const rows=[
+  {
+    "query": "中山區松露燉飯",
+    "candidate": "米蘭花",
+    "cosine": 0.4683,
+    "answer": "米蘭花",
+    "evidence": "CSV 2 | 台北市中山區 | 松露燉飯、海鮮拼盤",
+    "correct": 1
+  },
+  {
+    "query": "西屯區手沖咖啡",
+    "candidate": "森林咖啡",
+    "cosine": 0.4454,
+    "answer": "森林咖啡",
+    "evidence": "CSV 6 | 台中市西屯區 | 藍莓乳酪蛋糕、手沖咖啡",
+    "correct": 1
+  },
+  {
+    "query": "板橋區蚵仔煎",
+    "candidate": "廟口小吃",
+    "cosine": 0.4216,
+    "answer": "廟口小吃",
+    "evidence": "CSV 5 | 新北市板橋區 | 魷魚羹、蚵仔煎",
+    "correct": 1
+  },
+  {
+    "query": "信義區麻辣牛肉",
+    "candidate": "青花椒火鍋",
+    "cosine": 0.4564,
+    "answer": "青花椒火鍋",
+    "evidence": "CSV 8 | 台北市信義區 | 鴛鴦鍋、麻辣牛肉",
+    "correct": 1
+  },
+  {
+    "query": "火星村太空麵",
+    "candidate": "米蘭花",
+    "cosine": 0.0,
+    "answer": "資料不足",
+    "evidence": "缺少地區或菜名證據",
+    "correct": 1
+  },
+  {
+    "query": "中山區太空麵",
+    "candidate": "米蘭花",
+    "cosine": 0.2052,
+    "answer": "資料不足",
+    "evidence": "缺少地區或菜名證據",
+    "correct": 1
+  }
+], pick=h('select',{'aria-label':'選擇餐廳查詢'},rows.map((x,i)=>h('option',{value:String(i)},x.query))), ans=h('p');
+ function show(){const x=rows[pick.selectedIndex];ans.textContent='最相似候選為 '+x.candidate+'（餘弦相似度 '+x.cosine+'）。核對地區與菜名後的回答為「'+x.answer+'」。'+x.evidence}
+ $('#w-labs').append(h('h4',null,'核對六筆實測紀錄，哪些查詢應拒答？'),pick,ans);pick.onchange=show;show();
   })();
 
   // ================= P14 提示詞 =================
@@ -111,7 +164,7 @@
         const pick = k => h('td', null, h('div', { style: { display: 'flex', gap: '3px' } }, MK.map(m => { const b = h('button', { class: 'btn sm' + (r[k] === m ? ' on' : '') }, m); b.onclick = () => { st.r[i] = { ...(st.r[i] || {}), [k]: m }; Store.set('m7:bench', st); draw(); }; return b; })));
         return h('tr', null, h('td', null, i + 1), h('td', null, q), pick('a'), pick('b')); }));
       const cnt = k => MK.map(m => Object.values(st.r).filter(r => r[k] === m).length), c1 = cnt('a'), c2 = cnt('b');
-      const btn = h('button', { class: 'btn primary sm', onclick: () => dl('M7_任務一_評測基準.csv', `#,問題,${st.m1},${st.m2}\n` + Array.from({ length: 10 }, (_, i) => { const r = st.r[i] || {}; return [i + 1, `"${(r.q || '').replace(/"/g, '""')}"`, r.a || '', r.b || ''].join(','); }).join('\n')) }, '下載 CSV');
+      const btn = h('button', { class: 'btn primary sm', onclick: () => dl('M7_任務一_評測基準.csv', `#,問題,${cell(st.m1)},${cell(st.m2)}\n` + Array.from({ length: 10 }, (_, i) => { const r = st.r[i] || {}; return [i + 1, `${cell(r.q)}`, r.a || '', r.b || ''].join(','); }).join('\n')) }, '下載 CSV');
       out.append(row(lbl('模型名稱：'), n1, n2, btn), h('div', { class: 'tscroll' }, t), kpi([st.m1 + '　✔／△／✘', c1.join(' ／ ')], [st.m2 + '　✔／△／✘', c2.join(' ／ ')]), nt('逐題標註：事實正確 ✔／部分正確 △／錯誤或編造 ✘。這 10 題就是你期末專題的專屬基準——比任何排行榜都有用。統計兩個模型的分布，寫 200 字比較。')); }
     $('#w-bench').append(out); draw();
   })();
@@ -134,7 +187,7 @@
   })();
 
   // ================= P18 =================
-  U.flashcards('#w-cards', [['生成式模型', 'Generative Model', '學 P(x)，能產生新內容'], ['判別式模型', 'Discriminative Model', '學 P(y|x)，回答屬於哪一類'], ['GAN', 'Generative Adversarial Network', '生成器與鑑別器對抗'], ['VAE', 'Variational Autoencoder', '潛在空間編碼再解碼'], ['擴散模型', 'Diffusion Model', '從雜訊逐步去噪'], ['Transformer', 'Transformer', '注意力機制；所有 LLM 的底層'], ['注意力機制', 'Attention', '每個位置算關聯權重，不受距離衰減'], ['多頭注意力', 'Multi-Head Attention', '同時追蹤多種關係'], ['Token', 'Token', '模型處理文字的最小單位'], ['上下文長度', 'Context Window', '單次能處理的 token 上限'], ['嵌入', 'Embedding', '語意相近則向量相近'], ['餘弦相似度', 'Cosine Similarity', 'RAG 召回排序的指標'], ['向量資料庫', 'Vector Database', '存向量、做最近鄰搜尋'], ['Encoder-only', 'Encoder-only', 'BERT 系；嵌入與分類'], ['Decoder-only', 'Decoder-only', 'GPT 系；所有對話 LLM'], ['Encoder-Decoder', 'Encoder-Decoder', 'T5、BART；翻譯與摘要'], ['預訓練', 'Pretraining', '海量語料、成本極高'], ['微調', 'Fine-tuning', '在既有模型上再調權重'], ['推論', 'Inference', '呼叫模型；權重不變'], ['RLHF', 'RLHF', '以人類偏好優化輸出'], ['RAG', 'Retrieval-Augmented Generation', '先檢索再生成；可標來源'], ['Temperature', 'Temperature', '低溫可重現，高溫多樣'], ['核採樣', 'Top-p', '只從累積機率前 p 的候選取樣'], ['幻覺', 'Hallucination', '挑最像的，不是最對的'], ['推理模型', 'Reasoning Model', '先想再答；貴 5–20 倍'], ['多模態', 'Multimodal', '影像、音訊也能輸入'], ['量化', 'Quantization（GGUF）', '降低精度、縮小模型'], ['上下文工程', 'Context Engineering', '這幾千個 token 怎麼分配'], ['中間迷失', 'Lost in the Middle', '中間的資訊最容易被忽略'], ['重新排序', 'Rerank', '召回多段、精排取少數']]);
+  U.flashcards('#w-cards', [['生成式模型', 'Generative Model', '學 P(x)，能產生新內容'], ['判別式模型', 'Discriminative Model', '學 P(y|x)，回答屬於哪一類'], ['GAN', 'Generative Adversarial Network', '生成器與鑑別器對抗'], ['VAE', 'Variational Autoencoder', '潛在空間編碼再解碼'], ['擴散模型', 'Diffusion Model', '從雜訊逐步去噪'], ['Transformer', 'Transformer', '注意力機制；所有 LLM 的底層'], ['注意力機制', 'Attention', '每個位置算關聯權重，不受距離衰減'], ['多頭注意力', 'Multi-Head Attention', '同時追蹤多種關係'], ['Token', 'Token', '模型處理文字的最小單位'], ['上下文長度', 'Context Window', '單次能處理的 token 上限'], ['嵌入', 'Embedding', '語意相近則向量相近'], ['餘弦相似度', 'Cosine Similarity', 'RAG 召回排序的指標'], ['向量資料庫', 'Vector Database', '存向量、做最近鄰搜尋'], ['Encoder-only', 'Encoder-only', 'BERT 系；嵌入與分類'], ['Decoder-only', 'Decoder-only', 'GPT 系；所有對話 LLM'], ['Encoder-Decoder', 'Encoder-Decoder', 'T5、BART；翻譯與摘要'], ['預訓練', 'Pretraining', '海量語料、成本極高'], ['微調', 'Fine-tuning', '在既有模型上再調權重'], ['推論', 'Inference', '呼叫模型；權重不變'], ['RLHF', 'RLHF', '以人類偏好優化輸出'], ['RAG', 'Retrieval-Augmented Generation', '先檢索再生成；可標來源'], ['Temperature', 'Temperature', '低溫通常較集中，高溫通常較分散'], ['核採樣', 'Top-p', '只從累積機率前 p 的候選取樣'], ['幻覺', 'Hallucination', '挑最像的，不是最對的'], ['推理模型', 'Reasoning Model', '先想再答；貴 5–20 倍'], ['多模態', 'Multimodal', '影像、音訊也能輸入'], ['量化', 'Quantization（GGUF）', '降低精度、縮小模型'], ['上下文工程', 'Context Engineering', '這幾千個 token 怎麼分配'], ['中間迷失', 'Lost in the Middle', '中間的資訊最容易被忽略'], ['重新排序', 'Rerank', '召回多段、精排取少數']]);
   U.finalQuiz('#w-final', [
     ['為什麼說生成式模型「編」是正常運作？', ['程式有 bug', '它本來就是學資料分布、產生新內容', '訓練資料太少', 'Temperature 太高'], 1, '產生沒見過的內容是設計目的。', 'p02'],
     ['講義的月成本估算中，哪一項佔輸入最大宗？', ['System Prompt', '知識庫召回段落', '對話歷史', '使用者提問'], 1, '1,500 / 2,580 ≈ 58%。', 'p04'],

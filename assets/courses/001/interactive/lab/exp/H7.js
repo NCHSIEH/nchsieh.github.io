@@ -88,7 +88,7 @@
   LAB.register({
     id: 'H7', group: 'H', title: 'LoRA 微調',
     module: { name: 'M7 生成式 AI', url: '../m7/' },
-    goal: '看懂 LoRA 為什麼能凍結龐大的原權重 W，只在旁邊訓練兩個低秩小矩陣 B×A（參數量大幅減少），就能微調模型行為。',
+    goal: '看懂 LoRA 為什麼能凍結龐大的原權重 W，只在旁邊訓練兩個低秩小矩陣 B×A（秩夠低才會節省參數），就能微調模型行為。',
     data: {
       name: 'llm_lora',
       scenario: '4×4 凍結權重矩陣 W 與 6 筆新任務資料，用低秩分解 ΔW = B·A 學習微調',
@@ -127,7 +127,7 @@
           max: R.fullParams * 1.6, digits: 0, unit: ' 個',
           items: [
             { id: 'full', label: '全量微調 W', value: R.fullParams, cls: 'c0' },
-            { id: 'lora', label: 'LoRA (A+B)', value: R.loraParams, cls: 'good', hl: true }
+            { id: 'lora', label: 'LoRA (A+B)', value: R.loraParams, cls: R.loraParams<16?'good':'', hl: true }
           ]
         };
         const line = {
@@ -151,7 +151,7 @@
         '起始 MSE = ' + f(R.snaps[0].loss, 4)
       ]);
 
-      add(2, '比較參數量', '全量微調要存 16 個參數的梯度；rank=' + R.rank + ' 的 LoRA 只需 2×4×' + R.rank + ' = ' + R.loraParams + ' 個參數。', [
+      add(2, '比較參數量', '全量微調要存 16 個參數的梯度；rank=' + R.rank + ' 的 LoRA 需要 2×4×' + R.rank + ' = ' + R.loraParams + ' 個參數。rank 1、2、3 各需 8、16、24 個，只有 rank 1 省參數。', [
         '本例參數量：' + R.fullParams + ' vs ' + R.loraParams + '（比例 ' + LAB.pct(R.loraParams / R.fullParams, 1) + '）'
       ]);
 

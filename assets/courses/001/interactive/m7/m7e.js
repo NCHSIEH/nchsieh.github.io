@@ -22,7 +22,7 @@
       ['③ 監督式微調 SFT / LoRA', '給數百～數萬筆「問題 → 標準輸出」對，用 LoRA 低秩適配在 1 張 GPU 即可微調；適合固定交班格式（SOAP/ISBAR）與 JSON 抽取。', '格式與任務對齊'],
       ['④ 對齊學習 RLHF / DPO', '由人挑選較安全、誠實的回答做偏好對齊（DPO 免獨立 Reward Model），訓練模型遇到高風險問題懂得「拒答或提示風險」。', '語氣與安全邊界'],
       ['⑤ 自學習 Self-Training', '少數標註 + 模型自產高品質合成資料再篩選回訓（醫療常請強模型生成、醫師複核）；若無嚴格品管容易「錯上加錯」。', '合成資料擴增']],
-      note: '實務黃金順序：95% 專案先做「Prompt + RAG」；只有在「輸出格式極特殊」或「本地小模型必須穩出結構化欄位」時，才投入 SFT / LoRA。' },
+      note: '可先測試「Prompt + RAG」；只有在「輸出格式極特殊」或「本地小模型必須穩出結構化欄位」時，才投入 SFT / LoRA。' },
     { id: 'q', label: '判斷', quiz: [
       { t: '只有大量台灣醫療衛教文本、沒有人工問答標註，想讓模型熟悉本地用語，最接近哪一種？', o: ['監督式微調 SFT', '繼續預訓練 CPT'], a: 1, w: 'CPT 直接用無標註領域語料繼續預訓練，不需人工問答標註。' }] }
   ], src: '講義 M7 第 32 頁。' });
@@ -65,7 +65,7 @@
   ], src: '講義 M7 第 72 頁。' });
 
   CaseLinks('w-whisper', [
-    ['[1] Koenecke et al. Careless Whisper（ACM FAccT 2024）', 'https://arxiv.org/abs/2402.08021'],
+    ['[1] Koenecke et al. Careless Whisper（ACM FAccT 2024）', 'https://doi.org/10.1145/3630106.3658996'],
     ['Cornell Chronicle 報導', 'https://news.cornell.edu/index%2ephp/node/328846']]);
   CaseLinks('w-ambient', [
     ['[2] ClinicalTrials.gov NCT06792890（UCLA Ambient AI Scribes RCT, NEJM AI 2025）', 'https://clinicaltrials.gov/study/NCT06792890']]);
@@ -133,10 +133,9 @@
     '① 不做醫療診斷　② 不開處方與藥物劑量。',
     '③ 不送入真實個資／PHI　④ 強制標示 AI 生成並附專業諮詢免責聲明（衛福部 2026 指引 [12]）。'
   ]);
-  addNote('w-labs', 'AI Studio 生成式算子接線與長照 BPE／RAG／LoRA 實證對照（講義第 62–63 頁）', [
-    '環境防呆：首次執行 Generative Models 算子請確認 Preferences ▸ Python 指向含 torch 與 transformers 之 rm_genai 環境，並將 RAG 範例之 Read CSV 改指向教材庫 RAG-restaurant new data.csv（後接 Nominal to Text）。',
-    '長照基準＋CMS 語料（5,778 字）BPE 實算：從單字元（M=0，4,947 tokens）經 400 次合併自動長出「協助、照顧、失能、額度、部分協助」，Token 數壓縮至 3,292（省 33.5%），O(n²) 注意力計算量直降 55.7%！',
-    'RAG 防幻覺與 Top-1 陷阱實證：餐廳 CSV 問「信義區牛牛燒肉」可精準召回「分店已關閉」；長照語料問「輔具每三年額度」時 Top-1 被總綱搶走（無金額）、真答案「40,000 元」在 Top-2，實證 Top-K 必設 ≥ 3–5！',
-    'Llama-3.1-8B（8,030M 參數）LoRA 實算：r=8 掛載 Q/K/V/O 僅 8.39M 可訓練參數（0.104%），全 7 線性層僅 22.54M（0.281%），單卡即可微調。'
+  addNote('w-labs', '第 62–63 頁｜驗算與限制', [
+ '兩份練習文本分開去空白。BPE 合併 400 次，從 4,900 降到 2,578 tokens。合併後長度平方約為原來的 27.7%，不能用來推算實際耗時。',
+ '餐廳練習用字元雙連詞檢索 15 列資料。六題中四題有依據，兩題拒答。相似度最高的候選仍可能缺少證據。',
+ '單一 4,096 × 4,096 權重矩陣採用 rank 8 的 LoRA，兩個矩陣共 65,536 個參數，約為原矩陣的 0.391%。這個比例不代表整個模型。'
   ]);
 })();

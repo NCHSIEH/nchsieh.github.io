@@ -110,7 +110,7 @@
       function views(st) {
         const main = {
           type: 'line', slot: 'main',
-          title: '自回歸生成累積注意力運算量（無快取 O(T³) vs KV Cache O(T²)，加速 ' + f(R.speedup, 2) + ' 倍）',
+          title: '自回歸生成累積注意力運算量（無快取 O(T³) vs KV Cache O(T²)，內積次數比 ' + f(R.speedup, 2) + ' 倍）',
           axes: { x: { label: '生成步數 t (Tokens)', min: 1, max: R.seqLen }, y: { label: '累積 Q·K 內積次數', min: 0, max: Math.ceil(R.accNo * 1.1) } },
           series: [
             { id: 'nc', label: '無快取 (每步重算 t²)', pts: R.stepsData.slice(0, st.tUpto).map(s => [s.t, s.cumNo]), cls: 'c4', dash: true, dots: true },
@@ -189,9 +189,9 @@
       ]);
 
       st.tUpto = R.seqLen;
-      add(2, 'KV Cache 記憶體加速', '把歷史 K、V 存在顯存，每步只算新詞的 t 次內積！超長文本下 KV Cache 反而會成為顯存瓶頸，故現代推論引擎再搭 GQA 與 PagedAttention。', [
+      add(2, 'KV Cache 以記憶體換取較少運算', '把歷史 K、V 存在顯存，每步只算新詞的 t 次內積！超長文本下 KV Cache 反而會成為顯存瓶頸，故現代推論引擎再搭 GQA 與 PagedAttention。', [
         '生成 ' + R.seqLen + ' 詞總內積：無快取 = ' + R.accNo + ' 次 vs KV Cache = ' + R.accKv + ' 次',
-        '運算量縮減為 1 / ' + f(R.speedup, 2) + '（當 T=2048 時可快上千倍！）'
+        '運算量縮減為 1 / ' + f(R.speedup, 2) + '（只計內積次數，未測執行時間）'
       ]);
 
       st.mode = 'rerank';
@@ -223,7 +223,7 @@
       ]);
 
       add(5, '現代 LLM 落地總結', '結合 H1–H4 架構、H5 解碼、H6 RAG + H9 Reranker、H7 LoRA + H9 DPO 對齊，以及 H9 KV Cache 加速與 H8 Agent，即構成完整的現代醫療級生成式 AI 系統。', [
-        'KV 加速比 = ' + f(R.speedup, 2) + 'x｜Rerank 榜首 = C2｜DPO 勝率 = ' + LAB.pct(R.dpoPrefProb, 1)
+        '無快取／有快取內積次數比 = ' + f(R.speedup, 2) + 'x｜Rerank 榜首 = C2｜DPO 勝率 = ' + LAB.pct(R.dpoPrefProb, 1)
       ]);
 
       return steps;
@@ -245,7 +245,7 @@
     explain(steps, rows, p) {
       const R = runOptLLM(rows, p);
       return [
-        '在生成長度 T = ' + R.seqLen + ' 時，無快取累積需做 ' + R.accNo + ' 次 Q·K 內積，而啟用 KV Cache 僅需 ' + R.accKv + ' 次（加速 ' + f(R.speedup, 2) + ' 倍），將時間複雜度由 O(T³) 降至 O(T²)。',
+        '在生成長度 T = ' + R.seqLen + ' 時，無快取累積需做 ' + R.accNo + ' 次 Q·K 內積，而啟用 KV Cache 僅需 ' + R.accKv + ' 次（內積次數比 ' + f(R.speedup, 2) + ' 倍），將時間複雜度由 O(T³) 降至 O(T²)。',
         'RAG 兩階段檢索透過 Cross-Encoder 交叉注意力精排，將原本被雙編碼器低估的關鍵排他條款 C2 分數提升至 ' + f(R.reranked[1].crossScore, 2) + ' 並排上第 1 名。',
         'DPO（Direct Preference Optimization）在 β = ' + f(R.beta, 1) + ' 下將臨床正確回答相對於幻覺回答的勝出機率拉升至 ' + LAB.pct(R.dpoPrefProb, 1) + '（Loss = ' + f(R.dpoLoss, 3) + '）。'
       ];
@@ -260,7 +260,7 @@
       note: 'HuggingFace Transformers 預設開啟 use_cache=True 啟用 KV Cache；RAG 重排序可使用 sentence-transformers 的 CrossEncoder，偏好對齊則使用 trl.DPOTrainer。',
       expect: (steps, rows, p) => {
         const R = runOptLLM(rows, p);
-        return ['KV Cache 運算加速 ' + f(R.speedup, 2) + ' 倍，DPO 偏好勝率 ' + LAB.pct(R.dpoPrefProb, 1)];
+        return ['KV Cache 運算內積次數比 ' + f(R.speedup, 2) + ' 倍，DPO 偏好勝率 ' + LAB.pct(R.dpoPrefProb, 1)];
       },
       python: 'from sentence_transformers import CrossEncoder\nfrom trl import DPOTrainer\nreranker = CrossEncoder("BAAI/bge-reranker-base")\nscores = reranker.predict([[query, doc] for doc in docs])',
       confirmed: false

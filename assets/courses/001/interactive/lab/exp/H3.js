@@ -47,7 +47,7 @@
   LAB.register({
     id: 'H3', group: 'H', title: 'Self-Attention',
     module: { name: 'M7 第 05 節', url: '../m7/#p05' },
-    goal: '看懂 Self-Attention 如何為每個詞算出 Query、Key、Value，計算縮放點積相似度並經 Softmax 轉為權重來加權融合句中資訊。',
+    goal: '看懂 Self-Attention 如何為每個詞算出 Query、Key、Value，計算縮放點積相似度並經 Softmax 轉為每列總和為 1 的權重（講義第 19 頁的矩陣是轉換前的示意分數）來加權融合句中資訊。',
     data: {
       name: 'llm_attn',
       scenario: '6 個詞的護理紀錄，計算 d_k = 2 的縮放點積注意力與多頭（1/2 頭）對照',
@@ -141,7 +141,7 @@
 
       st.showSoft = true;
       const topJ = M.argmax(curH.A[qi]);
-      add(5, 'Softmax 轉為權重', '把分數做 Softmax，得到總和為 1 的注意力分配。「' + qTok + '」最關注「' + R.tokens[topJ] + '」。', [
+      add(5, 'Softmax 轉為每列總和為 1 的權重（講義第 19 頁的矩陣是轉換前的示意分數）', '把分數做 Softmax，得到總和為 1 的注意力分配。「' + qTok + '」最關注「' + R.tokens[topJ] + '」。', [
         '權重 = (' + curH.A[qi].map(v => f(v, 2)).join(', ') + ')'
       ]);
 

@@ -100,7 +100,7 @@
   LAB.register({
     id: 'H1', group: 'H', title: 'BPE 斷詞',
     module: { name: 'M7 第 04 節', url: '../m7/#p04' },
-    goal: '看懂 LLM 如何從單一字元出發，反覆合併最常相鄰出現的符號對，自動長出子詞（subword）詞表來切分未見過的新詞。',
+    goal: '本頁用短文本示範，講義第 63 頁另以兩份練習文本驗算。看懂 BPE 如何從單一字元出發，反覆合併最常相鄰出現的符號對，自動長出子詞（subword）詞表來切分未見過的新詞。',
     data: {
       name: 'bpe_corpus',
       scenario: '7 個英文詞與出現次數，從字元級開始執行 Byte Pair Encoding 合併',

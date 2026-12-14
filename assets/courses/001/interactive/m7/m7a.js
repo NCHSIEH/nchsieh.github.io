@@ -77,13 +77,13 @@
 
   // ================= P05 Attention =================
   (function () {
-    const T = ['這', '病', '人', '血', '糖', '他'], A = [[1, .22, .18, .10, .08, .15], [.22, 1, .90, .30, .26, .85], [.18, .90, 1, .28, .24, .92], [.10, .30, .28, 1, .88, .35], [.08, .26, .24, .88, 1, .30], [.15, .85, .92, .35, .30, 1]];
-    let q = 5; const out = h('div');
+    const T = ['這', '病', '人', '血', '糖', '他'], raw = [[1, .22, .18, .10, .08, .15], [.22, 1, .90, .30, .26, .85], [.18, .90, 1, .28, .24, .92], [.10, .30, .28, 1, .88, .35], [.08, .26, .24, .88, 1, .30], [.15, .85, .92, .35, .30, 1]];
+    const A=raw.map(row=>{const e=row.map(x=>Math.exp(x-Math.max(...row)));return e.map(x=>x/e.reduce((a,b)=>a+b,0))});let q = 5; const out = h('div');
     function draw() { out.innerHTML = ''; const W = 620, H = 200, sv0 = h('div'), sv = U.svgBox(sv0, W, H), xs = T.map((_, i) => 60 + i * 100);
-      T.forEach((t, j) => { if (j === q) return; const w = A[q][j], x1 = xs[q], x2 = xs[j], mx = (x1 + x2) / 2, hh = 30 + Math.abs(x1 - x2) * .35; U.s('path', { d: `M${x1},140 Q${mx},${140 - hh} ${x2},140`, fill: 'none', stroke: w > .6 ? C.bad : C.accent, 'stroke-width': 1 + w * 8, opacity: .25 + w * .7 }, sv); U.s('text', { x: mx, y: 140 - hh / 2 - 6, 'text-anchor': 'middle', text: w.toFixed(2), style: 'font-size:11px;font-weight:700' }, sv); });
+      T.forEach((t, j) => { if (j === q) return; const w = A[q][j], x1 = xs[q], x2 = xs[j], mx = (x1 + x2) / 2, hh = 30 + Math.abs(x1 - x2) * .35; U.s('path', { d: `M${x1},140 Q${mx},${140 - hh} ${x2},140`, fill: 'none', stroke: w > .2 ? C.bad : C.accent, 'stroke-width': 1 + w * 8, opacity: .25 + w * .7 }, sv); U.s('text', { x: mx, y: 140 - hh / 2 - 6, 'text-anchor': 'middle', text: w.toFixed(2), style: 'font-size:11px;font-weight:700' }, sv); });
       T.forEach((t, i) => { const g = U.s('g', { style: 'cursor:pointer' }, sv); U.s('rect', { x: xs[i] - 24, y: 146, width: 48, height: 40, rx: 8, fill: i === q ? C.ink : '#fff', stroke: C.ink }, g); U.s('text', { x: xs[i], y: 173, 'text-anchor': 'middle', text: t, style: `font-size:20px;font-weight:700;fill:${i === q ? '#fff' : '#1c2430'}` }, g); g.addEventListener('click', () => { q = i; draw(); }); });
       const t = h('table', { class: 'dt' }, h('tr', null, h('th', null, ''), T.map(x => h('th', { style: { textAlign: 'center' } }, x))), A.map((r, i) => h('tr', { style: { outline: i === q ? '2px solid ' + C.bad : '' } }, h('td', { style: { fontWeight: 700 } }, T[i]), r.map(v => h('td', { style: { textAlign: 'center', fontFamily: 'var(--mono)', background: `rgba(13,107,103,${v * .8})`, color: v > .5 ? '#fff' : 'var(--ink)' } }, v.toFixed(2))))));
-      out.append(cap(sv0, 640), h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', { class: 'tscroll' }, t), nt(q === 5 ? '「他」對「病」「人」的權重最高（0.85、0.92）——模型讀到「他」時，直接把注意力放回「病人」，不管中間隔了多遠。' : `點「${T[q]}」：它最關注的是「${T[A[q].map((v, j) => [v, j]).filter(o => o[1] !== q).sort((a, b) => b[0] - a[0])[0][1]]}」。每一個字都對每一個字算一次關聯——多頭注意力會同時算好幾組（語法、語意…）。`)), h('p', { class: 'ai' }, '★ 但否定詞仍是弱點：「無胸痛」被誤讀成「胸痛」是實務常見錯誤——醫療 NLP 的否定偵測通常要另外處理（M6）。')); }
+      out.append(cap(sv0, 640), h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', { class: 'tscroll' }, t), nt(`「${T[q]}」這列的權重總和為 ${A[q].reduce((a,b)=>a+b,0).toFixed(3)}（含自身，表格顯示四捨五入）。排除自身後，權重最高的是「${T[A[q].indexOf(Math.max(...A[q].filter((_,i)=>i!==q)))]}」。注意力分布不能單獨證明代名詞的指涉。`)), h('p', { class: 'ai' }, '★ 但否定詞仍是弱點：「無胸痛」被誤讀成「胸痛」是實務常見錯誤——醫療 NLP 的否定偵測通常要另外處理（M6）。')); }
     $('#w-attn').append(out); draw();
   })();
   (function () {

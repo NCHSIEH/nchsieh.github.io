@@ -205,9 +205,9 @@
         res.append(h('div', { style: { display: 'grid', gap: '6px', marginTop: '10px' } }, ...TL.map(([d, m, x]) => h('div', { style: { display: 'grid', gridTemplateColumns: '90px 1fr', gap: '10px', border: '1px solid var(--line)', borderRadius: '8px', padding: '8px 12px', background: '#fff' } }, h('div', { class: 'mono', style: { color: 'var(--accent-ink)', fontWeight: 700 } }, d), h('div', null, h('b', null, m), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, x))))));
         res.append(note('TAIDE 沒有從零預訓練，而是每當有更好的開源底模（Llama 2 → 3 → 3.1 → Gemma 3），就用繁中與台灣資料做持續預訓練與微調——這正是本模組「預訓練 → 微調 → 推論」三階段的真實版本。底模換了，授權條款也跟著換，使用前一定要看模型卡。'));
       } else {
-        const bars = h('div'); res.append(lab('AIEC 2026/5 小模型組（13B 以下）：Gemma‑3‑TAIDE‑12b 的三項分數'), bars);
+        const bars = h('div'); res.append(lab('課堂練習｜三種題型的假設分數，非官方排名'), bars);
         U.hbars(bars, EV.map(([l, v], i) => ({ label: l, value: v, color: C.accent })), { w: 760, lw: 160, rowH: 30, max: 100, fmt: v => v + '%' });
-        res.append(note('三項指標：臺灣價值觀題組、近五年高中學測國文與社會。TAIDE 在小模型組的台灣價值觀 84%，學測國文 54.49%、社會 58.78%（數字引自 2026/5 的新聞報導所述 AIEC 官網資料）。語言能力不等於在地理解：同一輪裡，部分模型學科分數很高、價值觀卻只有 40–60%。AIEC 現在每月第一週星期五公布一次（最新為 2026/11/6 的 10 月結果），選模型時先查官網最新一期，再用自己專題的 10 題測試集實測（Take‑Home 任務一）。'));
+        res.append(note('同一模型在不同題組可能表現不同。到 AIEC 查閱時記下評測日期、模型版本和評分規則，再用自己專題的十道題比較。'));
       }
     }
     box.append(h('div', { class: 'row' }, seg([['tl', 'TAIDE 怎麼換底模'], ['ev', 'AIEC 在地化評測']], () => view, v => view = v, draw)), res); draw();
