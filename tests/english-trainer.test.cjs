@@ -169,11 +169,11 @@ test('three-speed practice keeps the same sentence until all three readings fini
   assert.equal(t.api.state.activeLineIndex, 3);
 });
 
-test('all 32 original-depth lessons have bilingual text and usable cloze targets', () => {
+test('all 64 original-depth lessons have bilingual text and usable cloze targets', () => {
   const { context } = trainer();
   const units = context.window.EARFLOW_DEFAULT_UNITS;
-  assert.equal(units.length, 32);
-  assert.equal(new Set(units.map(u => u.id)).size, 32);
+  assert.equal(units.length, 64);
+  assert.equal(new Set(units.map(u => u.id)).size, 64);
   for (const u of units) {
     assert.equal(u.lines.length, 8, u.id);
     for (const line of u.lines) {
