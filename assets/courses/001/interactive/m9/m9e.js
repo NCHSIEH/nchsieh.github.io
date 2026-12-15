@@ -48,10 +48,7 @@
   CaseLinks('w-shortcut', [
     ['Zech et al., PLOS Medicine 2018：胸部 X 光跨院捷徑學習（DOI）', 'https://doi.org/10.1371/journal.pmed.1002683']
   ]);
-  CaseLinks('w-watson', [
-    ['Healthcare Dive 報導（STAT 調查摘要）', 'https://www.healthcaredive.com/news/stat-ibms-watson-gave-unsafe-and-incorrect-cancer-recommendations/528571/'],
-    ['STAT News：Watson 建議不安全且不正確的治療（2018/7/25，STAT+ 訂閱）', 'https://www.statnews.com/2018/07/25/ibm-watson-recommended-unsafe-incorrect-treatments/']
-  ], '報導指出問題主要來自以少量「合成」個案訓練；STAT 稱無病人因此死亡。');
+  CaseLinks('w-watson', [['Kim 等人（2019）原始論文與表 2', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6433269/']]);
   CaseLinks('w-fair', [
     ['Kleinberg et al., ITCS 2017：公平性三大定義不可能定理（arXiv）', 'https://arxiv.org/abs/1609.05807'],
     ['Chouldechova, Big Data 2017：預測平價與誤判率衝突（DOI）', 'https://doi.org/10.1089/big.2016.0047']

@@ -260,7 +260,7 @@
 
   // ================= P04 法規 =================
   (function () {
-    const E = [['2024/8', 'EU', 'AI Act 生效'], ['2025/2', 'EU', '禁止性條款適用'], ['2025/8', 'EU', '通用模型義務'], ['2025/12–2026/1', '台灣', '《人工智慧基本法》三讀、公布施行'], ['2026/7', 'EU', '修正案生效：高風險規定延後'], ['2026/7', '台灣', '公部門完成風險評估'], ['2027 春', '本課', '你在這裡'], ['2027/12', 'EU', '獨立高風險系統適用'], ['2028/1', '台灣', '各主管機關（含衛福部）訂定規範'], ['2028/8', 'EU', '醫療器材等產品內嵌 AI 適用']];
+    const E = [['2024/8', 'EU', 'AI Act 生效'], ['2025/2', 'EU', '禁止性條款適用'], ['2025/8', 'EU', '通用模型義務'], ['2025/12–2026/1', '台灣', '《人工智慧基本法》三讀、公布施行'], ['2026/7', 'EU', '修正案生效：高風險規定延後'], ['2026/7', '台灣', '公部門完成風險評估'], ['2027 春', '本課', '你在這裡'], ['2027/12', 'EU', '獨立高風險系統適用'], ['2028/1', '台灣', '各主管機關（含衛福部）訂定規範'], ['2028/8', 'EU', '第 6(1) 條高風險產品 AI 相關義務適用']];
     const box = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '0', borderLeft: '2px solid var(--line2)', marginLeft: '8px' } });
     E.forEach(([d, w, t]) => box.append(h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center', padding: '5px 0 5px 14px', position: 'relative' } }, h('span', { style: { position: 'absolute', left: '-7px', width: '12px', height: '12px', borderRadius: '50%', background: w === '本課' ? C.amber : w === 'EU' ? C.blue : C.accent } }), h('span', { class: 'mono', style: { width: '120px', fontSize: '13px', color: 'var(--muted)' } }, d), h('span', { class: 'tag ' + (w === 'EU' ? 'blue' : w === '本課' ? 'amber' : '') }, w), h('span', { style: { fontSize: '14px', fontWeight: w === '本課' ? 700 : 400 } }, t))));
     $('#w-law').append(box, h('p', { class: 'ai' }, '延後 ≠ 不用管：Digital Omnibus 只延後時間，風險管理、資料治理、人為監督等要求不變。M9 的偏誤檢核、可解釋性、人在迴路，就是這些要求的具體做法。資料：EU AI Act、Regulation (EU) 2026/1744；行政院公告。'));

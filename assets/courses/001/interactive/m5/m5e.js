@@ -74,7 +74,7 @@
     ['[1] Lin et al. Nature Medicine 2024（三總 15,965 人 AI-ECG 隨機臨床試驗原始論文）', 'https://www.nature.com/articles/s41591-024-02961-4']]);
   CaseLinks('w-dr', [
     ['[2] Abràmoff et al. npj Digital Medicine 2018（FDA 首款全自動眼底 AI IDx-DR 900 人臨床試驗）', 'https://www.nature.com/articles/s41746-018-0040-6'],
-    ['[3] Beede et al. ACM CHI 2020（Google Health 泰國 11 家診所實地部署研究：逾 20% 影像因光線被拒判）', 'https://doi.org/10.1145/3313831.3376718']]);
+    ['[3] Beede et al. ACM CHI 2020（泰國 11 家診所觀察與護理師訪談）', 'https://research.google/pubs/a-human-centered-evaluation-of-a-deep-learning-system-deployed-in-clinics-for-the-detection-of-diabetic-retinopathy/']]);
   CaseLinks('w-res', [
     ['[4] He et al. CVPR 2016（ResNet 殘差學習 y = F(x) + x 原始論文）', 'https://arxiv.org/abs/1512.03385']]);
   CaseLinks('w-opt', [

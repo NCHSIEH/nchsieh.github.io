@@ -39,7 +39,7 @@
     ['GitHub Pages Official Docs', 'https://docs.github.com/en/pages']
   ]);
   CaseLinks('w-secret', [
-    ['GitGuardian 2025：State of Secrets Sprawl 報告', 'https://www.gitguardian.com/state-of-secrets-sprawl-report-2025']
+    ['GitGuardian 2025 年研究結果摘要', 'https://blog.gitguardian.com/the-state-of-secrets-sprawl-2025/']
   ]);
   CaseLinks('w-routes', [
     ['OpenAI Agents SDK', 'https://openai.github.io/openai-agents-python/'],

@@ -60,7 +60,7 @@
     ['[2] 中研院資訊所詞庫小組 CKIP Transformers 繁體中文斷詞／POS／NER 官方開源專案', 'https://github.com/ckiplab/ckip-transformers']]);
   CaseLinks('w-tfidf', [
     ['[3] Scikit-learn User Guide：Text Feature Extraction（TF-IDF 平滑公式與 L2 正規化官方指南）', 'https://scikit-learn.org/stable/modules/feature_extraction.html'],
-    ['[12] Manning, Raghavan & Schütze (2008) Introduction to Information Retrieval（TF-IDF 與 Naive Bayes 經典教材）', 'https://nlp.stanford.edu/IR-book/']]);
+    ['[12] Manning, Raghavan & Schütze (2008) Introduction to Information Retrieval（TF-IDF 與 Naive Bayes 經典教材）', 'https://nlp.stanford.edu/IR-book/html/htmledition/tf-idf-weighting-1.html'], ['詞頻與加一平滑（第 13 章）', 'https://nlp.stanford.edu/IR-book/html/htmledition/naive-bayes-text-classification-1.html']]);
   CaseLinks('w-neg', [
     ['[4] Harkema & Chapman et al. (J. Biomed. Inform. 2009) ConText 臨床病歷否定與時態演算法論文', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2757457/'],
     ['[9] Chapman et al. (J. Biomed. Inform. 2001) NegEx 臨床出院病摘否定偵測原始論文', 'https://doi.org/10.1006/jbin.2001.1029']]);

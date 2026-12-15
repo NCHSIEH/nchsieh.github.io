@@ -77,7 +77,7 @@
   ], src: '講義 M8 第 72 頁。' });
 
   CaseLinks('w-isnot', [
-    ['Dify Official Documentation', 'https://docs.dify.ai/']
+    ['Dify 工作流程與對話流程', 'https://docs.dify.ai/en/cloud/use-dify/build/workflow-chatflow'], ['知識檢索', 'https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval'], ['追蹤執行紀錄', 'https://docs.dify.ai/en/cloud/use-dify/monitor/logs']
   ], 'Dify 四層應用組裝架構：模型連接、RAG 知識檢索、邏輯與工具、發佈與 Tracing。');
   CaseLinks('w-newagent', [
     ['Dify GitHub Releases (v1.16–v1.18)', 'https://github.com/langgenius/dify/releases']
@@ -95,7 +95,7 @@
     ['HLTH：UpDoc 發表首件 FDA 核准的病人端 LLM（2026/7/2）', 'https://hlth.com/insights/news/updoc-debuts-first-fda-cleared-patient-facing-clinical-llm-for-insulin-management']
   ], 'FDA 510(k) K253281，2025/12/23 核准；公開報導指出劑量決定仍在確定性演算法內，LLM 只負責對話介面。');
   CaseLinks('w-n8ntips', [
-    ['n8n Official Documentation', 'https://docs.n8n.io/']
+    ['n8n 流程元件', 'https://docs.n8n.io/build/understand-workflows/workflow-components'], ['管理憑證', 'https://docs.n8n.io/administer/manage-credentials'], ['n8n 與 LangChain', 'https://docs.n8n.io/build/integrate-ai/langchain-in-n8n']
   ]);
 
   function addNote(id, title, bullets) {

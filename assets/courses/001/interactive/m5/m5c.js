@@ -273,7 +273,7 @@
       res.append(h('div', { class: 'kpi', style: { margin: '10px 0' } }, kpi('照片不能判讀（要另外安排）', fmt(UG, 0), UG > 100 ? 'bad' : ''), kpi('抓到的病變', fmt(TP, 0), 'good'), kpi('漏掉的病變', fmt(FN, 0), 'bad'), kpi('誤報（多轉診）', fmt(FP, 0)), kpi('轉診中真的有病變', (TP / Math.max(1, TP + FP) * 100).toFixed(0) + '%')));
       const bars = h('div'); res.append(bars);
       U.hbars(bars, [{ label: '不能判讀', value: UG, color: C.amber }, { label: '真陽性', value: TP, color: C.good }, { label: '偽陰性', value: FN, color: C.bad }, { label: '偽陽性', value: FP, color: '#9aa3ad' }, { label: '真陰性', value: TN, color: '#c9d3dc' }], { w: 760, lw: 80, rowH: 26, max: N * 1.1 });
-      res.append(note(`採用「${name}」的敏感度 ${(se * 100).toFixed(1)}%、特異度 ${(sp * 100).toFixed(1)}%。1,000 人裡有 ${UG} 人的照片${ung ? '品質不足' : ''}——泰國 11 家診所的實地研究中，這個比例超過五分之一，原因多是光線與瞳孔，和模型本身無關。這 ${UG} 人沒有得到 AI 的答案，仍要轉給眼科或重拍。${st === 'paper' ? '把階段切到 FDA 前瞻性試驗，特異度從 98% 掉到 91%，誤報會明顯增加——前瞻性、在基層實拍的數字才接近你上線後會看到的樣子。' : '切到論文回溯資料，數字會好看很多；但那是在整理好的資料集上，不是在你的診所。'}`));
+      res.append(note(`採用「${name}」的敏感度 ${(se * 100).toFixed(1)}%、特異度 ${(sp * 100).toFixed(1)}%。假設 1,000 人中有 ${UG} 人的影像無法判讀，需重拍或轉診。此比例由滑桿設定，非泰國診所實測值。兩項研究的系統、病人與判定條件不同，不能用分數差距推論同一模型的效能變化。`));
     }
     box.append(h('div', { class: 'row' }, seg([['paper', '論文回溯'], ['fda', 'FDA 前瞻試驗']], () => st, v => st = v, draw), U.slider('病變盛行率', 2, 40, 1, () => prev, v => prev = v, draw, v => v + '%'), U.slider('照片不能判讀', 0, 40, 1, () => ung, v => ung = v, draw, v => v + '%')), res); draw();
   })();
