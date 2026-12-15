@@ -43,7 +43,7 @@
   if (window.CaseLinks) {
     CaseLinks('w-fhir', [
       ['衛福部資訊處：臺灣核心實作指引（TW Core IG，FHIR R4）', 'https://twcore.mohw.gov.tw/ig/twcore/'],
-      ['衛福部資訊處：建立全臺 5,050 項國家級常用 LOINC 對照表（2026/6）', 'https://dep.mohw.gov.tw/DOIM/cp-936-87211-114.html']
+      ['衛福部資訊處：LOINC 對照超過 5,050 項（2026/7/20）', 'https://dep.mohw.gov.tw/DOIM/cp-936-87211-114.html']
     ], '講義 M1 第 15 頁。');
     CaseLinks('w-bmi', [
       ['衛福部國民健康署：成人健康體位標準（BMI 切點 18.5 / 24 / 27）', 'https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&pid=9737']
