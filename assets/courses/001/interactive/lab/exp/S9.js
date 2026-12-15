@@ -275,7 +275,7 @@
         '第 2 輪 Action → Observation：取得衛教第 3 段建議'
       ]);
       st.loopBack = false; st.stage = 4; st.traceIdx = 5;
-      add(5, '6. 安全輸出最終答案', '資料不足或未確認時停止並轉人工。請用 M10 的 03_Agent_Guards.rmp 核對 22 筆案例。', [
+      add(5, '6. 安全輸出最終答案', '資料不足或未確認時停止並轉人工。請用 M10 的 M10_03_代理防護_guardcases.rmp 核對 22 筆案例。', [
         '總耗用 ≈ ' + R.totTokens + ' tokens｜共 ' + R.nTurns + ' 輪完成'
       ]);
       add(5, '實作體驗：H8 工具呼叫', '想看每一輪 LLM 如何用 Softmax(z/τ) 挑選 SQL / RAG / Python 工具，請直接點開下方或目錄的 H8 互動實驗！', [
