@@ -219,7 +219,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
 .rtm-legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .rtm-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .scoreline{font-weight:700;color:var(--navy)}
-</style>
+.lab14{border-top:4px solid #087969;background:#f2f6f6;padding:20px;margin:2rem 0}.lab14 button{padding:12px;background:#24395b;color:white;border:0;cursor:pointer}.lab14 h3{margin:15px 0}.lab14 .ctl{display:flex;flex-wrap:wrap;gap:10px}.lab14 input{flex:1;min-width:110px}html{scroll-padding-top:78px;scroll-behavior:auto} .brand,.rst,#ptxt{white-space:nowrap} @media(max-width:760px){.topbar{position:static}.topbar .meta:not(#ptxt),.topbar .pbar{display:none}.topbar .in{gap:6px;padding:10px}.brand{font-size:14px}.topbar .meta{font-size:12px}.rst{padding:6px}.topbar .brand .dot{font-size:11px}html{scroll-padding-top:10px}.wd{overflow-x:auto}main,.part,.wd{min-width:0}}</style>
 <style>
 .rst{border:1px solid #4A5C82;background:transparent;color:#C9D0DE;border-radius:6px;padding:2px 10px;font-size:12.5px;cursor:pointer}
 .rst:hover{border-color:#fff;color:#fff}
@@ -496,9 +496,10 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <svg viewBox="0 0 760 230" class="chart" id="tnsvg"></svg>
     <div class="detail" id="tntxt"></div>
   </div>
-</section>
-
-<section class="part" id="p05" data-t="HTA 四個面向">
+<article class="lab14"><h3>南城醫院的續約試算</h3><p>同一批 12 席授權，改成只付部分席次，會提前多久回本？假設建置 80 萬元，每年維運 20 萬元，授權全額 72 萬元。三項可核帳效益合計每年最多 150 萬元。這是獨立練習，與北城作業分開。</p>
+<label class="ctl"><span>效益實現率 u</span><input type="range" id="u14" min="0" max="100" value="70"><output data-unit="%"></output></label><label class="ctl"><span>議約後付費席次</span><input type="range" id="seats14" min="1" max="12" value="8"><output data-unit=" 席"></output></label><label class="ctl"><span>評估期間</span><input type="range" id="years14" min="1" max="8" value="3"><output data-unit=" 年"></output></label><label class="ctl"><span>年折現率</span><input type="range" id="rate14" min="0" max="15" value="3"><output data-unit="%"></output></label>
+<div id="results14" aria-live="polite"></div><div id="plot14"></div><p>橫軸為年末，縱軸為未折現累積淨額（萬元）。簡單回收期假設年內均勻流入，NPV 按年末折現。</p><button type="button" id="csv14">下載兩份契約的年度現金流 CSV</button>
+<h3>門檻練習｜每增加 0.03 QALY，多付 15,000 元</h3><label class="ctl"><span>假設門檻（萬元／QALY）</span><input type="range" id="lambda14" min="0" max="150" step="5" value="50"><output></output></label><p id="nmb14" aria-live="polite"></p></article></section><section class="part" id="p05" data-t="HTA 四個面向">
   <div class="ph"><span class="num">05</span><div><h2>健康科技評估（HTA）：給付決策的證據整合</h2><div class="en">CLINICAL · ECONOMIC · ETHICAL &amp; SOCIAL · ORGANISATIONAL</div></div></div>
   <p class="one">台灣由醫藥品查驗中心（CDE）醫藥科技評估組協助健保署評估。HTA 把 <b>W12 證據、W13 倫理治理與本週經濟</b>放在同一張桌上。</p>
   <div class="grid4" id="hta"></div>
@@ -523,7 +524,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <div class="detail" id="cetxt"></div>
   </div>
   <div class="grid4">
-    <div class="kpi"><div class="l">英國 NICE 每 QALY 門檻</div><div class="v" style="font-size:20px">£25–35k</div><div class="l">2026-04 起；舊為 £20–30k</div></div>
+    <div class="kpi"><div class="l">NICE 技術評估每 QALY 參考值</div><div class="v" style="font-size:20px">£25–35k</div><div class="l">PMG36 淨健康效益呈現值，須查適用程序</div></div>
     <div class="kpi"><div class="l">英國 NICE 數位健康</div><div class="v" style="font-size:20px">ESF</div><div class="l">依風險分層要求不同證據</div></div>
     <div class="kpi o"><div class="l">台灣健保</div><div class="v" style="font-size:20px">無固定門檻</div><div class="l">HTA 報告＋共同擬訂會議綜合判斷，並看預算衝擊</div></div>
     <div class="kpi"><div class="l">新加坡視網膜篩檢（Xie 2020）</div><div class="v" style="font-size:20px">US$62 vs 77</div><div class="l">半自動 AI vs 人工，每人成本</div></div>
@@ -560,7 +561,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
       <div class="mcard" id="ab"></div>
       <div>
         <div style="display:flex;gap:8px;align-items:center"><button class="btn oc" id="abck">對答案</button><button class="btn" id="abrs">重來</button><span id="abmsg" style="font-weight:700"></span></div>
-        <div class="detail" id="abtxt">對照 CHEERS-AI 新增的五個重點：AI 定義與版本、效能隨時間的變化、使用者採用率與流程影響、導入與維護成本、不同族群的效能差異。</div>
+        <div class="detail" id="abtxt">參考 CHEERS-AI 的五項課堂檢核：AI 定義與版本、效能隨時間的變化、使用者採用率與流程影響、導入與維護成本、不同族群的效能差異。</div>
       </div>
     </div>
   </div>
@@ -629,13 +630,13 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
         <div class="kpi"><div class="v">7,260<small> 位</small></div><div class="l">用過的醫師</div></div>
         <div class="kpi"><div class="v">約 258<small> 萬次</small></div><div class="l">門診使用</div></div>
         <div class="kpi"><div class="v">15,791<small> 小時</small></div><div class="l">估計省下的文書時間（軟性效益）</div></div>
-        <div class="kpi o"><div class="v">89%</div><div class="l">前三分之一使用者貢獻的啟用次數</div></div>
+        <div class="kpi o"><div class="v">3,447</div><div class="l">使用至少 100 次的醫師人數</div></div>
       </div>
     </div>
-    <div class="note">高頻使用者每份病歷省下的時間是低頻者的兩倍以上；文章未提供成本或 ROI。活躍醫師、使用門診及使用強度要分母清楚；本題 u 是效益實現率，不可直接套人數或門診比例。</div>
+    <div class="note">曾使用者中有 3,813 人使用 1 至 99 次。缺少每週符合資格的醫師分母，無法換算每週使用率。活躍醫師、使用門診及使用強度要分母清楚；本題 u 是效益實現率，不可直接套人數或門診比例。</div>
   </div>
   <div class="wd">
-    <div class="wh"><h3>試點三個月後：繼續、調整，還是停？</h3><span class="tag o">拉桿</span><span class="tag a">門檻依講義第 24 頁路線圖；數字為情境推演</span></div>
+    <div class="wh"><h3>試點三個月後：繼續、調整，還是停？</h3><span class="tag o">拉桿</span><span class="tag a">對照第 24 頁，以下為假設門檻</span></div>
     <div class="grid2">
       <div>
         <div class="ctl"><span>使用率</span><input type="range" id="g1" min="0" max="100" step="1" value="62"><output></output></div>
@@ -744,7 +745,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <div><b>算什麼</b>硬性效益才算現金；軟性另列；別漏水面下的成本。</div>
     <div><b>推得動嗎</b>NASSS 看複雜度；試點、以使用人數計價、設暫停門檻。</div>
   </div>
-  <div class="closing"><div class="tag o">CLOSING</div><h2 style="margin-top:8px">科技的價值，在被持續使用的那一天</h2><p style="color:var(--mute)">算得清楚成本效益、推得動組織變革的人，才能讓好的 AI 真正走進醫院。<br>下週 W15：智慧醫療的組織治理與變革管理——帶著 W13 的用途判定與模型卡補件清單與本週的導入建議，想想誰該在醫院裡為 AI 負責。</p></div>
+  <details class="lab14"><summary>查核來源與原始資料（2026-12-16）</summary><ol><li><a target="_blank" rel="noopener" href="https://www.cde.org.tw/media/001fagoj/%E9%86%AB%E7%99%82%E7%A7%91%E6%8A%80%E8%A9%95%E4%BC%B0%E6%88%90%E6%9C%AC%E6%95%88%E7%9B%8A%E8%A9%95%E4%BC%B0cea%E6%96%B9%E6%B3%95%E5%AD%B8%E6%8C%87%E5%BC%95_2024-08-12.pdf?mediaDL=true">CDE 經濟評估方法</a></li><li><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/38795956/">CHEERS-AI 報告準則</a></li><li><a target="_blank" rel="noopener" href="https://www.ispor.org/publications/journals/value-in-health/abstract/Volume-29--Issue-4/A-Systematic-Review-of-the-Methods-and-Quality-of-Economic-Evaluations-for-Artificial-Intelligence-Assisted-Cancer-Screening-or-Diagnosis">癌症篩檢與診斷系統性回顧</a></li><li><a target="_blank" rel="noopener" href="https://www.jmir.org/2017/11/e367/">NASSS 原文</a></li><li><a target="_blank" rel="noopener" href="https://www.nice.org.uk/corporate/ecd7">NICE 證據標準</a></li><li><a target="_blank" rel="noopener" href="https://www.nice.org.uk/guidance/pmg36/resources/nice-health-technology-evaluations-the-manual-pdf-72286779244741#page=174">NICE 評估手冊</a></li><li><a target="_blank" rel="noopener" href="https://divisionofresearch.kaiserpermanente.org/ai-assisted-notetaking-gains-steady-support-from-kaiser-permanente-physicians/">Kaiser 研究部使用紀錄</a></li><li><a target="_blank" rel="noopener" href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060001">全民健康保險法第 42 條</a></li><li><a target="_blank" rel="noopener" href="https://www.ida.gov.tw/ctlr?PRO=filepath.DownloadFile&amp;f=executive&amp;id=19697&amp;t=f">HPI 歷史支付資料</a></li><li><a target="_blank" rel="noopener" href="https://www.cms.gov/medicare/payment/prospective-payment-systems/acute-inpatient-pps/new-medical-services-and-new-technologies">CMS 新技術附加給付</a></li><li><a target="_blank" rel="noopener" href="https://www.ama-assn.org/system/files/cpt-appendix-s.pdf">AMA Appendix S</a></li><li><a target="_blank" rel="noopener" href="https://www.ama-assn.org/system/files/may-2026-summary-of-panel-actions.pdf">AMA 修訂生效時程</a></li><li><a target="_blank" rel="noopener" href="https://www.nice.org.uk/guidance/htg624/chapter/1-Recommendations">Sleepio 建議</a></li><li><a target="_blank" rel="noopener" href="https://www.nice.org.uk/guidance/htg624/chapter/3-Evidence">Sleepio 成本模型</a></li></ol></details><div class="closing"><div class="tag o">CLOSING</div><h2 style="margin-top:8px">什麼條件下，你會續約？</h2><p style="color:var(--mute)">請列出一項可核帳的效益、一個停用條件，以及負責追蹤的人。<br>下週 W15：智慧醫療的組織治理與變革管理——帶著 W13 的用途判定與模型卡補件清單與本週的導入建議，想想誰該在醫院裡為 AI 負責。</p></div>
 </section>
 
 </main>
@@ -807,7 +808,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const pct=(v,d=1)=>(v>=0?"":"−")+fmt(Math.abs(v),d)+"%";
 
 /* 01 guess */
-function guess(){const g=+$("#guess").value;LS.set("guess",g);$("#guesstxt").innerHTML=`你猜：<b>${g}%</b> 的醫師持續使用，3 年才會回本。記住這個數字——第 13 段手算核對時會對照。`}
+function guess(){const g=+$("#guess").value;LS.set("guess",g);$("#guesstxt").innerHTML=`你猜：<b>${g}%</b> 的預估效益能實現，3 年才會回本。記住這個數字——第 13 段手算核對時會對照。`}
 (function(){const g=LS.get("guess",null);if(g!=null)$("#guess").value=g;rng("guess",guess,v=>v+"%");guess()})();
 
 /* 02 three evaluations */
@@ -854,7 +855,7 @@ function roiCalc(){const o=cur(),r=prc(o);
  let t=`年成本 ${fmt(r.cost,1)} 萬（授權 ${fmt(r.cost-o.m,1)}${o.active?"，依實際使用人數計價":""} ＋ 維運 ${o.m}）；年效益 ${fmt(r.ben,1)} 萬；年淨效益 <b>${fmt(r.net,1)} 萬</b>。`;
  if(r.net<=0)t+=`<br><span style="color:var(--ochre);font-weight:700">年淨效益 ≤ 0：回收期顯示「無法回收」，不能算出負數年。</span>`;
  if(o.trap)t+=`<br><span style="color:var(--ochre);font-weight:700">⚠ 你把「省下的判讀時間 720 小時 × 時薪 0.25 萬」算成現金了。</span>這筆錢真的會進到醫院帳上嗎？除非省下的時間轉成加診、或減少加班與外包，否則應另列為軟性效益。`;
- if(o.active&&!o.trap)t+=`<br>改成依實際使用人數計價，使用率風險有一部分轉給廠商——低使用率時損失變小（講義第 24 頁的合約建議）。`;
+ if(o.active&&!o.trap)t+=`<br>改成依實際使用人數計價，使用率風險有一部分轉給廠商——低使用率時損失變小（講義第 26 頁的合約建議）。`;
  if(o.y===1)t+=`<br>只算 1 年：一次性建置費全壓在第一年，ROI 通常很難看——ROI 一定要寫明「幾年期」。`;
  $("#rtxt").innerHTML=t;tornado(o,r)}
 function tornado(o,r){const V=[["使用率",x=>Object.assign({},o,{u:Math.min(1,o.u*x)})],["外包判讀節省",x=>Object.assign({},o,{b0:PR.b[0]*x})],["授權費",x=>Object.assign({},o,{lic:PR.lic*(2-x)})],["年維運",x=>Object.assign({},o,{m:PR.m*(2-x)})],["一次性建置",x=>Object.assign({},o,{I:PR.I*(2-x)})]];
@@ -878,12 +879,12 @@ choiceRows("#htaq",[
 const CEP=[[9000,0.01,"心衰竭居家監測算例（第 07 段）：每人多 9,000 元、多 0.01 QALY。"],[-8000,0,"影像判讀減少人力：效果相近、成本較低——常在「更便宜」側（如新加坡視網膜篩檢）。"],[40000,0.03,"早期偵測增加檢查與治療：更貴、更有效，要看 ICER。"],[15000,-0.01,"更貴、效果更差：被支配。"]];
 function ce(){const dc=+$("#dc").value,dq=+$("#dq").value,w=+$("#wtp").value;const W=380,H=300,cx=W*0.36,cy=H*0.62,sx=(W-cx-16)/0.1,sy=(cy-14)/60000;const X=q=>cx+q*sx,Y=c=>cy-c*sy;
  let q,col,txt;const icer=dq!==0?dc/dq:null;
- if(dq>0&&dc<=0){q="更便宜、更有效";col=C.green;txt="優勢（dominant）：直接採用。"}
- else if(dq>0&&dc>0){q="更貴、更有效";const ok=icer<=w;col=ok?C.green:C.ochre;txt=`ICER ${fmt(icer,0)} 元／QALY，${ok?"低於":"高於"}門檻 ${fmt(w,0)}——${ok?"可考慮給付，但還要看預算衝擊":"以這個門檻不划算"}。`}
- else if(dq<0&&dc>=0){q="更貴、更差";col=C.ochre;txt="被支配（dominated）：不採用。"}
+ if(dq>0&&dc<=0){q=dc===0?"同成本、更有效":"更便宜、更有效";col=C.green;txt="具優勢，仍須確認適用對象、證據與預算。"}
+ else if(dq>0&&dc>0){q="更貴、更有效";const ok=icer<w;col=ok?C.green:C.ochre;txt=`ICER ${fmt(icer,0)} 元／QALY，${Math.abs(w*dq-dc)<1e-6?"等於":ok?"低於":"高於"}門檻 ${fmt(w,0)}——${Math.abs(w*dq-dc)<1e-6?"增額淨貨幣效益為零":ok?"可考慮給付，但還要看預算衝擊":"以這個門檻不划算"}。`}
+ else if(dq<0&&dc>=0){q=dc===0?"同成本、更差":"更貴、更差";col=C.ochre;txt="被支配（dominated）：不採用。"}
  else if(dq<0&&dc<0){q="更便宜、更差";col=C.amber;txt=`每少 1 QALY 省 ${fmt(Math.abs(icer),0)} 元——需價值判斷：省下的錢值得犧牲健康嗎？`}
  else{q=dc<0?"效果相同、較便宜":dc>0?"效果相同、較貴":"完全相同";col=dc<=0?C.green:C.ochre;txt=dc<0?"效果相同而較便宜：只要比成本（成本最小化的思路）。":dc>0?"效果相同卻較貴：沒有理由多付。":"沒有差別。"}
- let g=`<rect x="${cx}" y="0" width="${W-cx}" height="${cy}" fill="#F3EFE6"/><rect x="0" y="${cy}" width="${cx}" height="${H-cy}" fill="#F3EFE6"/>`;
+ txt+=" 增額淨貨幣效益為 "+fmt(w*dq-dc,0)+" 元。";let g=`<rect x="${cx}" y="0" width="${W-cx}" height="${cy}" fill="#F3EFE6"/><rect x="0" y="${cy}" width="${cx}" height="${H-cy}" fill="#F3EFE6"/>`;
  const xe=W-8,ye=Y(w*(xe-cx)/sx);g+=`<line x1="${X(-0.05)}" y1="${Y(w*-0.05)}" x2="${xe}" y2="${ye}" stroke="${C.amber}" stroke-width="2" stroke-dasharray="6 4"/><text x="${Math.min(xe-4,X(Math.min(0.1,58000/w)))}" y="${Math.max(14,Y(Math.min(58000,w*0.1)))-6}" font-size="11" fill="${C.amber}" text-anchor="end">門檻線</text>`;
  g+=`<line x1="0" x2="${W}" y1="${cy}" y2="${cy}" stroke="#555"/><line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="#555"/><text x="${W-6}" y="${cy-6}" font-size="11.5" text-anchor="end" fill="${C.mute}">效果 ΔQALY →</text><text x="${cx+6}" y="14" font-size="11.5" fill="${C.mute}">成本 Δ ↑</text>`;
  [["更貴、更有效",W-10,30,"end"],["更貴、更差",8,30,"start"],["更便宜、更有效",W-10,H-10,"end"],["更便宜、更差",8,H-10,"start"]].forEach(([t,x,y,a])=>g+=`<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${C.navy}" opacity=".55" text-anchor="${a}">${t}</text>`);
@@ -910,7 +911,7 @@ function hf(){const v=id=>+$("#"+id).value;const pers=+($("#hpers .on")||{datase
 const AB=[["介入","AI 輔助乳房攝影判讀（未註明版本）",1,"缺 AI 的定義與版本：模型會更新，結論對應哪一版？"],["比較方案","雙人判讀",0,"寫清楚了比較對象。"],["效能","沿用上市前驗證的敏感度，假設 10 年不變",1,"缺效能隨時間的變化（W5 漂移）。"],["採用率","假設所有放射科醫師 100% 使用",1,"缺使用者採用率與流程影響——本週第一變數。"],["成本","只計入授權費",1,"缺導入與維護成本（介接、訓練、監測）。"],["族群","未分析不同年齡層或乳房密度",1,"缺不同族群的效能差異（W12 次族群）。"],["結果","ICER 每 QALY 32 萬元；附單因子敏感度分析",0,"有 ICER 與敏感度分析。"]];
 let abM=new Set(),abS=false;function ab(){$("#ab").innerHTML=`<div class="hd">某 AI 乳癌篩檢經濟評估摘要（虛構）</div>`+AB.map(([k,v,b],i)=>`<div class="row ${abS?(b?(abM.has(i)?"bad":"miss"):(abM.has(i)?"mk":"ok")):(abM.has(i)?"mk":"")}" data-i="${i}"><div>${k}</div><div>${v}</div></div>`).join("");$$("#ab .row").forEach(r=>r.onclick=()=>{if(abS)return;const i=+r.dataset.i;abM.has(i)?abM.delete(i):abM.add(i);ab()})}
 $("#abck").onclick=()=>{abS=true;ab();const hit=AB.filter(([,,b],i)=>b&&abM.has(i)).length,fp=AB.filter(([,,b],i)=>!b&&abM.has(i)).length;$("#abmsg").textContent=`抓到 ${hit} / 5${fp?`；${fp} 欄其實寫得好`:""}`;$("#abtxt").innerHTML=AB.map(([k,,b,e])=>`<span style="color:${b?C.ochre:C.green};font-weight:700">${b?"✕":"✓"} ${k}</span>：${e}`).join("<br>")+"<br><span style='font-size:13px;color:var(--mute)'>看到「AI 具成本效益」的結論，先找敏感度分析與「使用率」假設。</span>"};
-$("#abrs").onclick=()=>{abM.clear();abS=false;$("#abmsg").textContent="";$("#abtxt").textContent="對照 CHEERS-AI 新增的五個重點：AI 定義與版本、效能隨時間的變化、使用者採用率與流程影響、導入與維護成本、不同族群的效能差異。";ab()};ab();
+$("#abrs").onclick=()=>{abM.clear();abS=false;$("#abmsg").textContent="";$("#abtxt").textContent="參考 CHEERS-AI 的五項課堂檢核：AI 定義與版本、效能隨時間的變化、使用者採用率與流程影響、導入與維護成本、不同族群的效能差異。";ab()};ab();
 
 /* 09 HPI */
 function hpi(){const a=+$("#p1").value,b=+$("#p2").value/100,n=+$("#p3").value;const pay=a*(1+b),add=a*b,tot=n*add;const real=a===6138&&b===0.4&&n===9290;
@@ -952,7 +953,7 @@ nas();
 choiceRows("#ktq",[
  ["公布院內數據：醫師每天平均花多少時間寫病歷",0,"建立急迫感。"],["臨床意見領袖＋資訊＋護理＋法務一起組隊",1,"組成領導聯盟：不是只有資訊室。"],["解決 EHR 介接、審閱負擔與錄音告知流程",2,"移除障礙。"],["從一個意願高的科別開始，3 個月內看到成果",3,"創造短期成效。"],["納入標準流程、教育訓練與績效指標",4,"融入組織文化。"]
 ],["建立急迫感","組成領導聯盟","移除障礙","創造短期成效","融入組織文化"],"#ktscore");
-(function(){const W=380,L=90,R=W-20;let g="";[["實際分布",[89,11]],["若平均分配",[33.3,66.7]]].forEach(([n,v],i)=>{const y=40+i*80;let x=L;g+=`<text x="${L-8}" y="${y+24}" font-size="13" text-anchor="end" font-weight="700" fill="${C.navy}">${n}</text>`;v.forEach((p,k)=>{const w=p/100*(R-L);g+=`<rect x="${x}" y="${y}" width="${w}" height="38" fill="${k?C.gray:C.ochre}" opacity="${i?0.55:1}" data-t="${k?"其餘三分之二使用者":"前三分之一使用者"}：${fmt(p,0)}% 的啟用次數"/><text x="${x+w/2}" y="${y+24}" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${fmt(p,0)}%</text>`;x+=w})});g+=`<text x="${L}" y="20" font-size="11.5" fill="${C.mute}">啟用次數占比：<tspan fill="${C.ochre}" font-weight="700">■ 前三分之一使用者</tspan>　<tspan fill="${C.gray}" font-weight="700">■ 其餘三分之二</tspan></text>`;$("#kpsvg").innerHTML=g;tipify($("#kpsvg"))})();
+(function(){const W=380,L=90,R=W-20;let g="";[["曾使用者",[3813/72.6,3447/72.6]]].forEach(([n,v],i)=>{const y=40+i*80;let x=L;g+=`<text x="${L-8}" y="${y+24}" font-size="13" text-anchor="end" font-weight="700" fill="${C.navy}">${n}</text>`;v.forEach((p,k)=>{const w=p/100*(R-L);g+=`<rect x="${x}" y="${y}" width="${w}" height="38" fill="${k?C.gray:C.ochre}" opacity="${i?0.55:1}" data-t="${k?"至少 100 次":"1 至 99 次"}：${fmt(p,0)}% 的醫師"/><text x="${x+w/2}" y="${y+24}" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${fmt(p,0)}%</text>`;x+=w})});g+=`<text x="${L}" y="20" font-size="11.5" fill="${C.mute}">醫師人數占比：<tspan fill="${C.ochre}" font-weight="700">■ 1 至 99 次</tspan>　<tspan fill="${C.gray}" font-weight="700">■ 至少 100 次</tspan></text>`;$("#kpsvg").innerHTML=g;tipify($("#kpsvg"))})();
 function gate(){const u=+$("#g1").value,e=+$("#g2").value,r=+$("#g3").value;const c=[[u>=70,`使用率 ≥ 70%（目前 ${u}%）`],[e<=0,`病歷錯誤率未上升（${e>0?"+":""}${fmt(e,1)} 個百分點）`],[r===1,"實際 ROI 達標"]];const n=c.filter(x=>x[0]).length;
  const [lab,col,msg]=n===3?["擴散",C.green,"依科別分批擴散 6–12 月；持續監測並依使用量調整合約。"]:!c[1][0]?["暫停",C.ochre,"錯誤率上升是病安訊號：先暫停擴大，回頭處理審閱流程與模型問題。"]:n===2?["延長試點、調整",C.amber,"還差一個條件：延長試點、找出卡住的 NASSS 面向，或重談計價方式。"]:["暫緩擴大",C.ochre,"多數條件未達：暫緩擴大，回到準備期檢討。"];
  $("#gate").innerHTML=`<div class="gatebox" style="background:${col}">${lab}<small>${n} / 3 項條件達成</small></div>`+c.map(([ok,t])=>`<div style="margin-top:6px;font-size:14px"><b style="color:${ok?C.green:C.ochre}">${ok?"✓":"✕"}</b> ${t}</div>`).join("");
@@ -974,15 +975,15 @@ const PROMPT=`請做一個單一 HTML 檔的「AI 導入 ROI 試算」網頁，�
 4. 並列較低 50%、基準 70%、較高 100% 三情境與累積淨現金流圖。
 5. 固定測例 u=0/50/64/70/100%；r=0 與 r=3% 分開。先用獨立手算核對；拒絕無效輸入，成本0顯示ROI不定義，年淨≤0顯示不回收。`;
 $("#prompt").textContent=PROMPT;$("#prcopy").onclick=()=>copyText(PROMPT,"#prmsg");
-const HU=[100,70,50,0],HK=["c","b","r","p","n"],HN=["年成本（萬）","年效益（萬）","3 年 ROI（%）","回收期（年）","3 年 NPV（萬；r=3%）"];
+const HU=[100,70,64,50,0],HK=["c","b","r","p","n"],HN=["年成本（萬）","年效益（萬）","3 年 ROI（%）","回收期（年）","3 年 NPV（萬；r=3%）"];
 function lab(u){const c=40*0.3*12+40,b=350*u/100,net=b-c,roi=(b*3-(120+c*3))/(120+c*3)*100;return{c,b,r:roi,p:net>0?120/net:null,n:-120+[1,2,3].reduce((s,t)=>s+net/1.03**t,0)}}
 $("#hc").innerHTML=`<tr><th>效益實現率 u</th>${HN.map(n=>`<th>${n}</th>`).join("")}</tr>`+HU.map(u=>`<tr><td class="f">${u}%${u===70?"（基準）":u===0?"（零效益測試）":""}</td>${HK.map(k=>`<td><input id="hc-${u}-${k}"></td>`).join("")}</tr>`).join("");
 const HCI=[...HU.flatMap(u=>HK.map(k=>`hc-${u}-${k}`)),"be3","be1"];persist(HCI,"hc");
-const num=s=>{const x=parseFloat(String(s).replace(/[,，%％年萬−]/g,m=>m==="−"?"-":""));return isNaN(x)?null:x};
-$("#hcck").onclick=()=>{let ok=0,tot=0;HU.forEach(u=>{const a=lab(u);HK.forEach(k=>{const e=$(`#hc-${u}-${k}`);const s=e.value.trim();e.classList.remove("hcok","hcno");if(!s)return;tot++;let good;if(k==="p"){good=a.p==null?/無法/.test(s):(num(s)!=null&&Math.abs(num(s)-a.p)<=0.06)}else{const tol=k==="r"?0.3:0.6;good=num(s)!=null&&Math.abs(num(s)-a[k])<=tol}if(good)ok++;e.classList.add(good?"hcok":"hcno")})});
+const num=s=>{let t=String(s).trim().replace(/−/g,'-').replace(/(萬元|萬|年|[%％])$/,'').trim();return /^[+-]?(?:\d{1,3}(?:[,，]\d{3})+|\d+|\d*\.\d+)(?:\.\d+)?$/.test(t)&&Number.isFinite(Number(t.replace(/[,，]/g,'')))?Number(t.replace(/[,，]/g,'')):null};
+$("#hcck").onclick=()=>{let ok=0,tot=0;HU.forEach(u=>{const a=lab(u);HK.forEach(k=>{const e=$(`#hc-${u}-${k}`);const s=e.value.trim();e.classList.remove("hcok","hcno");if(!s)return;tot++;let good;if(k==="p"){good=a.p==null?/^(無法回收|不回收|無法|不會回收|無法回本|不回本)$/.test(s):(num(s)!=null&&Math.abs(num(s)-a.p)<=0.06)}else{const tol=k==="r"?0.3:0.6;good=num(s)!=null&&Math.abs(num(s)-a[k])<=tol}if(good)ok++;e.classList.add(good?"hcok":"hcno")})});
  [["be3",672/1050*100],["be1",184/350*100]].forEach(([id,v])=>{const e=$("#"+id);e.classList.remove("hcok","hcno");if(!e.value.trim())return;tot++;const g=num(e.value)!=null&&Math.abs(num(e.value)-v)<=1;if(g)ok++;e.classList.add(g?"hcok":"hcno")});
  const gs=LS.get("guess",null),beOk=$("#be3").classList.contains("hcok");
- $("#hcmsg").innerHTML=tot?`${ok} / ${tot} 格正確${ok===22?"　✓ 全部正確，可以拿去核對你的網頁了":""}${beOk&&gs!=null?`<br><span style="font-weight:500">你在第 01 段猜的是 ${gs}%——${Math.abs(gs-num($("#be3").value))<=5?"很接近":"和手算差了 "+fmt(Math.abs(gs-num($("#be3").value)),0)+" 個百分點"}。</span>`:""}`:"先填幾格再核對。";$("#hcmsg").style.color=ok===tot&&tot?C.green:C.navy};
+ $("#hcmsg").innerHTML=tot?`${ok} / ${tot} 格正確${ok===HCI.length?"　✓ 全部正確，可以拿去核對你的網頁了":""}${beOk&&gs!=null?`<br><span style="font-weight:500">你在第 01 段猜的是 ${gs}%——${Math.abs(gs-num($("#be3").value))<=5?"很接近":"和手算差了 "+fmt(Math.abs(gs-num($("#be3").value)),0)+" 個百分點"}。</span>`:""}`:"先填幾格再核對。";$("#hcmsg").style.color=ok===tot&&tot?C.green:C.navy};
 const LB=["lb-1","lb-2","lb-3","lb-4","lb-5"];persist(LB,"lb");
 $("#lbcopy").onclick=()=>{const v=id=>$("#"+id).value.trim()||"（未填）";copyText(["W14 實作四：北城醫院環境式 AI 記錄 ROI 試算","【手算核對表】",...HU.map(u=>`${u}%：`+HK.map((k,i)=>`${HN[i]} ${v(`hc-${u}-${k}`)}`).join("｜")),`3 年損益兩平效益實現率 u：${v("be3")}｜年度淨現金恰為零的臨界 u：${v("be1")}`,...["結論","關鍵假設與最敏感的變數","暫停或擴大的門檻","軟性效益（另列）","AI 使用紀錄"].map((n,i)=>`【${n}】\n${v(LB[i])}`)].join("\n\n"),"#lbmsg")};
 const RB=[["算式與單位正確性",25,"手算與核對基準一致；單位、期間、觀點寫清楚"],["可重算的成果",10,"網頁或試算表可調參數，結果與手算一致"],["情境與敏感度分析",25,"三情境＋零或負淨效益正確顯示；指出最關鍵變數"],["證據、假設及導入建議",30,"分清收入、可實現節省與時間節省；有條件的建議與暫停門檻"],["個人說明及 AI 紀錄",10,"能解釋一個數字怎麼來；工具、提示與修正處具體"]];
@@ -992,24 +993,40 @@ const RB=[["算式與單位正確性",25,"手算與核對基準一致；單位�
 const SL=["sl-0","sl-1","sl-2","sl-3"];persist(SL,"sl");
 function slShow(){$("#slres").style.display="block";$("#slshow").style.display="none";LS.set("slshown",1)}
 $("#slshow").onclick=()=>{if(!$("#sl-0").value.trim()){$("#slshow").textContent="先寫一句你的判斷再看";return}slShow()};if(LS.get("slshown",0))slShow();
-function slc(d){const v=+d.v;$("#slcmptxt").innerHTML=v?`對面對面 CBT-I（約 £542）：Sleepio £45，<b>每人約少 £497</b>——若假設效果相同，差距一下變成百倍。<br>同一個產品，跟誰比，結論的量級就不同。`:`對一般照護：Sleepio £45，換來較少的 GP 就診與安眠藥處方，<b>一年每人淨省 £4.52</b>（基準情境）。<br>NICE 的結論是「不會多花錢」，而不是「每 QALY 多少錢」。`}
+function slc(d){const v=+d.v;$("#slcmptxt").innerHTML=v?`對面對面 CBT-I（約 £542）：Sleepio £45，<b>兩項報價差 £497</b>。缺少直接比較，不能推定效果相同或將價差列為淨節省。<br>同一個產品，跟誰比，結論的量級就不同。`:`對一般照護：Sleepio £45，換來較少的 GP 就診與安眠藥處方，<b>一年每人淨省 £4.52</b>（基準情境）。<br>NICE 的結論是「不會多花錢」，而不是「每 QALY 多少錢」。`}
 segInit("#slcmp",slc);slc({v:0});
 $("#slcopy").onclick=()=>{const v=id=>$("#"+id).value.trim()||"（未填）";copyText(["W14 案例研討：Sleepio","【決策點】\n"+v("sl-0"),"【Q1 成本效果平面】\n"+v("sl-1"),"【Q2 預算衝擊】\n"+v("sl-2"),"【Q3 台灣的比較方案】\n"+v("sl-3")].join("\n\n"),"#slmsg")};
 
 /* 15 glossary + quiz */
 const GL=[["投資報酬率","ROI","（總效益 − 總成本）÷ 總成本"],["淨現值","NPV","把未來各年淨效益折現後的總和"],["健康科技評估","HTA","整合臨床、經濟、倫理與組織證據的給付評估"],["遞增成本效果比","ICER","多花的成本 ÷ 多得到的效果"],["品質調整生命年","QALY","同時考慮存活時間與生活品質的效果指標"],["預算衝擊分析","BIA","評估納入給付後對總預算的影響"],["新技術加成給付","NTAP","美國 CMS 對新技術的額外住院給付"],["NASSS 框架","NASSS","從七個面向評估數位健康科技導入的複雜度"]];
 (function(){const r=$("#cards");GL.forEach(([a,b,c])=>{const d=h("div",{class:"fc"},`<div class="in"><div class="f">${a}<small>${b}</small></div><div class="bk">${c}</div></div>`);d.onclick=()=>d.classList.toggle("flip");r.appendChild(d)})})();
+function compare14(){
+ const [u,n,T,d,L]=['u14','seats14','years14','rate14','lambda14'].map(id=>{const e=document.getElementById(id),o=e.nextElementSibling;o.textContent=e.value+(o.dataset.unit||'');return +e.value});
+ const grid=Array.from({length:T+1},(_,i)=>i),rows=[['契約','付費席次','效益實現率%','折現率%','年','淨現金流萬元','累積萬元','折現現金流萬元']];
+ const data=[12,n].map((s,j)=>{
+ const c=20+6*s,net=1.5*u-c,name=j?'議約':'全額',a=grid.map(i=>i*net-80);let npv=0;
+ grid.forEach(i=>{let flow=i?net:-80,pv=flow/(1+d/100)**i;npv+=pv;rows.push([name,s,u,d,i,flow,a[i],pv.toFixed(5)])});
+ return {a,name,color:j?'#087969':'#24395b',summary:name+' '+s+' 席　年成本 '+c+' 萬元　ROI '+(100*a[T]/(80+c*T)).toFixed(2)+'%　NPV '+npv.toFixed(2)+' 萬元　'+(net<=0?'無法回收':(a[T]<0?'期間內未回收，推估':'回收期 ')+(80/net).toFixed(2)+' 年')}
+ });
+ document.getElementById('results14').innerHTML=data.map(v=>'<p style="color:'+v.color+'"><b>'+v.summary+'</b></p>').join('')+'<p>若效益不變，議約使每年淨額增加 '+6*(12-n)+' 萬元。'+(n===12?'兩條線重合。':'請再降低效益實現率，檢驗減少席次的風險。')+'</p>';
+ const vals=data.flatMap(v=>v.a),lo=Math.min(...vals),hi=Math.max(20,...vals),X=i=>62+440*i/T,Y=v=>20+145*(hi-v)/(hi-lo);
+ document.getElementById('plot14').innerHTML='<svg role="img" aria-label="兩種契約的累積淨額比較" viewBox="0 0 530 212" style="width:100%">'+[hi,0,lo].map(v=>'<text x="53" text-anchor="end" y="'+(Y(v)+5)+'">'+v+'</text><path stroke="#bcc8cc" d="M62 '+Y(v)+'h440"/>').join('')+grid.map(i=>'<text x="'+X(i)+'" y="197" text-anchor="middle">'+i+'</text>').join('')+data.map((v,j)=>'<polyline fill="none" stroke-width="4" stroke-dasharray="'+(j?'9 5':'none')+'" stroke="'+v.color+'" points="'+v.a.map((a,i)=>X(i)+','+Y(a)).join(' ')+'"/>').join('')+'</svg>';
+ const nb=L*300-15000;
+ document.getElementById('nmb14').textContent='增額淨貨幣效益 ＝ '+L+' 萬 × 0.03 − 15,000 ＝ '+nb.toLocaleString()+' 元。'+(nb===0?'恰好兩平，仍須檢視預算。':nb>0?'在題設門檻下有正淨效益，另查可負擔性。':'在題設門檻下，新增效果不足以抵銷成本。');
+ document.getElementById('csv14').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download='W14_contracts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+}
+persist(['u14','seats14','years14','rate14','lambda14'],'contracts14',compare14);compare14();
 mcq("#final",[
  {q:"健保署想知道「若納入給付，未來幾年總支出增加多少」，該看哪一種分析？",o:["ROI","成本效果分析","預算衝擊分析","回收期"],a:2,e:"支付者的總預算：BIA。"},
  {q:"ROI 的公式是？",o:["總效益 ÷ 總成本","（總效益 − 總成本）÷ 總成本","一次性投入 ÷ 每年淨效益","總成本 − 總效益"],a:1,e:"每投入 1 元淨賺回多少；要寫明幾年期。"},
  {q:"年淨效益 ≤ 0 時，回收期應該顯示？",o:["負數年","0 年","設定下無法回收","100 年"],a:2,e:"不能算出負數年——這是實作四的測試項目。"},
- {q:"新科技「更便宜、更有效」，落在成本效果平面的？",o:["被支配","需價值判斷","優勢，直接採用","要看 ICER"],a:2,e:"Dominant。"},
+ {q:"新科技「更便宜、更有效」，落在成本效果平面的？",o:["被支配","需價值判斷","具優勢，另查可行性","要看 ICER"],a:2,e:"Dominant。"},
  {q:"ICER 的分子應該用？",o:["監測成本","淨遞增成本（已扣掉省下的費用）","醫院收入","授權費"],a:1,e:"先算淨成本，再除以多得到的效果。"},
  {q:"台灣健保對每 QALY 的給付門檻是？",o:["固定 1 倍人均 GDP","固定 3 萬英鎊","無公開固定門檻，綜合判斷並看預算衝擊","不看經濟證據"],a:2,e:"單一健保下，預算衝擊常比 ICER 更關鍵。"},
  {q:"愛德華 HPI 低血壓預測感測器以什麼方式取得健保給付？",o:["獨立 AI 給付碼","功能改善特材加成","NTAP","醫院自費"],a:1,e:"參考品項 6,138 點 ＋40%，限急診或 ASA 3 級以上手術。"},
- {q:"多數影像 AI、文書 AI 目前的給付現況是？",o:["都有獨立給付碼","內含於既有給付，由醫院以效率收益吸收","都有 NTAP","病人自費"],a:1,e:"所以醫院端的 ROI 試算才這麼重要。"},
+ {q:"若合約只收八席授權費，可以直接推算哪一項？",o:["每月節省工時","已知單價時的授權成本","臨床效益","每週使用率"],a:1,e:"付費席次只能決定費用，效益另查。"},
  {q:"NASSS 盤點發現多個面向「高度複雜」，比較好的做法是？",o:["全院一次上線","先小規模試點，設繼續或停止條件","放棄導入","只看技術面"],a:1,e:"複雜面向越多，被放棄或推不開的風險越高。"},
- {q:"ROI 試算的「使用率」應該依據？",o:["授權人數","上線典禮出席人數","實際啟用次數","廠商簡報"],a:2,e:"Kaiser：前三分之一的使用者貢獻 89% 的啟用次數。"}
+ {q:"有 7,260 人曾經使用，如何估算效益實現率？",o:["直接設為百分之百","除以授權人數即可","核對實際現金效益和滿額效益","只看啟用次數"],a:2,e:"使用頻率與現金效益需要分別量測。"}
 ],"#finalscore");
 
 })();
