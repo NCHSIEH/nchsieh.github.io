@@ -219,7 +219,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
 .rtm-legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .rtm-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .scoreline{font-weight:700;color:var(--navy)}
-</style>
+.sim18 input,.sim18 textarea{display:block;width:100%;min-width:0}.sim18 label{display:block;min-width:0}.sim18 output{color:#a43c18;font-weight:bold}.sim18 h3,#bar18{margin-top:18px}.sim18 button{margin:5px 0}.sim18 textarea{min-height:100px}.sim18{overflow-wrap:anywhere}</style>
 <style>
 .rst{border:1px solid #4A5C82;background:transparent;color:#C9D0DE;border-radius:6px;padding:2px 10px;font-size:12.5px;cursor:pointer}
 .rst:hover{border-color:#fff;color:#fff}
@@ -461,7 +461,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
 
 <section class="part" id="p01" data-t="期末形式與自評">
   <div class="ph"><span class="num">01</span><div><h2>期末形式，與你的弱點在哪一週</h2><div class="en">FORMAT · RUBRIC · SELF-CHECK</div></div></div>
-  <p class="one">期末延續期中的<b>康橋紀念醫院</b>：一年後的新決策。個人作答，閱讀一份擬真個案後回答 5 題。</p>
+  <p class="one">本站限考前練習，考試時請關閉。個人作答，閱讀一份擬真個案後回答 5 題。</p>
   <div class="grid4">
     <div class="kpi o"><div class="v">30%</div><div class="l">學期成績比重</div></div>
     <div class="kpi"><div class="v">5<small> 題</small></div><div class="l">閱讀擬真個案後作答；範圍 W10–W17，並整合全學期框架</div></div>
@@ -514,7 +514,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
   <div class="wd form">
     <div class="wh"><h3 id="c1h">練習情境</h3><button class="btn" id="c1new">換一組數字</button></div>
     <div class="detail" id="c1q" style="margin-top:0"></div>
-    <div class="grid3"><div><label>(a) PPV（%）</label><input id="c1-a"></div><div><label>(b) 敏感度（%）</label><input id="c1-b"></div><div><label>(c) NNE（每抓到 1 位要看幾則）</label><input id="c1-c"></div></div>
+    <div class="grid3"><div><label>(a) PPV（%）</label><input id="c1-a"></div><div><label>(b) 敏感度（%）</label><input id="c1-b"></div><div><label>(c) NNE（每找到 1 則真陽性須查看幾則，PPV 用比例）</label><input id="c1-c"></div></div>
     <div style="margin-top:8px;display:flex;gap:8px;align-items:center"><button class="btn oc" id="c1ck">核對並看算式</button><span id="c1msg" style="font-weight:700"></span></div>
     <div class="detail" id="c1sol" style="display:none"></div>
   </div>
@@ -545,7 +545,12 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <div style="margin-top:8px;display:flex;gap:8px;align-items:center"><button class="btn oc" id="c3ck">核對並看算式</button><span id="c3msg" style="font-weight:700"></span></div>
     <div class="detail" id="c3sol" style="display:none"></div>
   </div>
-</section>
+<div class="wd sim18"><div class="wh"><h3>效果和預算，哪一項會改變決定？</h3><span class="tag a">獨立練習</span></div>
+<p>虛構復健服務每年服務 500 人。相較常規服務，每人多花 8,000 元，基準估計每人可少支出 6,000 元、增加 0.01 QALY。假設門檻為每 QALY 100 萬元。請分別調整節省額及健康增益。</p>
+<div class="grid3"><label>保留的節省額 <output></output><input id="save18" type="range" min="0" max="150" value="100" step="5"></label><label>保留的健康增益 <output></output><input id="gain18" type="range" min="0" max="150" value="100" step="5"></label><label>年度追加預算 <output></output><input id="cap18" type="range" min="0" max="400" step="10" value="150"></label></div>
+<div id="bar18"></div><div class="detail" id="res18" aria-live="polite"></div>
+<button class="btn" id="half18">兩項效果減半</button> <button class="btn" id="base18">回到基準</button>
+<h3>交給決策者的一段話</h3><div class="grid2"><label>寫出比較對象及年度收支<textarea id="ev18"></textarea></label><label>寫出立場、負責人及重評條件<textarea id="act18"></textarea></label></div><p id="todo18"></p><button class="btn" id="dl18">下載本次試算與建議</button></div></section>
 
 <section class="part" id="p07" data-t="判斷題庫">
   <div class="ph"><span class="num">07</span><div><h2>判斷題庫：W10–W17 隨機 12 題</h2><div class="en">MIXED QUESTION BANK · RANDOM DRAW</div></div></div>
@@ -595,7 +600,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <div class="detail" id="cktxt"></div>
     <div style="margin-top:8px;display:flex;gap:8px;align-items:center"><button class="btn oc" id="allcopy">複製本頁所有練習與自評</button><span id="allmsg" style="font-size:13px;color:var(--green)"></span></div>
   </div>
-  <div class="closing"><div class="tag o">CLOSING</div><h2 style="margin-top:8px">框架 → 證據 → 判斷 → 建議</h2><p style="color:var(--mute)">每一題都先想：用哪一週的框架？引用哪個數字？表態是什麼？誰負責、看什麼指標、什麼時候停？</p></div>
+  <details class="wd"><summary>延伸閱讀與查核工具</summary><p><a href="https://academic.oup.com/intqhc/article/35/4/mzad072/7282369" target="_blank" rel="noopener">Bradford 病人流程研究</a></p><p><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=I0050021" target="_blank" rel="noopener">個人資料保護法</a></p><p><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0020176" target="_blank" rel="noopener">人體研究法</a></p><p><a href="https://www.imdrf.org/sites/default/files/docs/imdrf/final/technical/imdrf-tech-140918-samd-framework-risk-categorization-141013.pdf" target="_blank" rel="noopener">IMDRF 風險架構</a></p><p><a href="https://www.nasa.gov/directorates/somd/space-communications-navigation-program/technology-readiness-levels/" target="_blank" rel="noopener">NASA 技術成熟度</a></p><p><a href="https://pure.york.ac.uk/portal/en/publications/three-horizons-a-pathways-practice-for-transformation/" target="_blank" rel="noopener">三地平線</a></p><p><a href="https://www.thoughtworks.com/radar/faq" target="_blank" rel="noopener">技術雷達</a></p><p><a href="https://blogs.worldbank.org/en/impactevaluations/when-your-difference-differences-has-too-many-differences" target="_blank" rel="noopener">世界銀行差分方法</a></p><p><a href="https://www.nice.org.uk/process/pmg4/chapter/appendix-i-quality-appraisal-checklist-economic-evaluations" target="_blank" rel="noopener">NICE 經濟評估檢核</a></p></details><div class="closing"><div class="tag o">CLOSING</div><h2 style="margin-top:8px">框架 → 證據 → 判斷 → 建議</h2><p style="color:var(--mute)">每一題都先想：用哪一週的框架？引用哪個數字？表態是什麼？誰負責、看什麼指標、什麼時候停？</p></div>
 </section>
 
 </main>
@@ -654,7 +659,7 @@ const kpi=(v,l,c="")=>`<div class="kpi ${c}"><div class="v">${v}</div><div class
 
 const SV=k=>k===1?`<svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px"><circle cx="8" cy="8" r="6.5" fill="${C.navy}"/></svg>`:k===2?`<svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px"><circle cx="8" cy="8" r="6.5" fill="#fff" stroke="${C.navy}" stroke-width="1.5"/><path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="${C.navy}"/></svg>`:k===3?`<svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px"><circle cx="8" cy="8" r="6" fill="#fff" stroke="${C.navy}" stroke-width="1.5"/></svg>`:"·";
 
-const SUM={"10": {"rows": [["RPM 四層", "感測 → 傳輸 → 分析 → 行動；最常斷在「行動」"], ["實證", "成功者有 24 小時回應系統（TIM-HF2）；失敗者使用率下降、回應未連結調藥（BEAT-HF）"], ["警示設計", "絕對值、個人基準、趨勢、組合；沒有資料不等於正常"], ["警示疲勞", "同批資料，規則 A 警示是規則 B 的 13 倍，有意義者僅 19%"], ["數位療法", "宣稱決定身分；DiGA 先給付再證明；Pear：有證據不等於有給付（執行長歸因於拒付，屬推論）"], ["制度", "美國付「看資料的時間」；台灣 2024 擴大通訊診察，但監測人力無給付"]], "q": "你的儀表板若真的上線，週末的紅燈誰來接？"}, "11": {"rows": [["五層架構", "設備 → 網路資安 → 資料平台 → 應用 → 決策治理；多數卡在資料整合"], ["指揮中心", "看見、預見、行動、協調；成效來自跨部門授權（Johns Hopkins）"], ["智慧病房", "量即入、警示到對的人；離床警示單獨使用無法減少跌倒"], ["數位孿生", "模型 → 影子 → 孿生；能模擬、能回饋才算孿生"], ["機器人", "先成功於重複、可標準化的工作；證據多為自報"], ["居家醫院", "美國豁免延至 2030；台灣在宅急症 89.9% 在家完成；服務藍圖要含失效備援"]], "q": "王伯伯那 14 小時，哪一段可以用本週的科技縮短？誰需要改變工作方式？"}, "12": {"rows": [["證據落差", "多數 AI 醫材只有回溯證據；準≠有效，中間還有流程、行為、處置"], ["證據階梯", "內部 → 外部 → 早期臨床 → RCT → 上市後；結論不可越級"], ["差異中的差異", "兩組前後變化相減；前提是平行趨勢，算出來不等於因果已證實"], ["報告與評讀", "報告指引看完整性，PROBAST+AI 看偏誤；都不能證明臨床有效"], ["指標與結論", "事件少時別看準確率；非劣性不等於優越，點估計要看區間"], ["公平性", "偏誤常藏在標籤與測量；先定義保障誰，再選公平定義；做次族群分析"]], "q": "下次看到「準確率 9X%」，你會先問哪三個問題？"}, "13": {"rows": [["SaMD 判定", "看預期用途與宣稱，不看技術；同技術不同文案，身分不同"], ["風險分級", "IMDRF 情境 × 資訊重要性；台灣三級、歐盟 Rule 11 較嚴"], ["各國監管", "全生命週期：FDA PCCP、歐盟部署者義務、台灣基本法＋衛福部指引"], ["可解釋性", "用來檢查與稽核，不能取代驗證；小心加重自動化偏誤"], ["模型卡", "用途、資料、效能、次族群、限制、維護——「限制：無」是警訊"], ["資料治理", "特種個資、憲判 13 號退出權；假名化仍是個資；聯邦學習讓資料不出院"]], "q": "如果你的醫院要用病歷訓練 AI，第一個要找的是誰？資訊室、IRB，還是法務？"}, "14": {"rows": [["三種評估", "醫院看 ROI、支付者看 CEA 與預算衝擊——先問給誰看"], ["盤點", "硬性效益才算現金；軟性效益另列；別漏了水面下的成本"], ["HTA", "臨床、經濟、倫理、組織一起看；台灣無固定門檻，預算衝擊很關鍵"], ["給付", "台灣要證明幫健保省錢、要 RCT；多數 AI 目前沒有額外給付"], ["導入", "NASSS 看複雜度；變革管理決定使用率"], ["ROI 關鍵", "使用率是第一變數：本例至少約 64% 才能 3 年回本"]], "q": "你單位想導入的方案，「使用率」最可能卡在哪一個 NASSS 面向？"}, "15": {"rows": [["實施落差", "多數失敗發生在「採用」與「持續」，根因多在組織而非技術"], ["NASSS", "七個面向評複雜度；複雜面向越多，越難推廣與持續"], ["治理架構", "三層結構＋跨專業委員會；每套 AI 都要有臨床與模型雙負責人"], ["生命週期", "提案 → 評估 → 靜默測試 → 上線 → 監測 → 退場"], ["風險與監測", "依影響 × 自主分級；五類指標＋事先寫好警戒線與停用條件"], ["變更與撤回", "模型、閾值、提示詞、知識庫更新都要再驗證；保留回復舊版的方法"], ["變革管理", "Kotter（組織）＋ ADKAR（個人）；先改流程，再上系統"], ["人才", "AI 素養分層；用 RACI 確保每項工作都有人負責"]], "q": "你單位的每一套 AI，出問題時第一個接到通知的人是誰？"}, "16": {"rows": [["TRL", "1–3 研究、4–6 開發、7–9 臨床與上市；醫療的 7–8 級最久最貴"], ["死亡之谷", "TRL 4–7 資金斷層；醫院提供場域與夥伴，是跨越的關鍵"], ["證據", "分析驗證 → 臨床驗證 → 臨床效用；證據要求與風險相稱（NICE）"], ["法規", "依預期用途判斷是否為 SaMD；FDA 510(k)／De Novo／PMA；PCCP"], ["給付", "受益者 ≠ 付費者；美國 NTAP、CPT，德國 DiGA，台灣仍在建立"], ["產學", "委託、共同開發、授權、衍生新創；先談清楚資料與智財"], ["案例", "技術都成功，成敗取決於法規 × 給付 × 商業模式"]], "q": "你感興趣的那項產品，五種成熟度中最弱的是哪一項？"}, "17": {"rows": [["前瞻方法", "成熟度曲線辨炒作、三地平線配資源、情境規劃找穩健策略；事先寫停止條件"], ["AI 前沿", "多模態、基礎模型、AI Agent；模擬勝出 ≠ 臨床效益"], ["精準醫療", "定序成本約 20 年降 19 萬倍；藥物基因體學最快落地"], ["數位孿生", "把學習型體系推到個人層級；目前多在研究階段"], ["感測與機器人", "從主動量測到無感監測；腦機介面屬地平線 3"], ["社會與永續", "高齡化最確定；醫療排放約 4.4%；公平最容易被犧牲"]], "q": "你選的那項新科技，現在缺的是技術、證據、制度，還是信任？"}};
+const SUM={"10": {"rows": [["RPM 四層", "感測 → 傳輸 → 分析 → 行動；最常斷在「行動」"], ["實證", "比較研究的收案對象、回應時段、持續使用及結局，避免由單一差異推論成敗"], ["警示設計", "絕對值、個人基準、趨勢、組合；沒有資料不等於正常"], ["警示疲勞", "同批資料，規則 A 警示是規則 B 的 13 倍，有意義者僅 19%"], ["數位療法", "宣稱決定身分；DiGA 先給付再證明；Pear：有證據不等於有給付（執行長歸因於拒付，屬推論）"], ["制度", "分開查服務適用條件、監測人力、支付項目和生效日期"]], "q": "你的儀表板若真的上線，週末的紅燈誰來接？"}, "11": {"rows": [["五層架構", "設備 → 網路資安 → 資料平台 → 應用 → 決策治理；查核欄位和識別碼能否對接"], ["指揮中心", "看見、預見、行動、協調；成效來自跨部門授權（Johns Hopkins）"], ["智慧病房", "量即入、警示到對的人；離床警示單獨使用無法減少跌倒"], ["數位孿生", "模型 → 影子 → 孿生；能模擬、能回饋才算孿生"], ["機器人", "先成功於重複、可標準化的工作；證據多為自報"], ["居家醫院", "查清收案與轉回條件，服務藍圖要含失效備援"]], "q": "王伯伯那 14 小時，哪一段可以用本週的科技縮短？誰需要改變工作方式？"}, "12": {"rows": [["證據落差", "多數 AI 醫材只有回溯證據；準≠有效，中間還有流程、行為、處置"], ["證據階梯", "內部 → 外部 → 早期臨床 → RCT → 上市後；結論不可越級"], ["差異中的差異", "兩組前後變化相減；前提是平行趨勢，算出來不等於因果已證實"], ["報告與評讀", "報告指引看完整性，PROBAST+AI 看偏誤；都不能證明臨床有效"], ["指標與結論", "事件少時別看準確率；非劣性不等於優越，點估計要看區間"], ["公平性", "偏誤常藏在標籤與測量；先定義保障誰，再選公平定義；做次族群分析"]], "q": "下次看到「準確率 9X%」，你會先問哪三個問題？"}, "13": {"rows": [["SaMD 判定", "看預期用途與宣稱，不看技術；同技術不同文案，身分不同"], ["風險分級", "IMDRF 情境 × 資訊重要性；台灣三級、歐盟 Rule 11 較嚴"], ["各國監管", "全生命週期：FDA PCCP、歐盟部署者義務、台灣基本法＋衛福部指引"], ["可解釋性", "用來檢查與稽核，不能取代驗證；小心加重自動化偏誤"], ["模型卡", "用途、資料、效能、次族群、限制、維護——「限制：無」是警訊"], ["資料治理", "特種個資、憲判 13 號退出權；假名化仍是個資；聯邦學習讓資料不出院"]], "q": "如果你的醫院要用病歷訓練 AI，第一個要找的是誰？資訊室、IRB，還是法務？"}, "14": {"rows": [["三種評估", "醫院看 ROI、支付者看 CEA 與預算衝擊——先問給誰看"], ["盤點", "硬性效益才算現金；軟性效益另列；別漏了水面下的成本"], ["HTA", "臨床、經濟、倫理、組織一起看；台灣無固定門檻，預算衝擊很關鍵"], ["給付", "台灣要證明幫健保省錢、要 RCT；多數 AI 目前沒有額外給付"], ["導入", "NASSS 看複雜度；變革管理決定使用率"], ["ROI 關鍵", "使用率是第一變數：本例至少約 64% 才能 3 年回本"]], "q": "你單位想導入的方案，「使用率」最可能卡在哪一個 NASSS 面向？"}, "15": {"rows": [["實施落差", "多數失敗發生在「採用」與「持續」，根因多在組織而非技術"], ["NASSS", "七個面向評複雜度；複雜面向越多，越難推廣與持續"], ["治理架構", "三層結構＋跨專業委員會；每套 AI 都要有臨床與模型雙負責人"], ["生命週期", "提案 → 評估 → 靜默測試 → 上線 → 監測 → 退場"], ["風險與監測", "依影響 × 自主分級；五類指標＋事先寫好警戒線與停用條件"], ["變更與撤回", "模型、閾值、提示詞、知識庫更新都要再驗證；保留回復舊版的方法"], ["變革管理", "Kotter（組織）＋ ADKAR（個人）；先改流程，再上系統"], ["人才", "AI 素養分層；用 RACI 確保每項工作都有人負責"]], "q": "你單位的每一套 AI，出問題時第一個接到通知的人是誰？"}, "16": {"rows": [["TRL", "1–3 研究、4–6 開發、7–9 臨床與上市；醫療的 7–8 級最久最貴"], ["死亡之谷", "TRL 4–7 資金斷層；醫院提供場域與夥伴，是跨越的關鍵"], ["證據", "分析驗證 → 臨床驗證 → 臨床效用；證據要求與風險相稱（NICE）"], ["法規", "依預期用途判斷是否為 SaMD；FDA 510(k)／De Novo／PMA；PCCP"], ["給付", "受益者 ≠ 付費者；美國 NTAP、CPT，德國 DiGA，台灣仍在建立"], ["產學", "委託、共同開發、授權、衍生新創；先談清楚資料與智財"], ["案例", "分別檢查技術、臨床證據、法規、生產品質與商業服務"]], "q": "你感興趣的那項產品，五種成熟度中最弱的是哪一項？"}, "17": {"rows": [["前瞻方法", "期望曲線辨炒作、三地平線配資源、情境規劃找穩健策略；事先寫停止條件"], ["AI 前沿", "多模態、基礎模型、AI Agent；模擬勝出 ≠ 臨床效益"], ["精準醫療", "查定序生產成本後，另查判讀、諮詢、臨床效益與支付條件"], ["數位孿生", "把學習型體系推到個人層級；目前多在研究階段"], ["感測與機器人", "從主動量測到無感監測；依用途、試驗與可持續性分配資源"], ["社會與永續", "比較人口占比與人數，區分取代與新增服務，另查未使用者"]], "q": "你選的那項新科技，現在缺的是技術、證據、制度，還是信任？"}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const WT={10:"遠距病人監測與數位療法",11:"智慧醫院、數位孿生與居家醫院",12:"醫療 AI 實證評估",13:"醫療 AI 法規、倫理與資料治理",14:"數位健康經濟評估與導入策略",15:"智慧醫療的組織治理與變革管理",16:"技術成熟度與產業化路徑",17:"前瞻科技趨勢"};
 const WURL=w=>`../w${w}/`;
@@ -722,14 +727,14 @@ $("#c3ck").onclick=()=>{const {m,r,c,q,P,T}=C3;const mon=m*1000,sav=r*c*1e4,net=
  ["a","b","c","d","e","f"].forEach((x,i)=>{const el=$("#c3-"+x),v=num(el.value);const g=v!=null&&(Math.abs(v-ans[i])<=Math.max(1.5,Math.abs(ans[i])*0.002));el.classList.remove("hcok","hcno");if(el.value.trim())el.classList.add(g?"hcok":"hcno");if(g)ok++});
  $("#c3msg").textContent=`${ok} / 6`;$("#c3msg").style.color=ok===6?C.green:C.navy;$("#c3sol").style.display="block";
  const net2=mon-sav/2,icer2=net2/(1000*q/2);
- $("#c3sol").innerHTML=`(a) ${fmt(m,0)} × 1,000 ＝ <b>${fmt(mon,0)} 元</b><br>(b) ${r} 次 × ${c} 萬 ＝ <b>${fmt(sav,0)} 元</b><br>(c) 淨遞增成本 ＝ ${fmt(mon,0)} − ${fmt(sav,0)} ＝ <b>${fmt(net,0)} 元</b>${net<=0?"（≤ 0：更便宜、更有效——優勢）":""}<br>(d) ${fmt(net,0)} ÷ ${r} ＝ <b>${fmt(per,0)} 元</b>／每避免一次<br>(e) QALY ＝ 1,000 × ${q} ＝ ${fmt(1000*q,1)}；ICER ＝ <b>${fmt(icer,0)} 元／QALY</b>——${net<=0?"優勢":icer<=T?"低於門檻":"高於門檻"}<br>(f) 預算衝擊 ＝ ${fmt(P,0)} 人 × 每人淨增 ${fmt(net/1000,0)} 元 ＝ <b>${fmt(bia,0)} 元／年</b><br><span style="color:var(--ochre);font-weight:700">敏感度：</span>效果與 QALY 都減半時，ICER ＝ ${fmt(icer2,0)} 元／QALY。<br><span style="font-size:13px;color:var(--mute)">換成醫院觀點（論量計酬）：少一次再入院也少一筆收入——先寫清楚觀點（W14 第 07 段、W16 第 10 段）。</span>`};
+ $("#c3sol").innerHTML=`(a) ${fmt(m,0)} × 1,000 ＝ <b>${fmt(mon,0)} 元</b><br>(b) ${r} 次 × ${c} 萬 ＝ <b>${fmt(sav,0)} 元</b><br>(c) 淨遞增成本 ＝ ${fmt(mon,0)} − ${fmt(sav,0)} ＝ <b>${fmt(net,0)} 元</b>${net<0?"（成本下降、效果增加）":""}<br>(d) ${fmt(net,0)} ÷ ${r} ＝ <b>${fmt(per,0)} 元</b>／每避免一次<br>(e) QALY ＝ 1,000 × ${q} ＝ ${fmt(1000*q,1)}；ICER ＝ <b>${fmt(icer,0)} 元／QALY</b>——${net<=0?"優勢":icer<=T?"低於門檻":"高於門檻"}<br>(f) 預算衝擊 ＝ ${fmt(P,0)} 人 × 每人淨增 ${fmt(net/1000,0)} 元 ＝ <b>${fmt(bia,0)} 元／年</b><br><span style="color:var(--ochre);font-weight:700">敏感度：</span>效果與 QALY 都減半時，ICER ＝ ${fmt(icer2,0)} 元／QALY。<br><span style="font-size:13px;color:var(--mute)">換成醫院觀點（論量計酬）：少一次再入院也少一筆收入——先寫清楚觀點（W14 第 07 段、W16 第 10 段）。</span>`};
 
 /* 07 question bank */
 const QB=[
  [10,"RPM 四層中，最常「斷掉」的是哪一層？",["感測","傳輸","分析","行動"],3,"感測 → 傳輸 → 分析 → 行動；最常斷在「行動」：沒有人接、沒有連結調藥。"],
  [10,"BEAT-HF 沒有降低再入院，講義指出的問題是？",["裝置太貴","使用率下降、回應未連結調藥","樣本太大","沒有給付碼"],1,"成功者有 24 小時回應系統（TIM-HF2）。"],
  [10,"Pear Therapeutics 的教訓是？",["沒有證據","有許可與證據，不等於有給付","技術不成熟","法規禁止"],1,"有證據不等於有給付；破產原因屬推論。"],
- [11,"智慧醫院五層架構中，多數醫院卡在哪一層？",["設備","網路資安","資料平台／整合","應用"],2,"多數卡在資料整合。"],
+ [11,"智慧醫院五層架構中，跨系統整合主要涉及哪一層？",["設備","網路資安","資料平台／整合","應用"],2,"查核欄位和識別碼能否對接。"],
  [11,"指揮中心的成效主要來自？",["螢幕牆","跨部門授權與流程重組","AI 預測","人力增加"],1,"看見、預見、行動、協調；成效來自跨部門授權。"],
  [11,"居家醫院的服務藍圖一定要包含？",["行銷計畫","失效時的備援","機器人","數位孿生"],1,"要含失效備援。"],
  [12,"PROBAST+AI 主要用來看什麼？",["研究是否有效","研究的偏誤風險與適用性","報告是否完整","價格"],1,"報告指引看完整性，PROBAST+AI 看偏誤；都不能證明臨床有效。"],
@@ -749,15 +754,15 @@ const QB=[
  [15,"「效果不好就停」作為停用條件的問題是？",["太嚴格","不可判定：沒有事件、指標、門檻與決定者","太具體","沒問題"],1,"停用條件要事先寫清楚、可判定。"],
  [15,"ADKAR 中，常見錯誤是直接從哪一階開始？",["認知","意願","知識（辦教育訓練）","強化"],2,"沒先處理認知與意願。"],
  [15,"靜默測試的價值是？",["讓病人先用","不影響病人，在本院資料看見真實表現","省錢","取得許可"],1,"最划算的保險。"],
- [16,"醫療的 TRL 7–8 為什麼特別久、特別貴？",["程式難寫","需要臨床證據與法規許可","硬體昂貴","市場太小"],1,"往往比前六級加起來還要久。"],
+ [16,"醫療的 TRL 7–8 為什麼特別久、特別貴？",["程式難寫","需要臨床證據與法規許可","硬體昂貴","市場太小"],1,"視用途及驗證環境確認證據缺口。"],
  [16,"五種成熟度中，決定產品離病床邊多遠的是？",["最高的一根","最低的一根","平均","技術"],1,"最弱的一項決定下一筆資金花在哪。"],
  [16,"採購合約的「服務終止與替代」條款，是為了？",["降價","公司停業或停產時，資料返還與服務接手","延長保固","增加功能"],1,"合約要替「公司不在了」那一天做準備。"],
  [16,"德國 DiGA 的設計是？",["先證明再給付","先給付、再證明","不需證據","只給高風險"],1,"暫列期間要提出證據，不成立就刪除。"],
- [17,"科技雷達四環由內到外是？",["採用 → 試行 → 評估 → 觀望","觀望 → 評估 → 試行 → 採用","試行 → 採用 → 評估 → 觀望","評估 → 觀望 → 採用 → 試行"],0,"每環都要寫往內移的訊號與停止或降級條件。"],
+ [17,"科技雷達四環由內到外是？",["採用 → 試行 → 評估 → 觀察","觀察 → 評估 → 試行 → 採用","試行 → 採用 → 評估 → 觀察","評估 → 觀察 → 採用 → 試行"],0,"每環都要寫往內移的訊號與停止或降級條件。"],
  [17,"情境規劃的產出是？",["哪個情境會發生","無論哪個發生都該做的事","單一預測","科技清單"],1,"穩健策略與早期訊號。"],
  [17,"「AI 診斷是醫師的四倍」，五個問題中最該先問的是？",["顏色","情境：模擬、回溯，還是真實病人？","公司股價","作者國籍"],1,"模擬勝出 ≠ 臨床效益。"]
 ];
-let qbSet=[];function qbDraw(){const idx=QB.map((_,i)=>i).sort(()=>Math.random()-0.5).slice(0,12).sort((a,b)=>QB[a][0]-QB[b][0]);qbSet=idx;const box=$("#qb");box.innerHTML="";let ok=0,dn=0;const wrong=[];
+let qbSet=[];function qbDraw(){const pool=QB.map((_,i)=>i);for(let j=pool.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[pool[j],pool[k]]=[pool[k],pool[j]]}const idx=pool.slice(0,12).sort((a,b)=>QB[a][0]-QB[b][0]);qbSet=idx;const box=$("#qb");box.innerHTML="";let ok=0,dn=0;const wrong=[];
  idx.forEach(i=>{const [w,q,o,a,e]=QB[i];const row=h("div",{class:"q"});row.appendChild(h("div",{class:"qt"},`<span class="tag gray" style="margin-right:6px">W${w}</span>${q}`));const bx=h("div",{style:"display:flex;gap:6px;flex-wrap:wrap"});const fb=h("div",{class:"fb"});let d=false;
   o.forEach((t,k)=>{const b=h("button",{class:"btn"},t);b.onclick=()=>{if(d)return;d=true;dn++;const g=k===a;if(g)ok++;else wrong.push(w);b.style.background=g?"#E1EEE6":"#F6E3DA";if(!g)bx.children[a].style.background="#E1EEE6";fb.className="fb show "+(g?"ok":"no");fb.innerHTML=(g?"<b>正確。</b>":"<b>再想想。</b>")+e;$("#qbscore").textContent=`${ok} / ${idx.length}`+(dn===idx.length?"　✓":"");
    if(dn===idx.length){const ws=[...new Set(wrong)].sort();const hist=LS.get("qbh",[]);hist.push(ok);LS.set("qbh",hist.slice(-10));$("#qbtxt").innerHTML=ws.length?`答錯的題目來自：${ws.map(x=>`<a href="${WURL(x)}" style="color:var(--ochre);font-weight:700">W${x}</a>`).join("、")}——回去看那幾週的重點回顧。<br>近幾輪成績：${hist.slice(-10).join("、")}（每輪 12 題）`:`全對。近幾輪成績：${hist.slice(-10).join("、")}`}};bx.appendChild(b)});
@@ -783,17 +788,29 @@ choiceRows("#trq",[
 ],["TRL 4","TRL 6","TRL 7","TRL 8"],"#trscore");
 persist(["r-1","r-2","r-3"],"route",route);
 function route(){const t=["地平線 1","地平線 2","地平線 3"].map((n,i)=>{const s=$("#r-"+(i+1)).value.trim();if(!s)return `<span style="color:var(--ochre);font-weight:700">✕</span> ${n}：未填`;const miss=[];if(!/(\d|月|季|年)/.test(s))miss.push("指標或時程");if(!/(停止|暫停|退回|降級|若|未達|否則)/.test(s))miss.push("停止或降級條件");return `<span style="color:${miss.length?C.amber:C.green};font-weight:700">${miss.length?"△":"✓"}</span> ${n}：${miss.length?"缺 "+miss.join("、"):"有行動、時程或指標、停止條件"}`});
- $("#rtxt").innerHTML=t.join("<br>")+"<br><span style='font-size:13px;color:var(--mute)'>地平線 3 不能是零；雷達能往內移，也要能往外退（W17）。</span>"}
+ $("#rtxt").innerHTML=t.join("<br>")+"<br><span style='font-size:13px;color:var(--mute)'>三地平線可同時進行，並非三個固定年份；雷達能往內移，也要能往外退（W17）。</span>"}
 route();
 
 /* 10 formula card + checklist */
-const FM=[["警示 PPV","需介入（真陽性）÷ 發出的警示","W8、W10"],["NNE","1 ÷ PPV：每抓到 1 位要看幾則","W8"],["及時查看率","時限內有人查看 ÷ 該時段警示","W15"],["每人每日工作量","每月警示 ÷（人數 × 工作日）","W10"],["差異中的差異","（介入後 − 介入前）−（對照後 − 對照前）","W12"],["ROI","（總效益 − 總成本）÷ 總成本；寫明幾年期","W14"],["回收期","一次性投入 ÷ 年淨效益；淨效益 ≤ 0 寫「無法回收」","W14"],["損益兩平使用率","（一次性＋年成本 × 年數）÷（全員年效益 × 年數）","W14"],["淨成本（支付者）","總成本 − 省下的費用","W14"],["每避免一次的淨成本","淨成本 ÷ 避免次數","W14"],["ICER","淨成本 ÷ 增加的 QALY；與門檻比較","W14"],["預算衝擊","適用人數 × 每人淨增成本（每年）","W14"],["醫院觀點","−總成本 − 少收的淨收益（論量計酬）","W14、W16"],["敏感度","效果減半時，結論還成立嗎？","W14"]];
+const FM=[["警示 PPV","需介入（真陽性）÷ 發出的警示","W8、W10"],["NNE","1 ÷ PPV：每抓到 1 位要看幾則","W8"],["及時查看率","時限內有人查看 ÷ 該時段警示","W15"],["每人每日工作量","每月警示 ÷（人數 × 工作日）","W10"],["差異中的差異","（介入後 − 介入前）−（對照後 − 對照前）","W12"],["ROI","（總效益 − 總成本）÷ 總成本；寫明幾年期","W14"],["回收期","一次性投入 ÷ 年淨效益；淨效益 ≤ 0 寫「無法回收」","W14"],["損益兩平使用率","（一次性＋年成本 × 年數）÷（全員年效益 × 年數）","W14"],["淨成本（支付者）","總成本 − 省下的費用","W14"],["每避免一次的淨成本","淨成本 ÷ 避免次數","W14"],["ICER","淨成本 ÷ 增加的 QALY；與門檻比較","W14"],["預算衝擊","適用人數 × 每人淨增成本（每年）","W14"],["醫院觀點","−總成本 − 少收的淨收益（論量計酬）","W14、W16"],["敏感度分析","效果減半時，結論還成立嗎？","W14"]];
 $("#fm").innerHTML=`<tr><th style="width:170px">名稱</th><th>算式</th><th style="width:90px">出處</th></tr>`+FM.map(f=>`<tr><td class="f">${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td></tr>`).join("");
 $("#prt").onclick=()=>{document.body.classList.add("pfm");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("pfm"),500)},50)};
 const CK=[["pp","紙本講義與筆記（W10–W17，也可帶 W1–W8）"],["calc","計算機"],["fm","這張公式卡"],["sum","複習過各週「重點回顧」頁"],["icer","練過一次 ICER 與預算衝擊（第 06 段）"],["rule","知道不可使用生成式 AI、上網、與他人討論"],["four","作答用四步：框架 → 證據 → 判斷 → 建議"]];
 const ckS=LS.get("ck",{});function ck(){LS.set("ck",ckS);const n=CK.filter(([k])=>ckS[k]).length;$("#cktxt").innerHTML=n===CK.length?"<span style='color:var(--green);font-weight:700'>全部準備好了。</span>":`已完成 ${n} / ${CK.length}。`}togs("#ck",CK,ckS,ck);ck();
 $("#allcopy").onclick=()=>{const v=id=>$("#"+id).value.trim()||"（未填）";copyText(["W18 期末複習：我的練習紀錄",`【自評】${Object.keys(WT).map(w=>`W${w} ${sc[w]??50}`).join("｜")}`,"【四步作答練習】",`① ${v("a4-1")}`,`② ${v("a4-2")}`,`③ ${v("a4-3")}`,`④ ${v("a4-4")}`,"【治理寫作】",`RACI：R ${v("g-r")}｜A ${v("g-a")}｜C ${v("g-c")}｜I ${v("g-i")}`,`指標：${v("g-m1")}／${v("g-m2")}／${v("g-m3")}`,`停用條件：${v("g-s")}`,"【三年路線】",`H1：${v("r-1")}`,`H2：${v("r-2")}`,`H3：${v("r-3")}`,`【題庫近幾輪】${LS.get("qbh",[]).join("、")||"—"}`].join("\n"),"#allmsg")};
 
+const params18=['save18','gain18','cap18'],ids18=[...params18,'ev18','act18'];
+function change18(){
+ const [s,g,b]=params18.map((id,i)=>{let el=$('#'+id);el.previousElementSibling.textContent=el.value+(i===2?' 萬元':'%');return +el.value})
+ const net=400-3*s,q=g/20;
+ const lines=[['年度淨成本',net],['追加預算',b]];
+ $('#bar18').innerHTML=lines.map(([k,v],i)=>'<div>'+k+'　'+v+' 萬元</div><div style="height:14px;background:#e8ebed;margin-bottom:10px;position:relative"><div style="position:absolute;left:'+((50+Math.min(0,v))/4.5)+'%;height:100%;width:'+Math.abs(v)/4.5+'%;background:'+(i?'#213c56':v>b?'#ab421f':'#08716a')+'"></div><div style="position:absolute;left:11.111%;height:100%;border-left:1px solid #101820"></div></div>').join('');
+ $('#res18').textContent='年增額 '+q+' QALY。'+(!q?'健康增益為零，ICER 無法定義。':net<0?'效果增加且成本下降。':'ICER 為 '+(net/q).toFixed(2)+' 萬元／QALY，'+(net>100*q?'超過':'未超過')+'假設門檻。')+(net>b?'年度預算缺口 '+(net-b)+' 萬元。':'年度預算足夠。');
+ $('#todo18').textContent=['ev18','act18'].every(k=>$('#'+k).value.trim())?'兩欄已填。調整一項假設，再檢查原建議。':'先完成兩欄，並核對單位。';
+ $('#dl18').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['W18 復健服務模擬','節省額 '+s+'%，健康增益 '+g+'%，年度追加預算 '+b+' 萬元','年度淨成本 '+net+' 萬元',$('#res18').textContent,$('#ev18').value,$('#act18').value].join('\n')],{type:'text/plain;charset=utf-8'}));a.download='W18-復健服務練習.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+}
+persist(ids18,'rehab',change18);change18();
+for(const [id,vs] of [['half18',[50,50]],['base18',[100,100,150]]])$('#'+id).onclick=()=>vs.forEach((v,i)=>{let el=$('#'+params18[i]);el.value=v;el.dispatchEvent(new Event('input'))});
 })();
 </script>
 </body>
