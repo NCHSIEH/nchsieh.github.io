@@ -219,7 +219,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
 .rtm-legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .rtm-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .scoreline{font-weight:700;color:var(--navy)}
-</style>
+.lab16{border-top:4px solid #087969;padding:22px;background:#edf4f3;margin:20px auto}.lab16 h3{font-size:22px;margin:12px 0}.lab16 label{display:block;margin:12px 0}.lab16 input[type=text]{display:block;width:100%;padding:10px;border:1px solid #9aacb1;font:inherit}.lab16 summary{cursor:pointer}#cards15{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cards15>div{background:white;padding:12px}#cards15 svg{width:100%;display:block}html{scroll-padding-top:80px;scroll-behavior:auto}.brand,.rst,#ptxt{white-space:nowrap}@media(max-width:760px){.topbar{position:static}.topbar .meta:not(#ptxt),.topbar .pbar{display:none}.topbar .in{gap:6px;padding:10px}.brand{font-size:14px}.topbar .meta{font-size:12px}.rst{padding:6px}.topbar .brand .dot{font-size:11px}html{scroll-padding-top:10px}.wd{overflow-x:auto}main,.part,.wd{min-width:0}#cards15{grid-template-columns:1fr}}#money16{padding:12px;color:white;background:#183952}#graph16 svg{display:block;width:100%;max-width:620px;margin:auto}#fdsvg{width:100%}.lab16 .ctl{display:flex;flex-wrap:wrap;gap:6px}.lab16 .ctl input{flex:1;min-width:105px}.lab16 .ctl output{white-space:nowrap}</style>
 <style>
 .rst{border:1px solid #4A5C82;background:transparent;color:#C9D0DE;border-radius:6px;padding:2px 10px;font-size:12.5px;cursor:pointer}
 .rst:hover{border-color:#fff;color:#fff}
@@ -445,7 +445,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
 <nav class="side" id="side"><div class="mh">W16 · 段落導覽</div></nav>
 <main>
 <header class="hero">
-  <div style="font-size:12.5px;color:var(--ochre);font-weight:700;letter-spacing:1.5px">WEEK 16 · 做得出來，還要證明得了、賣得出去</div>
+  <div style="font-size:12.5px;color:var(--ochre);font-weight:700;letter-spacing:1.5px">WEEK 16 · 下一筆錢，要換到哪一份證據？</div>
   <h1>技術成熟度與產業化路徑</h1>
   <div class="en">Technology Readiness &amp; Pathways to Commercialization</div>
   <p class="lead">這週換到另一端：科技怎麼被研發出來、走到醫院門口。你會替產品排 TRL、看資金在「死亡之谷」斷在哪裡、用五個評估面向定位證據與風險、寫一句不含解法的需求陳述、走一次 FDA 上市路徑判斷，再算算看在不同付費方式下，醫院有沒有誘因採購居家監測。</p>
@@ -478,9 +478,12 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <svg viewBox="0 0 760 260" class="chart" id="vsvg"></svg>
     <div class="detail" id="vtxt"></div>
   </div>
-</section>
-
-<section class="part" id="p04" data-t="五個評估面向">
+<article class="lab16" id="lab16"><small>心安科技　／　分期投入</small><h3>手上的錢能撐到下一次驗收嗎？</h3><p>假設每月支出固定，當月確定收款可用於當月支出。未簽約的意向書不列入現金。拖動滑桿，比較資金用完的時間與驗收日期。</p>
+<label class="ctl"><span>可用現金</span><input id="cash16" type="range" min="0" max="1200" step="10" value="300"><output></output></label><label class="ctl"><span>每月支出</span><input id="burn16" type="range" min="10" max="150" step="5" value="50"><output></output></label><label class="ctl"><span>每月確定收款</span><input id="paid16" type="range" min="0" max="150" step="5" value="0"><output></output></label><label class="ctl"><span>距驗收月數</span><input id="gate16" type="range" min="1" max="18" step="1" value="9"><output></output></label>
+<div id="money16" aria-live="polite"></div><div id="graph16"></div><p>橫軸為月數，縱軸為萬元。負值顯示若維持原計畫所需補足的金額。</p>
+<h3>把資金決定寫成一張驗收單</h3><p>只使用模擬資料。草稿儲存在本機瀏覽器。</p>
+<label>產品版本與目標環境<input type="text" id="plan160" maxlength="240"></label><label>要驗收的證據與通過標準<input type="text" id="plan161" maxlength="240"></label><label>負責角色與複查期限<input type="text" id="plan162" maxlength="240"></label><label>未通過時的停止及交接安排<input type="text" id="plan163" maxlength="240"></label>
+<p id="status16" aria-live="polite"></p><button type="button" class="btn oc" id="export16">下載驗收單及逐月餘額</button></article></section><section class="part" id="p04" data-t="五個評估面向">
   <div class="ph"><span class="num">04</span><div><h2>技術成熟不等於可以上市：五個評估面向一起看</h2><div class="en">TECHNOLOGY / TRL · CLINICAL EVIDENCE · REGULATORY · PRODUCTION / QUALITY · BUSINESS / SERVICE</div></div></div>
   <p class="one">TRL 針對指定系統、版本與環境的技術證據。<b>依傷害、法定要求、接手與相依性排序；各面向不是可互比的分數尺。</b></p>
   <div class="wd">
@@ -546,23 +549,23 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
   <div class="wd"><div class="wh"><h3>練習：這些產品各走哪條路？</h3><span class="scoreline" id="fpscore"></span><span class="tag a">虛構練習產品</span></div><div id="fpq"></div></div>
 </section>
 
-<section class="part" id="p09" data-t="AI 醫材數量、台灣與歐盟">
-  <div class="ph"><span class="num">09</span><div><h2>美國 AI 醫材的累積數量，與台灣、歐盟的規範</h2><div class="en">FDA AI-ENABLED DEVICE LIST (2026-09-04) · TFDA · EU MDR + AI ACT</div></div></div>
+<section class="part" id="p09" data-t="醫材授權範圍與市場">
+  <div class="ph"><span class="num">09</span><div><h2>查 FDA 授權範圍，再看台灣與歐盟</h2><div class="en">FDA DE NOVO SUMMARIES · TFDA · EU MDR + AI ACT</div></div></div>
   <p class="one">「取得許可」證明的是安全與基本效能，<b>不等於在你的醫院有效</b>；法規是必要條件，不是充分條件。</p>
   <div class="grid2">
     <div class="wd" style="margin-top:12px">
-      <div class="wh"><h3>每 100 項 FDA AI 醫材</h3><span class="tag o">切換</span></div>
-      <div class="seg" id="fseg" style="display:flex;width:fit-content"><button class="on" data-v="0">審查類別：放射科</button><button data-v="1">路徑：510(k)</button></div>
+      <div class="wh"><h3>兩份 FDA 摘要，兩種用途</h3><span class="tag o">切換</span></div>
+      <div class="seg" id="fseg" style="display:flex;width:fit-content"><button class="on" data-v="0">IDx-DR</button><button data-v="1">ContaCT</button></div>
       <svg viewBox="0 0 360 200" class="chart" id="fdsvg" style="margin-top:8px"></svg>
       <div class="detail" id="fdtxt"></div>
     </div>
     <div>
       <div class="grid2" style="margin-top:12px">
-        <div class="kpi o"><div class="v">1,614<small> 項</small></div><div class="l">FDA 清單累計 AI 醫材（2026-09-04 更新；清單並非完整名單）</div></div>
-        <div class="kpi o"><div class="v">逾 300<small> 件</small></div><div class="l">台灣 AI 醫材取得許可（2026-06），取得健保給付者極少</div></div>
+        <div class="kpi o"><div class="v">DEN180001</div><div class="l">指定族群的視網膜影像分析</div></div>
+        <div class="kpi o"><div class="v">DEN170073</div><div class="l">疑似大血管阻塞影像分流</div></div>
       </div>
       <div class="kpi" style="margin-top:12px"><div class="l">台灣</div><div style="font-size:14px">《醫療器材管理法》2021-05-01 施行；TFDA 主管；依風險分第一、二、三等級。</div></div>
-      <div class="kpi" style="margin-top:12px"><div class="l">歐盟</div><div style="font-size:14px">MDR 義務仍適用；AI Act 高風險依 Article 6(1)／Annex I 或 Annex III 條件判定。2026/1744 已生效，前者相關規定自 2028-08-02、後者自 2027-12-02 適用；另查過渡條款。</div></div>
+      <div class="kpi" style="margin-top:12px"><div class="l">歐盟</div><div style="font-size:14px">MDR 義務仍適用；AI Act 高風險依 Article 6(1)／Annex I 或 Annex III 條件判定。各項義務與過渡期限按最新生效條文核對。</div></div>
     </div>
   </div>
 </section>
@@ -594,12 +597,12 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
   <div class="detail" id="bmtxt">下列是合約選項，不是固定高低排名；按計價單位、歸因、品質及風險上限判讀。點一種看優缺點。</div>
   <div class="wd"><div class="wh"><h3>這家公司用的是哪一種商業模式？</h3><span class="scoreline" id="bmscore"></span><span class="tag a">虛構練習情境</span></div><div id="bmq"></div></div>
   <div class="grid3">
-    <div class="kpi"><div class="l">美國｜Viz.ai</div><div class="v" style="font-size:20px">NTAP 2020-09</div><div class="l">第一個獲 NTAP 的 AI 軟體；每次最高 1,040 美元；理由是縮短治療時間</div></div>
+    <div class="kpi"><div class="l">美國｜Viz.ai</div><div class="v" style="font-size:20px">NTAP 2020-09</div><div class="l">FY2021 符合條件的住院個案上限 1,040 美元；理由是縮短治療時間</div></div>
     <div class="kpi"><div class="l">美國｜IDx-DR</div><div class="v" style="font-size:20px">CPT 92229</div><div class="l">2018 De Novo 首個自主式 AI 診斷；2021-11 CMS 確定全國費率</div></div>
     <div class="kpi o"><div class="l">台灣</div><div class="v" style="font-size:20px">依品項與證據逐案</div><div class="l">許可、研究補助、健保收載與院內採購不同；不承諾特定年份或產品一定獲議價</div></div>
   </div>
   <div class="wd">
-    <div class="wh"><h3>德國 DiGA：永久列入與限期試證分開</h3><span class="tag o">走一次流程</span><span class="tag gray">2025 下半年：有效 58 項，當期新增 5、刪除 3（KPMG）</span></div>
+    <div class="wh"><h3>德國 DiGA：永久列入與限期試證分開</h3><span class="tag o">走一次流程</span><span class="tag gray">IIb 須在申請時證明醫療效益</span></div>
     <div class="tl7" id="diga"></div>
     <div class="detail" id="digatxt"></div>
   </div>
@@ -631,9 +634,9 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
   </div>
   <div class="grid2">
     <div class="wd" style="margin-top:12px">
-      <div class="wh"><h3>Babylon：兩個數字的主體與口徑相同嗎？</h3></div>
+      <div class="wh"><h3>Babylon：兩次交易的範圍相同嗎？</h3></div>
       <svg viewBox="0 0 360 150" class="chart" id="bbsvg"></svg>
-      <div class="note">42 億美元（2021 年上市估值）→ 62 萬美元（2023 年英國業務出售價格）。主體及交易範圍不同，不能直接算縮水比。</div>
+      <div class="note">請分開查集團上市文件與英國公司登記紀錄。主體及交易範圍不同，不能直接算縮水比。</div>
     </div>
     <div class="wd" style="margin-top:12px">
       <div class="wh"><h3>Olive AI：不用取證、不靠給付，一樣會倒</h3></div>
@@ -659,7 +662,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <div style="margin-top:8px"><button class="btn oc" id="lushow">寫好了，看結果</button></div>
     <div id="lures" style="display:none;margin-top:12px">
       <div class="grid3">
-        <div class="kpi"><div class="v">7,400+</div><div class="l">全球導入 Lunit INSIGHT 的醫療機構</div></div>
+        <div class="kpi"><div class="v">7,400+</div><div class="l">2025 年公司揭露的 INSIGHT 據點數，非病人數</div></div>
         <div class="kpi"><div class="v">92%</div><div class="l">2025 年營收來自海外</div></div>
         <div class="kpi o"><div class="v">約 831 億<small> 韓元</small></div><div class="l">2025 年營收（年增約 53%）；營業虧損也約 831 億</div></div>
       </div>
@@ -685,7 +688,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <label>應優先補強的一至兩項是什麼？下一筆資金該花在哪裡？</label><textarea id="x1-5"></textarea>
   </div>
   <div class="wd form">
-    <div class="wh"><h3>演練二：四個角色，規劃未來三年</h3><span class="tag o">分組 15 分鐘</span><span class="tag gray">好的路徑會讓四個角色的要求互相支撐</span></div>
+    <div class="wh"><h3>演練二：四個角色，規劃未來三年</h3><span class="tag o">分組 6 分鐘</span><span class="tag gray">好的路徑會讓四個角色的要求互相支撐</span></div>
     <div class="grid2"><div><label>新創執行長｜先取證還是先找付費客戶？</label><textarea id="x2-1"></textarea></div><div><label>北城醫院院長｜願意以什麼模式付費？要看到什麼證據？</label><textarea id="x2-2"></textarea></div><div><label>健保／保險公司｜需要哪種研究設計，才考慮給付？</label><textarea id="x2-3"></textarea></div><div><label>投資人｜哪個里程碑達成後才願意投資？</label><textarea id="x2-4"></textarea></div></div>
   </div>
   <div class="wd form">
@@ -719,7 +722,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <div><b>證明得了</b>臨床關聯、技術驗證、臨床驗證與使用效果分開問；依用途取證。</div>
     <div><b>賣得出去</b>受益者 ≠ 付費者；商業模式就是選擇跟誰共擔風險。</div>
   </div>
-  <div class="closing"><div class="tag o">CLOSING</div><h2 style="margin-top:8px">做得出來，還要證明得了、賣得出去</h2><p style="color:var(--mute)">從實驗室到病床邊，最長的一段路往往不是技術，而是證據、法規與誰付錢。<br>下週 W17：前瞻科技趨勢——找一則近半年的智慧醫療新聞或研究，想想它 5 年後會變成什麼樣子，並用本週的 TRL 判斷它現在的成熟度。</p></div>
+  <details class="lab16"><summary>查閱監管文件、研究方法與企業紀錄</summary><ol><li><a href="https://www.nasa.gov/directorates/somd/space-communications-navigation-program/technology-readiness-levels/" target="_blank" rel="noopener">NASA　Technology Readiness Levels</a></li><li><a href="https://biodesign.stanford.edu/about-us/process.html" target="_blank" rel="noopener">Stanford　Biodesign Process</a></li><li><a href="https://www.imdrf.org/sites/default/files/docs/imdrf/final/technical/imdrf-tech-170921-samd-n41-clinical-evaluation_1.pdf" target="_blank" rel="noopener">IMDRF N41　SaMD Clinical Evaluation</a></li><li><a href="https://www.nice.org.uk/corporate/ecd7" target="_blank" rel="noopener">NICE　數位健康技術證據標準 ESF</a></li><li><a href="https://www.imdrf.org/sites/default/files/docs/imdrf/final/technical/imdrf-tech-140918-samd-framework-risk-categorization-141013.pdf" target="_blank" rel="noopener">IMDRF N12　SaMD Risk Categorization</a></li><li><a href="https://www.fda.gov/media/166704/download" target="_blank" rel="noopener">FDA　預定變更控制計畫指引</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng" target="_blank" rel="noopener">歐盟　AI Act 第 6 條與附件一</a></li><li><a href="https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN180001.pdf" target="_blank" rel="noopener">FDA　IDx-DR，DEN180001</a></li><li><a href="https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN170073.pdf" target="_blank" rel="noopener">FDA　ContaCT，DEN170073</a></li><li><a href="https://www.govinfo.gov/content/pkg/FR-2020-09-18/pdf/FR-2020-09-18.pdf" target="_blank" rel="noopener">美國聯邦公報　FY2021 住院支付規則</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1835567/000183556723000020/pear-20230405.htm" target="_blank" rel="noopener">SEC　Pear，2023 年 4 月披露</a></li><li><a href="https://www.lincolninternational.com/transactions/olive-ai-has-sold-substantially-all-of-its-assets-to-waystar-and-humata-health/" target="_blank" rel="noopener">Lincoln　Olive 業務交易說明</a></li><li><a href="https://microncro.com/wp-content/uploads/4/2024/06/Micron_INDICATE_New-Product_EN_20240607.pdf" target="_blank" rel="noopener">Micron　2024 年 6 月 VeriSee 公告</a></li><li><a href="https://www.lunit.io/wp-content/uploads/2026/06/Lunit_Business-Report_2025.pdf" target="_blank" rel="noopener">Lunit　2025 年公司年報</a></li></ol></details><div class="closing"><div class="tag o">CLOSING</div><h2 style="margin-top:8px">做得出來，還要證明得了、賣得出去</h2><p style="color:var(--mute)">從實驗室到病床邊，最長的一段路往往不是技術，而是證據、法規與誰付錢。<br>下週 W17：前瞻科技趨勢——找一則近半年的智慧醫療新聞或研究，想想它 5 年後會變成什麼樣子，並用本週的 TRL 判斷它現在的成熟度。</p></div>
 </section>
 
 </main>
@@ -787,13 +790,13 @@ clickRow("#ten",TEN.map(t=>[t[0],t[1]]),i=>$("#tentxt").innerHTML=`<b>${TEN[i][0
 (function(){const seg=[[0,3,"需求與原型",C.gray],[3,5,"證據與取證",C.navy],[5,8,"找付費者",C.ochre],[8,10,"規模化",C.green]];const L=10,W=740;let g="";seg.forEach(([a,b,n,c])=>{const x=L+a/10*W,w=(b-a)/10*W;g+=`<rect x="${x}" y="18" width="${w-3}" height="34" rx="6" fill="${c}"/><text x="${x+w/2}" y="40" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${n}（${b-a} 年）</text>`});for(let y=0;y<=10;y++)g+=`<text x="${L+y/10*W}" y="70" font-size="11" fill="${C.mute}" text-anchor="middle">${y}</text>`;g+=`<line x1="${L+0.5*W}" x2="${L+0.5*W}" y1="8" y2="58" stroke="${C.ink||"#222"}" stroke-width="2" stroke-dasharray="4 3"/><text x="${L+0.5*W+6}" y="12" font-size="11.5" font-weight="700" fill="${C.navy}">後續為假想分支</text><text x="${L+W}" y="86" font-size="11" fill="${C.mute}" text-anchor="end">年</text>`;$("#tensvg").innerHTML=g})();
 
 /* 02 TRL */
-const TR=[["基本原理","發現體重變化與惡化有關"],["概念成形","構想居家量測＋警示"],["概念驗證","回溯資料驗證演算法"],["實驗室驗證","原型在模擬資料上運作"],["相關環境驗證","與醫院系統串接測試"],["相關環境展示","小規模試用（單一病房）"],["作業環境展示","完整原型在預定作業環境的運作證據"],["系統完成並驗證合格","完成系統測試；適用許可另查"],["實際使用","上市使用與上市後監測"]];
+const TR=[["基本原理","發現體重變化與惡化有關"],["概念成形","構想居家量測＋警示"],["概念驗證","回溯資料驗證演算法"],["實驗室驗證","原型在模擬資料上運作"],["相關環境驗證","與醫院系統串接測試"],["相關環境展示","在相關環境展示整合原型，保留測試紀錄"],["作業環境展示","完整原型在預定作業環境的運作證據"],["系統完成並驗證合格","完成系統測試；適用許可另查"],["實際使用","上市使用與上市後監測"]];
 const PHC=k=>k<3?C.gray:k<6?C.navy2:C.ochre;let trI=-1;
 function trl(){$("#trl").innerHTML=TR.map((t,i)=>`<div class="${i===trI?"on":""}" data-i="${i}" style="height:${20+i*10}%;background:${PHC(i)}"><b>${i+1}</b>${t[0]}</div>`).join("");$$("#trl div").forEach(d=>d.onclick=()=>{trI=+d.dataset.i;trl()});
  $("#trltxt").innerHTML=trI<0?`<div class="trlax"><div style="background:#E8E6E1">研究（1–3）</div><div style="background:#DCE3EE">開發（4–6）</div><div style="background:var(--ochre-l)">作業環境與實際運作（7–9）</div></div>點一級看智慧醫療軟體的例子。`:`<b>TRL ${trI+1}　${TR[trI][0]}</b>：${TR[trI][1]}。${trI>=6?"<br><span style='color:var(--ochre)'>這是技術證據判準；臨床效果、法規與支付另行查核。</span>":""}`}
 trl();
 choiceRows("#trlq",[
- ["發現夜間鼾聲型態與呼吸中止有關",0,"TRL 1：基本原理。"],["構想用手機錄音在家篩檢",1,"TRL 2：概念成形。"],["用既有睡眠檢查錄音回溯驗證演算法",2,"TRL 3：概念驗證。"],["原型 App 在模擬錄音上運作",3,"TRL 4：實驗室驗證。"],["與醫院睡眠中心系統串接測試",4,"TRL 5：相關環境驗證。"],["在一家睡眠中心小規模試用",5,"TRL 6：相關環境展示。"],["完整原型在預定作業環境中展示，具運作紀錄",6,"TRL 7：不能只由多院或臨床試驗名稱判定。"],["系統完成並通過所要求的測試與驗證",7,"TRL 8：適用醫材許可與供應能力仍分別查核。"],["上市使用並做上市後監測",8,"TRL 9：實際使用。"]
+ ["發現夜間鼾聲型態與呼吸中止有關",0,"TRL 1：基本原理。"],["構想用手機錄音在家篩檢",1,"TRL 2：概念成形。"],["用既有睡眠檢查錄音回溯驗證演算法",2,"TRL 3：概念驗證。"],["原型 App 在模擬錄音上運作",3,"TRL 4：實驗室驗證。"],["與醫院睡眠中心系統串接測試",4,"TRL 5：相關環境驗證。"],["在模擬睡眠中心工作條件下展示整合原型",5,"TRL 6：相關環境展示。"],["完整原型在預定作業環境中展示，具運作紀錄",6,"TRL 7：不能只由多院或臨床試驗名稱判定。"],["系統完成並通過所要求的測試與驗證",7,"TRL 8：適用醫材許可與供應能力仍分別查核。"],["上市使用並做上市後監測",8,"TRL 9：實際使用。"]
 ],["1","2","3","4","5","6","7","8","9"],"#trlscore");
 
 /* 03 valley of death */
@@ -885,8 +888,10 @@ choiceRows("#fpq",[
 ],["PMA","510(k)","De Novo"],"#fpscore");
 
 /* 09 FDA waffle */
-let fdI=0;function fd(){const n=fdI?97:76;let g="";for(let k=0;k<100;k++){const r=Math.floor(k/10),c=k%10;g+=`<rect x="${10+c*20}" y="${8+r*18.5}" width="16" height="15" rx="3" fill="${k<n?(fdI?C.navy:C.ochre):"#D9D4C7"}"/>`}g+=`<text x="225" y="50" font-size="26" font-weight="900" fill="${fdI?C.navy:C.ochre}">約 ${n}%</text><text x="225" y="74" font-size="12.5" fill="${C.mute}">${fdI?"經 510(k) 路徑":"放射科為審查類別"}</text>`;$("#fdsvg").innerHTML=g;
- $("#fdtxt").innerHTML=fdI?"以 2023 年 10 月清單統計：約 97% 經 510(k)。多數是「實質等同」，具隨機試驗等臨床效用證據者仍屬少數。":"截至 2025 年底：1,451 項中 1,104 項為放射科。數量快速成長，但多數是影像輔助。"}
+let fdI=0;function fd(){
+ const m=fdI?['CTA 影像','通知專業人員','依標準流程正式判讀']:['符合條件的糖尿病患者','指定設備取得影像','依結果安排後續追蹤'];
+ $("#fdsvg").innerHTML=m.map((v,i)=>'<rect x="12" y="'+(i*67+5)+'" width="336" height="49" rx="4" fill="'+(i===1?'#08756f':'#203955')+'"/><text x="180" y="'+(i*67+36)+'" text-anchor="middle" font-size="17" fill="white">'+(i+1)+'　'+v+'</text>').join('');
+ $("#fdtxt").textContent=fdI?'DEN170073 的通知用來協助分流，不能替代正式診斷。請查未發通知時的工作流程。':'DEN180001 涵蓋 22 歲以上且先前未被診斷糖尿病視網膜病變的糖尿病患者。請另查設備及使用限制。'}
 segInit("#fseg",d=>{fdI=+d.v;fd()});fd();
 
 /* 10 payment: resource effects separated from revenue and transfers */
@@ -917,7 +922,7 @@ let bmI=-1;function bm(){$("#bm").innerHTML=BM.map((b,i)=>`<div class="${i===bmI
 choiceRows("#bmq",[
  ["醫院每年付授權費，每床每月計價",0,"授權／訂閱 SaaS。"],["賣居家血壓計，另收每月雲端服務費",1,"硬體＋服務。"],["每判讀一張影像收一次費用",2,"按次計費：須有合法付款安排；有代碼也不保證收款。"],["每位追蹤中的病人，每月收照護管理費",3,"按人頭／照護管理費。"],["與醫院約定：依減少的再入院費用分潤",4,"價值分享：與客戶利益一致，但結果難衡量。"]
 ],BM.map(b=>b[0]),"#bmscore");
-const DG=[["申請","向 BfArM 申請；限 I、IIa 級醫材，2024 年《數位法》起擴及 IIb。"],["暫列試證（I／IIa）","須符合資格、合理依據及研究計畫；一般最長12個月，合條件可延長。IIb不能走暫列試證。"],["證明效益","暫列期間內須提出「正向照護效果」的研究證據。"],["正式列入","證據成立：正式列入並議價。"],["刪除","證據不成立：從名錄刪除。2025 下半年當期刪除 3 項。"]];
+const DG=[["申請","向 BfArM 申請；限 I、IIa 級醫材，2024 年《數位法》起擴及 IIb。"],["暫列試證（I／IIa）","須符合資格、合理依據及研究計畫；一般最長12個月，合條件可延長。IIb不能走暫列試證。"],["證明效益","暫列期間內須提出「正向照護效果」的研究證據。"],["正式列入","證據成立：正式列入並議價。"],["刪除","證據不成立：從名錄刪除。"]];
 clickRow("#diga",DG.map((d,i)=>[d[0],i<3?`第 ${i+1} 步`:i===3?"證據成立":"證據不成立"]),i=>$("#digatxt").innerHTML=`<b>${DG[i][0]}</b>：${DG[i][1]}<br><span style="font-size:13px;color:var(--mute)">永久列入須先提出證據；IIb申請時須有醫療效益證據。「先給付、再證明」不適用所有DiGA。</span>`);
 
 /* 12 tech transfer, investor, COI */
@@ -945,7 +950,7 @@ function cmp(){
 }
 cmp();
 
-$("#bbsvg").innerHTML=`<text x="12" y="32" font-size="15" fill="${C.navy}">2021：集團上市估值約42億美元</text><text x="12" y="68" font-size="15" fill="${C.ochre}">2023：英國部分業務出售約62萬美元</text><text x="12" y="108" font-size="13" fill="${C.mute}">範圍不同，不能計算縮水比或同軸比較。</text>`;
+$("#bbsvg").innerHTML=`<text x="12" y="32" font-size="15" fill="${C.navy}">2021 年　集團上市估值</text><text x="12" y="68" font-size="15" fill="${C.ochre}">2023 年　英國部分業務移轉</text><text x="12" y="108" font-size="13" fill="${C.mute}">範圍不同，不能計算縮水比或同軸比較。</text>`;
 const OL=[["2012","俄亥俄州成立"],["2021-07","估值 40 億美元；累計募資 8.52 億美元，當時醫療 IT 最多"],["2022-07","裁員 450 人"],["2023-02","再裁 215 人"],["2023-10","關閉；部分業務由 Waystar、Humata 收購"]];
 clickRow("#olive",OL.map(o=>[o[0],""]),i=>$("#olivetxt").innerHTML=`<b>${OL[i][0]}</b>：${OL[i][1]}。<br><span style="font-size:13px;color:var(--mute)">行政服務仍需核對用途、資料、資安及契約。事實是客戶流失、高層異動、出售業務線；報導未說明關閉原因——因果屬推論。不屬醫材也不免除其他義務，服務仍要讓醫院看見可衡量的價值（W14 ROI）。</span>`);
 const VS=[["台灣","近八成醫學中心導入 VeriSee 系列｜建立參考案例"],["泰國","VeriSee DR 逾 30 家醫院使用｜取得許可"],["印尼、菲律賓","VeriSee DR 取得醫材許可"],["越南、印度","取得銷售資格｜拓展通路"],["馬來西亞","VeriSee AMD 取得許可｜新產品線"]];
@@ -969,17 +974,29 @@ x3();
 $("#excopy").onclick=()=>{const v=id=>$("#"+id).value.trim()||"（未填）";copyText(["W16 擬真演練與課堂討論","【演練一：心安科技現在在哪裡】",`TRL：${v("x1-1")}`,`臨床證據：${v("x1-2")}`,`法規：${v("x1-3")}`,`給付：${v("x1-4")}`,`應優先補強的一至兩項：${v("x1-5")}`,"【演練二：四個角色】",`新創執行長：${v("x2-1")}`,`北城醫院院長：${v("x2-2")}`,`健保／保險公司：${v("x2-3")}`,`投資人：${v("x2-4")}`,"【演練三：院長的決定】",`治理（W15）：${v("x3-0")}`,`建議${v("x3-1")}，前提是① ${v("x3-2")}　② ${v("x3-3")}　③ ${v("x3-4")}`,"【課堂討論】",...["Q1 TRL","Q2 法規","Q3 給付","Q4 醫院角色"].map((n,i)=>`${n}：${v("cd-"+(i+1))}`)].join("\n"),"#exmsg")};
 const GL=[["技術成熟度","TRL","以 1–9 級描述技術離實際使用的距離"],["死亡之谷","Valley of Death","研究經費結束、產業資金未到的斷層"],["軟體醫療器材","SaMD","本身具醫療用途的獨立軟體"],["上市前通知","510(k)","證明與已上市產品實質等同的 FDA 路徑"],["預定變更控制計畫","PCCP","事先核准 AI 在一定範圍內更新的計畫"],["新科技附加給付","NTAP","美國 Medicare 對新科技的額外住院給付"],["數位健康應用","DiGA","德國可由醫師開立、健保給付的數位健康應用"],["技術移轉","Technology Transfer","研究成果經授權、合作或新創進入產業"]];
 (function(){const r=$("#cards");GL.forEach(([a,b,c])=>{const d=h("div",{class:"fc"},`<div class="in"><div class="f">${a}<small>${b}</small></div><div class="bk">${c}</div></div>`);d.onclick=()=>d.classList.toggle("flip");r.appendChild(d)})})();
+const ids16=['cash16','burn16','paid16','gate16','plan160','plan161','plan162','plan163'],el16=k=>document.getElementById(k);
+function runway16(){
+ const [c,b,p,n]=ids16.slice(0,4).map((k,i)=>{const e=el16(k);e.nextElementSibling.textContent=e.value+(i===3?' 個月':' 萬元');return +e.value});
+ const net=b-p,bal=c-n*net,series=Array.from({length:n+1},(_,k)=>c-k*net),lo=Math.min(-10,...series),hi=Math.max(30,...series),X=k=>73+410*k/n,Y=v=>23+(hi-v)*155/(hi-lo);
+ const result=(net>0?'可支應 '+(c/net).toFixed(1)+' 個月':'當月收款足以支付當月支出')+'。'+(bal<0?'到驗收日尚缺 '+(-bal)+' 萬元，請縮小範圍、提早驗收或確認資金來源。':bal===0?'驗收時恰好用完，沒有延誤緩衝。':'驗收時預計餘 '+bal+' 萬元，仍須通過安全與法規審查。');
+ el16('money16').textContent=result;
+ el16('graph16').innerHTML='<svg viewBox="0 0 520 225" role="img" aria-label="逐月預估資金餘額，萬元">'+[...new Set([hi,0,lo])].filter(v=>v!==-10||bal<0).map(v=>'<path d="M73 '+Y(v)+'h410" stroke="'+(v===0?'#9a421f':'#b9ced2')+'"/><text x="63" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>').join('')+'<polyline fill="none" stroke="#145876" stroke-width="3" points="'+series.map((v,k)=>X(k)+','+Y(v)).join(' ')+'"/>'+series.map((v,k)=>'<circle r="4" cx="'+X(k)+'" cy="'+Y(v)+'" fill="'+(v<0?'#af421e':'#067469')+'"><title>第 '+k+' 月，'+v+' 萬元</title></circle>'+(k===n||k===0||n<9||k%3===0&&k<n-1?'<text text-anchor="middle" y="210" x="'+X(k)+'">'+k+'</text>':'')).join('')+'</svg>';
+ const vals=ids16.slice(4).map(k=>el16(k).value.trim()),missing=vals.filter(x=>!x).length;
+ el16('status16').textContent=missing?'草稿尚缺 '+missing+' 欄。':'四欄已填，請另一組驗證能否重作決策。';
+ el16('export16').onclick=()=>{const a=document.createElement('a'),lines=['W16 心安科技驗收單',el16('status16').textContent,'單位為萬元，初始 '+c+'，月支出 '+b+'，月收款 '+p+'，第 '+n+' 月驗收',result,...vals.map((v,i)=>['版本與環境','證據與標準','負責與期限','停止與交接'][i]+'　'+(v||'待補')),'月份　餘額',...series.map((v,k)=>k+'　'+v)];a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='W16-驗收單.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1800)}
+}
+persist(ids16,'runway16',runway16);runway16();
 mcq("#final",[
  {q:"TRL 1–3 屬於哪個階段？",o:["研究","開發","作業環境與實際運作","實際使用"],a:0,e:"1–3 研究、4–6 開發、7–9 作業環境與實際運作。"},
- {q:"「死亡之谷」多落在哪一段？",o:["TRL 1–3","TRL 4–7","TRL 8–9","上市之後"],a:1,e:"研究經費結束、產業資金未到。"},
+ {q:"如何確認資金能否支撐到下一次驗收？",o:["只看 TRL","比較現金可支應月份及驗收日期","只看意向書","只看累計募資"],a:1,e:"資金缺口可能出現在不同階段，還須檢查收款與支出假設。"},
  {q:"五個評估面向要如何排優先次序？",o:["把五項換成平均分","只看最高TRL","依傷害、法定要求、接手與相依性","永遠只補最低分"],a:2,e:"五項不是共同分數尺；資訊不足先補查。"},
  {q:"一句好的需求陳述，應該避免？",o:["寫出族群","寫出可衡量的結果","寫出解法（如 App、AI）","寫出問題"],a:2,e:"需求陳述不寫解法。"},
  {q:"適當隨機試驗估計使用後再入院變化，主要回答什麼？",o:["分析驗證","臨床驗證","臨床效用","上市後監測"],a:2,e:"使用效果／效用問題；仍看偏誤、區間、安全與用途。"},
- {q:"判斷軟體是否為醫療器材，看的是？",o:["是否用 AI","預期用途","開發公司規模","價格"],a:1,e:"同一演算法，宣稱不同，法規身分完全不同。"},
- {q:"非高風險、已有實質等同前例的軟體，FDA 通常走？",o:["PMA","510(k)","De Novo","免申請"],a:1,e:"以 2023 年 10 月清單統計，約 97% AI 醫材經 510(k)。"},
+ {q:"判斷軟體是否為醫療器材，看的是？",o:["是否用 AI","預期用途","開發公司規模","價格"],a:1,e:"還要核對實際功能、使用者和適用市場。"},
+ {q:"非高風險、已有實質等同前例的軟體，FDA 通常走？",o:["PMA","510(k)","De Novo","免申請"],a:1,e:"先查適用分類與豁免，再核對比較器材及實質等同資料。"},
  {q:"哪種說法符合 DiGA 路徑？",o:["所有產品都可先暫列","I／IIa 符合條件可限期試證，IIb 申請時須有醫療效益證據","IIb 不需要證據","有CE就自動給付"],a:1,e:"永久列入與暫列分開；IIb不能走暫列試證。"},
  {q:"論量計酬下只由醫院付費的居家監測，為何難推？",o:["技術不成熟","醫院少住院＝少收入，缺乏誘因","病人不需要","法規禁止"],a:1,e:"受益者 ≠ 付費者。"},
- {q:"Pear Therapeutics 的教訓最接近？",o:["技術不成熟","沒有取得許可","許可不等於市場","臨床證據太多"],a:2,e:"已知：3 項許可、約半數處方獲給付、破產；「缺給付導致失敗」是推論。"}
+ {q:"Pear Therapeutics 的教訓最接近？",o:["技術不成熟","沒有取得許可","許可不等於市場","臨床證據太多"],a:2,e:"公司申請 Chapter 11，仍須另查收款、資金與病人服務的交接。"}
 ],"#finalscore");
 
 })();
