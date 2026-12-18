@@ -219,7 +219,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
 .rtm-legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .rtm-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .scoreline{font-weight:700;color:var(--navy)}
-</style>
+.shift15{border-top:4px solid #087969;padding:22px;background:#edf4f3;margin:20px auto}.shift15 h3{font-size:22px;margin:12px 0}.shift15 label{display:block;margin:12px 0}.shift15 input[type=text]{display:block;width:100%;padding:10px;border:1px solid #9aacb1;font:inherit}.shift15 summary{cursor:pointer}#cards15{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cards15>div{background:white;padding:12px}#cards15 svg{width:100%;display:block}html{scroll-padding-top:80px;scroll-behavior:auto}.brand,.rst,#ptxt{white-space:nowrap}@media(max-width:760px){.topbar{position:static}.topbar .meta:not(#ptxt),.topbar .pbar{display:none}.topbar .in{gap:6px;padding:10px}.brand{font-size:14px}.topbar .meta{font-size:12px}.rst{padding:6px}.topbar .brand .dot{font-size:11px}html{scroll-padding-top:10px}.wd{overflow-x:auto}main,.part,.wd{min-width:0}#cards15{grid-template-columns:1fr}}</style>
 <style>
 .rst{border:1px solid #4A5C82;background:transparent;color:#C9D0DE;border-radius:6px;padding:2px 10px;font-size:12.5px;cursor:pointer}
 .rst:hover{border-color:#fff;color:#fff}
@@ -465,7 +465,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
 
 <section class="part" id="p02" data-t="實施落差與本地驗證">
   <div class="ph"><span class="num">02</span><div><h2>從買到用：四個階段，每一段都可能失敗</h2><div class="en">IMPLEMENTATION GAP · NONG ET AL., HEALTH AFFAIRS 2025</div></div></div>
-  <p class="one">證據有效，不代表在我們醫院會有效。<b>多數失敗發生在「採用」與「持續」</b>：技術沒問題，但沒有人改流程、也沒有人持續負責。</p>
+  <p class="one">證據有效，不代表在我們醫院會有效。<b>採用與持續使用仍需分開查證</b>：即使技術測試通過，仍可能缺乏接手安排。</p>
   <div class="tl7" id="stg"></div>
   <div class="detail" id="stgtxt"></div>
   <div class="wd"><div class="wh"><h3>這個失敗發生在哪一關？</h3><span class="scoreline" id="stscore"></span></div><div id="stq"></div></div>
@@ -520,7 +520,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
 </section>
 
 <section class="part" id="p06" data-t="生命週期關卡與靜默測試">
-  <div class="ph"><span class="num">06</span><div><h2>從提案到退場：六道關卡，與最划算的保險</h2><div class="en">LIFECYCLE GATES · SILENT MODE / SHADOW DEPLOYMENT</div></div></div>
+  <div class="ph"><span class="num">06</span><div><h2>從提案到退場，分六步檢查接手安排</h2><div class="en">LIFECYCLE GATES · SILENT MODE / SHADOW DEPLOYMENT</div></div></div>
   <p class="one">每道關卡都有「要回答的問題」與「可以喊停的人」。<b>靜默測試不影響病人，卻能在本院資料上看見模型真實表現。</b></p>
   <div class="tl7" id="gates"></div>
   <div class="detail" id="gatestxt"></div>
@@ -633,9 +633,12 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
   </div>
   <div class="wd"><div class="wh"><h3>這個變更，上線前要做什麼、誰核准？</h3><span class="scoreline" id="chscore"></span></div><div id="chq"></div>
   <div class="note">每次變更都要留：測試紀錄、核准人、回復舊版的方法——沒有回復方法就不上線。</div></div>
-</section>
-
-<section class="part" id="p12" data-t="Kotter、ADKAR 與流程再造">
+<article class="shift15" id="shift15"><small>北城醫院　／　交班演練</small><h3>這一季，誰應該接手？</h3><p>以下是病歷草稿工具的八季合成資料。與上面的居家警示分開判讀。先選一季，再調整規則，比較偶發與持續變化。</p>
+<label for="q15">檢視季度</label><div class="ctl"><span>第 1 季</span><input type="range" min="1" max="8" value="6" id="q15"><output id="out15"></output></div>
+<label><input type="checkbox" id="twice15"> 試算連續兩季才檢討使用、修改與省時。通報達 3 件仍立即檢討。</label>
+<div id="cards15"></div><p id="action15" aria-live="polite"></p><details><summary>查看資料與分母</summary><p>使用率以合格診次為分母，修改比例以已生成草稿為分母。省時扣除查核與修訂時間。通報為件數，需另查使用量才能比較發生率。</p><div style="overflow:auto"><table id="table15"></table></div></details>
+<h3>交班單</h3><p>只填虛構角色和模擬事件。草稿保存在本機瀏覽器。若涉及即時危害，依院內程序先保護與接手。</p>
+<label>接手角色<input type="text" maxlength="200" id="owner150" autocomplete="off"></label><label>無回應時的代理角色<input type="text" maxlength="200" id="owner151" autocomplete="off"></label><label>下一次核對時間<input type="text" maxlength="200" id="owner152" autocomplete="off"></label><label>暫時措施與未結件<input type="text" maxlength="200" id="owner153" autocomplete="off"></label><label>恢復條件與核准角色<input type="text" maxlength="200" id="owner154" autocomplete="off"></label><p id="check15" aria-live="polite"></p><button class="btn oc" id="down15">下載交班單與當季資料</button></article></section><section class="part" id="p12" data-t="Kotter、ADKAR 與流程再造">
   <div class="ph"><span class="num">12</span><div><h2>改變系統容易，改變人的工作方式很難</h2><div class="en">KOTTER 8 STEPS · ADKAR · RESISTANCE · PROCESS REDESIGN</div></div></div>
   <p class="one">組織層用 Kotter、個人層用 ADKAR。<b>先改流程，再上系統</b>：同樣的警示系統，流程不同，結果完全不同。</p>
   <div class="wd">
@@ -669,7 +672,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
 
 <section class="part" id="p13" data-t="關鍵角色、AI 素養與 RACI">
   <div class="ph"><span class="num">13</span><div><h2>治理最終要落在具名的人身上</h2><div class="en">CMIO · CNIO · CAIO · CLINICAL OWNER · MODEL OWNER · SUPER USERS · RACI</div></div></div>
-  <p class="one">「臨床負責人＋模型負責人」雙軌制，是 Duke、Stanford 等醫院的共同做法。<b>RACI 每一列只能有一個 A；沒有 R 的那一列，就是「夜間無人負責」的來源。</b></p>
+  <p class="one">北城將臨床照護與技術維護的責任分開。<b>RACI 每一列只能有一個 A；沒有 R 的那一列，就是「夜間無人負責」的來源。</b></p>
   <div class="grid3" id="roles"></div>
   <div class="wd">
     <div class="wh"><h3>AI 素養要分層：人越少、要懂越多</h3><span class="tag gray">點一層</span></div>
@@ -704,13 +707,13 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <div style="margin-top:8px"><button class="btn oc" id="vashow">寫好了，看結果</button></div>
     <div id="vares" style="display:none;margin-top:12px">
       <div class="grid3">
-        <div class="kpi o"><div class="v">約 370 億<small> 美元</small></div><div class="l">最新總成本估計（原約 100 億）</div></div>
+        <div class="kpi o"><div class="v">約 565 億<small> 美元</small></div><div class="l">GAO 2026 年全生命週期估計，非已付總額</div></div>
         <div class="kpi o"><div class="v">1.1 萬筆＋</div><div class="l">落入未知佇列的醫囑（2020-10～2021-06）</div></div>
-        <div class="kpi o"><div class="v">近 150 件</div><div class="l">OIG 指出的病人不良事件</div></div>
+        <div class="kpi o"><div class="v">149 件</div><div class="l">VHA 審查辨識重大 2、中度 52、輕度 95 件</div></div>
       </div>
       <div class="grid2" style="margin-top:10px">
         <div class="kpi"><div class="l">早期出問題的地方</div><div style="font-size:14px">上線前流程與系統落差未充分測試；第一線回報問題時回應機制不足；合約與成本估計多次上修。</div></div>
-        <div class="kpi g"><div class="l">後來做對的</div><div style="font-size:14px">暫停並集中改善而不是硬推；國會把 30% 預算綁定績效指標；2026 年改為多院區批次上線。</div></div>
+        <div class="kpi g"><div class="l">後續部署與契約</div><div style="font-size:14px">GAO 記載 2026 年部署 13 處。調整後合約上限近 270 億美元，與全期估計範圍不同。</div></div>
       </div>
     </div>
     <label style="margin-top:12px">Q1 用 Kotter 或 ADKAR：VA 早期跳過了哪些步驟？</label><textarea id="va-1"></textarea>
@@ -757,7 +760,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1
     <div><b>有人管</b>臨床與模型雙負責人；RACI 每列一個 A。</div>
     <div><b>有警戒線</b>五類指標、事先寫好的停用條件與回復方法。</div>
   </div>
-  <div class="closing"><div class="tag o">CLOSING</div><h2 style="margin-top:8px">好的治理，讓創新走得快又走得穩</h2><p style="color:var(--mute)">每一套 AI 都該有名字、有負責人、有警戒線，也有退場的那一天。<br>下週 W16：技術成熟度與產業化路徑——找一項你感興趣的智慧醫療產品，查它是否取得醫材許可、由誰付費、大約在 TRL 第幾級。</p></div>
+  <details class="shift15"><summary>查閱研究與官方文件</summary><ol><li><a href="https://www.jmir.org/2017/11/e367/" target="_blank" rel="noopener">Greenhalgh 等　2017，JMIR，NASSS</a></li><li><a href="https://doi.org/10.1377/hlthaff.2024.00842" target="_blank" rel="noopener">Nong 等　2025，Health Affairs</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener">NIST　AI RMF 1.0</a></li><li><a href="https://digitalassets.jointcommission.org/api/public/content/dcfcf4f1a0cc45cdb526b3cb034c68c2?v=3ed" target="_blank" rel="noopener">JC 與 CHAI　2025，負責任使用 AI 指引</a></li><li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093" target="_blank" rel="noopener">全國法規資料庫　人工智慧基本法</a></li><li><a href="https://www.mohw.gov.tw/cp-18-86695-1.html" target="_blank" rel="noopener">衛福部　醫療機構應用生成式人工智慧指引</a></li><li><a href="https://www.mohw.gov.tw/cp-6646-80155-1.html" target="_blank" rel="noopener">衛福部　2024 年三大 AI 中心啟動資料</a></li><li><a href="https://healthaigovernance.duke.edu/abcds-oversight/abcds-oversight-process" target="_blank" rel="noopener">Duke Health　ABCDS Oversight Process</a></li><li><a href="https://arxiv.org/abs/2403.07911" target="_blank" rel="noopener">Stanford　FURM，預印本 2403.07911</a></li><li><a href="https://divisionofresearch.kaiserpermanente.org/ai-assisted-notetaking-gains-steady-support-from-kaiser-permanente-physicians/" target="_blank" rel="noopener">Kaiser 研究部　2025，環境式 AI 記錄使用觀察</a></li><li><a href="https://web.archive.org/web/20170221142328if_/http://www.utsystem.edu/sites/utsfiles/documents/system-audit/ut-system-administration-special-review-procurement-procedures-related-utmdacc-oncology-expert-advis/ut-system-administration-special-review-procurement-procedures-related-utmdacc-oncology-expert-advis.pdf" target="_blank" rel="noopener">UT System　2016，OEA 採購稽核存檔</a></li><li><a href="https://www.vaoig.gov/sites/default/files/document/2023-08/VAOIG-statement-20220921-case.pdf" target="_blank" rel="noopener">VA OIG　2022 年監督證詞</a></li><li><a href="https://files.gao.gov/reports/GAO-27-109529/index.html" target="_blank" rel="noopener">美國 GAO　2026，GAO-27-109529</a></li><li><a href="https://www.kotterinc.com/methodology/8-steps/" target="_blank" rel="noopener">Kotter　組織變革八步驟</a></li></ol></details><div class="closing"><div class="tag o">CLOSING</div><h2 style="margin-top:8px">今晚的警示，誰會接手？</h2><p style="color:var(--mute)">交班前，請留下接手人、代理人、未結清單和下一次確認時間。<br>下週 W16：技術成熟度與產業化路徑——找一項你感興趣的智慧醫療產品，查它是否取得醫材許可、由誰付費、大約在 TRL 第幾級。</p></div>
 </section>
 
 </main>
@@ -881,7 +884,7 @@ let gtI=2;function gates(){$("#gates").innerHTML=GT.map((g,i)=>`<button class="$
 function sm(){const p=+$("#sm1").value/100,se=+$("#sm2").value/100,sp=+$("#sm3").value/100,N=+$("#sm4").value;const vppv=.85*.12/(.85*.12+.1*.88);const ev=N*p,tp=ev*se,fp=(N-ev)*(1-sp),ppv=tp/(tp+fp),al=tp+fp;
  bars("#smsvg",[["廠商簡報",vppv*100,C.gray],["本院靜默測試",ppv*100,ppv<0.3?C.ochre:C.green]],{max:100,unit:"%",dec:1,W:360,H:220});
  $("#smkpi").innerHTML=kpi(fmt(al,0),"3 個月警示數")+kpi(fmt(tp,0)+" / "+fmt(fp,0),"真警示 / 假警示",fp>tp*2?"o":"")+kpi(fmt(al/90,1)+"<small> 則／天</small>","每天警示量")+kpi(fmt(1/ppv,1),"每抓到 1 位要看幾則（NNE）",ppv<0.3?"o":"");
- $("#smtxt").innerHTML=`本院事件率 ${fmt(p*100,1)}%：PPV <b>${fmt(ppv*100,1)}%</b>（廠商簡報 ${fmt(vppv*100,1)}%）。${ppv<0.3?"<span style='color:var(--ochre);font-weight:700'>這道關卡不放行：</span>先調閾值、重算警示量，或與廠商重新校準後再靜默測試一輪。":"表現接近預期，可以進入上線關卡——但流程、訓練、通報機制要先到位。"}<br><span style="font-size:13px;color:var(--mute)">事件率越低，PPV 越低（W8）。靜默測試不影響病人，卻能在上線前看到這件事。</span>`}
+ $("#smtxt").innerHTML=`本院事件率 ${fmt(p*100,1)}%：PPV <b>${fmt(ppv*100,1)}%</b>（廠商簡報 ${fmt(vppv*100,1)}%）。${ppv<0.3?"<span style='color:var(--ochre);font-weight:700'>這道關卡不放行：</span>先調閾值、重算警示量，或與廠商重新校準後再靜默測試一輪。":"表現接近預期，可以進入上線關卡——但流程、訓練、通報機制要先到位。"}<br><span style="font-size:13px;color:var(--mute)">事件率越低，PPV 越低（W8）。靜默測試不介入當下決策，仍須保護病人資料。</span>`}
 rng("sm1",sm,v=>fmt(v,1)+"%");rng("sm2",sm,v=>v+"%");rng("sm3",sm,v=>fmt(v,1)+"%");rng("sm4",sm,v=>fmt(v,0));sm();
 
 /* 07 frameworks + gap */
@@ -988,7 +991,7 @@ $("#racicopy").onclick=()=>copyText(["RACI：FallAlert 跌倒風險預測","工�
 /* 14 cases + VA */
 const CS=[["Duke ABCDS",[1,1,1,1,1],"所有演算法先登錄，依風險指定三條審查路徑（完整、快速、僅登錄）；四道關卡：影響潛力 → 真實世界準備度 → 真實影響 → 持續影響；臨床與模型負責人共同承擔責任。"],["Stanford FURM",[1,2,2,1,1],"三階段評估：為什麼 → 怎麼做 → 有何影響；包含工作流程模擬、財務與倫理；重症預立照護計畫模型 2–3 年協助約 6,700 位病人。「準確」不等於「有用」。"],["Kaiser 環境式 AI",[1,2,2,1,1],"導入前訂使用規範：告知並取得病人同意、醫師須審閱；訓練與同儕支援；研究部門追蹤使用率與成效。7,260 位醫師、約 250 萬次看診、約 16,000 小時。"],["MD Anderson Watson",[3,3,3,3,3],"2013 年簽約、2016 年底暫停；計畫未經資訊部門核准，7 份合約中 6 份未經公開競標，費用屢次設在需董事會核准的門檻之下。6,200 萬美元＋，未進入臨床使用。"]],CE=["提案關卡","風險分級","雙負責人","上線前評估","持續監測"];
 let csI=0;function cmp(){$("#cmp").innerHTML=`<tr><th>案例</th>${CE.map(c=>`<th style="text-align:center">${c}</th>`).join("")}</tr>`+CS.map(([n,v],i)=>`<tr data-i="${i}" style="cursor:pointer;${i===csI?"background:var(--ochre-l)":""}"><td class="f">${n}</td>${v.map(k=>`<td style="text-align:center">${SV(k)}</td>`).join("")}</tr>`).join("");$$("#cmp tr[data-i]").forEach(r=>r.onclick=()=>{csI=+r.dataset.i;cmp()});$("#cmptxt").innerHTML=`<b>${CS[csI][0]}</b>：${CS[csI][2]}`}cmp();
-const VT=[["2018-05","VA 與 Cerner 簽約約 100 億美元（後修訂逾 160 億）"],["2020-10","首站 Spokane 上線；後來發現逾 1.1 萬筆醫囑落入「未知佇列」"],["2023-04","在少數院區上線後，暫停大部分部署"],["2026-04-11","密西根 4 個院區同步上線，重啟部署；2026 年計畫共 13 個院區"]];
+const VT=[["2018-05","VA 與 Cerner 簽約導入電子病歷"],["2020-10","首站 Spokane 上線；後來發現逾 1.1 萬筆醫囑落入「未知佇列」"],["2023-04","在少數院區上線後，暫停大部分部署"],["2026-04-11","密西根 4 個院區同步上線，重啟部署"],["2026-11","GAO 確認當年已部署 13 處，仍需追蹤採用與安全"]];
 let vtI=0;function vatl(){$("#vatl").innerHTML=VT.map((v,i)=>`<button class="${i===vtI?"on":""}" data-i="${i}"><b>${v[0]}</b>${i===vtI?v[1]:""}</button>`).join("");$$("#vatl button").forEach(b=>b.onclick=()=>{vtI=+b.dataset.i;vatl()})}vatl();
 const VA=["va-0","va-1","va-2","va-3"];persist(VA,"va");
 function vaShow(){$("#vares").style.display="block";$("#vashow").style.display="none";LS.set("vashown",1)}
@@ -1008,17 +1011,36 @@ const EX=["ex-1","cd-1","cd-2","cd-3","cd-4"];persist(EX,"ex");
 $("#excopy").onclick=()=>{const v=id=>$("#"+id).value.trim()||"（未填）";copyText(["W15 擬真演練與課堂討論","【演練一：90 天計畫——只能先處理一件事】\n"+v("ex-1"),"【演練二：王伯伯的三套 AI】",...WG.map(([n],i)=>`${n}｜風險等級：${wgS[i].r||"—"}\n理由：${wgS[i].w||"（未填）"}\n最關鍵指標：${wgS[i].m||"（未填）"}`),"【演練三：環境式 AI 記錄治理表】",...GTR.map(([n,vv],i)=>n+"｜"+vv.map((x,j)=>`${GC[j]}：${x||gtS[`gt-${i}-${j}`]||"（未填）"}`).join("｜")),"【課堂討論】",...["Q1 盤點","Q2 七要素","Q3 ADKAR","Q4 停用條件"].map((n,i)=>`${n}：${v(EX[i+1])}`)].join("\n\n"),"#exmsg")};
 const GL=[["實施落差","Implementation Gap","有效的科技在真實場域未被採用或未發揮效果"],["NASSS 框架","NASSS","從七個面向分析科技導入的複雜度"],["AI 治理","AI Governance","決定 AI 如何被選用、監測、負責與退場的制度"],["靜默測試","Silent Mode","AI 在背景執行但不通知臨床，用以本地驗證"],["模型卡","Model Card","說明 AI 用途、資料、限制與驗證結果的文件"],["風險分級","Risk Tiering","依影響與自主程度決定審查與監測強度"],["責任矩陣","RACI Matrix","執行、負責、諮詢、告知的分工表"],["種子人員","Super User","單位內協助試用、回饋與教學的人員"]];
 (function(){const r=$("#cards");GL.forEach(([a,b,c])=>{const d=h("div",{class:"fc"},`<div class="in"><div class="f">${a}<small>${b}</small></div><div class="bk">${c}</div></div>`);d.onclick=()=>d.classList.toggle("flip");r.appendChild(d)})})();
+const data15=[["2025Q1","38","22","3.1","0","試辦"],["2025Q2","55","24","3.4","1",""],["2025Q3","68","26","3.6","0",""],["2025Q4","72","29","3.3","1","語音模型改版"],["2026Q1","70","35","2.6","2",""],["2026Q2","66","41","2.1","3","新進醫師增加"],["2026Q3","61","44","1.8","2",""],["2026Q4","58","46","1.6","4",""]],keys15=['q15','twice15',...Array.from({length:5},(_,i)=>'owner15'+i)],rules15=[['使用率','%',50,-1,100],['修改比例','%',40,1,100],['每份省時',' 分鐘',2,-1,4],['通報事件',' 件',3,2,5]];
+const $15=id=>document.getElementById(id);
+function draw15(){
+ const i=+$15('q15').value-1,row=data15[i],double=$15('twice15').checked,alerts=[];
+ $15('out15').textContent=row[0];LS.set('double15',double);
+ $15('cards15').innerHTML=rules15.map(([title,unit,limit,sign,hi],j)=>{
+ const val=k=>+data15[k][j+1],hit=k=>sign===2?val(k)>=limit:sign*(val(k)-limit)>0;
+ const alarm=hit(i)&&(!double||j===3||i>0&&hit(i-1)),col=alarm?'#a33c1b':'#096b72';
+ if(alarm)alerts.push(title);
+ const y=v=>83-v/hi*70;
+ return '<div style="color:'+col+'"><b>'+title+'　'+val(i)+unit+'</b><svg role="img" aria-label="'+title+'八季變化，虛線是檢討界線" viewBox="0 0 290 110"><path d="M10 '+y(limit)+'H280" stroke="#87634b" stroke-dasharray="4 4"/><polyline points="'+data15.map((_,k)=>(18+36*k)+','+y(val(k))).join(' ')+'" fill="none" stroke="currentColor" stroke-width="2"/>'+data15.map((_,k)=>'<circle cx="'+(18+k*36)+'" cy="'+y(val(k))+'" r="'+(i===k?6:2)+'" fill="currentColor"/><text x="'+(18+k*36)+'" y="103" text-anchor="middle" font-size="11">Q'+(k+1)+'</text>').join('')+'</svg>'+(sign===2?'達':sign===1?'高於':'低於')+limit+unit+'　'+(alarm?'啟動檢討':hit(i)?'尚待連續觀察':'未越線')+'</div>'
+ }).join('');
+ $15('action15').textContent=(row[5]?row[5]+'。':'')+(alerts.length?'本季須檢討 '+alerts.join('、')+'。先按版本及科別核對原始紀錄。':'本季未觸發指定規則，仍須逐件處理安全疑慮。')+'修改比例包含文字潤飾，請抽查重大遺漏。';
+ const vals=keys15.slice(2).map(k=>$15(k).value.trim()),n=vals.filter(Boolean).length,dup=vals[0]&&vals[0]===vals[1];
+ $15('check15').textContent=dup?'請指定不同的代理角色。':n===5?'五欄已填，請交給下一班確認可執行性。':'尚缺 '+(5-n)+' 欄，下載內容將標記為草稿。';
+ $15('down15').onclick=()=>{const a=document.createElement('a');a.download='W15-'+row[0]+'.txt';a.href=URL.createObjectURL(new Blob(['北城交班單　'+row[0],double?'連續兩季規則，通報當季判讀':'單季規則',...rules15.map(([t,u],j)=>t+' '+row[j+1]+u),$15('action15').textContent,$15('check15').textContent,...vals.map((v,j)=>['接手','代理','核對時間','暫時措施','恢復條件與核准'][j]+'　'+(v||'待補'))].join('\n').split(/(?=北城交班單)/),{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+}
+$15('table15').innerHTML='<tr><th>季度</th>'+rules15.map(v=>'<th>'+v[0]+'</th>').join('')+'</tr>'+data15.map(row=>'<tr>'+row.slice(0,5).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+persist(keys15.filter(k=>k!=='twice15'),'handover15',draw15);$15('twice15').checked=LS.get('double15',false);$15('twice15').onchange=draw15;draw15();
 mcq("#final",[
- {q:"多數智慧醫療導入的失敗，發生在哪兩個階段？",o:["採購與上線","採用與持續","上線與採用","採購與持續"],a:1,e:"技術沒問題，但沒有人改流程、也沒有人持續負責。"},
+ {q:"夜班工單顯示已讀，還要查什麼才能確認完成？",o:["登入人數","接手與結案紀錄","購買日期","教育訓練人次"],a:1,e:"訊息送達、查看、接手和完成須分別核對。"},
  {q:"科部自行採購、資訊室不知情，屬於哪種失敗樣態？",o:["外掛系統","孤兒模型","影子 AI","一次性專案"],a:2,e:"解方：AI 清冊＋提案關卡。"},
- {q:"Nong 等（2025）：使用預測模型的美國醫院中，在本地驗證準確度的比例約為？",o:["44%","61%","65%","80%"],a:1,e:"近四成用了卻沒驗證；本地評估偏誤只有 44%。"},
- {q:"每一套 AI 都應指定的兩位具名負責人是？",o:["院長與資訊長","臨床負責人與模型負責人","廠商與資訊室","主治醫師與護理長"],a:1,e:"不能只寫「資訊室」。"},
+ {q:"Nong 等（2025）：使用預測模型的美國醫院中，在本地驗證準確度的比例約為？",o:["44%","61%","65%","80%"],a:1,e:"這是使用模型醫院的自述比例。另有 44% 回報評估偏誤。"},
+ {q:"北城示例中應指定的兩位具名負責人是？",o:["院長與資訊長","臨床負責人與模型負責人","廠商與資訊室","主治醫師與護理長"],a:1,e:"不能只寫「資訊室」。"},
  {q:"「背景執行不通知臨床，比對真實結果」是哪一道關卡？",o:["評估","靜默測試","上線","監測"],a:1,e:"不讓輸出影響當下臨床決策，仍有資料與資安風險；不能驗證臨床回應及病人受益。"},
- {q:"AI 自動調整用藥劑量，依影響 × 自主分級屬於？",o:["低風險：登錄即可","中風險：快速審查","高風險：完整審查＋六道關卡","不需審查"],a:2,e:"臨床影響高且自動執行。"},
+ {q:"AI 自動調整用藥劑量，在北城院內依影響 × 自主分級屬於？",o:["低風險：登錄即可","中風險：快速審查","高風險，完整審查並測試備援","不需審查"],a:2,e:"臨床影響高且自動執行。"},
  {q:"監測指標的警戒線應該什麼時候寫好？",o:["出事之後","上線前","合約到期時","年度報告時"],a:1,e:"並指定超過時誰收到通知、幾天內要回應。"},
  {q:"換了居家血壓計廠牌，上線前最該做的是？",o:["什麼都不用做","單位、欄位、缺值檢核","重新訓練模型","只通知病人"],a:1,e:"資料來源或介接變更：資訊室＋模型負責人核准。"},
  {q:"ADKAR 中，常見錯誤是直接從哪一階開始？",o:["認知","意願","知識（辦教育訓練）","強化"],a:2,e:"沒先處理認知與意願。"},
- {q:"RACI 每一列中，「A」最多能有幾個？",o:["0 個","1 個","2 個","不限"],a:1,e:"A 只能一人；沒有 R 的那一列，就是「夜間無人負責」的來源。"}
+ {q:"本題 RACI 每列應有幾個 A？",o:["0 個","1 個","2 個","不限"],a:1,e:"A 只能一人；沒有 R 的那一列，就是「夜間無人負責」的來源。"}
 ],"#finalscore");
 
 })();
