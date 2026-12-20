@@ -583,4 +583,20 @@
     box.append(out); draw();
     onVisible(box, () => { if (ph === 'A') draw(); });
   })();
+  /* 深層連結：講義上的連結帶 #w-xxx，等所有互動框畫完後再捲到該框的標題，並短暫標示 */
+  (function () {
+    if (window.__deepLinkFix) return; window.__deepLinkFix = true;
+    document.head.append(h('style', null, '@keyframes dlflash{0%{box-shadow:0 0 0 4px rgba(180,83,9,.55)}100%{box-shadow:0 0 0 4px rgba(180,83,9,0)}}.dl-hit{animation:dlflash 2.4s ease-out 1}'));
+    function go() {
+      const id = decodeURIComponent((location.hash || '').slice(1)); if (!id) return;
+      const el = document.getElementById(id); if (!el) return;
+      const tgt = el.closest('.wd') || el, bar = document.querySelector('.topbar');
+      const off = (bar ? bar.getBoundingClientRect().height : 0) + 14;
+      window.scrollTo({ top: tgt.getBoundingClientRect().top + window.pageYOffset - off, behavior: 'auto' });
+      tgt.classList.remove('dl-hit'); void tgt.offsetWidth; tgt.classList.add('dl-hit');
+    }
+    const run = () => { go(); setTimeout(go, 450); setTimeout(go, 1300); };
+    if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+    window.addEventListener('hashchange', go);
+  })();
 })();

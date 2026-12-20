@@ -67,6 +67,7 @@
       <div class="wd"><div class="wh"><h3>坑 1｜編碼：Big5 與 UTF-8</h3></div><p class="hint">選檔案實際的編碼與讀取時設定的編碼。台灣政府開放資料 UTF-8 與 Big5 並存（規範優先 UTF-8）。</p><div id="w-enc"></div></div>
       <div class="wd"><div class="wh"><h3>坑 2｜型態誤判</h3></div><p class="hint">切換「有沒有在 meta data 逐欄確認型態」，看 Statistics 變成什麼樣。</p><div id="w-type"></div></div>
     </div>
+    <div class="wd"><div class="wh"><h3>亂碼怎麼來的：一組一組看位元組被解碼</h3><span class="tag blue">講義第 13 頁</span><span class="tag amber">動畫</span></div><p class="hint">選「檔案實際編碼」與「Read CSV 設定」，按播放看解碼器怎麼把位元組分組、查表；編碼不一致時切點就錯了。</p><div id="w-bytes"></div></div>
     <div class="wd"><div class="wh"><h3>坑 2 延伸｜民國年日期</h3><span class="tag blue">台灣資料特有</span></div>
       <p class="hint">輸入一個民國年日期（例：1150301、990215、115/03/01、115年3月1日、11503），看「直接讀」和「正確轉換」差在哪；再按下方切換文字排序與日期排序。</p><div id="w-roc"></div></div>
     <div class="wd"><div class="wh"><h3>實例｜FHIR JSON 攤平成一列</h3><span class="tag blue">醫院資料越來越常是 JSON</span></div>
@@ -97,6 +98,7 @@
     <div class="wd"><div class="wh"><h3>Aggregate：選分組鍵與聚合函數</h3></div><div id="w-agg"></div></div>
     <div class="wd"><div class="wh"><h3>放大到整份資料：751 次就診怎麼聚合</h3><span class="tag blue">用貫穿資料即時計算</span></div><p class="hint">換分組鍵與聚合函數，看「一列代表什麼」和列數怎麼跟著變。資料已先去重、統一寫法。</p><div id="w-aggbig"></div></div>
     <div class="wd"><div class="wh"><h3>長表 ⇄ 寬表（Pivot）</h3></div><p class="hint">檢驗值幾乎都以長表匯出。轉寬表前先決定：同一天驗兩次要取哪個值？</p><div id="w-pivot"></div></div>
+    <div class="wd"><div class="wh"><h3>看資料怎麼變形：Aggregate 與 Pivot 動畫</h3><span class="tag blue">講義第 24–25 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換兩個分頁，看列怎麼被壓成一列、長表的值怎麼飛進寬表的格子。</p><div id="w-reshape"></div></div>
   </section>
 
   <!-- ============ P05 ============ -->
@@ -104,6 +106,7 @@
     <div class="ph"><span class="num">05</span><div><h2>合併：Join 的四種類型</h2><div class="en">JOINING TABLES · 本模組最容易出錯的地方</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 27–30 頁（PART 05）</p>
     <p class="one">筆數不對不會報錯，只會讓後面的分析全部建在錯的資料上。每做一次 Join，就在旁邊接一個 Statistics。</p>
+    <div class="wd"><div class="wh"><h3>一對多 Join：主檔為什麼被複製</h3><span class="tag blue">講義第 28 頁</span><span class="tag amber">動畫</span></div><p class="hint">逐列看左表去右表找鍵值；找到幾筆就產生幾列。再切到「先 Aggregate 再 Join」比較。</p><div id="w-joinanim"></div></div>
     <div class="wd"><div class="wh"><h3>Join 實驗台</h3><span class="tag amber">互動</span></div>
       <p class="hint">切換 Join 類型與資料狀況，觀察筆數與「不重複病人數」是否一致。</p><div id="w-join"></div></div>
     <div class="wd"><div class="wh"><h3>放大到整份資料：751 次就診 Join 397 筆檢驗</h3><span class="tag blue">用貫穿資料即時計算</span></div><p class="hint">每一格是主檔的一次就診，顏色是 Join 之後它變成幾列。切換 Join 類型，再試試「先 Aggregate 再 Join」。</p><p class="hint">流程 2｜765 列原始資料先去重，保留 751 次就診。直接左合併得到 1,383 列。先按病歷號統計檢驗筆數再合併，仍有 751 列。用於預測時，還須排除預測時間之後的檢驗。</p><div id="w-joinbig"></div></div>
@@ -121,6 +124,7 @@
       <div><b>MAR 隨機遺失</b>缺不缺與<em>其他看得到的欄位</em>有關。可用其他欄位建模填補。</div>
       <div><b>MNAR 非隨機遺失</b>缺不缺與<em>那個看不到的值本身</em>有關。資料無法自證，靠領域知識。</div>
     </div>
+    <div class="wd"><div class="wh"><h3>誰決定這格缺不缺：三種遺失機制的因果圖</h3><span class="tag blue">講義第 33 頁</span><span class="tag amber">動畫</span></div><p class="hint">左邊是因果圖、右邊是 60 位病人。切換機制，按播放，看哪些點消失、剩下的人平均偏了多少。</p><div id="w-dag"></div></div>
     <div class="wd"><div class="wh"><h3>遺失機制模擬器</h3><span class="tag amber">核心互動</span></div>
       <p class="hint">600 位病人的空腹血糖。切換機制與缺失比例，看「留在資料裡的人」的平均偏了多少，以及判別步驟 1 會看到什麼。</p><div id="w-mech"></div></div>
     <div class="wd"><div class="wh"><h3>情境分類：這是哪一種機制？</h3></div><div id="w-sort"></div></div>
@@ -182,6 +186,7 @@
     <div class="ph"><span class="num">10</span><div><h2>正規化與標準化</h2><div class="en">NORMALIZATION &amp; STANDARDIZATION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 60–65 頁（PART 10）</p>
     <p class="one">用到「距離」或「權重大小」的演算法需要縮放；樹模型只比大小，不需要。縮放參數只能從訓練集計算。</p>
+    <div class="wd"><div class="wh"><h3>縮放在數線上怎麼移動：Min-Max、Z-Score、Robust</h3><span class="tag blue">講義第 60–61 頁</span><span class="tag amber">動畫</span></div><p class="hint">點上方切換縮放方式，看同一組收縮壓在數線上怎麼移動；再勾選極端值 180 重看一次。</p><div id="w-scaleanim"></div></div>
     <div class="wd"><div class="wh"><h3>公式實驗：Min-Max、Z-Score、Robust</h3></div><div id="w-scalef"></div></div>
     <div class="wd"><div class="wh"><h3>不縮放時，年齡等於不存在（k-NN）</h3><span class="tag amber">互動</span></div>
       <p class="hint">點散布圖任一處設定查詢點，比較原始尺度與 Z-Score 後找到的 5 個最近鄰居。</p><div id="w-knn"></div></div>
@@ -259,5 +264,6 @@
 <script src="m1e.js?v=6f4ede2074"></script>
 <script src="m1f.js?v=c272337538"></script>
 <script src="m1g.js?v=d354edb3db"></script>
+<script src="m1h.js?v=564bcc4418"></script>
 </body>
 </html>
