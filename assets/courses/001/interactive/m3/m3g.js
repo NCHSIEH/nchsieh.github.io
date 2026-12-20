@@ -75,7 +75,7 @@
       out.append(note(`同一組點，「兩群有多遠」三種定義差了將近一倍（${fmt(dmin)} ～ ${fmt(dmax)}）。換一種定義，合併順序就變，長出來的樹也不同。另有 Ward 法：以「合併後組內變異增加最少」為準，實務上效果常最好（AI Studio 無此選項，需 Python）。`));
       // 合併順序
       out.append(h('div', { style: { fontWeight: 700, margin: '14px 0 4px' } }, '合併順序：從距離矩陣看（講義第 27 頁的五個點，平均連結）'));
-      const MG = [['P3 + P4', .539], ['P1 + P2', .707], ['{P1,P2} + {P3,P4}', 5.55], ['全部 + P5', 6.6]];
+      const MG = [['P3 + P4', .539], ['P1 + P2', .707], ['{P1,P2} + {P3,P4}', 5.55], ['全部 + P5', 6.66]];
       const W2 = 820, H2 = 190; const hold2 = box(); const sv2 = svgBox(hold2, W2, H2); out.append(hold2);
       const XX = U.scale(0, 7, 200, 760);
       MG.forEach(([n, d], i) => { const y = 14 + i * 36; T(sv2, 190, y + 19, `第 ${i + 1} 步　${n}`, { a: 'end', fs: 13, w: 600 }); R(sv2, XX(0), y + 5, XX(d) - XX(0), 20, { f: i < 2 ? C.accent : C.amber, st: 'none', rx: 3 }); T(sv2, XX(d) + 6, y + 20, fmt(d, d < 1 ? 3 : 2), { fs: 12.5, w: 700, c: i < 2 ? C.accent : C.amber }); });
