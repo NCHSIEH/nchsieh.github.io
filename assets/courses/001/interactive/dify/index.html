@@ -50,6 +50,7 @@
     <p class="one">建議照順序跑：Ex1→Ex2 學會「對話與記憶」、Ex3 學會「工具」、Ex4→Ex5 學會「流程編排」——最後全部組合起來就是長照專案。不要跳著做。</p>
     <div class="wd"><div class="wh"><h3>五個範例：做完一個，驗證一個</h3><span class="tag">可勾選進度</span></div><div id="w-ex15"></div></div>
     <div class="wd"><div class="wh"><h3>Workflow vs Agent：五維度對照</h3></div><div id="w-wfa"></div></div>
+    <div class="wd"><div class="wh"><h3>對話記憶：文字生成器 vs Chatbot</h3><span class="tag blue">手冊第 20 頁</span><span class="tag amber">動畫</span></div><p class="hint">同樣三句話，看第三句「我剛才說她幾歲？」誰答得出來。</p><div id="w-memory"></div></div>
   </section>
 
   <section class="part" id="p03" data-t="模型選型">
@@ -59,6 +60,7 @@
     <p class="one">意圖判斷用快的、法規分析用強的、格式輸出用穩的、練習用免費的。入口分流節點用高階模型是浪費——它只需要判斷「這是哪一類問題」。具體型號變動很快，原則不會變。</p>
     <div class="wd"><div class="wh"><h3>替每個節點挑一類模型</h3><span class="tag amber">互動</span></div><div id="w-model"></div></div>
     <div class="wd"><div class="wh"><h3>Tools 組件、參數處理、Function Calling 與 MCP</h3><span class="tag amber">互動</span></div><div id="w-tools3"></div></div>
+    <div class="wd"><div class="wh"><h3>工具參數誰來填：Workflow vs Agent</h3><span class="tag blue">手冊第 27 頁</span><span class="tag amber">動畫</span></div><p class="hint">同一個搜尋工具，看參數是事先寫好，還是執行時才決定。</p><div id="w-paramflow"></div></div>
   </section>
 
   <section class="part" id="p04" data-t="Temperature 與 Max Tokens">
@@ -107,6 +109,8 @@
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p11">觀念見 M8 第 11 節 →</a></div>
     <p class="one">能由人明確指定的，就不要交給模型猜：外籍看護與福利身分別做成表單選項。等級標為「預估」，正式核定是照管專員的事；最後一個節點永遠是人為確認。</p>
     <div class="wd"><div class="wh"><h3>選測試情境，按「執行」</h3><span class="tag amber">核心互動</span></div><p class="hint">情境改編自手冊的測試逐字稿（虛構）。等級判斷為示意規則；服務代碼名稱依長照給付基準，各碼支付價格請以 KB2 查表，本頁不示範。</p><div id="w-flow"></div></div>
+    <div class="wd"><div class="wh"><h3>Code 節點的三層防呆：每一層擋一種錯</h3><span class="tag blue">手冊第 38–40 頁</span><span class="tag amber">動畫</span></div><p class="hint">選一種 LLM 輸出，看它在第幾層被擋下來。</p><div id="w-gates"></div></div>
+    <div class="wd"><div class="wh"><h3>模板節點：段落固定，內容由前面節點填入</h3><span class="tag blue">手冊第 43 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「需人工覆核」，看模板怎麼換掉第二段。</p><div id="w-template"></div></div>
   </section>
 
   <section class="part" id="p10" data-t="外籍看護排他條款">
@@ -133,7 +137,7 @@
     <div class="wd"><div class="wh"><h3>六個檢查</h3><span class="tag">可勾選進度</span></div><div id="w-six"></div></div>
     <div class="wd"><div class="wh"><h3>依 M8、M9 原則的修正（講義 PDF 已於 2026-11-08 同步修正，下列「原 PDF」指舊版）</h3></div><div id="w-diff"></div></div>
     <div class="wd"><div class="wh"><h3>程式碼節點回歸測試：200 筆各式各樣的 LLM 輸出</h3><span class="tag blue">200 筆測試案例</span></div><p class="hint">模擬 LLM 1 可能吐出的九種輸出（正常、包程式碼區塊、字串、被截斷、漏欄位…），把同一批案例同時丟給原 PDF 寫法與修正版程式碼節點，逐筆比對金額。</p><div id="w-regress"></div></div>
-  <div class="wd"><div class="wh"><h3>自架版本檢查：從你的版本升到最新要注意什麼</h3><span class="tag blue">Dify Releases 2026</span></div><p class="hint">選你目前自架的 Dify 版本，列出到 v1.20（2026/11/18）之間的重要變更。對應講義 Dify 手冊第 50 頁。</p><div id="w-difyver"></div></div>
+  <div class="wd"><div class="wh"><h3>自架版本檢查：從你的版本升到最新要注意什麼</h3><span class="tag blue">Dify Releases 2026</span></div><p class="hint">選你目前自架的 Dify 版本，列出到 v1.21（2026/12）之間的重要變更。對應講義 Dify 手冊第 50 頁。</p><div id="w-difyver"></div></div>
   </section>
 
   <section class="part" id="p13" data-t="術語、測驗與回顧">
@@ -149,7 +153,8 @@
 <script src="../assets/case.js"></script>
 <script src="difya.js"></script>
 <script src="difyb.js"></script>
-<script src="difyc.js"></script>
+<script src="difyc.js?v=d3102c1228"></script>
 <script src="difye.js"></script>
+<script src="difyh.js?v=83bfe09731"></script>
 </body>
 </html>

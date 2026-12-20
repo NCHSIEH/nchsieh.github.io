@@ -36,7 +36,7 @@
   LAB.register({
     id: 'S0', group: 'S', title: 'AI 任務選型總覽',
     module: { name: '課程總覽地圖', url: '../m1/' },
-    goal: '拿到一份醫療資料時第一步該做什麼？依「資料型態」與「有無標準答案標籤 y」一路分流，快速鎖定對應的 S1–S9 流程管線與 A–J 群 80 個演算法。',
+    goal: '拿到一份醫療資料時第一步該做什麼？依「資料型態」與「有無標準答案標籤 y」一路分流，快速鎖定對應的 S1–S9 流程管線與 A–J 群 76 個演算法。',
     data: {
       name: 'task_router',
       scenario: '8 種常見智慧醫療 AI 實戰問題，示範從資料型態與學習目標路由到正確演算法管線',
@@ -146,7 +146,7 @@
 
         const bottom = {
           type: 'table', slot: 'bottom',
-          title: '全站 10 大主題與 80 個實驗導覽地圖（點擊演算法編號可直接開啟實驗！）',
+          title: '全站 10 大主題、76 個演算法實驗導覽地圖（點擊演算法編號可直接開啟實驗！）',
           cols: [{ key: 'st', label: '領域' }, { key: 'p', label: '流程' }, { key: 'alg', label: '代表演算法（可點擊）' }, { key: 'use', label: '適用時機' }],
           rows: ROUTE_ROWS.map((rr, idx) => ({
             id: rr.id,
@@ -161,7 +161,7 @@
       const add = (line, title, say, calc) => steps.push({ line, title, say, calc: calc || [], views: views(st), focus: [] });
 
       add(0, '1. 從問題與資料出發', '做 AI 專案千萬不要一上來就套最紅的模型！第一步先問：我的資料是表格、影像、時間序列、文字還是動態互動？', [
-        '當前演練情境：' + R.name + '（全站共涵蓋 10 大領域、80 個演算法）'
+        '當前演練情境：' + R.name + '（全站共涵蓋 10 大領域、76 個演算法）'
       ]);
       st.stage = 1;
       add(1, '2. 判斷有無標準答案 y', '有歷史答案 y→監督式（S2/S4/S6；文字分類 E 群也是）；沒答案找結構→S3/S7；LLM 先自監督預訓練→S5/S9；邊試邊拿獎勵→J1/J2。', [

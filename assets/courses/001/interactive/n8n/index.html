@@ -52,6 +52,7 @@
     <p class="one">只想先看看長什麼樣子 → 用 Cloud 免費試用；打算做專題、或會處理機構／健康資料 → 自架，資料不出自己的電腦。不需要安裝 Node.js，也不需要會用 Linux。</p>
     <div class="wd"><div class="wh"><h3>安裝檢核（每一步都有驗證方式）</h3><span class="tag">可勾選進度</span></div><div id="w-install"></div></div>
     <div class="wd"><div class="wh"><h3>啟動指令產生器</h3><span class="tag amber">核心互動</span></div><p class="hint">拿掉某個參數，看會出什麼事。</p><div id="w-cmd"></div></div>
+    <div class="wd"><div class="wh"><h3>Docker volume：更新 n8n 時 workflow 為什麼不會不見</h3><span class="tag blue">講義第 14、18 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「沒有 -v」，看刪掉舊容器之後還剩什麼。</p><div id="w-volume"></div></div>
   </section>
 
   <section class="part" id="p03" data-t="安裝問題排除">
@@ -90,6 +91,7 @@
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p14">Agent 思考迴圈與 Chain／Agent 選型見 M8 第 14 節 →</a></div>
     <p class="one">官方規定：AI Agent 至少要連接一個 Chat Model 與一個 Tool 才能執行；Memory 選填。1.82 版起 AI Agent 統一為 Tools Agent——看到教學要你「選擇 Agent Type」，那是舊版教學。能用 Basic LLM Chain 說清楚的任務，用 Chain 更穩定。</p>
     <div class="wd"><div class="wh"><h3>把插槽接起來</h3><span class="tag amber">核心互動</span></div><div id="w-agent"></div></div>
+    <div class="wd"><div class="wh"><h3>AI Agent 的思考迴圈：資訊不夠就再呼叫一次工具</h3><span class="tag blue">講義第 47 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「工具一直失敗」，看迴圈怎麼撞到上限。</p><div id="w-agentloop"></div></div>
     <div class="wd"><div class="wh"><h3>Tools 的四種主要類型</h3></div><div id="w-tooltypes"></div></div>
     <div class="wd"><div class="wh"><h3>寫好 Tool Description 的四個原則</h3><span class="tag amber">互動</span></div><div id="w-tooldesc"></div></div>
   </section>
@@ -121,6 +123,7 @@
     <p class="one">除錯三步驟：看 Executions 列表 → 點開失敗節點讀錯誤訊息 → 對照前一步的輸出。很多錯誤其實是「上一步給的資料長相，跟這一步想要的不一樣」。忘記按 Publish，是最常見的「明明做好卻沒動」。</p>
     <div class="wd"><div class="wh"><h3>錯誤訊息 → 處方</h3><span class="tag amber">練習</span></div><div id="w-debug"></div></div>
     <div class="wd"><div class="wh"><h3>上線前檢查清單</h3><span class="tag">可勾選</span></div><div id="w-launch"></div></div>
+    <div class="wd"><div class="wh"><h3>Test URL vs Production URL：Publish 之後才一直收</h3><span class="tag blue">講義第 70 頁</span><span class="tag amber">動畫</span></div><p class="hint">一天 8 次請求，各被哪個網址收到？</p><div id="w-testprod"></div></div>
   </section>
 
   <section class="part" id="p12" data-t="★ n8n × Dify 批次評估">
@@ -129,6 +132,7 @@
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../dify/#p09">Dify 端的長照七節點流程見 Dify 實作手冊互動頁 →</a></div>
     <p class="one">Dify 端完全不用改——它已經是一個可被呼叫的 API；n8n 端只需一個 HTTP Request 節點，就能把整套專業判斷變成流水線的一站。最常見的整合失敗：下拉選項的值對不上。</p>
     <div class="wd"><div class="wh"><h3>批次模擬：8 筆虛構個案</h3><span class="tag amber">核心互動</span></div><p class="hint">依講義設定，也可以故意拔掉某一項看會出什麼錯。本頁依 M9 加上一條規則：Dify 回傳「無法判定／需人工覆核」的個案不寫回額度，改發通知給督導。</p><div id="w-batch"></div></div>
+    <div class="wd"><div class="wh"><h3>從試算表到 Dify：三個欄位怎麼對上</h3><span class="tag blue">講義第 79–80 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「直接送出」，看沒有 Set 正規化時 Dify 回什麼。</p><div id="w-mapping"></div></div>
     <div class="wd"><div class="wh"><h3>放大到 500 筆：Batch Size、Wait 與 Retry 怎麼設？</h3><span class="tag blue">500 筆個案 × 模型速率上限</span></div><p class="hint">事件模擬：每份評估約 4,500–7,500 tokens，模型有每分鐘 token 與次數上限（免費額度沿用 Dify 頁的假設）。調整 Loop Over Items、Wait 與 Retry On Fail，看多少筆會失敗、要跑多久。</p><div id="w-rate"></div></div>
     <div class="wd"><div class="wh"><h3>n8n vs Dify：全面對照與情境選擇</h3><span class="tag amber">互動</span></div><div id="w-nvd"></div></div>
   </section>
@@ -146,7 +150,8 @@
 <script src="../assets/case.js"></script>
 <script src="n8na.js"></script>
 <script src="n8nb.js"></script>
-<script src="n8nc.js"></script>
+<script src="n8nc.js?v=6013ffaa2a"></script>
 <script src="n8ne.js"></script>
+<script src="n8nh.js?v=566cee7b50"></script>
 </body>
 </html>
