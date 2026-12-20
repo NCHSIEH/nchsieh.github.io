@@ -93,6 +93,7 @@
     <div class="ph"><span class="num">07</span><div><h2>RAG 四步與切塊大小</h2><div class="en">CHUNK · EMBED · RETRIEVE · GENERATE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 37–40 頁</p>
     <p class="one">品質瓶頸幾乎都在第 ③ 步：LLM 只看得到「被召回的那幾段」。召回錯了，生成再厲害也沒用——這也是為什麼一直改 Prompt 常常沒有效果。</p>
+    <div class="wd"><div class="wh"><h3>RAG 四步一次走完：先建索引，再回答問題</h3><span class="tag blue">講義第 37–38 頁</span><span class="tag amber">動畫</span></div><p class="hint">上半部是事前做一次的索引；下半部每問一次就跑一遍。換三種問題看召回與拒答。</p><div id="w-ragpipe"></div></div>
     <div class="wd"><div class="wh"><h3>切塊模擬器：「CMS 第 4 級每月給付額度是多少？」</h3><span class="tag amber">核心互動</span></div><p class="hint">示範文件為依講義數字編寫的簡短給付基準（以衛福部最新公告為準）；字數按比例縮小。</p><div id="w-chunk"></div></div>
     <div class="wd"><div class="wh"><h3>切塊實驗：8 種切法 × 40 題測試問題</h3><span class="tag blue">長照手冊 × 40 題</span></div><p class="hint">依長照 2.0 給付基準編寫的簡化手冊（教學用，實際以主管機關公告為準）。每種切法都真的用 BM25 檢索 Top-3，檢查拿回的段落裡有沒有完整答案。</p><div id="w-chunkexp"></div></div>
     <!--lab-sec-->
@@ -105,6 +106,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 41–43 頁</p>
     <p class="one">Top-K 與閾值是「且」的關係：要進 Prompt，必須同時過閾值、又排進前 K。實務起點：Top-K 3–5、閾值 0.5；法規條號、藥名用混合檢索。</p>
     <div class="wd"><div class="wh"><h3>20 個候選段落</h3><span class="tag amber">核心互動</span></div><p class="hint">★ 是真正含有答案的段落。</p><div id="w-topk"></div></div>
+    <div class="wd"><div class="wh"><h3>混合檢索：向量找「意思像的」，全文找「字一樣的」</h3><span class="tag blue">講義第 41、48 頁</span><span class="tag amber">動畫</span></div><p class="hint">同一個問題分別用向量、全文（BM25）與混合檢索排名，★ 是含答案的段落。</p><div id="w-hybrid"></div></div>
     <div class="wd"><div class="wh"><h3>檢索評測台：40 題逐題看召回</h3><span class="tag blue">長照手冊 × 40 題</span></div><p class="hint">每題都有標準答案段落。調 Top-K、相似度閾值，打開查詢改寫，Recall@K 與 MRR 即時重算——上線前就該這樣測。</p><div id="w-ragbench"></div></div>
   </section>
 
@@ -153,6 +155,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 65–72 頁</p>
     <p class="one">每一輪都由 LLM 自己決定：還缺什麼、要不要再調一次工具、什麼時候可以收手。工具描述要寫清楚——LLM 是靠「描述」決定何時調用它。</p>
     <div class="wd"><div class="wh"><h3>「查一下肌少症」</h3><span class="tag amber">核心互動</span></div><div id="w-loop"></div></div>
+    <div class="wd"><div class="wh"><h3>迭代上限：Agent 多想一輪，成本就多一截</h3><span class="tag blue">講義第 26、67 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「最大迭代 5 次／不設上限」，看累積 Token 怎麼長。</p><div id="w-itercap"></div></div>
     <div class="wd"><div class="wh"><h3>節點、Agent 類型、工具與 MCP</h3></div><div id="w-tools"></div></div>
     <div class="wd"><div class="wh"><h3>讀懂 Tracing：五個要看的欄位</h3><span class="tag amber">互動</span></div><div id="w-tracefive"></div></div>
   </section>
@@ -197,6 +200,7 @@
     <p class="one">判斷的關鍵問題：AI 是主角還是配角？AI 就是整個應用 → Dify；AI 只是流程中的一步 → n8n。實務上最強的組合是 n8n 負責整合與觸發＋Dify 負責 AI 推理。</p>
     <div class="wd"><div class="wh"><h3>兩個軸看清楚各自的位置</h3><span class="tag amber">互動</span></div><div id="w-land"></div></div>
     <div class="wd"><div class="wh"><h3>AI 是主角還是配角？</h3><span class="tag amber">練習</span></div><div id="w-role"></div></div>
+    <div class="wd"><div class="wh"><h3>n8n ＋ Dify：一筆資料跑完整條正式流程</h3><span class="tag blue">講義第 96–97 頁</span><span class="tag amber">動畫</span></div><p class="hint">藍點是一筆個案資料。切換「Dify 回 503」看失敗重試怎麼接回來。</p><div id="w-n8ndify"></div></div>
     <div class="wd"><div class="wh"><h3>同一個需求，Dify 與 n8n 各自要花多少力氣</h3><span class="tag amber">互動</span></div><div id="w-pickwhich"></div></div>
     <div class="wd"><div class="wh"><h3>若你想自己試 n8n：三個入門提醒</h3><span class="tag amber">互動</span></div><div id="w-n8ntips"></div></div>
   </section>
@@ -219,5 +223,6 @@
 <script src="m8c.js?v=20261214"></script>
 <script src="m8e.js?v=20261214"></script>
 <script src="m8g.js?v=20261214"></script>
+<script src="m8h.js?v=0afcb30b7b"></script>
 </body>
 </html>
