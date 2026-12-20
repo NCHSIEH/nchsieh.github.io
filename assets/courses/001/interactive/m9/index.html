@@ -53,6 +53,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 6–7 頁</p>
     <p class="one">花費低 ≠ 健康。模型從頭到尾沒有使用「種族」欄位，偏誤來自「標籤的定義」；所有技術指標都正常——沒有任何一個評估數字會告訴你出事了。</p>
     <div class="wd"><div class="wh"><h3>標籤偏誤模擬：同樣的病，B 群花得比較少</h3><span class="tag amber">核心互動</span></div><p class="hint">2,000 位虛構病人（B 群占 30%），兩群真實需求分布相同；模型完美預測「花費」，取分數前 10% 進入額外照護計畫。</p><div id="w-label"></div></div>
+    <div class="wd"><div class="wh"><h3>回饋迴圈：用有偏的結果重新訓練，下一版更偏</h3><span class="tag blue">講義第 6、13 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換兩種做法，看 B 群拿到的照護名額在五次重新訓練後怎麼變。</p><div id="w-feedback"></div></div>
   </section>
   <section class="part" id="p03" data-t="案例二：捷徑學習">
     <div class="ph"><span class="num">03</span><div><h2>案例二：模型學到「錯的東西」</h2><div class="en">SHORTCUT LEARNING · ZECH ET AL., 2018</div></div></div>
@@ -72,6 +73,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 13 頁</p>
     <p class="one">不是有人故意做壞。偏誤在每一個技術決策裡悄悄累積，而每一步看起來都很合理。</p>
     <div class="wd"><div class="wh"><h3>點一個環節</h3><span class="tag amber">互動</span></div><div id="w-six"></div></div>
+    <div class="wd"><div class="wh"><h3>偏誤一環疊一環：走完六個環節，差距有多大？</h3><span class="tag blue">講義第 13 頁</span><span class="tag amber">動畫</span></div><p class="hint">每一環只差一點，疊起來就是一半的人被漏掉。</p><div id="w-biaspipe"></div></div>
   </section>
   <section class="part" id="p06" data-t="偏誤的四種類型">
     <div class="ph"><span class="num">06</span><div><h2>偏誤的四種類型：各自要用不同方法檢查</h2><div class="en">SELECTION · MEASUREMENT · LABEL · DEPLOYMENT</div></div></div>
@@ -107,6 +109,7 @@
     <p><a class="btn primary" download href="M9_AI_Studio.zip">AI Studio 範例</a> <a class="btn" download href="../downloads/M9_Data.zip">實作資料</a></p>
 <p>將兩包解壓至同一個 M9 資料夾。依 README 設定 Python Scripting，再跑 01 子群體稽核、02 歸因與門檻、03 公平性比較。</p></div>
     <div class="wd"><div class="wh"><h3>拆到子群體看</h3><span class="tag amber">核心互動</span></div><div id="w-audit"></div></div>
+    <div class="wd"><div class="wh"><h3>子群體人數太少：數字會亂跳</h3><span class="tag blue">講義第 26 頁</span><span class="tag amber">動畫</span></div><p class="hint">三群真實召回率都是 0.62，只差在人數。按「重新抽樣」看看。</p><div id="w-smalln"></div></div>
     <div class="wd"><div class="wh"><h3>放大到 24 個子群體：最差的那組是真的差嗎？</h3><span class="tag blue">12,000 位病人 × 24 個子群體</span></div><p class="hint">性別 × 年齡層 × 地區。比較「模型對每群都一樣好」與「對某一群真的較差」兩種情境下，點估計和信賴區間各告訴你什麼。</p><div id="w-subaudit"></div></div>
   </section>
   <section class="part" id="p10" data-t="公平性的處理手段">
@@ -130,6 +133,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 32、52–53 頁</p>
     <p class="one">SHAP 只回答「在這個模型裡，哪些欄位把這一筆的分數推高或拉低」，它不回答「改變這個欄位會不會改變真實世界的結果」。不能拿來說「讓他不獨居就會降低風險」。</p>
     <div class="wd"><div class="wh"><h3>瀑布圖：這一位病人為什麼被判高風險</h3><span class="tag amber">核心互動</span></div><p class="hint">取消勾選某個因素＝假設這筆資料沒有該因素時的示意貢獻（真實 SHAP 值會隨其他特徵與參照資料集改變）。</p><div id="w-shap"></div></div>
+    <div class="wd"><div class="wh"><h3>SHAP 怎麼算：6 種加入順序走一遍再平均</h3><span class="tag blue">講義第 53、58 頁</span><span class="tag amber">動畫</span></div><p class="hint">同一位病人（講義第 53 頁 C01），三個特徵依不同順序加入。</p><div id="w-shapley"></div></div>
     <div class="wd"><div class="wh"><h3>重要性不是因果：代理特徵與相關特徵</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">與 M4、M5 同一份資料（多加一個「前一年急診次數」）。我們知道資料是怎麼產生的，所以能檢查模型給的重要性對不對。勾選或取消欄位，即時重訓並計算置換重要性。</p><div id="w-perm"></div></div>
   </section>
   <section class="part" id="p13" data-t="Grad-CAM">
@@ -196,5 +200,6 @@
 <script src="m9c.js?v=20261214"></script>
 <script src="m9case.js?v=20261214"></script>
 <script src="m9e.js?v=20261214"></script>
+<script src="m9h.js?v=29260f6d96"></script>
 </body>
 </html>
