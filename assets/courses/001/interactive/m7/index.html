@@ -71,6 +71,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 15–17 頁（PART 02）</p>
     <p class="one">模型看不到「字」，只看到編號。這件事同時決定了你的帳單（輸入、輸出分開計價）、上下文上限，以及它為什麼數不清字數。</p>
     <div class="wd"><div class="wh"><h3>Token 切切看（示意 tokenizer）</h3><span class="tag amber">互動</span></div><p class="hint">每個模型有自己的 tokenizer，切法各家不同；這裡用簡化規則示範。</p><div id="w-token"></div></div>
+    <div class="wd"><div class="wh"><h3>BPE：最常一起出現的兩個單元就合併</h3><span class="tag blue">講義第 15、63 頁</span><span class="tag amber">動畫</span></div><p class="hint">每一輪數出最常相鄰的組合、合併成新 token，看 token 數怎麼變少。</p><div id="w-bpe"></div></div>
     <div class="wd"><div class="wh"><h3>算一次帳：衛教問答機器人的月成本</h3><span class="tag amber">核心互動</span></div><p class="hint">預設為講義數值；費率隨模型與時間變動，此處只示範算法。</p><div id="w-cost"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=H1">H1 BPE 斷詞</a></p>
@@ -118,7 +119,9 @@
     <p class="one">三者成本相差約十個數量級。M8 的 Dify 只做第 ③ 階段——能換模型、改提示詞、接知識庫，但改不了模型本身。決策順序：先試提示詞 → 不夠加 RAG → 還不夠才考慮微調。</p>
     <div class="wd"><div class="wh"><h3>三個階段的成本量級</h3></div><div id="w-stage"></div></div>
     <div class="wd"><div class="wh"><h3>該用提示詞、RAG 還是微調？</h3><span class="tag amber">練習</span></div><div id="w-route"></div></div>
+    <div class="wd"><div class="wh"><h3>RAG 一次走完：檢索 → 過門檻 → 回答或拒答</h3><span class="tag blue">講義第 28–29、33–34 頁</span><span class="tag amber">動畫</span></div><p class="hint">三個問題、三種結局：有答案、像但沒答案、完全無關。</p><div id="w-ragflow"></div></div>
     <div class="wd"><div class="wh"><h3>微調的五種方式</h3><span class="tag blue">講義第 32 頁</span></div><div id="w-ft5"></div></div>
+    <div class="wd"><div class="wh"><h3>LoRA：凍結大矩陣，只訓練兩個小矩陣</h3><span class="tag blue">講義第 32、63 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換秩 r，看要訓練的參數只有原矩陣的百分之幾。</p><div id="w-lora"></div></div>
   </section>
 
   <section class="part" id="p09" data-t="Temperature 與 Top-p">
@@ -137,6 +140,7 @@
     <div class="ph"><span class="num">10</span><div><h2>幻覺：為什麼它不是 bug</h2><div class="en">HALLUCINATION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 38、40–42 頁</p>
     <p class="one">它挑的是「最像下一個字的東西」，不是「事實上正確的東西」。你不可能用提示詞「關掉」幻覺——只能用 RAG 提供事實、用程式碼接管數值、用人工覆核把關。這正是 M8 整個模組在做的事。</p>
+    <div class="wd"><div class="wh"><h3>一個字一個字往下接：自回歸生成與幻覺</h3><span class="tag blue">講義第 38–39 頁</span><span class="tag amber">動畫</span></div><p class="hint">比較沒給資料與 RAG 取回檢驗報告時，每一步的機率與最後寫出的句子。</p><div id="w-autoreg"></div></div>
     <div class="wd"><div class="wh"><h3>「病人的血糖值為 ___」</h3><span class="tag amber">核心互動</span></div><div id="w-hall"></div></div>
     <div class="wd"><div class="wh"><h3>同一個問題問 5 次：自我一致性能抓幻覺嗎？</h3><span class="tag blue">600 句衛教語料</span></div><p class="hint">用上面的 3-gram 模型，每個開頭各生成 5 次，算 5 個答案彼此用詞的重疊程度（Jaccard）。其中兩個詞語料裡完全沒有。</p><div id="w-self" style="overflow-x:auto"></div></div>
     <div class="wd"><div class="wh"><h3>醫療幻覺的四個樣態</h3><span class="tag amber">練習</span></div><div id="w-htype"></div></div>
@@ -221,5 +225,6 @@
 <script src="m7case.js?v=20261214"></script>
 <script src="m7e.js?v=20261214"></script>
 <script src="m7g.js?v=20261214"></script>
+<script src="m7h.js?v=1aa63b35de"></script>
 </body>
 </html>
