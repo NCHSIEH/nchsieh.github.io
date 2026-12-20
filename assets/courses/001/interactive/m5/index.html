@@ -80,6 +80,7 @@
     <div class="ph"><span class="num">05</span><div><h2>訓練在做什麼：梯度下降與優化器</h2><div class="en">GRADIENT DESCENT · BACKPROPAGATION · ADAM</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 14–16 頁</p>
     <p class="one">梯度下降＝站在損失曲面上往下坡最陡的方向走一步，步伐就是學習率；反向傳播＝用連鎖律把輸出的誤差一層層往回傳，算出每個權重該調多少。Loss 亂跳時，第一個該懷疑的就是學習率。</p>
+    <div class="wd"><div class="wh"><h3>反向傳播：誤差怎麼一層層往回傳</h3><span class="tag blue">講義第 12、14 頁</span><span class="tag amber">動畫</span></div><p class="hint">同講義第 12 頁的網路：先往右算出預測，再把誤差往左傳、調整每一條權重。</p><div id="w-backprop"></div></div>
     <div class="wd"><div class="wh"><h3>學習率選錯會發生什麼</h3><span class="tag amber">核心互動</span></div><div id="w-gd"></div></div>
     <div class="wd"><div class="wh"><h3>SGD、Momentum、Adam 走的路不一樣</h3><span class="tag amber">互動</span></div><p class="hint">一個細長的損失谷：橫向很平、縱向很陡。</p><div id="w-opt"></div></div>
     <!--lab-sec-->
@@ -120,6 +121,7 @@
     <div class="ph"><span class="num">09</span><div><h2>Epoch、Batch、Iteration</h2><div class="en">三個最常搞混的詞</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 28 頁（PART 04 前段）</p>
     <p class="one">Batch＝一次送進網路的樣本數；Iteration＝權重更新一次；Epoch＝整個訓練集掃過一遍。小批次雜訊多但泛化較好，大批次穩定但可能收斂到較差的解。</p>
+    <div class="wd"><div class="wh"><h3>Epoch、Batch、Iteration：資料一批批送進網路</h3><span class="tag blue">講義第 28 頁</span><span class="tag amber">動畫</span></div><p class="hint">換不同 batch_size，看更新次數與損失曲線的抖動怎麼變。</p><div id="w-ebianim"></div></div>
     <div class="wd"><div class="wh"><h3>算一算更新幾次</h3><span class="tag amber">互動</span></div><div id="w-ebi"></div></div>
   </section>
 
@@ -134,6 +136,7 @@
     <div class="ph"><span class="num">11</span><div><h2>對付過擬合的六招</h2><div class="en">EARLY STOPPING · CAPACITY · DROPOUT · L2</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 30 頁</p>
     <p class="one">動手順序很重要：先開早停（免費）→ 再減少模型容量（最根本）→ 才加 Dropout 與正則化（要調參）。</p>
+    <div class="wd"><div class="wh"><h3>Dropout：訓練時隨機關燈，預測時全開</h3><span class="tag blue">講義第 30 頁</span><span class="tag amber">動畫</span></div><p class="hint">每次更新關掉的神經元都不一樣；右邊統計每個神經元被關掉幾次。</p><div id="w-dropout"></div></div>
     <div class="wd"><div class="wh"><h3>過擬合實驗室：80 筆資料、你決定網路</h3><span class="tag amber">核心互動</span></div><p class="hint">按「訓練」後網路在瀏覽器中跑 300 個 epoch（約 1–2 秒）。</p><div id="w-ovf"></div></div>
     <div class="wd"><div class="wh"><h3>放大到真實規模：MLP 會贏 Logistic 嗎？</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">與 M4 梯度提升同一份資料。選訓練筆數、網路大小、正則化，按訓練跑 120 個 epoch（約 1–3 秒），右邊會留下每次實驗的紀錄。</p><div id="w-mlp2k"></div></div>
     <div class="concept">
@@ -195,6 +198,7 @@
     <div class="wd"><div class="wh"><h3>梯度傳回第一層還剩多少</h3><span class="tag amber">核心互動</span></div><div id="w-res"></div></div>
     <div class="wd"><div class="wh"><h3>架構設計思想的演進</h3></div><div id="w-evo"></div></div>
     <div class="wd"><div class="wh"><h3>四大架構家族、選用對照與自編碼器</h3><span class="tag blue">講義第 55–57 頁</span></div><div id="w-families"></div></div>
+    <div class="wd"><div class="wh"><h3>自編碼器：重建誤差抓出「沒見過」的樣態</h3><span class="tag blue">講義第 57 頁</span><span class="tag amber">動畫</span></div><p class="hint">正常病人重建得很像；有異常峰值的病人重建不出來，誤差超過門檻。</p><div id="w-ae"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=F5">F5 Autoencoder</a></p>
     <!--/lab-sec-->
@@ -258,5 +262,6 @@
 <script src="m5case.js?v=324868dbc3"></script>
 <script src="m5e.js?v=718c8786aa"></script>
 <script src="m5g.js?v=214cb28a3c"></script>
+<script src="m5h.js?v=205b92f0d2"></script>
 </body>
 </html>
