@@ -46,6 +46,7 @@
     <div class="wd"><div class="wh"><h3>描述、預測、指示：同一條時間軸</h3></div><p class="hint">逐層打開三種分析，並調整「加開門診」的行動門檻。</p><div id="w-analytics"></div></div>
     <div class="wd"><div class="wh"><h3>四個問題 × 五個相鄰名詞</h3></div><div id="w-terms"></div></div>
     <div class="wd"><div class="wh"><h3>AI 能寫程式了，為什麼還要學？哪些工作變快、哪些更值錢</h3><span class="tag blue">講義第 9 頁</span></div><p class="hint">切換 2022／2026，看同一個專案的工時怎麼重新分配；再點下方三個角色，看醫療 AI 團隊怎麼分工。</p><div id="w-skills"></div></div>
+    <div class="wd"><div class="wh"><h3>一位個案、四年、四種資料：為什麼健康照護特別需要資料科學</h3><span class="tag blue">講義第 10 頁</span><span class="tag amber">動畫</span></div><p class="hint">四個分頁：看一位個案的資料怎麼累積、誰不在資料裡、漏診與誤報怎麼取捨、只給分數為什麼不夠。</p><div id="w-patient"></div></div>
     <div class="wrong"><b>這一步做錯會怎樣：</b>沒把「發生了什麼」看清楚就跳到「接下來會怎樣」，多半會做出漂亮但沒用的模型；缺統計又會寫程式，則落在「危險區」——做得出東西，卻誤讀結果。</div>
     <div id="q01"></div>
   </section>
@@ -57,6 +58,7 @@
     <div class="wd"><div class="wh"><h3>辨認方法，再判斷是否生成新內容</h3><span class="tag amber">互動</span></div><div id="w-nest"></div></div>
     <div class="wd"><div class="wh"><h3>AI 底下的三個分支：看、讀、學</h3><span class="tag blue">講義第 19、23 頁</span></div><p class="hint">點分支看它在病房裡做什麼；切到第二頁，看 NLP 各種應用「傳統方法做得到多少」。</p><div id="w-branch"></div></div>
     <div class="wd"><div class="wh"><h3>NLP 的四個世代</h3></div><div id="w-nlp"></div></div>
+    <div class="wd"><div class="wh"><h3>同一句病歷，逐字看兩套 NLP 管線</h3><span class="tag blue">講義第 22 頁</span><span class="tag amber">動畫</span></div><p class="hint">「病患否認胸痛，但訴呼吸喘三日」——切換傳統／現代，逐步播放或點步驟，看每一步把句子變成什麼。</p><div id="w-nlpanim"></div></div>
     <div id="q06"></div>
   </section>
   <section class="part" id="p02" data-t="監督式與非監督式">
@@ -64,6 +66,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M0：第 15–18 頁（PART 02）</p>
     <p class="one">同一份資料可以做分類，也可以做分群。分類用 y 訓練，分群只用特徵 X。</p>
     <div class="concept"><div><b>x 變數＝特徵＝輸入</b>月費、方案、使用時數——兩種學習都需要</div><div><b>y 變數＝標籤＝目標</b>分類時以「是否取消」作為訓練目標</div><div><b>監督式在做什麼</b>用歷史資料學出 x → y，再預測新個案</div><div><b>非監督式在做什麼</b>不使用目標 y，改問「哪些個案彼此相似」</div></div>
+    <div class="wd"><div class="wh"><h3>模型怎麼知道自己做得好不好？四種學習方式的回饋訊號</h3><span class="tag blue">講義第 14 頁</span><span class="tag amber">動畫</span></div><p class="hint">學習方式的差別在「訓練時拿什麼當回饋」。每個分頁按播放，看模型一步步被回饋修正。</p><div id="w-learn4"></div></div>
     <div class="wd"><div class="wh"><h3>同一份 x，有沒有 y</h3><span class="tag amber">互動</span></div><p class="hint">切換「有標籤／沒標籤」：點的座標完全一樣，差別只在有沒有那一欄答案。沒標籤時可以讓演算法自己分群。</p><div id="w-sup"></div></div>
     <div class="wd"><div class="wh"><h3>演算法地圖</h3></div><div id="w-algmap"></div></div>
     <div class="wd"><div class="wh"><h3>隨堂測驗：這是監督式還是非監督式？</h3></div><div id="w-supq"></div></div>
@@ -73,6 +76,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M0：第 25–30 頁（PART 03）</p>
     <p class="one">最常被低估的是第一步——界定錯了，後五步做得再漂亮也沒有價值。會用到資料統計量的步驟，一律先切分再做。</p>
     <div class="wd"><div class="wh"><h3>六個步驟：產出與最常見的錯誤</h3></div><div id="w-six"></div></div>
+    <div class="wd"><div class="wh"><h3>切分防線：11 步流程與兩條回繞迴圈</h3><span class="tag blue">講義第 26 頁</span><span class="tag amber">動畫＋練習</span></div><p class="hint">先看資料怎麼流過 11 步、測試集怎麼被鎖住；再把 10 個處理放到防線的正確一邊。</p><div id="w-fire"></div></div>
     <div class="wd"><div class="wh"><h3>先補值再切分，測試集就偷看了答案</h3><span class="tag amber">互動</span></div><p class="hint">改血糖數字或點「分組」切換訓練／測試，看兩種順序補出來的值差多少。</p><div id="w-impute"></div></div>
     <div class="wd"><div class="wh"><h3>放大來看：純雜訊也能考 80 分</h3><span class="tag blue">100 位 × 最多 5,000 個隨機特徵</span></div><p class="hint">特徵全是隨機數字、標籤是丟銅板。比較「先用全部資料篩特徵再交叉驗證」和「每一折內才篩」——在瀏覽器裡真的跑。</p><div id="w-leakbig"></div></div>
     <div class="wd"><div class="wh"><h3>時間都花在哪裡</h3></div><div id="w-time"></div></div>
@@ -116,6 +120,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M0：第 52–57、92 頁（PART 07）</p>
     <p class="one">好題目的四個條件：你真的在意、資料取得可行、有明確的使用者、三種解法（Phase A／B／C）都說得通。</p>
     <div class="wd"><div class="wh"><h3>題目健檢</h3><span class="tag amber">互動</span></div><div id="w-thread"></div></div>
+    <div class="wd"><div class="wh"><h3>同一個題目走三個階段：Phase A → B → C</h3><span class="tag blue">講義第 53 頁</span><span class="tag amber">動畫</span></div><p class="hint">以「長照新收個案三個月內照護需求變動」為例，切換三個階段看題目怎麼演進、各階段要交出什麼。</p><div id="w-phases"></div></div>
     <div class="wd"><div class="wh"><h3>去哪裡找資料：健康資料來源地圖＋「一列是什麼」</h3><span class="tag blue">UCI Diabetes 130、MIMIC-IV Demo</span></div><p class="hint">先依「拿不拿得到」挑資料來源，再用模擬資料看：依住院切分和依病人切分，測試集差在哪裡。</p><div id="w-datamap"></div></div>
     <div class="wd"><div class="wh"><h3>歷屆選題示例</h3></div><div id="w-examples"></div></div>
   </section>
@@ -179,5 +184,6 @@
 <script src="m0d.js?v=a48a214d52"></script>
 <script src="m0e.js?v=9e611f92c4"></script>
 <script src="m0f.js?v=c2c6533d4a"></script>
+<script src="m0g.js?v=ba5967a4b0"></script>
 </body>
 </html>
