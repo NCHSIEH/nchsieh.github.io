@@ -109,6 +109,7 @@
       <div><b>共線性診斷</b>相關矩陣、VIF &gt; 10、係數單獨 vs 同時納入翻正負</div>
     </div>
     <div class="wd"><div class="wh"><h3>為什麼控制嚴重度後，年齡係數變小</h3><span class="tag amber">互動</span></div><div id="w-net"></div></div>
+    <div class="wd"><div class="wh"><h3>係數為什麼變小：重疊的資訊被分走了</h3><span class="tag blue">講義第 26 頁</span><span class="tag amber">動畫</span></div><p class="hint">入學資料的真實係數：只放學校評級時 +0.0852，再控制其餘 6 欄後只剩 +0.0061。按播放看重疊的資訊被分給誰。</p><div id="w-venn21"></div></div>
     <div class="wd"><div class="wh"><h3>共線性：重抽 40 次的係數</h3><span class="tag amber">互動</span></div><p class="hint">拉高身高與體重的相關，看係數在 0 的兩側擺盪——但 R² 幾乎不動。</p><div id="w-coll"></div></div>
     <div class="wd"><div class="wh"><h3>變數選擇的四種策略：每一步留下誰</h3><span class="tag blue">講義第 28 頁</span></div><p class="hint">切換四種策略，看每一步放入（黃框）或剔除（紅虛線）哪個變數，以及調整後 R² 怎麼變。</p><div id="w-varsel"></div></div>
     <div class="wd"><div class="wh"><h3>多元迴歸實驗台：哪些欄位真的有用？</h3><span class="tag blue">500 位病人資料集</span></div><p class="hint">350 人訓練、150 人測試。點欄位放進或拿出模型，看係數、信賴區間與測試 RMSE 怎麼變；或按「逐步加入」看電腦怎麼挑。</p><div id="w-lab21"></div></div>
@@ -141,6 +142,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 43–50 頁（PART 08）</p>
     <p class="one">訓練集上的分數是「它記住了多少」，測試集上的分數才是「它學會了多少」。</p>
     <div class="wd"><div class="wh"><h3>多項式次數實驗</h3><span class="tag amber">核心互動</span></div><p class="hint">拉次數滑桿：曲線、訓練與測試 RMSE 同步更新；右側是整條「複雜度曲線」。</p><div id="w-poly"></div></div>
+    <div class="wd"><div class="wh"><h3>偏誤與變異：同一個模型，換一批病人就變了</h3><span class="tag blue">講義第 43–45 頁</span><span class="tag amber">動畫</span></div><p class="hint">從同一個真實關係抽 20 批樣本，每批重新擬合。比較 1、3、9 次多項式：曲線是集體偏一邊，還是彼此亂甩？</p><div id="w-bv"></div></div>
     <div class="wd"><div class="wh"><h3>交叉驗證：讓每一筆都當過一次驗證資料</h3></div><div id="w-cv"></div></div>
     <div class="wrong"><b>這一步做錯會怎樣：</b>先對全部資料縮放或填補再切分，測試集的資訊已滲入訓練——分數虛高，部署後大幅下滑，而且不會有任何錯誤訊息。</div>
     <div class="wd"><div class="wh"><h3>三份資料的正確用法，與「順序反了」的洩漏</h3><span class="tag blue">講義第 46–47、50 頁</span></div><div id="w-split3"></div></div>
@@ -169,6 +171,7 @@
       <div><b>Elastic Net</b>兩者混合；AI Studio GLM 的 alpha：0＝Ridge、1＝Lasso</div>
     </div>
     <div class="wd"><div class="wh"><h3>係數路徑：拉動 λ</h3><span class="tag amber">核心互動</span></div><div id="w-ridge"></div></div>
+    <div class="wd"><div class="wh"><h3>Ridge 與 Lasso 的幾何：為什麼 Lasso 會把係數壓成 0</h3><span class="tag blue">講義第 59 頁</span><span class="tag amber">動畫</span></div><p class="hint">左圓右菱形是係數的限制區。播放時限制慢慢收緊，看紅點（最佳解）怎麼移動、Lasso 何時碰到尖角。</p><div id="w-l1l2"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B2">B2 正則化迴歸 Ridge／Lasso</a></p>
     <!--/lab-sec-->
@@ -216,5 +219,6 @@
 <script src="m21e.js?v=e6f4e3f78d"></script>
 <script src="m21f.js?v=c4399f6c33"></script>
 <script src="m21g.js?v=c3dfe9c40c"></script>
+<script src="m21h.js?v=cce5bf9c39"></script>
 </body>
 </html>

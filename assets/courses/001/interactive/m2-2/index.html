@@ -92,6 +92,7 @@
     <div class="ph"><span class="num">06</span><div><h2>ROC、PR 曲線與門檻</h2><div class="en">ROC · PR · THRESHOLD · COST · CALIBRATION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 35–48 頁（PART 06）</p>
     <p class="one">模型輸出機率，門檻才決定判成哪一類。0.5 只是軟體預設，不是自然法則——這是本單元最重要的一句話。</p>
+    <div class="wd"><div class="wh"><h3>ROC 曲線是怎麼一格一格畫出來的</h3><span class="tag blue">講義第 35 頁</span><span class="tag amber">動畫</span></div><p class="hint">30 位病人依分數排序。門檻每往下移一位，曲線就往上（抓到）或往右（誤報）走一格。</p><div id="w-rocbuild"></div></div>
     <div class="wd"><div class="wh"><h3>一條曲線＝全部門檻</h3><span class="tag amber">核心互動</span></div><p class="hint">拉門檻，ROC 與 PR 上的點同步移動。ROC 選模型，PR 定門檻。</p><div id="w-roc"></div></div>
     <div class="wd"><div class="wh"><h3>用期望成本選門檻</h3><span class="tag amber">互動</span></div><p class="hint">代價比＝漏掉一個再入院等於幾次無效追蹤。這是臨床與管理的判斷，不是資料科學家自己決定的。</p><div id="w-cost"></div></div>
     <div class="wd"><div class="wh"><h3>追蹤名額有限：前幾 % 能抓到幾成再入院？</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">實務上常見的問法不是「門檻設多少」，而是「我們只追得動多少人」。拉動名額，看抓到的比例與效率。</p><div id="w-cap"></div></div>
@@ -109,6 +110,7 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 50–56 頁（PART 07）</p>
     <p class="one">醫療的重要事件幾乎都是少數類。你要找的人，正好是資料裡最稀少的人。永遠先試調門檻，其次類別權重。</p>
     <div class="wd"><div class="wh"><h3>五種處理在資料上的差別</h3><span class="tag amber">互動</span></div><div id="w-imb"></div></div>
+    <div class="wd"><div class="wh"><h3>SMOTE 在做什麼：在少數類之間內插</h3><span class="tag blue">講義第 54 頁</span><span class="tag amber">動畫</span></div><p class="hint">按播放看 SMOTE 一次合成一個樣本：選點、找鄰居、在連線上取一個位置。</p><div id="w-smote"></div></div>
     <div class="wd"><div class="wh"><h3>類別權重 vs 只調門檻</h3><span class="tag amber">互動</span></div><p class="hint">權重改變「訓練出來的模型」，門檻只改變「怎麼用這個模型」。兩者可以並用。</p><div id="w-weight"></div></div>
     <div class="note warn"><b>三個鐵則（作業必查）：</b>① 取樣只能在訓練集做（放進 CV 的訓練子流程）　② 測試集維持原始分布　③ 不平衡時不用 Accuracy 當主指標，改看 Recall、Precision、PR-AUC，並附類別比例。</div>
     <div class="wd"><div class="wh"><h3>不平衡處理的三個鐵則</h3><span class="tag blue">講義第 53 頁</span></div><div id="w-iron"></div></div>
@@ -123,6 +125,7 @@
     <div class="wd"><div class="wh"><h3>Gini 手算：兩個候選切點選哪個？</h3><span class="tag amber">互動</span></div><div id="w-gini"></div></div>
     <div class="wd"><div class="wh"><h3>深度旋鈕：又是那條過擬合曲線</h3><span class="tag amber">核心互動</span></div><div id="w-depth"></div></div>
     <div class="wd"><div class="wh"><h3>讀一棵印出來的樹：比率與人數一起看</h3></div><p class="hint">點葉節點，看 95% 信賴區間有多寬。</p><div id="w-printtree"></div></div>
+    <div class="wd"><div class="wh"><h3>一位病人怎麼走過一棵樹</h3><span class="tag blue">講義第 62–63 頁</span><span class="tag amber">動畫</span></div><p class="hint">設定年齡、共病數與出院去向，看他一路回答是／否，最後落到哪片葉子。</p><div id="w-treedrop"></div></div>
     <div class="wd"><div class="wh"><h3>特徵重要性怎麼被騙：ID 欄位排第一名</h3><span class="tag blue">講義第 67–68 頁</span></div><p class="hint">先看留著 ID 欄位的重要性排序，再按按鈕刪掉重跑。</p><div id="w-fimp"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B6">B6 決策樹</a>、<a href="../lab/exp.html?id=B14">B14 迴歸決策樹</a>、<a href="../lab/exp.html?id=B15">B15 Rule Induction 規則歸納</a></p>
@@ -159,6 +162,7 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B5">B5 Naive Bayes</a>、<a href="../lab/exp.html?id=B17">B17 高斯貝氏與線性判別 LDA</a></p>
     <!--/lab-sec-->
     <div class="wd"><div class="wh"><h3>其他分類器速覽</h3></div><div id="w-others"></div></div>
+    <div class="wd"><div class="wh"><h3>SVM：在所有分得開的直線裡，找間隔最寬的那條</h3><span class="tag blue">講義第 95 頁</span><span class="tag amber">動畫</span></div><p class="hint">按播放讓直線旋轉一圈，右圖記錄每個方向能撐出的間隔寬度，最寬的就是 SVM 的答案。</p><div id="w-svm"></div></div>
   </section>
   <section class="part" id="p10" data-t="交叉驗證">
     <div class="ph"><span class="num">12</span><div><h2>交叉驗證 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">STRATIFIED CV · NESTED CV · LEARNING CURVE</div></div></div>
@@ -216,5 +220,6 @@
 <script src="m22e.js?v=cd1eb2ef2c"></script>
 <script src="m22f.js?v=62ea05a484"></script>
 <script src="m22g.js?v=eb8aee0949"></script>
+<script src="m22h.js?v=df8b136201"></script>
 </body>
 </html>
