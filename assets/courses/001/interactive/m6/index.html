@@ -61,6 +61,7 @@
     <div class="ph"><span class="num">03</span><div><h2>★ 中文斷詞：這一步做不好，後面全白做</h2><div class="en">CHINESE WORD SEGMENTATION · 自訂詞典</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 15–19 頁（PART 03）</p>
     <p class="one">英文天生有空格，中文沒有。同一串字可以有多種切法；專有名詞沒收錄就會被切碎。一份好的自訂詞典，對結果的提升通常大於換一個更厲害的模型。</p>
+    <div class="wd"><div class="wh"><h3>最大匹配法斷詞：自訂詞典改變了什麼</h3><span class="tag blue">講義第 16–17 頁</span><span class="tag amber">動畫</span></div><p class="hint">看斷詞器一次試幾個字、在哪裡查不到，切換「基本／＋自訂」詞典比較。</p><div id="w-mmanim"></div></div>
     <div class="wd"><div class="wh"><h3>迷你斷詞器（最大匹配法）＋ 自訂詞典</h3><span class="tag amber">核心互動</span></div><p class="hint">選句子或自己輸入；勾選要加入自訂詞典的醫療術語。也比較「正向」與「逆向」最大匹配的歧義。</p><div id="w-seg"></div></div>
     <div class="concept">
       <div><b>jieba（結巴）</b>簡體語料為主（可換繁體詞典），台灣用語較弱；輕量、快、易加詞典。適合社群貼文</div>
@@ -79,6 +80,7 @@
     <div class="ph"><span class="num">05</span><div><h2>TF-IDF：為什麼「病人」這個詞沒有價值</h2><div class="en">TERM FREQUENCY × INVERSE DOCUMENT FREQUENCY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 22–23 頁</p>
     <p class="one">IDF：出現在越少篇文件裡的詞，越能代表這篇文件。「病人」4 篇中出現 3 篇 → 權重最低。公式（scikit-learn）：idf = ln((1+N)/(1+df)) + 1，再做 L2 正規化。</p>
+    <div class="wd"><div class="wh"><h3>TF-IDF 一步步算：df → idf → 正規化</h3><span class="tag blue">講義第 23 頁</span><span class="tag amber">動畫</span></div><p class="hint">先數每個詞出現在幾篇，再算 idf，最後除以向量長度。</p><div id="w-tfidfanim"></div></div>
     <div class="wd"><div class="wh"><h3>四篇病歷的 TF-IDF 完整手算</h3><span class="tag amber">核心互動</span></div><div id="w-tfidf"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=E1">E1 斷詞與 TF-IDF</a>、<a href="../lab/exp.html?id=E5">E5 N-gram 詞組與 BM25 檢索</a></p>
@@ -94,6 +96,7 @@
     <div class="ph"><span class="num">07</span><div><h2>N-gram 與否定偵測：把語序救回來</h2><div class="en">N-GRAMS · NEGEX-STYLE NEGATION SCOPE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 27–31 頁</p>
     <p class="one">詞袋丟掉語序後，「否認發燒」與「發燒」幾乎沒有差別。順序建議：先加 bigram（免費）→ 不夠再加否定標記（便宜）→ 還不夠才考慮換模型。</p>
+    <div class="wd"><div class="wh"><h3>N-gram 滑動視窗：把相鄰的詞綁在一起</h3><span class="tag blue">講義第 27 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換 n = 1／2／3，看視窗怎麼滑、會產生哪些特徵。</p><div id="w-ngramslide"></div></div>
     <div class="wd"><div class="wh"><h3>Unigram、Bigram、Trigram</h3><span class="tag amber">互動</span></div><div id="w-ngram"></div></div>
     <div class="wd"><div class="wh"><h3>否定範圍標記（NegEx 風格）</h3><span class="tag amber">核心互動</span></div><p class="hint">調整視窗大小、邊界、與去停用詞的順序，看哪些詞被加上 NEG_ 前綴。</p><div id="w-neg"></div></div>
     <div class="wd"><div class="wh"><h3>否定偵測的三個容易出錯的地方</h3><span class="tag blue">講義第 31 頁</span></div><div id="w-neg3"></div></div>
@@ -198,6 +201,7 @@
   <section class="part" id="p20" data-t="術語、測驗與回顧">
     <div class="ph"><span class="num">20</span><div><h2>從 TF-IDF 到詞向量：術語、測驗與回顧</h2><div class="en">M6 → M7 → M8</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 69–71、74–85 頁（回顧、實驗室、名詞速查表與參考文獻）</p>
+    <div class="wd"><div class="wh"><h3>從獨立欄位到詞向量空間</h3><span class="tag blue">講義第 69 頁</span><span class="tag amber">動畫</span></div><p class="hint">同一組詞：TF-IDF 裡互不相干，詞向量裡同義詞會靠在一起。</p><div id="w-vecspace"></div></div>
     <div class="wd"><div class="wh"><h3>三種文本表示法</h3></div><div id="w-repr"></div></div>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（12 題）</h3></div><div id="w-final"></div></div>
@@ -218,5 +222,6 @@
 <script src="m6case.js?v=20261214"></script>
 <script src="m6e.js?v=20261214"></script>
 <script src="m6g.js?v=20261214"></script>
+<script src="m6h.js?v=265cf46976"></script>
 </body>
 </html>
