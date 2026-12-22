@@ -74,7 +74,7 @@
     for (let i = 0; i < 90; i++) { const g = i < 45 ? 0 : 1; P.push({ x: (g ? 6.3 : 3.6) + 1.05 * randn(r), y: (g ? 6 : 3.8) + 1.05 * randn(r), g }); }
     const DS = {
       sub: {
-        label: '訂閱取消（講義例）', xl: '使用時數 x1（標準化）', yl: '月費 x2（標準化）',
+        label: '訂閱取消（商業例）', xl: '使用時數 x1（標準化）', yl: '月費 x2（標準化）',
         yCol: '是否取消（y）', pos: '是（取消）', neg: '否（續約）',
         cols: ['客戶', '月費', '方案', '使用時數'],
         rows: [['C001', 399, '基本', 12, '是'], ['C002', 799, '進階', 45, '否'], ['C003', 399, '基本', 3, '是'], ['C004', 1299, '旗艦', 80, '否']],
@@ -82,7 +82,7 @@
         unsKm: '演算法自己把點分成兩群——它不知道「取消」是什麼，只是找出哪些客戶行為彼此相似。'
       },
       med: {
-        label: '病人再入院（醫療例）', xl: '出院共病分數 x1', yl: '近半年急診次數 x2',
+        label: '病人再入院（講義例）', xl: '出院共病分數 x1', yl: '近半年急診次數 x2',
         yCol: '30 天再入院（y）', pos: '是（再入院）', neg: '否（未再入院）',
         cols: ['個案', '年齡', '共病數', '急診次數'],
         rows: [['P101', 78, 5, 3, '是'], ['P102', 64, 1, 0, '否'], ['P103', 82, 4, 2, '是'], ['P104', 59, 1, 1, '否']],
@@ -95,7 +95,7 @@
     const c1 = [S.mean(P.filter(p => p.g === 1).map(p => p.x)), S.mean(P.filter(p => p.g === 1).map(p => p.y))];
     const mid = [(c0[0] + c1[0]) / 2, (c0[1] + c1[1]) / 2], dx = c1[0] - c0[0], dy = c1[1] - c0[1];
     const lineY = xv => mid[1] - (dx / dy) * (xv - mid[0]);
-    let mode = 'sup', ctx = 'sub', km = null; const out = h('div');
+    let mode = 'sup', ctx = 'med', km = null; const out = h('div');
     function kmeans() { let c = [[P[0].x, P[0].y], [P[89].x, P[89].y]], lab = []; for (let it = 0; it < 20; it++) { lab = P.map(p => ((p.x - c[0][0]) ** 2 + (p.y - c[0][1]) ** 2 < (p.x - c[1][0]) ** 2 + (p.y - c[1][1]) ** 2) ? 0 : 1); c = [0, 1].map(k => { const m = P.filter((_, i) => lab[i] === k); return [S.mean(m.map(p => p.x)), S.mean(m.map(p => p.y))]; }); } return lab; }
     function draw() {
       out.innerHTML = '';
@@ -108,7 +108,7 @@
           : h('div', { class: 'legend', style: { marginTop: '4px' } }, h('span', null, h('i', { style: { background: C.gray } }), '無標籤資料點'));
       const bt = h('button', { class: 'btn sm' }, km ? '清除分群' : '讓演算法分群（K-Means, k=2）'); bt.onclick = () => { km = km ? null : kmeans(); draw(); };
       const tb = h('table', { class: 'dt' }, h('tr', null, d.cols.map(c => h('th', null, c)), mode === 'sup' ? h('th', { style: { background: 'var(--amber-soft)', color: 'var(--amber)' } }, d.yCol) : ''), d.rows.map(r => h('tr', null, r.slice(0, 4).map((v, j) => h('td', { class: j === 1 || j === 3 || (ctx === 'med' && j === 2) ? 'num' : '' }, v)), mode === 'sup' ? h('td', { class: 'hl' }, r[4]) : '')));
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, seg([['sup', '監督式：使用 y'], ['uns', '非監督式：不使用 y']], () => mode, v => { mode = v; km = null; }, draw), seg([['sub', DS.sub.label], ['med', DS.med.label]], () => ctx, v => ctx = v, draw), mode === 'uns' ? bt : ''),
+      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, seg([['sup', '監督式：使用 y'], ['uns', '非監督式：不使用 y']], () => mode, v => { mode = v; km = null; }, draw), seg([['med', DS.med.label], ['sub', DS.sub.label]], () => ctx, v => ctx = v, draw), mode === 'uns' ? bt : ''),
         h('div', { class: 'grid2' }, h('div', null, cap(ch, 420), leg), h('div', null, h('div', { class: 'tscroll' }, tb), h('div', { class: 'note', style: { fontSize: '14px' } }, mode === 'sup' ? d.supMsg : km ? d.unsKm : '全部同色。不使用目標 y，只能問「哪些點自然聚在一起」。'))));
     }
     $('#w-sup').append(out); draw();

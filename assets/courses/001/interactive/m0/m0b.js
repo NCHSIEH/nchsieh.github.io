@@ -55,7 +55,7 @@
 
   // ================= P08 安裝檢核 =================
   (function () {
-    const I = [['AI Studio', '能開啟並在左側 Repository 面板看到課程資料夾', null, '確認教育版授權已啟用；課堂現場協助排除'], ['課程 Repository', '能展開「Data Sciences Course Materials」並看到各模組資料夾', null, '用 File → Import Process 匯入，或匯入整個 Repository 資料夾'], ['Ollama（選用）', '終端機輸入指令有版本號回應', 'ollama --version', 'W12 前裝好即可；今天先試裝'], ['Anaconda（選用）', '終端機輸入指令有版本號回應', 'conda --version', '非必要，只有 Python 延伸自學會用到']];
+    const I = [['AI Studio', '能開啟並在左側 Repository 面板看到課程資料夾', null, '確認教育版授權已啟用；課堂現場協助排除'], ['課程 Repository', '能展開「Data Sciences Course Materials」並看到各模組資料夾', null, '用 File → Import Process 匯入，或匯入整個 Repository 資料夾'], ['Ollama（選用）', '終端機輸入指令有版本號回應', 'ollama --version', 'W12 前裝好即可'], ['Anaconda（選用）', '終端機輸入指令有版本號回應', 'conda --version', '非必要，只有 Python 延伸自學會用到']];
     const st = Store.get('m0:install', {}); const out = h('div');
     function draw() { out.innerHTML = ''; const n = I.filter((_, i) => st[i]).length;
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, h('div', { class: 'pbar', style: { width: '200px' } }, h('i', { style: { width: (n / I.length * 100) + '%' } })), h('span', { style: { fontSize: '13px', color: 'var(--muted)' } }, `${n} / ${I.length}（前兩項為今天的重點）`)));
