@@ -64,7 +64,7 @@
   </section>
   <section class="part" id="p04" data-t="Logistic 迴歸">
     <div class="ph"><span class="num">03</span><div><h2>Logistic 迴歸</h2><div class="en">LOGISTIC REGRESSION · SIGMOID · 勝算比</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 19–25 頁（PART 04）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 19–26 頁（PART 04）</p>
     <p class="one">醫學文獻出現頻率最高的模型：輸出機率、係數可轉成勝算比（OR）。它幾乎永遠應該是你的第一個正式模型。</p>
     <div class="wd"><div class="wh"><h3>Sigmoid：把任意數字壓成機率</h3><span class="tag amber">互動</span></div><div id="w-sig"></div></div>
     <div class="wd"><div class="wh"><h3>係數 → 勝算比</h3><span class="tag amber">互動</span></div><div id="w-or"></div></div>
@@ -75,9 +75,9 @@
   </section>
   <section class="part" id="p06" data-t="混淆矩陣家族">
     <div class="ph"><span class="num">04</span><div><h2>混淆矩陣家族</h2><div class="en">THE CONFUSION MATRIX FAMILY · 整個單元最重要的一節</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 28–29、32–33 頁（PART 05）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 28–29、32–33 頁（PART 05）與第 56 頁</p>
     <p class="one">六個指標全部來自同一張 2×2 表，但回答完全不同的問題。不平衡時，Accuracy 可能輸給「什麼都不做」。</p>
-    <div class="wd"><div class="wh"><h3>1,000 位病人的混淆矩陣</h3><span class="tag amber">核心互動</span></div><p class="hint">拉門檻，看四格與六個指標同步變化；注意「全判不會」的 Accuracy 基準。</p><div id="w-cm"></div></div>
+    <div class="wd"><div class="wh"><h3>1,000 位病人的混淆矩陣</h3><span class="tag amber">核心互動</span></div><p class="hint">先看講義的模型（門檻 0.5：抓到 45、漏掉 15、誤報 60），再換門檻，看四格與各指標怎麼變；右欄是「全判不會」的對照。</p><div id="w-cm"></div></div>
     <div class="wd"><div class="wh"><h3>機器學習 × 醫學用語對照</h3></div><div id="w-terms"></div></div>
     <div class="wd"><div class="wh"><h3>多元分類的 3×3 混淆矩陣，與 F1 在懲罰什麼</h3><span class="tag blue">講義第 32–33 頁</span></div><p class="hint">第一頁切換要聚焦的檢傷等級，看 Recall、Precision 怎麼從矩陣算出來；第二頁拉 Precision 與 Recall，比較算術平均與 F1。</p><div id="w-cm3"></div></div>
   </section>
@@ -86,15 +86,15 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 30–31 頁（PART 05 盛行率）</p>
     <p class="one">敏感度與特異度是模型的性質；PPV 與 NPV 隨部署場域的盛行率大幅變動。醫院驗證良好的模型直接推到社區，會製造大量無謂的複檢。</p>
     <div class="wd"><div class="wh"><h3>每 1,000 人裡，誰被喊陽性？</h3><span class="tag amber">核心互動</span></div><div id="w-prev"></div></div>
-    <div class="wrong"><b>這一步做錯會怎樣：</b>醫院驗證時 PPV 66.7%，搬到盛行率 1% 的社區篩檢只剩 15.4%——誤報是真陽性的 5 倍。專題涉及篩檢者，必須說明目標場域的盛行率。</div>
+    <div class="wrong"><b>這一步做錯會怎樣：</b>醫院驗證時 PPV 66.7%，搬到盛行率 1% 的社區篩檢只剩 15.4%——誤報是真陽性的 5.5 倍。專題涉及篩檢者，必須說明目標場域的盛行率。</div>
   </section>
   <section class="part" id="p08" data-t="ROC、PR 與門檻">
     <div class="ph"><span class="num">06</span><div><h2>ROC、PR 曲線與門檻</h2><div class="en">ROC · PR · THRESHOLD · COST · CALIBRATION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 35–48 頁（PART 06）</p>
     <p class="one">模型輸出機率，門檻才決定判成哪一類。0.5 只是軟體預設，不是自然法則——這是本單元最重要的一句話。</p>
     <div class="wd"><div class="wh"><h3>ROC 曲線是怎麼一格一格畫出來的</h3><span class="tag blue">講義第 35 頁</span><span class="tag amber">動畫</span></div><p class="hint">30 位病人依分數排序。門檻每往下移一位，曲線就往上（抓到）或往右（誤報）走一格。</p><div id="w-rocbuild"></div></div>
-    <div class="wd"><div class="wh"><h3>一條曲線＝全部門檻</h3><span class="tag amber">核心互動</span></div><p class="hint">拉門檻，ROC 與 PR 上的點同步移動。ROC 選模型，PR 定門檻。</p><div id="w-roc"></div></div>
-    <div class="wd"><div class="wh"><h3>用期望成本選門檻</h3><span class="tag amber">互動</span></div><p class="hint">代價比＝漏掉一個再入院等於幾次無效追蹤。這是臨床與管理的判斷，不是資料科學家自己決定的。</p><div id="w-cost"></div></div>
+    <div class="wd"><div class="wh"><h3>一條曲線＝全部門檻</h3><span class="tag amber">核心互動</span></div><p class="hint">換門檻，ROC 與 PR 上的點同步移動。ROC 選模型，PR 定門檻。</p><div id="w-roc"></div></div>
+    <div class="wd"><div class="wh"><h3>用期望成本選門檻</h3><span class="tag amber">互動</span></div><p class="hint">代價比＝漏掉一個再入院等於幾次無效追蹤，由臨床與管理端判斷。把 10:1 改成 20:1，看最低成本的門檻怎麼移。</p><div id="w-cost"></div></div>
     <div class="wd"><div class="wh"><h3>追蹤名額有限：前幾 % 能抓到幾成再入院？</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">實務上常見的問法不是「門檻設多少」，而是「我們只追得動多少人」。拉動名額，看抓到的比例與效率。</p><div id="w-cap"></div></div>
     <div class="wd"><div class="wh"><h3>機率校準：說 70% 就真的是 70% 嗎</h3></div><div id="w-calib"></div></div>
     <div class="wd"><div class="wh"><h3>真實案例：Epic 敗血症模型的外部驗證</h3><span class="tag blue">JAMA IM 2021・38,455 次住院</span></div><p class="hint">用論文報告的敏感度 33%、特異度 83%，重建 38,455 次住院的混淆矩陣；再拉動盛行率，看同一個模型換到別家醫院時 PPV 和警示量怎麼變。對應講義 M2-2 第 46 頁。</p><div id="w-epic"></div></div>
@@ -199,7 +199,7 @@
     <p><a href="../rmp.html?m=M2-2" class="btn">查詢 M2-2 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="./M2-2_AI_Studio.zip" download>下載 M2-2 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M2-2_Data.zip">下載 M2-2 實作資料（ZIP）</a></p>
     <p>　含 23 個流程檔與資料對照表。請解壓兩個 ZIP，依對照表設定資料讀取位置。</p>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 26、75–83、123–130、138–150 頁（PART 10、15、術語對照、重點回顧與參考文獻）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 75–83、123–130、138–150 頁（PART 10、15、術語對照、重點回顧與參考文獻）</p>
     <div class="wd"><div class="wh"><h3>Loan Risk 六門檻紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">執行 4.3.3 Loan Risk/M2-2_09_貸款CV_loan.rmp，取第二輸出的折外預測。使用 confidence(Bad Loan)，以該分數 ≥ 門檻判陽性。填入 0 至 1 的指標，無預測陽性時 Precision 留白。AUC 一律用原始分數計算。</p><div id="w-loan"></div></div>
     <div class="wd"><div class="wh"><h3>作業任務（分類篇）</h3></div><div id="w-tasks"></div></div>
     <div class="wd"><div class="wh"><h3>必答思考題（寫入報告）</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think22"></div></div>
@@ -213,13 +213,13 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m22a.js?v=a0015388c3"></script>
-<script src="m22b.js?v=8717367a68"></script>
-<script src="m22c.js?v=5acf52c079"></script>
-<script src="m22case.js?v=08cbc05e55"></script>
-<script src="m22e.js?v=cd1eb2ef2c"></script>
-<script src="m22f.js?v=62ea05a484"></script>
-<script src="m22g.js?v=eb8aee0949"></script>
-<script src="m22h.js?v=df8b136201"></script>
+<script src="m22a.js?v=ad0ba071c4"></script>
+<script src="m22b.js?v=5dcd14aaa0"></script>
+<script src="m22c.js?v=8431db7f64"></script>
+<script src="m22case.js?v=3f0fb46903"></script>
+<script src="m22e.js?v=a50af1dee9"></script>
+<script src="m22f.js?v=1c85ad3eaa"></script>
+<script src="m22g.js?v=ebdcc8fa15"></script>
+<script src="m22h.js?v=99f8dd1ec2"></script>
 </body>
 </html>

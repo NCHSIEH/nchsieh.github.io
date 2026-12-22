@@ -10,25 +10,41 @@
   const CURVE = (() => { const pts = [{ fpr: 0, tpr: 0, prec: 1, th: 1 }]; let tp = 0, fp = 0; SORTED.forEach(q => { q.y ? tp++ : fp++; pts.push({ fpr: fp / 940, tpr: tp / 60, prec: tp / (tp + fp), th: q.p }); }); return pts; })();
   const AUC = (() => { let a = 0; for (let i = 1; i < CURVE.length; i++) a += (CURVE[i].fpr - CURVE[i - 1].fpr) * (CURVE[i].tpr + CURVE[i - 1].tpr) / 2; return a; })();
   (function () {
-    let th = .2; const out = h('div');
-    function draw() { out.innerHTML = ''; const { tp, fp, fn, tn } = M22.cm(th), tpr = tp / 60, fpr = fp / 940, prec = tp / (tp + fp || 1);
+    let th = .2, src = 'lec', lth = .5; const out = h('div');
+    const LP = M22.LEC.map(([t, tp, fp]) => ({ th: t, fpr: fp / 940, tpr: tp / 60, prec: tp / (tp + fp) }));
+    function draw() { out.innerHTML = ''; const lec = src === 'lec', { tp, fp, fn, tn } = lec ? M22.lecCm(lth) : M22.cm(th), tpr = tp / 60, fpr = fp / 940, prec = tp / (tp + fp || 1);
       const mk = (kind) => { const W = 340, H = 300, m = { l: 44, r: 12, t: 12, b: 36 }, box = h('div'), sv = U.svgBox(box, W, H), x = U.scale(0, 1, m.l, W - m.r), y = U.scale(0, 1, H - m.b, m.t);
         axes(sv, x, y, W, H, m, kind === 'roc' ? 'FPR（1 − 特異度）' : 'Recall（敏感度）', kind === 'roc' ? 'TPR' : 'Precision', [0, .25, .5, .75, 1], [0, .25, .5, .75, 1]);
         if (kind === 'roc') U.s('line', { x1: x(0), y1: y(0), x2: x(1), y2: y(1), stroke: C.gray, 'stroke-dasharray': '4 3' }, sv); else U.s('line', { x1: x(0), y1: y(.06), x2: x(1), y2: y(.06), stroke: C.gray, 'stroke-dasharray': '4 3' }, sv);
-        const pts = CURVE.filter((_, i) => kind === 'roc' || i > 3).map(c => kind === 'roc' ? `${x(c.fpr)},${y(c.tpr)}` : `${x(c.tpr)},${y(c.prec)}`); U.s('polyline', { points: pts.join(' '), fill: 'none', stroke: C.accent, 'stroke-width': 2.5 }, sv);
+        const pts = (lec ? (kind === 'roc' ? [{ fpr: 0, tpr: 0 }, ...LP, { fpr: 1, tpr: 1 }] : [...LP, { tpr: 1, prec: .06 }]) : CURVE.filter((_, i) => kind === 'roc' || i > 3)).map(c => kind === 'roc' ? `${x(c.fpr)},${y(c.tpr)}` : `${x(c.tpr)},${y(c.prec)}`); U.s('polyline', { points: pts.join(' '), fill: 'none', stroke: C.accent, 'stroke-width': 2.5 }, sv);
+        if (lec) LP.forEach(c => U.s('circle', { cx: kind === 'roc' ? x(c.fpr) : x(c.tpr), cy: kind === 'roc' ? y(c.tpr) : y(c.prec), r: 4, fill: C.accent }, sv));
         const cx = kind === 'roc' ? x(fpr) : x(tpr), cy = kind === 'roc' ? y(tpr) : y(prec); U.s('circle', { cx, cy, r: 7, fill: C.amber, stroke: '#fff', 'stroke-width': 2 }, sv);
-        U.s('text', { x: kind === 'roc' ? x(.55) : x(.55), y: kind === 'roc' ? y(.15) : y(.11), text: kind === 'roc' ? `AUC = ${AUC.toFixed(2)}` : '基準線 = 陽性比例 0.06', style: 'font-size:12px;fill:#1c2430;font-weight:600' }, sv); return box; };
-      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('門檻', .02, .9, .01, () => th, v => th = v, draw, v => (+v).toFixed(2))),
+        U.s('text', { x: kind === 'roc' ? x(.55) : x(lec ? .03 : .55), y: kind === 'roc' ? y(.15) : y(.11), text: kind === 'roc' ? lec ? 'AUC ≈ 0.93' : `AUC = ${AUC.toFixed(2)}` : '基準線 = 陽性比例 0.06', style: 'font-size:12px;fill:#1c2430;font-weight:600' }, sv); return box; };
+      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, seg([['lec', '講義第 35、38 頁的門檻'], ['sim', '另一份模擬資料：連續拉門檻']], () => src, v => src = v, draw)),
+        h('div', { class: 'row', style: { marginBottom: '6px' } }, ...(lec ? [h('span', { style: { fontSize: '14px' } }, '門檻'), seg(LP.map(q => [q.th, q.th.toFixed(1)]), () => lth, v => lth = v, draw)] : [slider('門檻', .02, .9, .01, () => th, v => th = v, draw, v => (+v).toFixed(2))]), h('span', { class: 'tag gray' }, `抓到 ${tp}、漏掉 ${fn}、誤報 ${fp}`)),
         h('div', { class: 'grid3', style: { alignItems: 'start' } }, h('div', null, h('b', { style: { fontSize: '14px' } }, 'ROC'), mk('roc')), h('div', null, h('b', { style: { fontSize: '14px' } }, 'PR'), mk('pr')),
           h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, 'TPR／Recall'), h('div', { class: 'v' }, tpr.toFixed(2))), h('div', null, h('div', { class: 'k' }, 'FPR'), h('div', { class: 'v' }, fpr.toFixed(3))), h('div', null, h('div', { class: 'k' }, 'Precision'), h('div', { class: 'v' }, prec.toFixed(2)))),
-            h('div', { class: 'note', style: { fontSize: '13.5px' } }, 'ROC-AUC：隨機抽一正一負，模型給正例較高分的機率；與門檻無關，適合比較模型。PR 不看 TN，在 6% 陽性時更誠實——基準是 0.06 不是 0.5。AUC > 0.95 先查洩漏。')))); }
+            h('div', { class: 'note', style: { fontSize: '13.5px' } }, 'ROC-AUC：隨機抽一正一負，模型給正例較高分的機率；與門檻無關，適合比較模型。PR 不看 TN，在 6% 陽性時更誠實——基準是 0.06 不是 0.5。AUC > 0.95 先查洩漏。'), lec ? h('p', { class: 'ai' }, '六個點用直線相連；講義第 35 頁用其中五個門檻算，AUC 約 0.926。') : h('p', { class: 'ai' }, '這份模擬資料與講義的整數範例是不同模型，數字不同、趨勢相同。')))); }
     $('#w-roc').append(out); draw();
   })();
 
   // ================= P08 期望成本 =================
   (function () {
-    let R = 10; const out = h('div'); const TH = Array.from({ length: 89 }, (_, i) => .01 + i * .01);
-    function draw() { out.innerHTML = ''; const costs = TH.map(t => { const c = M22.cm(t); return { t, c: c.fn * R + c.fp, ...c }; }), best = costs.reduce((a, b) => b.c < a.c ? b : a), theo = 1 / (1 + R);
+    let R = 10, src = 'lec'; const out = h('div'); const TH = Array.from({ length: 89 }, (_, i) => .01 + i * .01);
+    const pick = () => h('div', { class: 'row', style: { marginBottom: '6px' } }, seg([['lec', '講義第 40–41 頁的門檻'], ['sim', '另一份模擬資料：連續門檻']], () => src, v => src = v, draw));
+    function drawLec() { // 講義的整數範例：四個候選門檻
+      const rows = M22.LEC.filter(q => q[0] >= .2 && q[0] <= .7).map(([t, tp, fp]) => ({ t, fn: 60 - tp, fp, c: (60 - tp) * R + fp })), best = rows.reduce((a, b) => b.c < a.c ? b : a), mx = Math.max(...rows.map(q => q.c));
+      const W = 520, H = 210, box = h('div'), sv = U.svgBox(box, W, H), x = U.scale(0, mx, 78, W - 60);
+      rows.forEach((q, i) => { const y = 14 + i * 46, a = q.fn * R; U.s('text', { x: 70, y: y + 20, 'text-anchor': 'end', text: `門檻 ${q.t.toFixed(1)}`, style: 'font-size:13px;font-weight:700;fill:#1c2430' }, sv);
+        U.s('rect', { x: x(0), y, width: x(a) - x(0), height: 28, fill: C.bad }, sv); U.s('rect', { x: x(a), y, width: x(q.c) - x(a), height: 28, fill: C.amber }, sv);
+        U.s('text', { x: x(q.c) + 6, y: y + 19, text: q.c + (q === best ? ' ★' : ''), style: `font-size:13px;font-weight:700;fill:${q === best ? '#b45309' : '#1c2430'}` }, sv); });
+      const tb = h('table', { class: 'dt' }, h('tr', null, ['門檻', '漏掉', '誤報', '5:1', '10:1', '20:1'].map(c => h('th', null, c))), rows.map(q => h('tr', null, h('td', { class: q === best ? 'hl' : '' }, q.t.toFixed(2)), h('td', { class: 'num' }, q.fn), h('td', { class: 'num' }, q.fp), [5, 10, 20].map(k => { const v = q.fn * k + q.fp, m = Math.min(...rows.map(z => z.fn * k + z.fp)); return h('td', { class: 'num ' + (v === m ? 'ok' : '') }, v + (v === m ? ' ★' : '')); }))));
+      out.append(pick(), h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('代價比（漏一個 : 誤報一次）', 1, 40, 1, () => R, v => R = v, draw, v => v + ' : 1'), [5, 10, 20].map(k => h('button', { class: 'btn sm', onclick: () => { R = k; draw(); } }, k + ' : 1'))),
+        h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, box, h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: C.bad } }), '漏掉的成本'), h('span', null, h('i', { style: { background: C.amber } }), '誤報的成本'))), h('div', null, h('div', { class: 'tscroll' }, tb),
+          h('div', { class: 'note', style: { fontSize: '14px' } }, `總成本 = 漏掉 × ${R} + 誤報 × 1。代價比 ${R} : 1 時，四個候選裡門檻 ${best.t.toFixed(1)} 最低（${best.c}）。5:1、10:1 選 0.5；到了 20:1 改選 0.3——模型沒有重新訓練，變的只是代價。`),
+          h('p', { class: 'ai' }, '機率校準良好時，理論門檻是 1 ÷（1＋代價比），10:1 約為 0.09。這裡只比四個門檻，又受抽樣影響，結果不同是正常的。門檻應在驗證資料選定。'))));
+    }
+    function draw() { out.innerHTML = ''; if (src === 'lec') { drawLec(); return; } out.append(pick()); const costs = TH.map(t => { const c = M22.cm(t); return { t, c: c.fn * R + c.fp, ...c }; }), best = costs.reduce((a, b) => b.c < a.c ? b : a), theo = 1 / (1 + R);
       const W = 520, H = 260, m = { l: 50, r: 12, t: 14, b: 36 }, box = h('div'), sv = U.svgBox(box, W, H), ymax = Math.max(...costs.map(c => c.c)) * 1.05, x = U.scale(0, .9, m.l, W - m.r), y = U.scale(0, ymax, H - m.b, m.t);
       axes(sv, x, y, W, H, m, '門檻', '期望總成本', [0, .2, .4, .6, .8], U.ticks(0, ymax, 4));
       U.s('polyline', { points: costs.map(c => `${x(c.t)},${y(c.c)}`).join(' '), fill: 'none', stroke: C.accent, 'stroke-width': 2.5 }, sv);
@@ -36,7 +52,7 @@
       U.s('circle', { cx: x(best.t), cy: y(best.c), r: 7, fill: C.amber, stroke: '#fff', 'stroke-width': 2 }, sv); U.s('text', { x: x(best.t) + 8, y: y(best.c) - 8, text: `最低成本 @ ${best.t.toFixed(2)}`, style: 'fill:#b45309;font-weight:600' }, sv);
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('代價比（漏一個 : 誤報一次）', 1, 40, 1, () => R, v => R = v, draw, v => v + ' : 1')),
         h('div', { class: 'grid2', style: { alignItems: 'center' } }, box, h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '最佳門檻'), h('div', { class: 'v' }, best.t.toFixed(2))), h('div', null, h('div', { class: 'k' }, '理論值 1/(1+代價比)'), h('div', { class: 'v' }, theo.toFixed(2))), h('div', null, h('div', { class: 'k' }, '此時 漏掉／誤報'), h('div', { class: 'v' }, `${best.fn} / ${best.fp}`))),
-          h('div', { class: 'note', style: { fontSize: '14px' } }, `總成本 = FN × ${R} + FP × 1。代價比越大，最佳門檻越往左（用誤報買回漏網之魚）。若機率已校準，理論最佳門檻＝1/(1+代價比)。${Math.abs(best.t - theo) < .04 ? '本例兩者相近。' : '本例有落差：只有 60 位陽性，成本曲線底部很平，抽樣誤差就會讓最佳點偏移；若落差在大樣本仍很大，代表機率需要校準。'}`), h('p', { class: 'ai' }, '資料科學家的工作：把「選門檻」翻譯成「選代價比」這個臨床與管理者答得出的問題，並在報告放敏感度分析。AI Studio：Performance (Costs)、Find Threshold。門檻應在驗證／CV 內選定。')))); }
+          h('div', { class: 'note', style: { fontSize: '14px' } }, `總成本 = FN × ${R} + FP × 1。代價比越大，最佳門檻越往左（用誤報買回漏網之魚）。若機率已校準，理論最佳門檻＝1/(1+代價比)。${Math.abs(best.t - theo) < .04 ? '本例兩者相近。' : '本例有落差：只有 60 位陽性，成本曲線底部很平，抽樣誤差就會讓最佳點偏移；若落差在大樣本仍很大，代表機率需要校準。'}`), h('p', { class: 'ai' }, '資料科學家的工作：把「選門檻」翻譯成「選代價比」這個臨床與管理者答得出的問題，並在報告附上 5:1、10:1、20:1 三種代價比。AI Studio：Performance (Costs)、Find Threshold。門檻應在驗證／CV 內選定。')))); }
     $('#w-cost').append(out); draw();
   })();
 
@@ -49,7 +65,7 @@
       const box = h('div'); U.scatter(box, pts.map(p => ({ x: p.x, y: p.y, c: over ? C.bad : C.accent, r: 6, title: `n=${p.n}` })), { w: 360, h: 300, xmin: 0, xmax: 1, ymin: 0, ymax: 1, xlabel: '模型宣稱的機率', ylabel: '實際發生率', under: [(sv, x, y) => U.s('line', { x1: x(0), y1: y(0), x2: x(1), y2: y(1), stroke: C.gray, 'stroke-dasharray': '4 3' }, sv)], over: [(sv, x, y) => U.s('polyline', { points: pts.map(p => `${x(p.x)},${y(p.y)}`).join(' '), fill: 'none', stroke: over ? C.bad : C.accent, 'stroke-width': 2 }, sv)] });
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, seg([[false, '校準良好的模型'], [true, '機率虛胖的模型']], () => over, v => over = v, draw)),
         h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(box, 380), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, 'AUC（排序能力）'), h('div', { class: 'v' }, AUC.toFixed(2))), h('div', null, h('div', { class: 'k' }, 'Brier 分數（越小越好）'), h('div', { class: 'v ' + (over ? 'bad' : 'good') }, brier.toFixed(4))), h('div', null, h('div', { class: 'k' }, '一律預測 6% 的 Brier'), h('div', { class: 'v' }, (S.mean(SC.map(q => (.06 - q.y) ** 2))).toFixed(4)))),
-          h('div', { class: 'note ' + (over ? 'bad' : ''), style: { fontSize: '14px' } }, over ? '兩個模型排序完全相同（AUC 一樣），但右邊這個宣稱的機率遠高於實際發生率——排序可用，數值不能拿去衛教。修正：Platt scaling（AI Studio：Rescale Confidences (Logistic)）或等張回歸，務必在獨立驗證資料上做。' : '點貼著對角線：說 30% 就大約 30% 發生。要把機率講給病人聽（衛教、共享決策）之前，先確認這條線。'), h('p', { class: 'ai' }, 'AUC 只看「排得對不對」，校準看「數字準不準」。臨床預測模型論文只報 AUC 會被退稿；建議依 TRIPOD+AI（2024）報告區辨力、校準與驗證類型。')))); }
+          h('div', { class: 'note ' + (over ? 'bad' : ''), style: { fontSize: '14px' } }, over ? '兩個模型排序完全相同（AUC 一樣），但這一個宣稱的機率遠高於實際發生率——排序可用，數值不能拿去衛教。修正：Platt scaling（AI Studio：Rescale Confidences (Logistic)）或等張回歸，務必在獨立驗證資料上做。' : '點貼著對角線：說 30% 就大約 30% 發生。要把機率講給病人聽（衛教、共享決策）之前，先確認這條線。'), h('p', { class: 'ai' }, 'AUC 只看「排得對不對」，校準看「數字準不準」。臨床預測模型只報 AUC 並不完整；建議依 TRIPOD+AI（2024）報告區辨力、校準與驗證類型。')))); }
     $('#w-calib').append(out); draw();
   })();
 
@@ -60,7 +76,7 @@
     const MIN = IMB.filter(p => p.y), MAJ = IMB.filter(p => !p.y);
     const smote = Array.from({ length: 276 }, () => { const a = MIN[Math.floor(r() * 24)], b = MIN[Math.floor(r() * 24)], t = r(); return { x: [a.x[0] + t * (b.x[0] - a.x[0]), a.x[1] + t * (b.x[1] - a.x[1])], y: 1, syn: 1 }; });
     const keep = new Set(MAJ.map((_, i) => i).sort(() => r() - .5).slice(0, 40));
-    const INFO = { orig: ['① 原始', '300 : 24（7.4%）', '多數類淹沒少數類。'], over: ['② 過取樣（複製）', '300 : 300（複製）', '少數類被複製多份疊在同一位置——模型容易死背這幾個點。'], smote: ['③ SMOTE', '300 : 300（內插）', '在少數類樣本的連線上內插出新點，比複製多樣；但會製造「不存在的病人」，報告須聲明。'], under: ['④ 欠取樣', '40 : 24（刪 260 筆）', '刪掉大量多數類——丟資訊，小資料不可行。'], weight: ['⑤ 類別權重', '300 : 24（少數類 ×12.5）', '一筆資料都沒動，改的是損失函數裡少數類的代價——最安全。'] };
+    const INFO = { orig: ['① 原始', '300 : 24（7.4%）', '多數類淹沒少數類。'], over: ['② 過取樣（複製）', '300 : 300（複製）', '少數類被複製多份疊在同一位置——模型容易死背這幾個點。'], smote: ['③ SMOTE', '300 : 300（內插）', '在少數類樣本的連線上內插出新點，比複製多樣；但會製造「不存在的病人」，報告要說明。'], under: ['④ 欠取樣', '40 : 24（刪 260 筆）', '刪掉大量多數類——丟資訊，小資料不可行。'], weight: ['⑤ 類別權重', '300 : 24（少數類 ×12.5）', '一筆資料都沒動，改的是「判錯少數類要扣幾分」。加權後模型的機率會偏高，要給人看機率前先校準。'] };
     function draw() { out.innerHTML = ''; let pts;
       if (m === 'orig' || m === 'weight') pts = IMB.map(p => ({ x: p.x[0], y: p.x[1], c: p.y ? C.bad : C.blue, r: p.y && m === 'weight' ? 7 : 3.2 }));
       else if (m === 'over') pts = MAJ.map(p => ({ x: p.x[0], y: p.x[1], c: C.blue, r: 3.2 })).concat(MIN.map(p => ({ x: p.x[0], y: p.x[1], c: C.bad, r: 3.2, stroke: '#7a1d12' })));
@@ -69,7 +85,7 @@
       const box = h('div'); U.scatter(box, pts, { w: 380, h: 320, xmin: 0, xmax: 8, ymin: 0, ymax: 8, noGrid: true, xlabel: '特徵 1', ylabel: '特徵 2' });
       const [t, n, d] = INFO[m];
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, seg([['orig', '① 原始'], ['over', '② 過取樣'], ['smote', '③ SMOTE'], ['under', '④ 欠取樣'], ['weight', '⑤ 類別權重']], () => m, v => m = v, draw)),
-        h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(box, 400), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, t), h('div', { class: 'v' }, n))), h('div', { class: 'note ' + (m === 'weight' ? '' : m === 'orig' ? '' : 'warn'), style: { fontSize: '14px' } }, d + (m !== 'orig' && m !== 'weight' ? '　①–④ 都動到資料集，只能在訓練折內做，否則會洩漏到驗證折。' : ''))))); }
+        h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(box, 400), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, t), h('div', { class: 'v' }, n))), h('div', { class: 'note ' + (m === 'weight' ? '' : m === 'orig' ? '' : 'warn'), style: { fontSize: '14px' } }, d + (m !== 'orig' && m !== 'weight' ? '　②③④ 都改了資料，只能在訓練折內做，否則會洩漏到驗證折。' : ''))))); }
     $('#w-imb').append(out); draw();
   })();
   (function () {
@@ -81,7 +97,7 @@
       const box = h('div'); U.scatter(box, IMB.map(p => ({ x: p.x[0], y: p.x[1], c: p.y ? C.bad : C.blue, r: 3.2 })), { w: 380, h: 320, xmin: 0, xmax: 8, ymin: 0, ymax: 8, noGrid: true, xlabel: '特徵 1', ylabel: '特徵 2', under: [(sv, x, y) => ML.regionMap(sv, x, y, (a, c) => f([a, c]), 0, 8, 0, 8, 48, 48, th)] });
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('少數類權重', 1, 15, .5, () => w, v => w = v, draw, v => v + ' : 1'), slider('門檻', .05, .9, .01, () => th, v => th = v, draw, v => (+v).toFixed(2)), h('button', { class: 'btn sm', onclick: () => { w = 1; th = .5; draw(); } }, '① 不處理'), h('button', { class: 'btn sm', onclick: () => { w = 12.5; th = .5; draw(); } }, '② 權重 12.5'), h('button', { class: 'btn sm', onclick: () => { w = 1; th = .15; draw(); } }, '③ 只調門檻 0.15')),
         h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(box, 400), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '少數類涵蓋（Recall）'), h('div', { class: 'v ' + (cov / 24 > .7 ? 'good' : 'bad') }, `${cov}/24（${Math.round(cov / 24 * 100)}%）`)), h('div', null, h('div', { class: 'k' }, '多數類誤報'), h('div', { class: 'v' }, `${fa}/300`))),
-          h('div', { class: 'note', style: { fontSize: '14px' } }, w > 1 && th === .5 ? '類別權重：重新訓練出另一個模型，邊界被拉回中間。' : w === 1 && th < .5 ? '只調門檻：模型一個係數都沒改，只是把判定線平移。最簡單透明——永遠先試這個。' : w > 1 ? '權重訓練＋門檻微調可以並用。權重設成類別比例的倒數（約 12.5）是常見起點，再依驗證結果微調。' : '不處理：邊界被多數類推向少數類那一側，少數類大量被判為陰性。')))); }
+          h('div', { class: 'note', style: { fontSize: '14px' } }, w > 1 && th === .5 ? '類別權重：重新訓練出另一個模型，邊界被拉回中間。' : w === 1 && th < .5 ? '只調門檻：模型一個係數都沒改，只是把判定線平移。最簡單透明——永遠先試這個。' : w > 1 ? '權重訓練＋門檻微調可以並用。權重設成類別比例的倒數（約 12.5）是常見起點，再依驗證結果微調。' : '不處理：邊界被多數類推向少數類那一側，少數類大量被判為陰性。'), h('p', { class: 'ai' }, '講義第 52 頁用的是另一份模擬資料：不處理 21%、權重 12.5 為 92%、門檻 0.15 為 83%。數字不同，方向一致。')))); }
     $('#w-weight').append(out); draw();
   })();
 
@@ -136,7 +152,7 @@
       U.s('text', { x: Math.min(W - mg.r - 22, Math.max(mg.l + 22, x(dx))), y: mg.t + 10, 'text-anchor': 'middle', text: `d=${d}`, style: 'fill:#b45309;font-weight:700;font-size:11px' }, sv);
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('樹的最大深度', 1, 10, 1, () => d, v => d = v, draw)),
         h('div', { class: 'grid2' }, cap(m, 400), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '訓練正確率'), h('div', { class: 'v' }, tr.toFixed(2))), h('div', null, h('div', { class: 'k' }, '測試正確率'), h('div', { class: 'v' }, te.toFixed(2)))), cap(c2, 360), h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: C.gray } }), '訓練'), h('span', null, h('i', { style: { background: C.blue } }), '測試')),
-          h('div', { class: 'note ' + (d >= 7 ? 'warn' : ''), style: { fontSize: '14px' } }, '邊界是軸平行的階梯——每一刀只問一個特徵，斜線要切很多刀。第四次見到這條曲線：多項式次數、k、λ、depth，名字不同，物理相同。醫療小資料起手：depth 4–6、minimal leaf size ≥ 20、開啟剪枝；用 Optimize Parameters 包住 CV 掃描。')))); }
+          h('div', { class: 'note ' + (d >= 7 ? 'warn' : ''), style: { fontSize: '14px' } }, '邊界是軸平行的階梯——每一刀只問一個特徵，斜線要切很多刀。同樣的曲線見過幾次了：多項式次數、λ、k、depth 都是控制模型複雜度的旋鈕。醫療小資料起手：depth 4–6、minimal leaf size ≥ 20、開啟剪枝；用 Optimize Parameters 包住 CV 掃描。')))); }
     $('#w-depth').append(out); draw();
   })();
 
@@ -179,20 +195,20 @@
           h('div', { class: 'note', style: { fontSize: '14px', marginTop: '8px' } }, '每棵樹都是用自助抽樣（bootstrap）的資料、每次分裂只看隨機一個特徵長出來的，本身很粗糙；但它們錯的地方不一樣，平均之後就抵消了。樹再多也不會過擬合，200 棵之後報酬遞減。附贈：OOB 驗證（約 36.8% 樣本沒被每棵樹抽中）與特徵重要性。')))); }
     $('#w-rf').append(out); draw();
   })();
-  $('#w-ens').append(h('div', { class: 'concept' }, h('div', null, h('b', null, 'Voting 投票'), '用不同種類的演算法（樹＋kNN＋NB＋Logistic）。最簡單；AI Studio：Vote'), h('div', null, h('b', null, 'Bagging 裝袋 → 隨機森林'), '同一演算法、不同自助抽樣資料，平行訓練、降低變異。幾乎不需調參，結構化資料主力'), h('div', null, h('b', null, 'Boosting 提升 → 梯度提升'), '序列訓練，每個新成員專攻前面錯的樣本，降低偏誤。威力最強，但對雜訊敏感；低學習率＋多棵＋early stopping')),
+  $('#w-ens').append(h('div', { class: 'concept' }, h('div', null, h('b', null, 'Voting 投票'), '請 3–5 個原理不同的模型一起投票（Logistic、k-NN、決策樹）。優先平均機率（soft voting）；AI Studio：Vote'), h('div', null, h('b', null, 'Bagging 裝袋 → 隨機森林'), '同一演算法、不同自助抽樣資料，平行訓練、降低變異。預設參數通常就不錯，結構化資料主力'), h('div', null, h('b', null, 'Boosting 提升 → 梯度提升'), '一棵接一棵，每棵淺樹（3–5 層）專補前面的不足，降低偏誤。表格資料常有很好的準確率，但資料標錯時會學到雜訊；學習率 0.03–0.10，用 early stopping 決定棵數')),
     h('p', { class: 'ai' }, 'AdaBoost 把答錯的樣本權重調高；若那些「難分的點」其實是標錯的雜訊，Boosting 會越陷越深。Stacking 用第二層模型組合第一層預測，第一層必須 out-of-fold。M4 會實作四種集成的完整比較。'));
 
   // ================= P13 模型選擇 =================
   (function () {
     const M = ['Logistic', 'LDA', 'k-NN', 'Naive Bayes', 'SVM', 'MLP', '決策樹', '隨機森林', '梯度提升'];
-    const R = [['需要向臨床人員解釋每個判斷', [2, 1, 0, 0, 0, 0, 2, 0, 0]], ['需要報告勝算比 OR', [2, 0, 0, 0, 0, 0, 0, 0, 0]], ['樣本數很少（< 200）', [2, 2, 0, 2, 0, 0, 1, 0, 0]], ['特徵數 > 樣本數', [1, 0, 0, 2, 2, 0, 0, 0, 0]], ['特徵高度非線性', [0, 0, 2, 0, 2, 2, 2, 2, 2]], ['類別型特徵很多', [1, 0, 0, 2, 0, 0, 2, 2, 2]], ['追求最高預測效能', [0, 0, 0, 0, 1, 1, 0, 2, 2]], ['要轉成紙本決策流程', [0, 0, 0, 0, 0, 0, 2, 0, 0]], ['資料量大、需快速預測', [2, 2, 0, 2, 1, 0, 2, 2, 1]]];
+    const R = [['需要向臨床人員解釋每個判斷', [2, 1, 0, 0, 0, 0, 2, 0, 0]], ['需要報告勝算比 OR', [2, 0, 0, 0, 0, 0, 0, 0, 0]], ['樣本數很少（< 200）', [2, 2, 0, 2, 0, 0, 1, 0, 0]], ['特徵數 > 樣本數', [1, 0, 0, 2, 2, 0, 0, 0, 0]], ['特徵高度非線性', [0, 0, 2, 0, 2, 2, 2, 2, 2]], ['類別型特徵很多', [1, 0, 0, 2, 0, 0, 2, 2, 2]], ['追求最高預測效能', [0, 0, 0, 0, 1, 1, 0, 2, 2]], ['要轉成紙本決策流程', [0, 0, 0, 0, 0, 0, 2, 0, 0]], ['資料量大、需快速預測', [2, 2, 0, 2, 0, 1, 2, 2, 1]]];
     const on = new Set([0]); const out = h('div');
     function draw() { out.innerHTML = '';
       const cbs = h('div', { class: 'grid3' }, R.map(([t], i) => check(t, () => on.has(i), v => { v ? on.add(i) : on.delete(i); }, draw)));
       const score = M.map((m, j) => { const s = [...on].map(i => R[i][1][j]); return { m, ok: s.every(v => v > 0), sum: S.sum(s) }; }).sort((a, b) => (b.ok - a.ok) || (b.sum - a.sum));
       const t = h('table', { class: 'dt' }, h('tr', null, h('th', null, '情境'), M.map(m => h('th', { style: { textAlign: 'center' } }, m))), R.map(([n, v], i) => h('tr', { style: { opacity: on.has(i) ? 1 : .45 } }, h('td', { class: on.has(i) ? 'hl' : '' }, n), v.map(x => h('td', { style: { textAlign: 'center', color: x === 2 ? C.accent : C.gray, fontSize: '15px' } }, x === 2 ? '●' : x === 1 ? '○' : '')))));
       const fit = score.filter(s => s.ok && on.size);
-      out.append(cbs, h('div', { class: 'note ' + (fit.length ? '' : 'warn'), style: { fontSize: '14.5px' } }, on.size ? (fit.length ? h('span', null, h('b', null, '同時符合：'), fit.map(s => s.m).join('、'), '。挑 3–4 個用 Compare ROCs 一次比完，不要只用一個。') : '沒有單一模型同時滿足所有需求——這正是「解釋用 Logistic／樹、預測用森林」兩個模型並用的理由。') : '請勾選至少一個需求。'), h('div', { class: 'tscroll' }, t), h('p', { class: 'ai' }, '● 建議　○ 可用但非首選。依講義模型比較總表整理。')); }
+      out.append(cbs, h('div', { class: 'note ' + (fit.length ? '' : 'warn'), style: { fontSize: '14.5px' } }, on.size ? (fit.length ? h('span', null, h('b', null, '同時符合：'), fit.map(s => s.m).join('、'), '。挑 3–4 個用 Compare ROCs 一次比完，不要只用一個。') : '沒有單一模型同時滿足所有需求——這正是「解釋用 Logistic／樹、預測用森林」兩個模型並用的理由。') : '請勾選至少一個需求。'), h('div', { class: 'tscroll' }, t), h('p', { class: 'ai' }, '● 建議　○ 可用但非首選。與講義第 73 頁相同。')); }
     $('#w-pick').append(out); draw();
   })();
 
@@ -209,7 +225,7 @@
     $('#w-loan').append(out); draw();
   })();
   (function () {
-    const T = [['目標定義', '時間窗、事件定義、分母、預測時點四要素', 'P2'], ['基準線', '類別比例與「全判多數類」的 Accuracy', 'P6'], ['六模型比較', 'stratified 5-fold CV：Logistic、kNN、NB、樹、森林、梯度提升；四指標平均 ± 標準差＋Compare ROCs', 'P3–P5、P11–P12'], ['混淆矩陣六指標', '對最佳模型手算六個指標', 'P6'], ['不平衡與門檻', '至少比較兩種處理；取樣只在訓練折；門檻依代價比與容量選定', 'P8–P9'], ['勝算比與樹的解讀', '三個變數的 OR 與臨床解讀；印出樹、描述前兩層分裂邏輯', 'P4、P11'], ['盛行率敏感度', '部署到「盛行率減半」場域時的 PPV 變化', 'P7']];
+    const T = [['目標定義', '時間窗、事件定義、分母、預測時點四要素', 'PART 02'], ['基準線', '類別比例與「全判多數類」的 Accuracy', 'PART 05'], ['六模型比較', 'stratified 5-fold CV：Logistic、kNN、NB、樹、森林、梯度提升；四指標平均 ± 標準差＋Compare ROCs', 'PART 04、08、11–12、14'], ['混淆矩陣六指標', '對最佳模型手算六個指標', 'PART 05'], ['不平衡與門檻', '至少比較兩種處理；取樣只在訓練折；門檻依代價比與容量選定', 'PART 06–07'], ['勝算比與樹的解讀', '三個變數的 OR 與臨床解讀；印出樹、描述前兩層分裂邏輯', 'PART 04、08'], ['盛行率敏感度', '部署到「盛行率減半」場域時的 PPV 變化', 'PART 05']];
     const st = Store.get('m22:tasks', {}); const out = h('div');
     function draw() { out.innerHTML = ''; T.forEach(([t, d, p], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m22:tasks', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '7px 4px', borderBottom: '1px solid var(--line)', cursor: 'pointer' } }, c, h('div', { style: { flex: 1 } }, h('b', { style: { textDecoration: st[i] ? 'line-through' : 'none' } }, `任務 ${i + 1}　${t}`), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d)), h('span', { class: 'tag gray' }, p))); });
       out.append(h('p', { class: 'ai' }, '與迴歸篇合併一份報告，第 6 週上課前繳交，不另計分。回饋規準：目標與資料界定 15、方法正確性 25、評估完整性 25、解讀與臨床意義 20、報告品質 15。')); }
@@ -220,11 +236,11 @@
     ['再入院率 6% 的資料，「全判不會」的 Accuracy 是？', ['0.06', '0.50', '0.94', '1.00'], 2, '所以不平衡時不能用 Accuracy 當主指標。', 'p06'],
     ['k-NN 忘了正規化，會發生什麼？', ['跑不動', '距離被值域最大的特徵獨占', '變成 Logistic', 'k 自動變大'], 1, '其他特徵形同虛設。', 'p03'],
     ['Logistic 係數 β = 0.693，勝算比約為？', ['0.693', '1.0', '2.0', '6.93'], 2, 'e^0.693 ≈ 2：勝算為 2 倍。', 'p04'],
-    ['同一模型從醫院（盛行率 10%）搬到社區（1%），哪個指標會大幅下降？', ['敏感度', '特異度', 'PPV', 'AUC'], 2, '健康人變多，誤報的絕對數碾壓真陽性。', 'p07'],
+    ['同一模型從醫院（盛行率 10%）搬到社區（1%），哪個指標會大幅下降？', ['敏感度', '特異度', 'PPV', 'AUC'], 2, '沒病的人變多，誤報人數超過真陽性。', 'p07'],
     ['盛行率 3% 的問題要比較模型，優先看？', ['Accuracy', 'ROC-AUC 即可', 'PR 曲線／PR-AUC', 'R²'], 2, 'PR 不看 TN，不被龐大負類稀釋。', 'p08'],
     ['漏一個再入院的代價是無效追蹤的 20 倍，門檻應該？', ['維持 0.5', '往高調', '往低調', '設成 1'], 2, '代價比越大，越該用誤報買回漏網之魚。', 'p08'],
     ['下列哪一種做法會讓 Precision 虛高？', ['只在訓練折做 SMOTE', '測試集也做 SMOTE', '用類別權重', '調門檻'], 1, '測試集陽性比例被人工拉高。', 'p09'],
-    ['5-fold CV 得到 AUC 0.82 ± 0.09，±0.09 代表？', ['模型很穩', '模型對切分很敏感', 'AUC 被高估 0.09', '應該用 10 折'], 1, '部署後的表現可能落在很寬的範圍。', 'p10'],
+    ['5-fold CV 得到 AUC 0.82 ± 0.09，±0.09 代表？', ['模型很穩', '模型對切分很敏感', 'AUC 被高估 0.09', '應該用 10 折'], 1, '±0.09 描述各折的差異大；它是折間標準差，不能當作部署表現的信賴區間。', 'p10'],
     ['特徵重要性第一名是「病歷號」，最可能是？', ['病歷號真的很重要', '資料洩漏（隱含時間順序）', 'Gini 算錯', '樹太淺'], 1, '刪掉重跑；排序大變代表原模型是假的。', 'p11'],
     ['五個一模一樣的模型投票，正確率會？', ['大幅提升', '不會提升', '下降', '變成 100%'], 1, '集成的關鍵是成員錯得不一樣。', 'p12'],
   ]);

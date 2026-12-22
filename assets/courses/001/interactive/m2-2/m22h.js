@@ -124,7 +124,7 @@
     }
     const play = () => { if (anim) anim.stop(); syn = []; synG.innerHTML = ''; let k = 0; const nxt = () => { if (k >= 16) { lay.innerHTML = ''; st1.textContent = '完成：少數類從 8 筆變 24 筆'; st2.textContent = '合成點全落在真實樣本之間的連線上'; st3.textContent = '——沒有創造新資訊，只是「填空」'; return; } one(k++, () => setTimeout(nxt, RM ? 0 : 250)); }; nxt(); };
     out.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 合成 16 個樣本', play, 'primary')), sv.parentNode);
-    out.append(note('SMOTE 不是複製，也不是憑空創造——它只在已知的少數類樣本之間「內插」。所以：① 只能在訓練集（交叉驗證的訓練折）內做，否則合成點會帶著測試資訊；② 少數類若混在多數類中間，連線會穿過多數類區域，合成出錯誤的樣本；③ 評估一定要用沒做過 SMOTE 的原始測試集。'));
+    out.append(note('SMOTE 不是複製，也不是憑空創造——它只在已知的少數類樣本之間「內插」。所以：① 只能在訓練集（交叉驗證的訓練折）內做，否則合成點會帶著測試資訊；② 少數類若混在多數類中間，連線會穿過多數類區域，合成出錯誤的樣本；③ 評估一定要用沒做過 SMOTE 的原始測試集。講義第 54 頁的例子：A（78 歲、9 天）往 B（70 歲、7 天）走 40%，得到 74.8 歲、8.2 天——這位病人並不存在。性別、診斷這類欄位不能取中間值，要改用 SMOTE-NC 或先編碼。'));
     out.append(src('示意資料（固定亂數種子）；k = 3、λ 在 0.15–0.85 之間隨機。AI Studio：SMOTE Upsampling（放在 Cross Validation 的訓練端）。'));
     box.append(out); onVisible(sv, play);
   })();

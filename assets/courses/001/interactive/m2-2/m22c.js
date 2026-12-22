@@ -74,7 +74,7 @@
       right.append(h('div', { class: 'ai' }, '長條＝係數 × 這位病人與平均的差距（標準化後），加總起來就是 log-odds。'));
       g.append(left, right); out.append(g);
       const hits = list.filter(z => z.d.y).length;
-      out.append(h('div', { class: 'note' }, h('b', null, '看懂了什麼：'), mode === 'top' ? `風險最高的 10 位裡，實際有 ${hits} 位再入院——不是全部。機率 ${fmt(list[0].p * 100, 0)}% 的意思是「100 位這樣的病人約 ${fmt(list[0].p * 100, 0)} 位會再入院」，不是預言。右邊的拆解讓個管師看得懂：這位是因為前一年住院多、出院去護理之家，還是白蛋白低？` : `風險最低的 10 位，實際再入院 ${hits} 位。低風險不等於零風險——門檻要怎麼設，第 8 節會用成本來決定。`));
+      out.append(h('div', { class: 'note' }, h('b', null, '看懂了什麼：'), mode === 'top' ? `風險最高的 10 位裡，實際有 ${hits} 位再入院——不是全部。機率 ${fmt(list[0].p * 100, 0)}% 的意思是「100 位這樣的病人約 ${fmt(list[0].p * 100, 0)} 位會再入院」，不是預言。右邊的拆解讓個管師看得懂：這位是因為前一年住院多、出院去護理之家，還是白蛋白低？` : `風險最低的 10 位，實際再入院 ${hits} 位。低風險不等於零風險——門檻要怎麼設，第 06 節會用成本來決定。`));
     }
     box.append(out); draw();
   })();
@@ -172,7 +172,7 @@
         h('div', { class: 'kpi' }, kpi('PPV（警示是真的）', (ppv * 100).toFixed(1) + '%', ppv < 0.2 ? 'bad' : ''), kpi('NPV', (npv * 100).toFixed(1) + '%'), kpi('被警示的住院比例', (alerts * 100).toFixed(1) + '%'), kpi('幾個警示才有 1 個真的', perAlert.toFixed(1)), kpi('漏掉的敗血症', fmt(FN, 0), 'bad'))));
       const real = Math.abs(prev - 2552 / N * 100) < 0.05;
       res.append(note(real
-        ? `這就是論文的結果：在 7% 的盛行率下，PPV 只有 ${(ppv * 100).toFixed(0)}%、${(alerts * 100).toFixed(0)}% 的住院都被警示，但仍漏掉 ${fmt(FN, 0)} 位（67%）敗血症病人。原廠宣稱的 AUC 0.76–0.83 在這家醫院只剩 0.63——內部驗證的分數不能直接搬到別家醫院。`
+        ? `這就是論文的結果：在 7% 的盛行率下，PPV 只有 ${(ppv * 100).toFixed(0)}%、${(alerts * 100).toFixed(0)}% 的住院都被警示，但仍漏掉 ${fmt(FN, 0)} 位（67%）敗血症病人。原廠文件寫 AUC 0.76–0.83，這家醫院驗證只有 0.63——換了醫院，盛行率、記錄習慣和病人組成都會變。2026 年的 v2 在 4 家醫院 AUC 0.82–0.92，但 PPV 只有 0.13–0.26、各院差很多，換版本也要在本院重新驗證（Wong et al., JAMA Netw Open 2026；講義第 46 頁）。`
         : `同一個模型（敏感度、特異度不變），盛行率改成 ${prev.toFixed(1)}% 時，PPV 變成 ${(ppv * 100).toFixed(1)}%，每 ${perAlert.toFixed(1)} 個警示才有 1 個是真的，被警示的住院比例 ${(alerts * 100).toFixed(1)}%。盛行率越低，誤報越佔多數——換到一家病人組成不同的醫院，就算模型完全一樣，使用者感受到的「準不準」也會完全不同。`));
     }
     box.append(h('div', { class: 'row' }, U.slider('敗血症盛行率', 1, 30, 0.1, () => prev, v => prev = v, draw, v => (+v).toFixed(1) + '%'), h('button', { class: 'btn', onclick: () => { prev = 2552 / N * 100; box.querySelector('input[type=range]').value = prev; box.querySelector('.val').textContent = prev.toFixed(1) + '%'; draw(); } }, '回到論文的 6.6%')), res); draw();
