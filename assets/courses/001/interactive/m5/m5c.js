@@ -176,7 +176,7 @@
         const gap = last.va - last.tr, d = best.z.auc - L.auc;
         if (gap > .1) msg = `訓練損失一路降到 ${last.tr.toFixed(2)}，驗證損失卻在第 ${best.i + 1} 輪之後回升到 ${last.va.toFixed(2)}——典型的過擬合：${fmt(H * D + 2 * H + 1, 0)} 個參數對 ${fmt(nTr, 0)} 筆資料，網路在記答案。${reg === 'none' ? '試試切到 Dropout 或 L2，或乾脆減少神經元。' : '正則化有幫忙，但資料太少時救不了多少——早停仍然必要。'}`;
         else if (nTr <= 200) msg = `只有 200 筆訓練資料時，MLP 的驗證 AUC ${best.z.auc.toFixed(3)}，Logistic ${L.auc.toFixed(3)}——兩者都很弱，而且 MLP 不穩定。小樣本表格資料，先用簡單模型。`;
-        else msg = `早停點的 MLP 驗證 AUC ${best.z.auc.toFixed(3)}，Logistic ${L.auc.toFixed(3)}，${Math.abs(d) <= .02 ? '差距在 0.02 以內' : d > 0 ? `MLP 多 ${d.toFixed(3)}` : `Logistic 反而多 ${(-d).toFixed(3)}`}；M4 的梯度提升在同一份資料上約 0.63。表格資料上三者差不多，但 Logistic 可以直接讀係數、GBDT 訓練幾秒就好——這就是第 18 節「什麼時候不該用深度學習」的第一道關卡。`;
+        else msg = `早停點的 MLP 驗證 AUC ${best.z.auc.toFixed(3)}，Logistic ${L.auc.toFixed(3)}，${Math.abs(d) <= .02 ? '差距在 0.02 以內' : d > 0 ? `MLP 多 ${d.toFixed(3)}` : `Logistic 反而多 ${(-d).toFixed(3)}`}；M4 的梯度提升在同一份資料上約 0.63。三者差不多時，選比較好解釋、比較省事的。這就是第 18 節的第一道關卡。`;
       }
       out.append(note(msg, last && hs.length === EPOCHS && last.va - last.tr > .1 ? 'warn' : ''));
     }

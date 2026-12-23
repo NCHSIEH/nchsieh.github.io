@@ -58,7 +58,7 @@
       g.append(a, b); out.append(g);
       if (res.length >= 7) {
         const bestS = res.reduce((m, r) => r.sil > m.sil ? r : m, res[0]);
-        out.append(h('div', { class: 'note' }, h('b', null, '看懂了什麼：'), `前面練習的資料三團分得清清楚楚；真實資料的群會重疊——這裡的手肘是一條緩彎，看不出明確的折點，Silhouette 最高也只有 ${bestS.sil.toFixed(2)}（K = ${bestS.k}），遠低於教科書範例的 0.6 以上。這很正常。這時 K 的選擇要回到「每一群能不能說出是誰、能不能對應到不同的照護行動」——下面第 8 節的工作台就是在做這件事。`));
+        out.append(h('div', { class: 'note' }, h('b', null, '看懂了什麼：'), `前面練習的資料三團分得很清楚，這份資料的群會重疊：手肘只是一條緩彎，看不出轉折；Silhouette 最高也只有 ${bestS.sil.toFixed(2)}（K = ${bestS.k}），比前面的 0.68 低很多。這很正常。這時要回頭問：每一群能不能說出是誰？能不能對應到不同的照護行動？第 08 節的工作台就是在做這件事。`));
       }
     }
     box.append(out); draw();

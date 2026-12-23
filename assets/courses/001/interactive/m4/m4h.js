@@ -55,6 +55,7 @@
     const MN = ['樹', 'kNN', '邏輯', 'SVM'], r = U.rng(24);
     const skill = [.55, .35, .62, .3];
     const oof = Y.map(y => skill.map(sk => Math.min(.97, Math.max(.03, .5 + (y ? 1 : -1) * sk * (.35 + .5 * r()) + (r() - .5) * .25))));
+    oof[0] = [.82, .71, .90, .65]; /* 第 1 筆＝講義第 24 頁的四個預測值 */
     const ins = Y.map((y, i) => [y ? 1 : 0, oof[i][1], Math.min(.99, Math.max(.01, oof[i][2] + (y ? .06 : -.06))), oof[i][3]]);
     const W = 860, H = 420, sv = svgBox(wrap(), W, H), sq = seq();
     const cx = [24, 70, 120, 178, 246, 314, 382], cw = 62, RH = 30, TY = 52;
@@ -83,7 +84,7 @@
     R(bad, RX, 306, 370, 96, { f: '#fdecea', st: C.bad, sw: 1.5 });
     T(bad, RX + 14, 330, '✘ 錯誤做法：用全部資料訓練、再預測同一批', { fs: 13, w: 700, c: C.bad });
     T(bad, RX + 14, 354, '樹在自己看過的資料上 10 題全對（1.00／0.00）', { fs: 12.5 });
-    T(bad, RX + 14, 376, '第二層就只學到「相信樹」→ 驗證虛高、上線就崩', { fs: 12.5 });
+    T(bad, RX + 14, 376, '第二層就只學到「相信樹」→ 驗證分數虛高、上線後變差', { fs: 12.5 });
     const setRow = (i, mode) => { rowBg[i].setAttribute('fill', mode === 'test' ? '#fdf1e2' : mode === 'train' ? C.soft : '#fff'); rowBg[i].setAttribute('stroke', mode === 'test' ? C.amber : mode === 'train' ? C.accent : C.line); };
     const showVals = (M, rows, col) => rows.forEach(i => cells[i].forEach((c, j) => { c.textContent = M[i][j].toFixed(2); c.setAttribute('style', `font-size:12.5px;font-family:var(--mono);fill:${col || 'var(--ink)'};font-weight:${col ? 700 : 400}`); }));
     let mode = 'oof';
@@ -113,8 +114,8 @@
         next => tween(500, p => bad.setAttribute('opacity', p), next)]);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 正確做法：out-of-fold', playOOF, 'primary'), btn('✘ 錯誤做法：直接重用訓練預測', playBad)), sv.parentNode,
-      note('Stacking 的第二層要學「哪個模型在什麼情況下比較可信」，所以餵給它的預測必須像上線時一樣——模型沒看過那筆資料。用 5 摺輪流預測，十格全部填滿後才訓練第二層。錯誤做法裡，深樹在訓練資料上 10 題全對，第二層自然只相信樹；驗證分數很漂亮，上線就崩。'),
-      src('數值為示意（10 筆、4 個模型、5 摺）；第一層模型同講義第 24 頁。想看實際分數差多少，回上方「Stacking 的洩漏實驗」。'));
+      note('Stacking 的第二層要學「哪個模型在什麼情況下比較可信」，所以餵給它的預測必須像上線時一樣——模型沒看過那筆資料。用 5 摺輪流預測，十格全部填滿後才訓練第二層。錯誤做法裡，深樹在訓練資料上 10 題全對，第二層自然只相信樹；驗證分數很漂亮，上線後就變差。'),
+      src('數值為示意（10 筆、4 個模型、5 摺）；第一層模型和第 1 筆的四個預測值，同講義第 24 頁。想看實際分數差多少，回上方「Stacking 的洩漏實驗」。'));
     onVisible(sv, playOOF);
   })();
 
@@ -142,7 +143,7 @@
     }
     /* 找一組具代表性的示範：異常點 3–5 刀孤立；正常點只示範前 8 刀，框內仍有多個點 */
     let seed = 1, cO, cN;
-    for (; seed < 2000; seed++) { cO = isolate(U.rng(seed), OUT); cN = isolate(U.rng(seed + 1000), NORM, 8); if (cO.length >= 3 && cO.length <= 5 && cN.length === 8 && cN[7].n >= 8 && cN.filter(c => c.f === 1).length >= 3 && cN.filter(c => c.f === 0).length >= 3) break; }
+    for (; seed < 2000; seed++) { cO = isolate(U.rng(seed), OUT); cN = isolate(U.rng(seed + 1000), NORM, 8); if (cO.length === 4 && cN.length === 8 && cN[7].n >= 8 && cN.filter(c => c.f === 1).length >= 3 && cN.filter(c => c.f === 0).length >= 3) break; }
     /* 100 棵樹的平均路徑長 */
     const rr = U.rng(7), T100 = k => { let s0 = 0; for (let t = 0; t < 100; t++) s0 += isolate(rr, k).length; return s0 / 100; };
     const hO = T100(OUT), hN = T100(NORM), n = X.length, cn = 2 * (Math.log(n - 1) + .5772156649) - 2 * (n - 1) / n;
@@ -188,7 +189,7 @@
     T(res, 30, 396, `異常分數 s = 2^(−平均刀數 ÷ ${cn.toFixed(2)})：異常點 ${scO.toFixed(2)}、正常點 ${scN.toFixed(2)}（越接近 1 越可疑）`, { fs: 12.5, c: 'var(--muted)' });
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
       note(`每一刀都是隨機挑一個特徵、在目前範圍內隨機挑切點，粗框是被追蹤的點所在的區塊。孤立在邊緣的點只要幾刀（本例 ${cO.length} 刀）就被單獨框住；擠在人群中間的點切了 8 刀，框裡還有 ${cN[7].n} 個點。單一棵樹有運氣成分，所以要種很多棵、看平均刀數——刀數越少，越可疑。`),
-      src(`模擬資料：121 個點（120 個常態分布 + 1 個邊緣點）。異常分數公式取自 Liu, Ting & Zhou（2008）；c(n) 為 n 個點時的平均路徑長。`));
+      src(`模擬資料：121 個點（120 個常態分布 + 1 個邊緣點），和講義第 36 頁不是同一組，所以框內剩下的點數不同。異常分數公式取自 Liu, Ting & Zhou（2008）；c(n) 為 n 個點時的平均路徑長。`));
     onVisible(sv, play);
   })();
 
@@ -241,7 +242,7 @@
           st2.textContent = `左塊 ${ma.toFixed(2)} ＞ 右塊 ${mb.toFixed(2)}：違反單調`; st3.textContent = `合併成一塊，取平均 ＝ ${mm.toFixed(2)}`; st4.textContent = `（${m.a.sum + m.b.sum} 個陽性 ÷ ${m.a.n + m.b.n} 筆）`;
           return tween(700, () => {}, next); }, next => { draw(hist[k + 1]); return tween(500, () => {}, next); }, 250);
       });
-      steps.push(next => { st1.textContent = '完成：一條只升不降的階梯'; st2.textContent = `合併 ${merges.length} 次，剩 ${hist[hist.length - 1].length} 塊`; st3.textContent = '排序沒變，所以 AUC 完全不變'; st4.textContent = '樣本少時階梯會很粗、容易過擬合';
+      steps.push(next => { st1.textContent = '完成：一條只升不降的階梯'; st2.textContent = `合併 ${merges.length} 次，剩 ${hist[hist.length - 1].length} 塊`; st3.textContent = '順序沒有顛倒，但同一階分數變一樣'; st4.textContent = '所以 AUC 可能略變；資料少時容易過擬合';
         return tween(600, p => { platt.setAttribute('opacity', p); pl.setAttribute('opacity', p); }, next); });
       sq.run(steps);
     }

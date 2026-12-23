@@ -14,11 +14,11 @@
   /* ========== P06 層數與寬度：參數量不能超過樣本數（講義第 20 頁） ========== */
   (function () {
     const el = $('#w-width'); if (!el) return;
-    const PRE = { h2o: ['H2O 預設 [200, 200]', [200, 200]], small: ['務實縮小 [8, 4]', [8, 4]], mid: ['起手式 [32, 16]', [32, 16]], wide: ['全設超寬 [500, 500]', [500, 500]], deep: ['疊太深 [64, 64, 64, 64, 64]', [64, 64, 64, 64, 64]] };
-    let key = 'h2o', nIn = 10, nOut = 2, N = 512; const out = h('div');
+    const PRE = { ais: ['AI Studio 預設 [50, 50]', [50, 50]], small: ['很小 [8, 4]', [8, 4]], h2o: ['很寬 [200, 200]', [200, 200]], mid: ['建議起點 [32, 16]', [32, 16]], wide: ['非常寬 [500, 500]', [500, 500]], deep: ['很深 [64, 64, 64, 64, 64]', [64, 64, 64, 64, 64]] };
+    let key = 'ais', nIn = 10, nOut = 2, N = 512; const out = h('div');
     function draw() {
       out.innerHTML = '';
-      out.append(h('div', { class: 'row' }, seg(Object.entries(PRE).map(([k, v]) => [k, v[0]]), () => key, v => key = v, draw)));
+      out.append(h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } }, ...Object.entries(PRE).map(([k, v]) => { const b = h('button', { class: 'btn sm' + (k === key ? ' primary' : '') }, v[0]); b.onclick = () => { key = k; draw(); }; return b; })));
       out.append(h('div', { class: 'row', style: { marginTop: '6px' } }, U.slider('訓練樣本數 N', 100, 20000, 100, () => N, v => N = v, draw, v => n0(v)), U.slider('輸入特徵數', 4, 60, 1, () => nIn, v => nIn = v, draw)));
       const hid = PRE[key][1], dims = [nIn, ...hid, nOut];
       const layers = []; for (let i = 0; i < dims.length - 1; i++) layers.push({ a: dims[i], b: dims[i + 1], p: dims[i] * dims[i + 1] + dims[i + 1] });
@@ -32,8 +32,8 @@
       T(sv, rx, 156, '參數 ÷ 樣本', { fs: 12, c: 'var(--muted)' }); T(sv, rx, 182, ratio >= 1 ? ratio.toFixed(1) + ' 倍' : '1/' + (1 / ratio).toFixed(1), { fs: 18, w: 700, c: ratio > .5 ? C.bad : C.good });
       T(sv, rx, 206, '請用驗證曲線檢查泛化', { fs: 12.5, w: 700, c: C.accent });
       const msg = `總參數 ${n0(tot)}，是樣本數的 ${ratio.toFixed(2)} 倍。這個比值無法單獨判定過擬合。請比較訓練與驗證曲線，並與小網路對照。`;
-      out.append(note(msg + (hid.length > 3 ? ' 另外，表格資料超過 3 層幾乎不會更準，反而容易梯度消失。' : '')));
-      out.append(src('預設數字對應講義 M5 第 20 頁的乳癌 WDBC 例（訓練集約 512 筆、10 個特徵、2 類輸出：[200, 200] 共 42,802 個參數，[8, 4] 共 134 個）。全連接層參數＝輸入×輸出＋偏置。'));
+      out.append(note(msg + (hid.length > 3 ? ' 表格資料很少需要超過 3 層，層數多也比較難訓練。' : '')));
+      out.append(src('預設數字對應講義第 20 頁（512 筆、10 個特徵、2 類輸出）：[8, 4] 有 134 個參數、[50, 50] 有 3,202 個、[200, 200] 有 42,802 個。全連接層參數＝輸入×輸出＋偏置。'));
     }
     el.append(out); draw();
   })();

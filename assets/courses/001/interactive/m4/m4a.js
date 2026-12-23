@@ -39,7 +39,7 @@
     ['加護病房監視器：找出訊號突然怪異的時段，幾乎沒有標註', '異常偵測', '沒標註、想找怪的。'],
     ['哪些藥品常同時開在同一張處方上？', '關聯規則', '沒有 Y 要預測，要找「常一起出現」。'],
     ['預測下個月每天的急診人次以排班', '時間序列', '資料有時間順序，切分方式要改。'],
-    ['決策樹換一批資料就長得完全不同，結果不穩', '集成', '高變異 → Bagging／隨機森林。'],
+    ['決策樹換一批資料就長得完全不同，結果不穩', '集成', '換資料就差很多，是高變異 → Bagging／隨機森林。'],
     ['健保申報資料中找出可能的異常申報，交稽核人員覆核', '異常偵測', '定位成「縮小範圍的工具」。'],
     ['糖尿病病人常同時有哪些共病？', '關聯規則', '注意：一筆交易＝一位病人。'],
     ['預測未來四週的衛材耗用量', '時間序列', '先建基準線：這週＝上週同期。'],
@@ -61,7 +61,7 @@
       const grid = h('div', { class: 'grid3' }, mk('① 一次抽樣的模型', [{ pts: lastS.x.map((v, i) => [v, lastS.y[i]]), dots: true, dotsOnly: true, color: C.gray }, truth, thin[5]]), mk('② 六次抽樣的六個模型', [truth, ...thin]), mk('③ 六個模型的平均（集成）', [truth, ...thin.map(t => ({ ...t, op: .18 })), { pts: G.map(v => [v, avgF(v)]), color: C.bad, w: 2.6, dash: '6 3' }]));
       const bb = h('div'), sv = U.svgBox(bb, 360, 96), mx = Math.max(.12, st.bias2 + st.vr + sd * sd), xs = U.scale(0, mx, 110, 340);
       [['偏誤²', st.bias2, C.amber], ['變異', st.vr, C.blue], ['雜訊（不可約）', sd * sd, C.gray]].forEach(([t, v, c], i) => { U.s('text', { x: 104, y: 20 + i * 28, 'text-anchor': 'end', text: t }, sv); U.s('rect', { x: 110, y: 8 + i * 28, width: Math.max(1, xs(Math.min(v, mx)) - 110), height: 18, fill: c, rx: 3 }, sv); U.s('text', { x: Math.min(xs(Math.min(v, mx)) + 4, 300), y: 21 + i * 28, text: v.toFixed(3), style: 'font-size:11px;font-weight:600' }, sv); });
-      const msg = deg <= 1 ? '一次式：六條線幾乎一樣（變異小），但都離真相很遠——高偏誤（欠擬合）。平均起來還是錯的：集成救不了太弱的模型，要換 Boosting 或加特徵。' : deg >= 7 ? '高次式：每次抽樣差很多（變異大），抓到的是雜訊——高變異（過擬合）。但右圖把六條平均後，抖動互相抵消，回到真相附近：這就是 Bagging 的原理。' : '中等複雜度：偏誤很小、變異中等。把六條平均（右圖）仍能再收斂一些，但增益有限——別為了用而用。';
+      const msg = deg <= 1 ? '一次式：六條線幾乎一樣（變異小），但都離真相很遠——高偏誤（欠擬合）。平均起來還是錯的：太弱的模型，平均起來還是偏；要換 Boosting 或加特徵。' : deg >= 7 ? '高次式：每次抽樣差很多（變異大），抓到的是雜訊——高變異（過擬合）。但右圖把六條平均後，抖動互相抵消，回到真相附近：這就是 Bagging 的原理。' : '中等複雜度：偏誤很小、變異中等。把六條平均（右圖）仍能再收斂一些，但進步有限，不一定要用集成。';
       out.append(grid, h('div', { class: 'grid2', style: { alignItems: 'center', marginTop: '6px' } }, h('div', null, ttl(`誤差分解（60 次抽樣估計，${deg} 次式）`), cap(bb, 380)), nt(msg, deg >= 7 || deg <= 1 ? 'warn' : ''))); }
     ctl.append(row(slider('模型複雜度（多項式次數）', 1, 10, 1, () => deg, v => deg = v, draw, v => v + ' 次'), h('button', { class: 'btn sm', onclick: () => { seed++; draw(); } }, '重新抽六批資料')));
     $('#w-bv').append(ctl, out, h('p', { class: 'ai' }, '一句話記住：Bagging 常藉平均降低變異；Boosting 常先改善偏誤。模型不穩定（換資料差很多）→ Bagging；模型太弱（怎麼調都不準）→ Boosting。')); draw();
@@ -70,7 +70,7 @@
     ['訓練 0.68、測試 0.66', '高偏誤', '兩邊都差 → 換更強的模型、加特徵、用 Boosting。'],
     ['訓練 0.99、測試 0.71', '高變異', '訓練好測試差 → 減少複雜度、正則化、Bagging／隨機森林。'],
     ['訓練 0.91、測試 0.88（±0.09）', '變異偏高', '平均不錯但各折差很多 → 集成可降波動；也檢查資料量是否太少。'],
-    ['訓練 0.91、測試 0.89（±0.02）', '健康', '不需要集成。別為了用而用。'],
+    ['訓練 0.91、測試 0.89（±0.02）', '健康', '已經夠好又穩，不需要集成。'],
     ['訓練 1.00、測試 0.80（±0.07）', '高變異', '單棵深樹的典型樣子 → 隨機森林。'],
     ['訓練 0.74、測試 0.73（±0.01）', '高偏誤', '很穩但不準 → 加特徵或 Boosting。'],
   ], ['高偏誤', '高變異', '變異偏高', '健康'], '「測試分數 ±」是交叉驗證各折的標準差——只看平均看不出穩不穩定。');
@@ -85,35 +85,37 @@
         M.map((r, i) => h('tr', null, h('td', { style: { fontWeight: 600 } }, '模型 ' + (i + 1)), r.map((v, j) => { const c = cell(v, true); c.onclick = () => { M[i][j] = 1 - M[i][j]; draw(); }; return c; }), h('td', { class: 'num' }, Math.round(accs[i] * 100) + '%'))),
         h('tr', { style: { borderTop: '2px solid var(--ink)' } }, h('td', { style: { fontWeight: 700 } }, '多數決'), vote.map(v => cell(v, false)), h('td', { class: 'num hl', style: { fontWeight: 700 } }, Math.round(va * 100) + '%')));
       const ov = [[0, 1], [0, 2], [1, 2]].map(([a, b]) => M[a].filter((v, j) => !v && !M[b][j]).length), best = Math.max(...accs);
-      const msg = va > best ? `多數決 ${Math.round(va * 100)}% 高於最好的單一模型（${Math.round(best * 100)}%）——成員錯在不同的題目，彼此互補。` : va === best && ov.every(o => o === Math.min(...M.map(r => r.filter(v => !v).length))) ? '三個模型錯在同樣的題目，多數決結果與單一模型完全相同——集成白做了。' : `多數決 ${Math.round(va * 100)}%，沒有超過最好的單一模型。看看哪幾題有兩個以上的模型同時答錯。`;
+      const msg = va > best ? `多數決 ${Math.round(va * 100)}% 高於最好的單一模型（${Math.round(best * 100)}%）——成員錯在不同的題目，彼此互補。` : va === best && ov.every(o => o === Math.min(...M.map(r => r.filter(v => !v).length))) ? '三個模型錯在同樣的題目，多數決結果與單一模型完全相同——集成沒有幫助。' : `多數決 ${Math.round(va * 100)}%，沒有超過最好的單一模型。看看哪幾題有兩個以上的模型同時答錯。`;
       out.append(row(h('button', { class: 'btn sm', onclick: () => { M = P.same.map(s => s.split('').map(Number)); draw(); } }, '錯在同樣題目'), h('button', { class: 'btn sm', onclick: () => { M = P.diff.map(s => s.split('').map(Number)); draw(); } }, '錯在不同題目'), h('button', { class: 'btn sm', onclick: () => { M = P.all.map(s => s.split('').map(Number)); draw(); } }, '全部改成答對')),
         h('div', { class: 'tscroll' }, t), h('div', { style: { fontSize: '13px', color: 'var(--muted)', margin: '4px 0' } }, `兩兩同時答錯的題數：模型1&2 ${ov[0]} 題、1&3 ${ov[1]} 題、2&3 ${ov[2]} 題`), nt(msg, va > best ? '' : 'warn')); }
     $('#w-div').append(out); draw();
   })();
   (function () {
-    let p = .7, rho = .1, M = 9; const ctl = h('div'), out = h('div');
-    const sim = (p, rho, M, N = 2000) => { const r = rng(42), th = invNorm(p); let ok = 0; for (let k = 0; k < N; k++) { const z = randn(r); let c = 0; for (let m = 0; m < M; m++) if (Math.sqrt(rho) * z + Math.sqrt(1 - rho) * randn(r) < th) c++; if (c > M / 2) ok++; } return ok / N; };
+    let p = .7, rho = .3, M = 25; const ctl = h('div'), out = h('div'), cache = {};
+    const binom = (p, M) => { let s = 0, c = 1; for (let k = 0; k <= M; k++) { if (k) c = c * (M - k + 1) / k; if (k > M / 2) s += c * p ** k * (1 - p) ** (M - k); } return s; };
+    const sim = (p, rho, M, N = 12000) => { if (rho <= 0) return binom(p, M); if (rho >= 1) return p; const key = [p.toFixed(2), rho.toFixed(1), M].join('|'); return cache[key] ?? (cache[key] = simRaw(p, rho, M, N)); };
+    const simRaw = (p, rho, M, N) => { const r = rng(42), th = invNorm(p); let ok = 0; for (let k = 0; k < N; k++) { const z = randn(r); let c = 0; for (let m = 0; m < M; m++) if (Math.sqrt(rho) * z + Math.sqrt(1 - rho) * randn(r) < th) c++; if (c > M / 2) ok++; } return ok / N; };
     function draw() { out.innerHTML = ''; const Ms = [1, 3, 5, 7, 9, 15, 25], cur = sim(p, rho, M);
-      const ser = [0, .3, .7, 1].map((rr, i) => ({ pts: Ms.map(m => [m, sim(p, rr, m, 2500)]), color: ['#2f7d4f', '#2b6cb0', '#b45309', '#c0392b'][i], w: 2, dots: true }));
+      const ser = [0, .3, .7, 1].map((rr, i) => ({ pts: Ms.map(m => [m, sim(p, rr, m)]), color: ['#2f7d4f', '#2b6cb0', '#b45309', '#c0392b'][i], w: 2, dots: true }));
       const b = h('div'); lc(b, ser, { w: 440, h: 250, xmin: 1, xmax: 25, ymin: .5, ymax: 1, xt: Ms, yfmt: t => Math.round(t * 100) + '%', xl: '成員數', legend: [['ρ = 0', '#2f7d4f'], ['ρ = 0.3', '#2b6cb0'], ['ρ = 0.7', '#b45309'], ['ρ = 1', '#c0392b']], legW: 70, over: [(sv, x, y) => U.s('circle', { cx: x(M), cy: y(cur), r: 7, fill: 'none', stroke: C.ink, 'stroke-width': 2.4 }, sv)] });
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 460), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '單一成員'), h('div', { class: 'v' }, Math.round(p * 100) + '%')), h('div', null, h('div', { class: 'k' }, `${M} 個成員多數決`), h('div', { class: 'v ' + (cur - p > .05 ? 'good' : '') }, (cur * 100).toFixed(1) + '%'))),
-        nt(rho >= .9 ? '錯誤幾乎完全相關：加再多成員也一樣，這就是「五個一模一樣的模型」。' : p < .5 ? '成員比亂猜還差：多數決反而更差。成員至少要「比隨機猜好一點」。' : `錯誤相關 ρ = ${rho}：成員越多越好，但相關越高、增益越快飽和。多樣性才是集成的燃料。`, rho >= .9 || p < .5 ? 'warn' : '')))); }
+        nt(rho >= .9 ? '錯誤幾乎完全相關：加再多成員也一樣，等於同一個模型投了很多票。' : p < .5 ? '成員比亂猜還差：多數決反而更差。成員至少要「比隨機猜好一點」。' : `錯誤相關 ρ = ${rho}：成員越多越準，但相關越高，越快就不再進步。ρ 是模擬用的共同因素強度；ρ ＝ 0 和 1 用公式算，其餘是 12,000 次模擬，和講義第 12 頁會有小數差。`, rho >= .9 || p < .5 ? 'warn' : '')))); }
     ctl.append(row(slider('成員準確率 p', .45, .9, .05, () => p, v => p = v, draw, v => Math.round(v * 100) + '%'), slider('錯誤相關 ρ', 0, 1, .1, () => rho, v => rho = v, draw, v => (+v).toFixed(1)), slider('成員數', 1, 25, 2, () => M, v => M = v, draw)));
     $('#w-corr').append(ctl, out); draw();
   })();
 
   // ================= P04 =================
-  U.sorter('#w-tax', [['Bagging', '平行', '各自用不同的 bootstrap 樣本獨立訓練。'], ['隨機森林', '平行', 'Bagging＋每次分裂隨機抽特徵。'], ['Extra Trees', '平行', '連分裂點也隨機取。'], ['AdaBoost', '序列', '下一個要知道前一個分錯哪些樣本（調權重）。'], ['Gradient Boosting', '序列', '下一棵擬合前面的殘差。'], ['XGBoost／LightGBM／CatBoost', '序列', 'GBDT 的三大實作。'], ['硬投票／軟投票', '異質', '不同演算法各自預測再投票。'], ['Stacking', '異質', '第二層只用第一層的「預測值」。']], ['平行', '序列', '異質'], '平行→降低變異；序列→降低偏誤；異質→兩者都降一點。');
-  $('#w-tax').append(h('div', { class: 'tscroll', style: { marginTop: '10px' } }, h('table', { class: 'dt' }, h('tr', null, ['方法', '抽樣本', '抽特徵', '分裂點', '特點'].map(c => h('th', null, c))), [['Bagging', '★ 有放回抽樣', '全部使用', '找最佳', '最基本；可搭配任何模型'], ['隨機森林', '★ 有放回抽樣', '★ 每次分裂隨機抽（sklearn √p；AI Studio log(p)+1）', '在抽到的特徵中找最佳', '多樣性更高；分類問題預設起點'], ['Extra Trees', '通常用全部資料', '每次分裂隨機抽', '★ 隨機取，不找最佳', '更快、變異更低，偏誤略高']].map(r => h('tr', null, r.map((v, j) => h('td', { style: { fontWeight: j ? 400 : 600 } }, v)))))));
+  U.sorter('#w-tax', [['Bagging', '平行', '各自用不同的 bootstrap 樣本獨立訓練。'], ['隨機森林', '平行', 'Bagging＋每次分裂隨機抽特徵。'], ['Extra Trees', '平行', '連分裂點也隨機取。'], ['AdaBoost', '序列', '下一個要知道前一個分錯哪些樣本（調權重）。'], ['Gradient Boosting', '序列', '下一棵擬合前面的殘差。'], ['XGBoost／LightGBM／CatBoost', '序列', 'GBDT 的三大實作。'], ['硬投票／軟投票', '異質', '不同演算法各自預測再投票。'], ['Stacking', '異質', '第二層只用第一層的「預測值」。']], ['平行', '序列', '異質'], '平行主要降低變異；序列主要降低偏誤；異質要看成員怎麼搭配。');
+  $('#w-tax').append(h('div', { class: 'tscroll', style: { marginTop: '10px' } }, h('table', { class: 'dt' }, h('tr', null, ['方法', '抽樣本', '抽特徵', '分裂點', '特點'].map(c => h('th', null, c))), [['Bagging', '有放回抽樣', '全部使用', '找最佳', '最基本；可搭配任何模型'], ['隨機森林', '有放回抽樣', '每次分裂隨機抽（常用 √p；AI Studio 預設 log₂p＋1）', '在抽到的特徵中找最佳', '多樣性更高；分類問題預設起點'], ['Extra Trees', '通常用全部資料', '每次分裂隨機抽', '隨機取，不找最佳', '更快、變異更低，偏誤略高']].map(r => h('tr', null, r.map((v, j) => h('td', { style: { fontWeight: j ? 400 : 600 } }, v)))))));
   (function () {
-    let n = 30, seed = 1; const ctl = h('div'), out = h('div');
-    function draw() { out.innerHTML = ''; const r = rng(seed * 13 + n), cnt = new Array(n).fill(0); for (let i = 0; i < n; i++) cnt[Math.floor(r() * n)]++; const oob = cnt.filter(c => !c).length / n, th = (1 - 1 / n) ** n;
+    const LEC = [4, 10, 9, 3, 6, 10, 8, 10, 2, 10]; let n = 10, seed = 1, lec = true; const ctl = h('div'), out = h('div');
+    function draw() { out.innerHTML = ''; const r = rng(seed * 13 + n), cnt = new Array(n).fill(0); if (lec) LEC.forEach(v => cnt[v - 1]++); else for (let i = 0; i < n; i++) cnt[Math.floor(r() * n)]++; const oob = cnt.filter(c => !c).length / n, th = (1 - 1 / n) ** n;
       let avg = 0; const r2 = rng(99 + n); for (let k = 0; k < 200; k++) { const c = new Array(n).fill(0); for (let i = 0; i < n; i++) c[Math.floor(r2() * n)]++; avg += c.filter(v => !v).length / n; } avg /= 200;
       const grid = h('div', { style: { display: 'grid', gridTemplateColumns: `repeat(${n <= 30 ? 10 : 20},1fr)`, gap: '3px', maxWidth: n <= 30 ? '420px' : '560px' } }, n <= 100 ? cnt.map((c, i) => h('div', { title: `第 ${i + 1} 筆：被抽中 ${c} 次`, style: { aspectRatio: '1', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: n <= 30 ? '12px' : '9px', fontFamily: 'var(--mono)', background: c ? `rgba(13,107,103,${.25 + Math.min(c, 4) * .18})` : '#fff', border: c ? '1px solid transparent' : '1.5px dashed var(--amber)', color: c > 1 ? '#fff' : 'var(--ink)' } }, c || '')) : []);
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, n <= 100 ? h('div', null, ttl(`這一次抽樣：格內數字＝被抽中幾次；虛線框＝OOB`), grid) : nt('n = 1000 時格子太多，只顯示統計結果。'),
+      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, n <= 100 ? h('div', null, ttl(lec ? '講義範例：依序抽到 ' + LEC.map(v => '#' + v).join('、') : '這一次抽樣'), h('div', { style: { fontSize: '13px', color: 'var(--muted)', margin: '2px 0 6px' } }, '每格是一筆資料（由 #1 開始），數字是被抽中幾次；虛線框是沒被抽到的 OOB'), grid) : nt('n = 1000 時格子太多，只顯示統計結果。'),
         h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '這次 OOB 比例'), h('div', { class: 'v' }, (oob * 100).toFixed(1) + '%')), h('div', null, h('div', { class: 'k' }, '200 次平均'), h('div', { class: 'v' }, (avg * 100).toFixed(1) + '%')), h('div', null, h('div', { class: 'k' }, '(1 − 1/n)ⁿ'), h('div', { class: 'v' }, (th * 100).toFixed(1) + '%'))),
-          nt(`n → ∞ 時 (1 − 1/n)ⁿ → 1/e ≈ 36.8%。每棵樹都有約三分之一的資料沒看過——拿它們來評估，就是免費的驗證集（OOB 誤差）。AI Studio 的 Random Forest 可直接輸出。`)))); }
-    ctl.append(row(lbl('資料筆數 n'), seg([[10, '10'], [30, '30'], [100, '100'], [1000, '1000']], () => n, v => n = v, draw), h('button', { class: 'btn primary sm', onclick: () => { seed++; draw(); } }, '再抽一次')));
+          nt(`n → ∞ 時 (1 − 1/n)ⁿ → 1/e ≈ 36.8%。每棵樹都有約三分之一的資料沒看過，可以拿來當驗證資料（OOB）。Python 設 oob_score=True；AI Studio 官方文件的輸出沒有列 OOB，請用 Cross Validation。`)))); }
+    ctl.append(row(lbl('資料筆數 n'), seg([[10, '10'], [30, '30'], [100, '100'], [1000, '1000']], () => n, v => { n = v; lec = false; }, draw), h('button', { class: 'btn primary sm', onclick: () => { lec = false; seed++; draw(); } }, '再抽一次'), h('button', { class: 'btn sm', onclick: () => { n = 10; lec = true; ctl.querySelectorAll('.seg button').forEach((b, j) => b.classList.toggle('on', j === 0)); draw(); } }, '↺ 講義範例')));
     $('#w-boot').append(ctl, out); draw();
   })();
   (function () {
@@ -133,7 +135,7 @@
       Object.keys(A).forEach((k, i) => { const yy = 28 + i * 38, m = S.mean(A[k]), s = S.sd(A[k]); U.s('text', { x: 134, y: yy + 4, 'text-anchor': 'end', text: `${NM[k]}`, style: 'font-weight:600' }, sv); U.s('line', { x1: x(m - s), x2: x(m + s), y1: yy, y2: yy, stroke: COL[i], 'stroke-width': 6, opacity: .25 }, sv); A[k].forEach((a, j) => U.s('circle', { cx: x(a), cy: yy, r: j === bi ? 6 : 4, fill: COL[i], 'fill-opacity': j === bi ? 1 : .55, stroke: j === bi ? C.ink : null }, sv)); U.s('line', { x1: x(m), x2: x(m), y1: yy - 10, y2: yy + 10, stroke: C.ink, 'stroke-width': 2 }, sv); });
       const st = k => `${(S.mean(A[k]) * 100).toFixed(1)}% ± ${(S.sd(A[k]) * 100).toFixed(1)}`;
       out.append(g, h('div', { class: 'grid2', style: { marginTop: '8px', alignItems: 'center' } }, h('div', null, ttl('十批訓練資料的測試準確率（點＝一批；淡色帶＝±1 標準差）'), cap(dp, 540)),
-        nt(h('span', null, `單棵樹 ${st('tree')}；Bagging ${st('bag')}；隨機森林 ${st('rf')}。`, h('br'), (() => { const d1 = (S.mean(A.bag) - S.mean(A.tree)) * 100, sdT = S.sd(A.tree), sdR = S.sd(A.rf); return `單棵深樹的邊界跟著每批資料的雜訊亂長（看那些零碎的小方塊）；把 25 棵平均後，邊界平滑許多。這份資料裡，Bagging 平均提高 ${d1.toFixed(1)} 個百分點${sdR < sdT * .8 ? '；隨機森林多了「抽特徵」這層隨機，各批之間的 ± 也明顯縮小' : ''}。實務上要同時看平均與 ±：Bagging 家族主要降的是變異，在 AI Studio 裡就看 10-fold CV 的標準差。`; })())))); }
+        nt(h('span', null, `單棵樹 ${st('tree')}；Bagging ${st('bag')}；隨機森林 ${st('rf')}。`, h('br'), (() => { const d1 = (S.mean(A.bag) - S.mean(A.tree)) * 100, sdT = S.sd(A.tree), sdR = S.sd(A.rf); return `單棵深樹會跟著每批資料的雜訊亂切（看那些零碎的小方塊）；把 25 棵平均後，邊界平滑許多。這份資料裡，Bagging 平均提高 ${d1.toFixed(1)} 個百分點${sdR < sdT * .8 ? '；隨機森林多了「抽特徵」這層隨機，各批之間的 ± 也明顯縮小' : ''}。實務上要同時看平均與 ±：Bagging 家族主要降的是變異，在 AI Studio 裡就看 10-fold CV 的標準差。`; })())))); }
     ctl.append(row(slider('看第幾批訓練資料', 1, 10, 1, () => bi + 1, v => bi = v - 1, draw)));
     $('#w-bag').append(ctl, out); draw();
   })();
@@ -162,7 +164,7 @@
       const exIdx = fw.length ? fw[0] - 1 : -1;
       const exExpr = exIdx >= 0 ? AL.map(st => `${st.wr.has(exIdx) ? '−' : '+'}${st.a.toFixed(3)}`).join(' ') : '';
       out.append(sel, g, h('div', { class: 'note', style: { fontFamily: 'var(--mono)', fontSize: '13px' } }, lines),
-        ok ? nt(fw.length ? `最終投票：樣本 ${fw.join('、')} 的加權票 ≤ 0，仍被 H(x) 判錯。例如樣本 ${exIdx + 1}：${exExpr} = ${score[exIdx].toFixed(3)}。三輪不夠，Boosting 會繼續加分類器——也說明 ε 逐輪下降只是本例的設計。` : '最終加權投票把十筆都判對了：每一筆被分錯的那一輪，都被其他輪的票數蓋過。', fw.length ? 'warn' : '') : ''); }
+        ok ? nt(fw.length ? `最終投票：樣本 ${fw.join('、')} 的加權票 ≤ 0，仍被 H(x) 判錯。例如樣本 ${exIdx + 1}：${exExpr} = ${score[exIdx].toFixed(3)}。三輪還不夠，實務上會繼續加分類器。錯誤率一輪比一輪低，只是這個例子剛好如此。` : '最終加權投票把十筆都判對了：每一筆被分錯的那一輪，都被其他輪的票數蓋過。', fw.length ? 'warn' : '') : ''); }
     ctl.append(row(lbl('編輯'), seg([[0, '第 1 輪'], [1, '第 2 輪'], [2, '第 3 輪']], () => ed, v => ed = v, draw), h('button', { class: 'btn sm', onclick: () => { W = [[0, 1, 2], [3, 4, 5], [6, 7]]; draw(); } }, '↺ 講義例子')));
     $('#w-ada').append(ctl, out); draw();
   })();
@@ -202,7 +204,7 @@
       const a = h('div'); lc(a, [{ pts: VA.map(p => [p[0], p[1]]), dots: true, dotsOnly: true, color: '#c9ced4', r: 2.5 }, { pts: TR.map(p => [p[0], p[1]]), dots: true, dotsOnly: true, color: C.blue, r: 3 }, { pts: G.map(x => [x, f(x)]), color: C.ink, w: 1.5, dash: '5 4' }, { pts: G.map(x => [x, pred(x)]), color: C.bad, w: 2.6 }], { w: 400, h: 260, xmin: 0, xmax: 10, ymin: -2, ymax: 4.5, xl: 'x', legend: [['訓練點', C.blue], ['真實關係', C.ink, '5 4'], [`${n} 棵的預測`, C.bad]], legW: 96 });
       const b = h('div'), mx = Math.max(R.va[0], R.tr[0]) * 1.05; lc(b, [{ pts: R.tr.map((v, i) => [i + 1, v]), color: C.accent }, { pts: R.va.map((v, i) => [i + 1, v]), color: C.bad }], { w: 360, h: 260, xmin: 1, xmax: MAXN, ymin: 0, ymax: Math.min(mx, 2.5), xl: '棵數', yl: 'MSE', marks: [{ x: n, color: C.amber, label: '目前' }, { x: R.best, color: C.good, label: '早停點', dy: 14 }], legend: [['訓練誤差', C.accent], ['驗證誤差', C.bad]] });
       const over = n > R.best * 1.6 && R.va[n - 1] > R.va[R.best - 1] * 1.08, under = n < R.best * .4;
-      const msg = under ? `只有 ${n} 棵、學習率 ${lr}：每棵只補一點點殘差，還沒走到——欠擬合。` : over ? `已經過了早停點（第 ${R.best} 棵）：訓練誤差還在降，驗證誤差卻回升——開始擬合雜訊。` : `接近早停點（第 ${R.best} 棵）。學習率 ${lr} 時最佳棵數約 ${R.best}；把學習率減半，最佳棵數大致加倍。`;
+      const msg = under ? `只有 ${n} 棵、學習率 ${lr}：每棵只補一點點殘差，還沒走到——欠擬合。` : over ? `已經過了早停點（第 ${R.best} 棵）：訓練誤差還在降，驗證誤差卻回升——開始擬合雜訊。` : `接近早停點（第 ${R.best} 棵）。學習率 ${lr} 時最佳棵數約 ${R.best}；把學習率減半，需要的樹大約加倍（講義第 22 頁的曲線是示意，棵數和這裡不同）。`;
       out.append(h('div', { class: 'grid2' }, h('div', null, ttl('預測曲線'), cap(a, 420)), h('div', null, ttl('誤差曲線（綠線＝驗證誤差最低點）'), cap(b, 380))), h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '訓練 MSE'), h('div', { class: 'v' }, R.tr[n - 1].toFixed(3))), h('div', null, h('div', { class: 'k' }, '驗證 MSE'), h('div', { class: 'v ' + (over ? 'bad' : '') }, R.va[n - 1].toFixed(3))), h('div', null, h('div', { class: 'k' }, '早停建議棵數'), h('div', { class: 'v good' }, R.best))), nt(msg, over || under ? 'warn' : '')); }
     ctl.append(row(lbl('學習率'), seg([[.05, '0.05'], [.1, '0.1'], [.3, '0.3'], [1, '1.0']], () => lr, v => lr = v, draw), lbl('樹深'), seg([[1, '1（樁）'], [2, '2'], [4, '4']], () => d, v => d = v, draw), slider('棵數', 1, MAXN, 1, () => n, v => n = v, draw)));
     $('#w-gb').append(ctl, out); draw();
@@ -215,11 +217,11 @@
     tree(sv, 30, L1, [[20, 135], [70, 135], [110, 135], [160, 135]]);
     const L2 = [[[60, 15], [25, 55]], [[60, 15], [95, 55]], [[95, 55], [70, 95]], [[95, 55], [125, 95]], [[125, 95], [105, 140]], [[125, 95], [150, 140]]];
     tree(sv, 270, L2, [[25, 55], [70, 95], [105, 140], [150, 140]], [[95, 55], [125, 95]]);
-    tree(sv, 510, L1, [[20, 135], [70, 135], [110, 135], [160, 135]]); U.s('text', { x: 510 + 155, y: 24, text: 'x₁ < 3.5', style: 'font-size:11px' }, sv); U.s('text', { x: 510 + 170, y: 80, text: 'x₂ < 7.0（整層同一條件）', style: 'font-size:11px' }, sv);
-    [['XGBoost：逐層生長', 120], ['LightGBM：逐葉生長', 360], ['CatBoost：對稱樹', 600]].forEach(([t, x]) => U.s('text', { x, y: 180, 'text-anchor': 'middle', text: t, style: 'font-weight:700;font-size:13px' }, sv));
-    $('#w-grow').append(cap(b, 740), h('div', { class: 'concept' }, h('div', null, h('b', null, 'XGBoost 逐層'), '整層一起長，樹形對稱。穩定、不易過擬合，但會長出沒用的分支。要穩定、文件齊全 → XGBoost'), h('div', null, h('b', null, 'LightGBM 逐葉'), '每次挑增益最大的葉子往下長（橘色）。同樣葉數下更準更快，小資料易過擬合（限制 max_depth）。資料大又趕時間 → LightGBM'), h('div', null, h('b', null, 'CatBoost 對稱'), '同一層用同一個切分條件，預測極快；原生處理類別特徵、避免目標洩漏。醫療資料類別特徵多 → CatBoost')),
-      h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, ['參數', '作用', '建議起點'].map(c => h('th', null, c))), [['learning_rate 學習率', '每棵樹的貢獻比例', '0.05 – 0.1'], ['n_estimators 棵數', '總共長幾棵', '★ 設大一點＋早停'], ['max_depth 樹深', '單棵樹的複雜度', '3 – 6（比隨機森林淺）'], ['subsample', '每棵樹用多少資料', '0.8'], ['early_stopping 早停', '驗證分數不再進步就停', '★ 一定要開']].map(r => h('tr', null, r.map((v, j) => h('td', { style: { fontWeight: j ? 400 : 600 } }, v)))))),
-      h('p', { class: 'ai' }, '演進：AdaBoost（1997，調樣本權重）→ Gradient Boosting（2001，擬合殘差）→ XGBoost（2014，正則化＋平行化）→ LightGBM（2017，逐葉＋直方圖）→ CatBoost（2018，類別特徵）。AI Studio 內建 Gradient Boosted Trees；LightGBM、CatBoost 需透過 Python。'));
+    tree(sv, 480, L1, [[20, 135], [70, 135], [110, 135], [160, 135]]); U.s('text', { x: 480 + 155, y: 24, text: '年齡 ≥ 65？', style: 'font-size:11px' }, sv); U.s('text', { x: 480 + 160, y: 80, text: '白蛋白 < 3.2？', style: 'font-size:11px' }, sv);
+    [['XGBoost：逐層生長', 120], ['LightGBM：逐葉生長', 360], ['CatBoost：對稱樹', 570]].forEach(([t, x]) => U.s('text', { x, y: 180, 'text-anchor': 'middle', text: t, style: 'font-weight:700;font-size:13px' }, sv));
+    $('#w-grow').append(cap(b, 740), h('div', { class: 'concept' }, h('div', null, h('b', null, 'XGBoost 逐層'), '一層切完才往下一層，樹形比較平均，較不容易過擬合。想要穩定、文件齊全時先選它'), h('div', null, h('b', null, 'LightGBM 逐葉'), '每次只切改善最多的葉子（橘色），樹會往一邊長深。資料大、要快時選它；資料少時容易過擬合，要限制葉子數'), h('div', null, h('b', null, 'CatBoost 對稱'), '同一層的節點都問同一個問題，樹形對稱，預測很快。類別欄位（診斷碼、藥品碼）多時選它，不必自己編碼')),
+      h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, ['參數', '作用', '建議起點'].map(c => h('th', null, c))), [['learning_rate 學習率', '每棵樹的貢獻比例', '0.05 – 0.1'], ['n_estimators 棵數', '總共長幾棵', '設大一點（500–1,000）＋早停'], ['max_depth 樹深', '單棵樹的複雜度', '3 – 6（比隨機森林淺）'], ['subsample', '每棵樹用多少資料', '0.8'], ['early_stopping 早停', '驗證分數不再進步就停', '一定要開，用驗證資料決定']].map(r => h('tr', null, r.map((v, j) => h('td', { style: { fontWeight: j ? 400 : 600 } }, v)))))),
+      h('p', { class: 'ai' }, '演進：AdaBoost（1997，調樣本權重）→ Gradient Boosting（2001，擬合殘差）→ XGBoost（2016，加上懲罰、可處理缺值）→ LightGBM（2017，數值先分格、逐葉生長）→ CatBoost（2018，類別欄位）。AI Studio 內建 Gradient Boosted Trees；LightGBM、CatBoost 需透過 Python。'));
   })();
 
   // ================= P07 投票與 Stacking =================
@@ -228,9 +230,10 @@
     function draw() { out.innerHTML = ''; const votes = P.filter(p => p[1] >= th).length, hard = votes >= 2, avg = S.mean(P.map(p => p[1])), soft = avg >= th;
       const bars = h('div', null, P.map(([n, p]) => h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', margin: '6px 0' } }, h('div', { style: { width: '84px', fontWeight: 600, fontSize: '14px' } }, n), h('div', { style: { flex: 1, height: '14px', background: 'var(--line)', borderRadius: '7px', position: 'relative', overflow: 'hidden' } }, h('div', { style: { width: p * 100 + '%', height: '100%', background: p >= th ? C.bad : C.blue } }), h('div', { style: { position: 'absolute', left: th * 100 + '%', top: 0, bottom: 0, width: '2px', background: C.ink } })), h('span', { class: 'mono', style: { width: '40px' } }, p.toFixed(2)), h('span', { class: 'tag ' + (p >= th ? 'bad' : 'blue') }, p >= th ? '投「是」' : '投「否」'))));
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, bars, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, `硬投票（${votes}:${3 - votes}）`), h('div', { class: 'v ' + (hard ? 'bad' : '') }, hard ? '會再入院' : '不會')), h('div', null, h('div', { class: 'k' }, `軟投票（平均 ${avg.toFixed(2)}）`), h('div', { class: 'v ' + (soft ? 'bad' : '') }, soft ? '會再入院' : '不會')))),
-        nt(hard !== soft ? `兩種投票給出相反的答案：${hard ? '兩張「勉強過半」的票蓋過了一張「非常確定」的票' : '軟投票保留了信心程度'}。只要成員能輸出可比較的機率，優先用軟投票——前提是各成員的機率已校準（P16）。` : '兩種投票結論一致。試著把某個模型拉到很確定（接近 0 或 1），看兩者何時分歧。', hard !== soft ? 'warn' : '')); }
-    P.forEach(p => ctl.append(slider(p[0], 0, 1, .01, () => p[1], v => p[1] = v, draw, v => (+v).toFixed(2))));
-    ctl.append(slider('判定門檻', .1, .9, .05, () => th, v => th = v, draw, v => (+v).toFixed(2)));
+        nt(hard !== soft ? `兩種投票給出相反的答案：${hard ? '兩張勉強過半的票，蓋過一張很有把握的票' : '軟投票保留了「有多確定」，一個很有把握的模型就能改變結果'}。哪一種比較準，要用驗證資料比較；平均之前，各模型的機率要先校準（第 12 節）。` : '兩種投票結論一致。試著把某個模型拉到很確定（接近 0 或 1），看兩者何時分歧。', hard !== soft ? 'warn' : '')); }
+    const setP = v => { P.forEach((p, j) => p[1] = v[j]); th = .5; ctl.innerHTML = ''; mk(); draw(); };
+    const mk = () => { ctl.append(h('div', { style: { flexBasis: '100%', display: 'flex', gap: '6px', flexWrap: 'wrap' } }, h('button', { class: 'btn sm', onclick: () => setP([.55, .52, .10]) }, '講義第 26 頁：0.55、0.52、0.10'), h('button', { class: 'btn sm', onclick: () => setP([.48, .48, .96]) }, '講義第 25 頁：0.48、0.48、0.96'))); P.forEach(p => ctl.append(slider(p[0], 0, 1, .01, () => p[1], v => p[1] = v, draw, v => (+v).toFixed(2))));
+    ctl.append(slider('判定門檻', .1, .9, .05, () => th, v => th = v, draw, v => (+v).toFixed(2))); }; mk();
     ctl.className = 'row'; $('#w-vote').append(ctl, out); draw();
   })();
   (function () {
@@ -263,9 +266,9 @@
   (function () {
     let a1 = .88, a2 = .89, ex = true, rt = false, dirty = false, chg = false; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const g = a2 - a1, R = [];
-      if (dirty) R.push(['bad', '先修資料', '集成放大不了不存在的訊號。資料髒、標註爛、特徵沒訊息量，換再厲害的集成也救不回來——回去修資料，投報率最高。']);
+      if (dirty) R.push(['bad', '先修資料', '資料不可靠、標籤不一致、欄位沒有訊號時，再多模型也沒有用。先回去修資料。']);
       if (g <= 0) R.push(['bad', '不用集成', '集成沒有比單一模型好。']);
-      else if (g < .02 && !chg) R.push(['bad', `+${g.toFixed(3)} 不值得`, '多花的維運成本、失去的可解釋性，換來不會改變任何臨床決策的增益。']);
+      else if (g < .02 && !chg) R.push(['bad', `+${g.toFixed(3)} 不值得`, '進步太小，也不會改變任何病人的處置；維護成本和可解釋性的損失比較大。']);
       else if (g < .02 && chg) R.push(['warn', `+${g.toFixed(3)} 可以考慮`, '增益小但會改變決策（例如多抓到需要介入的病人）——先量化它換來幾個病人。']);
       else R.push(['good', `+${g.toFixed(3)} 有實質增益`, '集成值得一試。']);
       if (ex && g > 0 && !dirty) R.push(['warn', '需要逐案解釋', '單棵樹可以印給臨床看，100 棵樹不行。折衷：預測用集成、解釋用單一模型或 SHAP（M9，但那是另一層近似）。']);

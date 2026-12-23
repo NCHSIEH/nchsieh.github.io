@@ -50,7 +50,7 @@
       ['輸入', ...(H ? ['隱藏層'] : []), '輸出'].forEach((t, i) => U.s('text', { x: xs[i], y: 212, 'text-anchor': 'middle', text: t, style: 'font-size:12px' }, sv));
       const a = accOf(m.f, T.X, T.y);
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 400), h('div', null, cap(net, 300), kpi(['隱藏神經元', String(H)], ['可學參數', String(m.nparam)], ['測試準確率', (a * 100).toFixed(1) + '%', a > .9 ? 'good' : a < .7 ? 'bad' : '']),
-        nt(H === 0 ? '0 個隱藏神經元＝邏輯斯迴歸：只能畫一條直線，圈形的資料怎麼畫都分不開。' : act === 'linear' ? '隱藏層用「線性」激活：疊再多層還是一條直線——非線性才是關鍵（P04）。' : H <= 2 ? `只有 ${H} 個隱藏神經元：每個神經元畫一條直線，組合起來能切出簡單的形狀，但還圈不住。` : `${H} 個隱藏神經元各自畫一條線，輸出層把它們組合成封閉的邊界——這就是「學出特徵的組合」。`, H === 0 || act === 'linear' ? 'warn' : '')))); }
+        nt(H === 0 ? '0 個隱藏神經元＝邏輯斯迴歸：只能畫一條直線，圈形的資料怎麼畫都分不開。' : act === 'linear' ? '隱藏層用「線性」激活：疊再多層還是一條直線（見第 04 節）。' : H <= 2 ? `只有 ${H} 個隱藏神經元：每個神經元畫一條直線，組合起來能切出簡單的形狀，但還圈不住。` : `${H} 個隱藏神經元各自畫一條線，輸出層把它們組合成封閉的邊界——這就是「學出特徵的組合」。`, H === 0 || act === 'linear' ? 'warn' : '')))); }
     ctl.append(row(slider('隱藏神經元數', 0, 16, 1, () => H, v => H = v, draw), lbl('激活'), seg([['relu', 'ReLU'], ['tanh', 'Tanh'], ['linear', '線性（無激活）']], () => act, v => act = v, draw)));
     $('#w-nn').append(ctl, out); draw();
   })();
@@ -76,7 +76,7 @@
 
   // ================= P04 激活函數 =================
   (function () {
-    const F = { sigmoid: ['Sigmoid', sig, z => sig(z) * (1 - sig(z)), C.bad, '輸出 0–1；★ 二分類的輸出層。兩端導數趨近 0 → 不要用在隱藏層'], tanh: ['Tanh', Math.tanh, z => 1 - Math.tanh(z) ** 2, C.amber, '輸出 −1–1、以 0 為中心；同樣有梯度消失'], relu: ['ReLU', z => Math.max(0, z), z => z > 0 ? 1 : 0, C.accent, '★ 隱藏層的預設；計算快、不飽和。負區為 0 → 神經元可能死掉'], leaky: ['Leaky ReLU', z => z > 0 ? z : .1 * z, z => z > 0 ? 1 : .1, C.blue, '負區保留小斜率，解決神經元死亡；多一個超參數'] };
+    const F = { sigmoid: ['Sigmoid', sig, z => sig(z) * (1 - sig(z)), C.bad, '輸出 0 到 1，二分類的輸出層用它。兩端很平、導數接近 0，所以隱藏層少用'], tanh: ['Tanh', Math.tanh, z => 1 - Math.tanh(z) ** 2, C.amber, '輸出 −1–1、以 0 為中心；同樣有梯度消失'], relu: ['ReLU', z => Math.max(0, z), z => z > 0 ? 1 : 0, C.accent, '隱藏層的預設選擇，算得快。輸入為負時輸出 0，有些神經元可能一直不動'], leaky: ['Leaky ReLU', z => z > 0 ? z : .1 * z, z => z > 0 ? 1 : .1, C.blue, '負的留一點斜率，避免神經元一直輸出 0；多一個參數要設'] };
     let k = 'sigmoid', x0 = 2, der = true; const ctl = h('div'), out = h('div'), G = Array.from({ length: 121 }, (_, i) => -6 + i * .1);
     function draw() { out.innerHTML = ''; const [n, f, d, c, desc] = F[k], b = h('div');
       lc(b, [{ pts: G.map(x => [x, f(x)]), color: c, w: 2.8 }, ...(der ? [{ pts: G.map(x => [x, d(x)]), color: C.ink, w: 1.6, dash: '5 4' }] : [])], { w: 440, h: 260, xmin: -6, xmax: 6, ymin: -1.2, ymax: 2.2, yt: [-1, 0, 1, 2], legend: [[n, c], ...(der ? [['導數（梯度）', C.ink, '5 4']] : [])], legW: 100, over: [(sv, x, y) => { U.s('circle', { cx: x(x0), cy: y(Math.min(2.2, f(x0))), r: 6, fill: c }, sv); if (der) U.s('circle', { cx: x(x0), cy: y(d(x0)), r: 5, fill: C.ink }, sv); U.s('line', { x1: x(x0), x2: x(x0), y1: y(-1.2), y2: y(2.2), stroke: '#999', 'stroke-dasharray': '2 3' }, sv); }] });
@@ -88,7 +88,7 @@
     let n = 10; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const Ls = Array.from({ length: n }, (_, i) => i + 1), b = h('div');
       lc(b, [{ pts: Ls.map(l => [l, Math.log10(.25 ** l)]), color: C.bad, w: 2.4, dots: true }, { pts: Ls.map(l => [l, 0]), color: C.accent, w: 2.4, dots: true }], { w: 460, h: 240, xmin: 1, xmax: n, ymin: Math.min(-1, Math.floor(Math.log10(.25 ** n))), ymax: .5, yfmt: t => '10^' + Math.round(t), xl: '往回傳了幾層', yl: '梯度剩下的比例', legend: [['Sigmoid（每層 ×0.25）', C.bad], ['ReLU（正區每層 ×1）', C.accent]], legW: 160 });
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi([`Sigmoid ${n} 層後`, (.25 ** n).toExponential(1), 'bad'], ['ReLU', '1']), nt(`Sigmoid 的導數最大只有 0.25。往回傳 ${n} 層，最好的情況也只剩 0.25^${n} ≈ ${(.25 ** n).toExponential(1)}——前面幾層幾乎學不動（梯度消失）。處方：隱藏層改用 ReLU、加殘差連接（P16）、Batch Normalization。反過來梯度連乘後急速放大就是梯度爆炸（Loss 變 NaN）：梯度裁剪、降學習率。`)))); }
+      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi([`Sigmoid ${n} 層後`, (.25 ** n).toExponential(1), 'bad'], ['ReLU', '1']), nt(`Sigmoid 的導數最大只有 0.25。往回傳 ${n} 層，最好的情況也只剩 0.25^${n} ≈ ${(.25 ** n).toExponential(1)}——前面幾層幾乎學不動（梯度消失）。處方：隱藏層改用 ReLU、加捷徑（第 17 節的 ResNet）、批次正規化。反過來，一直乘大於 1 的數就是梯度爆炸，Loss 會變成 NaN；處理方法是梯度裁剪、降低學習率。`)))); }
     ctl.append(row(slider('層數', 2, 20, 1, () => n, v => n = v, draw)));
     $('#w-vanish').append(ctl, out); draw();
   })();
@@ -114,7 +114,7 @@
       const b = h('div'); U.scatter(b, [], { w: 560, h: 260, xmin: -10, xmax: 2, ymin: -2.2, ymax: 2.2, noGrid: true, xlabel: '權重 1（平緩方向）', ylabel: '權重 2（陡峭方向）', under: [(sv, x, y) => { const cid = 'optclip' + Math.random().toString(36).slice(2, 7), cp = U.s('clipPath', { id: cid }, sv); U.s('rect', { x: x(-10), y: y(2.2), width: x(2) - x(-10), height: y(-2.2) - y(2.2) }, cp); [.5, 1.5, 3, 5, 8].forEach(lv => { const pts = []; for (let a = 0; a <= 64; a++) { const t = a / 64 * 2 * Math.PI; pts.push(`${x(Math.sqrt(lv / .05) * Math.cos(t))},${y(Math.sqrt(lv / 2) * Math.sin(t))}`); } U.s('polyline', { points: pts.join(' '), fill: 'none', stroke: '#d6d2c8', 'clip-path': `url(#${cid})` }, sv); }); U.s('circle', { cx: x(0), cy: y(0), r: 5, fill: C.ink }, sv); }],
         over: [(sv, x, y) => Object.entries(R).forEach(([k, P]) => U.s('polyline', { points: P.map(p => `${x(Math.max(-10, Math.min(2, p[0])))},${y(Math.max(-2.2, Math.min(2.2, p[1])))}`).join(' '), fill: 'none', stroke: CL[k], 'stroke-width': 2.2 }, sv))] });
       const d = k => { const p = R[k][R[k].length - 1]; return Math.hypot(p[0], p[1]); }; const best = ['sgd', 'mom', 'adam'].reduce((m, k) => d(k) < d(m) ? k : m, 'sgd'), BN = { sgd: 'SGD', mom: 'Momentum', adam: 'Adam' };
-      out.append(cap(b, 580), kpi(['SGD 離谷底', d('sgd').toFixed(2), best === 'sgd' ? 'good' : d('sgd') > 1 ? 'bad' : ''], ['Momentum', d('mom').toFixed(2), best === 'mom' ? 'good' : ''], ['Adam', d('adam').toFixed(2), best === 'adam' ? 'good' : '']), nt(lr >= .5 ? 'SGD 的學習率太大，在陡峭方向來回震盪甚至發散——但在平緩方向又走得很慢。單一學習率顧不了兩個方向。' : 'SGD（紅）在平緩方向走得很慢；Momentum（橘）累積慣性加速，但會衝過頭；Adam（綠）每個參數各自調步伐，兩個方向都顧到，是多數情況的預設（學習率 0.001 起跑）。這組設定下最接近谷底的是 ' + BN[best] + '：哪個優化器最好會隨學習率與步數改變，實務仍要試。H2O 用的是同家族的 ADADELTA。', lr >= .5 ? 'warn' : '')); }
+      out.append(cap(b, 580), kpi(['SGD 離谷底', d('sgd').toFixed(2), best === 'sgd' ? 'good' : d('sgd') > 1 ? 'bad' : ''], ['Momentum', d('mom').toFixed(2), best === 'mom' ? 'good' : ''], ['Adam', d('adam').toFixed(2), best === 'adam' ? 'good' : '']), nt(lr >= .5 ? 'SGD 的學習率太大，在陡峭方向來回震盪甚至發散——但在平緩方向又走得很慢。單一學習率顧不了兩個方向。' : 'SGD（紅）在平緩方向走得很慢；Momentum（橘）累積慣性加速，但會衝過頭；Adam（綠）每個參數各自調步伐，兩個方向一起前進，適合先試（實務常從 0.001 開始）。這張圖裡 Adam 的學習率是上方設定的 2.5 倍（0.2 時用 0.5），和講義第 16 頁相同。這組設定下最接近谷底的是 ' + BN[best] + '：哪個優化器最好會隨學習率與步數改變，實務仍要試。H2O 用的是同家族的 ADADELTA。', lr >= .5 ? 'warn' : '')); }
     ctl.append(row(lbl('學習率'), seg([[.1, '0.1'], [.2, '0.2'], [.45, '0.45'], [.52, '0.52']], () => lr, v => lr = v, draw), slider('步數', 5, 120, 5, () => n, v => n = v, draw)));
     $('#w-opt').append(ctl, out); draw();
   })();
@@ -161,12 +161,12 @@
   // ================= P08 嵌入層 =================
   (function () {
     const CODES = [['I10', '本態性高血壓', -1.6, 1.2], ['I11', '高血壓性心臟病', -1.3, 1.5], ['I50', '心衰竭', -.8, 1.9], ['E11', '第二型糖尿病', -1.9, .3], ['E78', '高血脂', -1.2, .6], ['N18', '慢性腎臟病', -.7, .1], ['S72', '股骨骨折', 1.8, -1.2], ['S82', '小腿骨折', 2.1, -.8], ['M81', '骨質疏鬆', 1.3, -.4], ['J18', '肺炎', .6, 1.6], ['J44', '慢性阻塞性肺病', .3, 2.1]];
-    let a = 0, b = 6, K = 1000; const ctl = h('div'), out = h('div');
+    let a = 0, b = 6, K = 10000; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const bx = h('div'); U.scatter(bx, CODES.map((c, i) => ({ x: c[2], y: c[3], c: i === a ? C.accent : i === b ? C.amber : C.gray, r: i === a || i === b ? 8 : 6, op: .95, title: c[1], onclick: () => { if (i !== a) { b = a; a = i; } draw(); } })), { w: 400, h: 320, xmin: -2.6, xmax: 2.8, ymin: -1.8, ymax: 2.6, noGrid: true, xlabel: '嵌入維度 1（示意）', ylabel: '嵌入維度 2（示意）', over: [(sv, x, y) => { CODES.forEach((c, i) => U.s('text', { x: x(c[2]) + 9, y: y(c[3]) + 4, text: c[0], style: `font-size:12px;font-weight:${i === a || i === b ? 700 : 400}` }, sv)); U.s('line', { x1: x(CODES[a][2]), y1: y(CODES[a][3]), x2: x(CODES[b][2]), y2: y(CODES[b][3]), stroke: C.ink, 'stroke-dasharray': '4 3' }, sv); }] });
-      const de = Math.hypot(CODES[a][2] - CODES[b][2], CODES[a][3] - CODES[b][3]), dim = Math.min(50, Math.round(6 * K ** .25));
+      const de = Math.hypot(CODES[a][2] - CODES[b][2], CODES[a][3] - CODES[b][3]), d0 = K ** .25;
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(bx, 420), h('div', null, h('div', { style: { fontSize: '14px', marginBottom: '6px' } }, h('b', { style: { color: C.accent } }, `${CODES[a][0]} ${CODES[a][1]}`), ' vs ', h('b', { style: { color: C.amber } }, `${CODES[b][0]} ${CODES[b][1]}`)), kpi(['One-Hot 距離', '√2 ≈ 1.414'], ['嵌入距離', de.toFixed(2), de < 1 ? 'good' : '']),
         nt('One-Hot：任何兩個不同的診斷碼距離都是 √2——高血壓與高血壓性心臟病，跟高血壓與股骨骨折一樣遠。嵌入向量則是模型在訓練中學出來的：常一起出現、對預測有相似影響的診斷會靠近。點圖上任一個點換一組比較。'),
-        h('div', { style: { marginTop: '8px' } }, slider('類別數', 10, 20000, 10, () => K, v => K = v, draw, v => v.toLocaleString())), kpi(['建議嵌入維度 min(50, 6×類別數^¼)', dim + ' 維']), nt('這與 M6 的 Word2Vec、M7 的詞嵌入是同一個概念。但要有足夠資料才學得出有意義的嵌入；只有幾千筆時，CatBoost 的類別處理（M4）通常更務實。', 'warn')))); }
+        h('div', { style: { marginTop: '8px' } }, slider('類別數', 10, 20000, 10, () => K, v => K = v, draw, v => v.toLocaleString())), kpi(['嵌入維度可以從這裡試（類別數的四次方根，到它的 4 倍）', `${Math.round(d0)}–${Math.round(4 * d0)} 維`]), nt('沒有標準公式，這只是起點，最後看驗證分數。這和 M6 的詞向量是同一個想法。只有幾千筆資料時學不穩，CatBoost 的類別處理（M4）通常比較省事。', 'warn')))); }
     $('#w-emb').append(ctl, out); draw();
   })();
 
@@ -178,7 +178,7 @@
     function draw() { out.innerHTML = ''; const it = Math.ceil(N / B), nb = Math.min(it, 40);
       const blocks = h('div', { style: { display: 'flex', gap: '3px', flexWrap: 'wrap', margin: '6px 0' } }, Array.from({ length: nb }, (_, i) => h('div', { style: { flex: `1 0 ${Math.max(14, 600 / nb - 3)}px`, height: '30px', background: i % 2 ? '#3d8f8a' : C.accent, borderRadius: '4px', color: '#fff', fontSize: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, nb < 25 ? '批' + (i + 1) : '')), it > 40 ? h('span', { style: { fontSize: '12px', color: 'var(--muted)' } }, `…共 ${it} 批`) : '');
       const c1 = lossC(8), c2 = lossC(240), b = h('div'); lc(b, [{ pts: c1.gn.slice(0, 300).map((v, i) => [i + 1, v]), color: C.amber, w: 1 }, { pts: c2.gn.slice(0, 300).map((v, i) => [i + 1, v]), color: C.accent, w: 2.4 }], { w: 440, h: 200, xmin: 1, xmax: 300, ymin: 0, xl: '權重更新次數', yl: '梯度大小', legend: [['batch = 8（雜訊多）', C.amber], ['batch = 全部（平滑）', C.accent]], legW: 150 });
-      out.append(blocks, kpi(['每個 Epoch 的 Iteration', `${N} ÷ ${B} = ${it}`], ['總權重更新次數', `${it} × ${E} = ${(it * E).toLocaleString()}`]), h('div', { class: 'grid2', style: { alignItems: 'center', marginTop: '8px' } }, cap(b, 460), nt('小批次每次只看幾筆，梯度估計雜訊多（橘線），但這些雜訊反而有助於跳出差的解、泛化較好，記憶體也省；大批次梯度穩定（綠線）、速度快，但可能收斂到較差的解。常見起點 32–128。Epoch 太少欠擬合、太多過擬合——交給早停決定。'))); }
+      out.append(blocks, kpi(['每個 Epoch 的 Iteration', `${N} ÷ ${B} = ${it}`], ['總權重更新次數', `${it} × ${E} = ${(it * E).toLocaleString()}`]), h('div', { class: 'grid2', style: { alignItems: 'center', marginTop: '8px' } }, cap(b, 460), nt('小批次每次只看幾筆，梯度估計雜訊多（橘線），但省記憶體，有時泛化較好；大批次梯度穩定（綠線），每個 Epoch 也較快。常從 32 或 64 開始試。Epoch 太少學不夠，太多會過擬合，交給早停決定。'))); }
     ctl.append(row(slider('訓練集筆數', 100, 10000, 100, () => N, v => N = v, draw, v => v.toLocaleString()), slider('batch_size', 8, 512, 8, () => B, v => B = v, draw), slider('Epoch', 1, 100, 1, () => E, v => E = v, draw)));
     $('#w-ebi').append(ctl, out); draw();
   })();
@@ -186,7 +186,7 @@
   // ================= P10 Loss 判讀 =================
   (function () {
     const ep = Array.from({ length: 50 }, (_, i) => i + 1), r = rng(1010);
-    const K = { healthy: ['① 健康', e => .9 * Math.exp(-e / 10) + .1, e => .9 * Math.exp(-e / 10) + .14, '繼續訓練或就此收工。'], over: ['② 過擬合', e => .9 * Math.exp(-e / 9) + .02, e => .6 * Math.exp(-e / 7) + .2 + .012 * Math.max(0, e - 14), '早停、減少容量、加 Dropout。'], under: ['③ 欠擬合', e => .35 * Math.exp(-e / 3) + .6, e => .35 * Math.exp(-e / 3) + .63, '加深加寬、訓練久一點。'], unstable: ['④ 訓練不穩', e => .5 + .3 * Math.sin(e * 1.7) * Math.exp(-e / 80) + .15 * (r() - .5), e => .55 + .32 * Math.sin(e * 1.7 + .5) * Math.exp(-e / 80) + .15 * (r() - .5), '降學習率、加大 batch。'] };
+    const K = { healthy: ['① 健康', e => .9 * Math.exp(-e / 10) + .1, e => .9 * Math.exp(-e / 10) + .14, '繼續訓練或就此收工。'], over: ['② 過擬合', e => .9 * Math.exp(-e / 9) + .02, e => .6 * Math.exp(-e / 7) + .2 + .012 * Math.max(0, e - 14), '先早停，再縮小網路，最後才加 Dropout。'], under: ['③ 欠擬合', e => .35 * Math.exp(-e / 3) + .6, e => .35 * Math.exp(-e / 3) + .63, '加深加寬、訓練久一點。'], unstable: ['④ 訓練不穩', e => .5 + .3 * Math.sin(e * 1.7) * Math.exp(-e / 80) + .15 * (r() - .5), e => .55 + .32 * Math.sin(e * 1.7 + .5) * Math.exp(-e / 80) + .15 * (r() - .5), '降學習率、加大 batch。'] };
     const order = ['over', 'unstable', 'healthy', 'under'], ans = {}; const out = h('div');
     const data = {}; order.forEach(k => data[k] = [ep.map(e => [e, K[k][1](e)]), ep.map(e => [e, K[k][2](e)])]);
     function draw() { out.innerHTML = ''; const g = h('div', { class: 'grid2' });
@@ -207,7 +207,7 @@
       lc(b, [{ pts: res.tr, color: C.accent, w: 2.2 }, { pts: res.va, color: C.bad, w: 2.2 }], { w: 400, h: 240, xmin: 1, xmax: 300, ymin: 0, ymax: Math.min(1.5, Math.max(...res.va.map(p => p[1])) * 1.05), xl: 'Epoch', yl: 'Loss', legend: [['訓練', C.accent], ['驗證', C.bad]], legW: 60, marks: [{ x: best[0], color: C.good, label: '驗證最低（早停點）', dy: 14 }] });
       const m2 = h('div'); map2(m2, res.f, D.X, D.y, { w: 330, h: 300 });
       const vAcc = accOf(res.f, V.X, V.y), tAcc = accOf(res.f, D.X, D.y), gap = res.va[res.va.length - 1][1] - res.tr[res.tr.length - 1][1];
-      const over = gap > .25, msg = over ? `訓練 Loss 一路降到 ${res.tr[res.tr.length - 1][1].toFixed(2)}，驗證 Loss 卻回升到 ${res.va[res.va.length - 1][1].toFixed(2)}：典型過擬合。邊界繞著每個雜訊點打轉。${es ? `早停會停在第 ${best[0]} 個 epoch。` : '先開早停（免費）。'}` : `訓練與驗證 Loss 差距 ${gap.toFixed(2)}，在可接受範圍。`;
+      const over = gap > .25, msg = over ? `訓練 Loss 一路降到 ${res.tr[res.tr.length - 1][1].toFixed(2)}，驗證 Loss 卻回升到 ${res.va[res.va.length - 1][1].toFixed(2)}：典型過擬合。邊界繞著每個雜訊點打轉。${es ? `早停會停在第 ${best[0]} 個 epoch。` : '第一步：先開早停。'}` : `訓練與驗證 Loss 差距 ${gap.toFixed(2)}，在可接受範圍。`;
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, ttl('Loss 曲線'), cap(b, 420)), h('div', null, ttl(es ? `決策邊界（第 300 epoch；早停建議第 ${stopE}）` : '決策邊界（第 300 epoch）'), cap(m2, 340))),
         kpi(['參數量', res.nparam.toLocaleString(), res.nparam > 80 ? 'bad' : ''], ['訓練樣本', '80'], ['訓練準確率', (tAcc * 100).toFixed(0) + '%'], ['驗證準確率', (vAcc * 100).toFixed(1) + '%', vAcc > .8 ? 'good' : 'bad']), nt(msg, over ? 'warn' : '')); }
     ctl.append(row(slider('每層神經元', 2, 48, 2, () => H, v => H = v, () => { }), slider('隱藏層數', 1, 3, 1, () => nl, v => nl = v, () => { }), slider('Dropout', 0, .5, .1, () => dp, v => dp = +v.toFixed(1), () => { }), lbl('L2'), seg([[0, '0'], [.001, '0.001'], [.01, '0.01']], () => l2, v => l2 = v, () => { }), check('早停', () => es, v => es = v, draw), h('button', { class: 'btn primary', onclick: () => { out.innerHTML = ''; out.append(nt('訓練中…')); setTimeout(train, 30); } }, '▶ 訓練')),
@@ -218,13 +218,14 @@
 
   // ================= P12 H2O =================
   (function () {
-    const G = [['網路架構', [['hidden = [50, 50]', '兩層隱藏層，每層 50 個神經元。表格資料從 2–3 層開始。'], ['activation = Rectifier', '即 ReLU，max(0, x)。隱藏層的預設。'], ['loss_function = Automatic', '依標籤型別自動選：分類→交叉熵、迴歸→MSE。']]],
-      ['訓練與優化', [['adaptive_rate = true', '★ 啟用 ADADELTA：每個參數自動調學習率（同 Adam 家族）。此時 rate 不生效。'], ['rho = 0.99、epsilon = 1e-8', 'ADADELTA 的衰減係數與防除以零的極小值，通常不用動。'], ['rate = 0.005、rate_annealing = 1e-6、nesterov = true', '手動學習率、學習率逐步下降、Nesterov 動量——僅在 adaptive_rate = false 時生效。'], ['epochs = 10', '整個訓練集掃描 10 次。'], ['train_samples_per_iteration = −2', '自動決定每次迭代的樣本數。']]],
-      ['正則化', [['l1 = 1e-5', '★ 絕對值懲罰 → 部分權重趨近 0（稀疏化）。'], ['l2 = 0.0', '未啟用；啟用則以平方和抑制權重爆炸。'], ['max_w2 = 10.0', '限制單一神經元的權重平方和，提升數值穩定。']]],
-      ['資料前處理', [['standardize = true', '★ 所有數值特徵自動做 Z-score 標準化。'], ['missing_values_handling = MeanImputation', '★ 數值欄缺值以平均數填補——是否恰當要看資料（M1 的 MCAR／MAR／MNAR），別讓自動化替你做決定。']]]];
-    const open = new Set([8]); const out = h('div');
+    const G = [['網路架構', [['hidden_layer_sizes = [50, 50]', '兩層隱藏層，每層 50 個神經元。小型資料可以從 [32, 16] 試起，再和預設比。H2O 的 Python 版預設是 [200, 200]，和 AI Studio 不同。'], ['activation = Rectifier', '就是 ReLU，max(0, x)。想用 Dropout，要改選 RectifierWithDropout，才會出現 hidden_dropout_ratios 欄位；可先試 0.2。'], ['loss_function = Automatic', '依標籤型別自動選：分類→交叉熵、迴歸→MSE。']]],
+      ['訓練與優化', [['adaptive_rate = true', '使用 ADADELTA，自動調整每個權重的步伐。勾選時，learning_rate 不生效。'], ['rho = 0.99、epsilon = 1e-8', 'ADADELTA 的衰減係數與防除以零的極小值，通常不用動。'], ['learning_rate = 0.005、rate_annealing = 1e-6', '手動學習率，以及學習率逐步下降。取消勾選 adaptive_rate 才有作用。'], ['epochs = 10、early_stopping = false', '整份訓練資料看 10 遍。Loss 還在下降就加到 30–50，並打開早停。'], ['train_samples_per_iteration = −2', '自動決定每次迭代的樣本數。']]],
+      ['正則化', [['l1 = 1e-5', '權重太大就加罰分，讓部分權重變成 0。'], ['l2 = 0.0', '預設不使用。過擬合時可加到 0.0001 再比較。'], ['max_w2 = 10.0', '限制每個神經元的權重平方和，避免數值爆掉。']]],
+      ['重現與解讀', [['reproducible = false', '預設多核心同時更新，每次結果略有不同。交作業前勾選，並固定亂數種子。'], ['compute_variable_importances = false', '勾選後可看哪些欄位影響較大。']]],
+      ['資料前處理', [['standardize = true', '自動把每個數值欄減平均、除標準差。保持勾選，前面就不必再接 Normalize。'], ['missing_values_handling = MeanImputation', '數值欄的缺值補平均數。合不合適，要先想清楚為什麼會缺（M1）。']]]];
+    const open = new Set([0]); const out = h('div');
     function draw() { out.innerHTML = ''; let k = 0; G.forEach(([g, items]) => { out.append(h('div', { style: { fontWeight: 700, margin: '8px 0 4px', color: 'var(--accent-ink)' } }, '【' + g + '】')); items.forEach(([p, d]) => { const id = k++; const it = h('div', { style: { border: '1px solid var(--line)', borderRadius: '8px', margin: '4px 0', background: '#fff', cursor: 'pointer' } }, h('div', { class: 'mono', style: { padding: '6px 10px', fontSize: '13.5px', fontWeight: 600 } }, (open.has(id) ? '▾ ' : '▸ ') + p), open.has(id) ? h('div', { style: { padding: '0 10px 8px 26px', fontSize: '14px', color: 'var(--muted)' } }, d) : ''); it.onclick = () => { open.has(id) ? open.delete(id) : open.add(id); draw(); }; out.append(it); }); });
-      out.append(h('div', { class: 'tscroll', style: { marginTop: '10px' } }, h('table', { class: 'dt' }, h('tr', null, ['實作', '特點', '適合', '限制'].map(c => h('th', null, c))), [['Neural Net（內建）', '最陽春的多層感知器', '教學、快速試水溫', '無 Dropout 等現代機制'], ['H2O Deep Learning', '★ 參數完整、自動標準化與缺值處理；CPU 即可', '★ 表格資料主力（W8）', '不支援卷積'], ['Deep Learning（DL4J）', '逐層堆疊、CNN、GPU', '★ 影像、自訂架構（W9）', '設定複雜']].map(r => h('tr', null, r.map((v, j) => h('td', { style: { fontWeight: j ? 400 : 600 } }, v))))))); }
+      out.append(h('div', { class: 'tscroll', style: { marginTop: '10px' } }, h('table', { class: 'dt' }, h('tr', null, ['實作', '特點', '適合', '限制'].map(c => h('th', null, c))), [['Neural Net（內建）', '只有 Sigmoid 的多層網路', '認識基本原理', '沒有 Dropout；層數多時容易梯度消失'], ['Deep Learning（H2O）', '自動標準化與補缺值；CPU 就能跑', '表格資料、作業二任務一', '不支援卷積'], ['Deep Learning（DL4J）', '逐層堆疊、CNN、GPU', '影像、自訂架構（W9）', '要先安裝；標準化要自己接']].map(r => h('tr', null, r.map((v, j) => h('td', { style: { fontWeight: j ? 400 : 600 } }, v))))))); }
     $('#w-h2o').append(out); draw();
   })();
 })();

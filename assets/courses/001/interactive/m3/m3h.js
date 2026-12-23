@@ -57,9 +57,9 @@
     T(sv, X2 + CW / 2, 26, '非監督式（M3：分群、降維）', { a: 'middle', fs: 13, w: 700, c: C.accent });
     const rows = [
       ['① 清理與遺失值', ['以訓練集統計量補值', '（避免測試集資訊洩漏）'], ['同樣必做：檢驗值先補值', '單位先統一（mg/dL vs mmol/L）'], false],
-      ['② 特徵縮放', ['看模型：樹免縮放', '線性／距離模型建議縮放'], ['★ 絕對必要', '未縮放時面積欄占 99.1% 變異'], true],
-      ['③ 切分與驗證', ['必切 Train / Test（如 80/20）', '在測試集算泛化誤差'], ['★ 沒有 y 可對答案', '改換種子／抽子樣本看穩定性'], true],
-      ['④ 評估與落地', ['指標明確：RMSE、R²、', 'AUC、F1、校準曲線'], ['★ 內部指標只供參考', '看各群能否對應不同處置'], true]];
+      ['② 特徵縮放', ['看模型：樹免縮放', '線性／距離模型建議縮放'], ['必做', '未縮放時面積欄占 99.1% 變異'], true],
+      ['③ 切分與驗證', ['必切 Train / Test（如 80/20）', '在測試集算泛化誤差'], ['沒有答案欄可以對', '改換種子／抽子樣本看穩定性'], true],
+      ['④ 評估與落地', ['指標明確：RMSE、R²、', 'AUC、F1、校準曲線'], ['指標只供參考', '看各群能否對應不同處置'], true]];
     const G = rows.map((r, i) => {
       const y = Y0 + i * RH, g0 = s('g', null, sv), g1 = s('g', { opacity: 0 }, sv), g2 = s('g', { opacity: 0 }, sv);
       R(g0, X0, y, 150, RH - 10, { f: '#f4f1ea', st: 'none' }); T(g0, X0 + 10, y + 31, r[0], { fs: 13, w: 700 });
@@ -70,7 +70,7 @@
     });
     const by = Y0 + 4 * RH + 8, gb = s('g', { opacity: 0 }, sv);
     R(gb, X0, by, W - 2 * X0, 150, { f: '#fbfaf6' });
-    T(gb, X0 + 12, by + 22, '內部指標會騙人：WDBC 569 例、K = 2', { fs: 13, w: 700 });
+    T(gb, X0 + 12, by + 22, '指標漂亮，不代表分得對：WDBC 569 例、K = 2', { fs: 13, w: 700 });
     T(gb, X0 + 12, by + 42, '未縮放時 Silhouette 很漂亮，和診斷的一致率反而較低', { fs: 12, c: 'var(--muted)' });
     const bars = [['Silhouette', .70, .34, v => v.toFixed(2)], ['與診斷一致率', .854, .905, v => (v * 100).toFixed(1) + '%']];
     const bx = 300, bw = 420, bh = 16, bEls = [];
@@ -91,7 +91,7 @@
       sq.run(steps);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
-      note('四個環節裡只有「清理」照舊，其餘三個都改寫了：縮放從可選變必做；沒有測試集，改用換種子、抽子樣本看群是否穩定；最後的判準不是 Silhouette 多高，而是各群能不能對應到不同的臨床處置。下方長條就是反例：Silhouette 從 0.70 掉到 0.34，一致率卻從 85.4% 升到 90.5%。'),
+      note('四個環節裡只有「清理」照舊，其餘三個都要換做法：縮放變成必做；沒有測試集，改用換起點、抽子樣本看結果穩不穩；最後看各群能不能對應到不同處置，而不是 Silhouette 多高。下方長條就是例子：縮放後 Silhouette 從 0.70 降到 0.34，和診斷的一致率卻從 85.4% 升到 90.5%。'),
       src('數字取自講義第 10 頁（WDBC 乳癌細針抽吸資料，N = 569、30 個特徵）。穩定性檢驗可在下方「用穩定性檢驗取代測試集」自己跑。'));
     onVisible(sv, play);
   })();
@@ -156,7 +156,7 @@
       sq.run(steps);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
-      note(`左圖每合併一次，右邊樹狀圖就長出一根「門」，門的高度＝這次合併的距離。前兩步都在 1 以內（近的點先湊對），第 3 步突然跳到 ${M[2].d.toFixed(2)}、第 4 步 ${M[3].d.toFixed(2)}——硬把不像的群併在一起時，高度就會暴衝。在跳躍前橫切一刀，就得到 {P1,P2}、{P3,P4}、{P5} 三群。`),
+      note(`左圖每合併一次，右邊樹狀圖就長出一根「門」，門的高度＝這次合併的距離。前兩步都在 1 以內（近的點先湊對），第 3 步突然跳到 ${M[2].d.toFixed(2)}、第 4 步 ${M[3].d.toFixed(2)}——把不像的群硬湊在一起時，高度就會突然變大。在跳躍前橫切一刀，就得到 {P1,P2}、{P3,P4}、{P5} 三群。`),
       src(`座標與講義第 26–27 頁相同；群間距離用平均連結（兩群所有點對距離的平均）。最後一步 = (8.000 + 7.517 + 5.657 + 5.467) ÷ 4 = ${M[3].d.toFixed(2)}。`));
     onVisible(sv, play);
   })();
@@ -165,10 +165,15 @@
      C. DBSCAN 怎麼長出群：核心點 → 往外擴張 → 剩下的是雜訊（講義第 31 頁）
      ========================================================================== */
   (function () {
-    const box = $('#w-dbgrow'); if (!box || !window.ML) return;
-    const r = U.rng(61), X = [];
+    const root = $('#w-dbgrow'); if (!root || !window.ML) return;
+    let ds = 'lec', stop = null; const host = h('div');
+    root.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, U.seg([['lec', '講義第 31 頁（132 筆）'], ['prac', '練習資料（137 筆）']], () => ds, v => ds = v, () => build())), host);
+    function build() {
+    if (stop) stop(); host.innerHTML = ''; const box = host;
+    const r = U.rng(61); let X = [];
     [[2.8, 7, .55, 45], [7.2, 7.2, .5, 40], [5, 2.6, .7, 40]].forEach(([x, y, sd, n]) => { for (let i = 0; i < n; i++) X.push([x + sd * U.randn(r), y + sd * U.randn(r)]); });
     for (let i = 0; i < 12; i++) X.push([.5 + r() * 9, .5 + r() * 9]);
+    if (ds === 'lec') X = window.M3.DB31;
     const EPS = .7, MP = 5, n = X.length, e2 = EPS * EPS;
     const nb = X.map(p => X.map((q, j) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 <= e2 ? j : -1).filter(j => j >= 0));
     const core = nb.map(a => a.length >= MP);
@@ -223,9 +228,12 @@
       sq.run(steps);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
-      note(`DBSCAN 只看兩件事：圈多大（eps）、圈裡要幾個點（min_samples）。核心點像火種，會把圈內的點點燃，被點燃的核心點再往外燒；邊界點只被點燃、不再擴散。燒不到的點就是雜訊。本例找到 ${c} 群：核心 ${cnt.core}、邊界 ${cnt.border}、雜訊 ${cnt.noise} 點。`),
-      src(`與上方「調 eps 與 min_samples」同一份模擬資料（${n} 點：三團＋12 個散點）。想看參數怎麼改變結果，回上方拖 eps。`));
+      note(`DBSCAN 只看兩件事：圈多大（eps）、圈裡要幾個點（min_samples）。核心點會把圈內的點拉進來，拉進來的核心點再往外拉；邊界點只被拉進來，不再往外拉。都沒被拉到的就是雜訊。本例 ${n} 個點分出 ${c} 群：核心 ${cnt.core}、邊界 ${cnt.border}、雜訊 ${cnt.noise} 點${ds === 'lec' ? '，和講義第 31 頁相同' : ''}。`),
+      src(ds === 'lec' ? '講義第 31 頁的同一份 132 筆模擬資料。想看 eps 怎麼改變結果，到上方「調 eps 與 min_samples」拖動看看（那裡用的是第 33 頁的資料）。' : '與上方「調 eps 與 min_samples」的練習資料相同，數字和講義不同。'));
+    stop = () => sq.run([]);
     onVisible(sv, play);
+    }
+    build();
   })();
 
   /* ==========================================================================
@@ -233,21 +241,16 @@
      ========================================================================== */
   (function () {
     const box = $('#w-pcaanim'); if (!box) return;
-    /* 講義第 53 頁 8 個點（依圖讀取後重新縮放，使 λ₁ = 1.361、λ₂ = 0.058） */
-    const raw = [[2.438, 3.187], [1.273, 4.423], [2.263, 2.824], [2.088, 3.332], [2.787, 2.751], [2.321, 2.969], [2.147, 3.768], [1.564, 4.132]].map(p => [p[0], -p[1]]);
-    const mu0 = [raw.reduce((a, p) => a + p[0], 0) / 8, raw.reduce((a, p) => a + p[1], 0) / 8];
-    const Z = raw.map(p => [p[0] - mu0[0], p[1] - mu0[1]]);
-    const cxx = Z.reduce((a, p) => a + p[0] * p[0], 0) / 7, cyy = Z.reduce((a, p) => a + p[1] * p[1], 0) / 7, cxy = Z.reduce((a, p) => a + p[0] * p[1], 0) / 7;
-    const th0 = .5 * Math.atan2(2 * cxy, cxx - cyy), u0 = [Math.cos(th0), Math.sin(th0)], v0 = [-u0[1], u0[0]];
-    const s1 = Z.map(p => p[0] * u0[0] + p[1] * u0[1]), s2 = Z.map(p => p[0] * v0[0] + p[1] * v0[1]);
-    const sd = a => Math.sqrt(a.reduce((x, v) => x + v * v, 0) / 7);
-    const L1 = 1.361, L2 = .058, f1 = Math.sqrt(L1) / sd(s1), f2 = Math.sqrt(L2) / sd(s2);
-    const sc1 = s1.map(v => v * f1), sc2 = s2.map(v => v * f2);
-    const D = sc1.map((a, i) => [a * u0[0] + sc2[i] * v0[0], a * u0[1] + sc2[i] * v0[1]]); /* 置中後資料 */
-    const MU = [1.1, .7], RAW = D.map(p => [p[0] + MU[0], p[1] + MU[1]]);
+    /* 講義第 53–54 頁的 8 個點，特徵值與方向即時計算 */
+    const RAW = [[2.5, 2.4], [.5, .7], [2.2, 2.9], [1.9, 2.2], [3.1, 3.0], [2.3, 2.7], [2.0, 1.6], [1.0, 1.1]];
+    const MU = [0, 1].map(j => RAW.reduce((a, p) => a + p[j], 0) / 8), D = RAW.map(p => [p[0] - MU[0], p[1] - MU[1]]);
+    const cxx = D.reduce((a, p) => a + p[0] * p[0], 0) / 7, cyy = D.reduce((a, p) => a + p[1] * p[1], 0) / 7, cxy = D.reduce((a, p) => a + p[0] * p[1], 0) / 7;
+    const th0 = .5 * Math.atan2(2 * cxy, cxx - cyy), u0 = [Math.cos(th0), Math.sin(th0)];
+    const mid = (cxx + cyy) / 2, rad = Math.hypot((cxx - cyy) / 2, cxy), L1 = mid + rad, L2 = mid - rad;
+    const sc1 = D.map(p => p[0] * u0[0] + p[1] * u0[1]);
     const ang = Math.atan2(u0[1], u0[0]);
     const W = 860, H = 380, sv = svgBox(wrap(), W, H), sq = seq();
-    const OX = 210, OY = 210, k = 78;
+    const OX = 210, OY = 215, k = 60;
     const px = (x, y) => [OX + x * k, OY - y * k];
     R(sv, 20, 20, 390, 340, { f: '#fff', rx: 0 });
     L(sv, 30, OY, 400, OY, { c: '#d7d2c7', w: 1 }); L(sv, OX, 30, OX, 350, { c: '#d7d2c7', w: 1 });
@@ -294,7 +297,7 @@
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
       note('PCA 沒有刪掉任何欄位，而是「換一組座標軸」：先把資料搬到原點（置中），再把軸轉到資料最分散的方向（PC1），最後只留 PC1。這 8 個點投影後仍保留 95.9% 的變異——但保留多少變異不等於後續分群或預測一定一樣好，還是要回頭檢查。'),
-      src('8 個點依講義第 53 頁的圖讀取，並調整到講義的特徵值（λ₁ = 1.361、λ₂ = 0.058）。想自己轉軸找最大變異，回上方「自己轉座標軸」。'));
+      src('8 個點與講義第 53–54 頁相同，λ₁ = 1.361、λ₂ = 0.058 由瀏覽器即時計算。想自己轉軸找最大變異，回上方「自己轉座標軸」。'));
     onVisible(sv, play);
   })();
 

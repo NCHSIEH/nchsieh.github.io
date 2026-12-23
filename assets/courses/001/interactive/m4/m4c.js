@@ -191,12 +191,12 @@
       if (sel) {
         const k = sel.a + '→' + sel.b, why = NOTE[k] || (sel.b === '制酸劑' ? `制酸劑出現在 ${Math.round(cnt['制酸劑'] / n * 100)}% 的處方裡——任何藥 → 制酸劑的 confidence 都很高，但 lift ≈ 1，代表沒有真的關聯。` : sel.lift < 1 ? '負相關：一起出現的機會比隨機還低，通常代表兩種病人族群不同。' : sel.c < 15 ? `只出現在 ${sel.c} 張處方——lift 再高也可能是巧合，support 門檻就是用來擋這種規則的。` : '沒有預先寫好的解讀——請用你的臨床知識判斷：這是治療指引、處方習慣，還是巧合？');
         out.append(h('div', { class: 'note' + (sel.lift < 1 || /⚠/.test(why) ? ' warn' : ''), style: { marginTop: '10px' } }, h('b', null, `${sel.a} → ${sel.b}：`), `${sel.c} 張處方同時有這兩種藥；開了 ${sel.a} 的處方中 ${Math.round(sel.conf * 100)}% 也有 ${sel.b}（lift ${sel.lift.toFixed(2)}）。`, h('br'), why));
-      } else out.append(h('div', { class: 'note', style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), sortBy === 'conf' ? '依 confidence 排，前面擠滿了「→ 制酸劑」——因為它幾乎每張處方都有。切到 lift 排序，真正有臨床意義的組合（Metformin → Statin、Aspirin → PPI）才浮上來。' : '依 lift 排，前面是真的有關聯的組合。點任一條規則看解讀；也試試把 support 拉到最低，看會冒出哪些「高 lift、但只出現幾次」的可疑規則。'));
+      } else out.append(h('div', { class: 'note', style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), sortBy === 'conf' ? '依 confidence 排，前面有很多「→ 制酸劑」，因為它本來就很常開。切到 lift 排序，真正有臨床意義的組合（Metformin → Statin、Aspirin → PPI）才浮上來。' : '依 lift 排，前面是真的有關聯的組合。點任一條規則看解讀；也試試把 support 拉到最低，看會冒出哪些「高 lift、但只出現幾次」的可疑規則。'));
     }
     box.append(out); draw();
   })();
   /* ====================================================================
-     第 06 節：表格資料選模型（Grinsztajn 2022；TabPFN, Nature 2025；TabPFN-2.5, 2025/11；TabPFN-3 2026/5、3.5 2026/9）（2026-11-09 新增）
+     第 06 節：表格資料選模型（Grinsztajn 2022；TabPFN, Nature 2025；TabPFN-2.5, 2025/11；TabPFN-3 2026/5、3.5 2026/9）（2026-11-09 新增；2026-12-23 改用 v3 的範圍）
      ==================================================================== */
   (function tabsel() {
     const box = $('#w-tabsel'); if (!box) return;
@@ -210,18 +210,18 @@
       const n = nOf(lg), rows = [];
       rows.push(['Logistic 迴歸（正則化）', 'good', '永遠要做的基準：可解釋、係數可報告勝算比；若它已經夠好，就不必更複雜（M2-2）']);
       rows.push(['GBDT（XGBoost／LightGBM／AI Studio 的 GBT）', 'good', n >= 1000 ? '約 1 萬筆上下的表格資料，樹模型在 45 個資料集的大規模比較中仍勝過深度學習；成熟、快、AI Studio 內建' : '樣本少時容易過擬合，要調小學習率、限制深度並用交叉驗證；仍是必比的強基準']);
-      const pfnOK = n <= 50000 && feat <= 2000, pfnV2 = n <= 10000 && feat <= 500;
+      const pfnOK = n <= 1000000 && feat <= 2000, pfnV2 = n <= 10000 && feat <= 500;
       rows.push(['TabPFN（表格基礎模型）', pfnOK ? (gpu === 'yes' ? 'good' : 'amber') : 'bad',
-        !pfnOK ? `超出設計範圍（TabPFN‑2.5 為 5 萬筆、2,000 欄以內）——這個規模先用 GBDT` :
-        (pfnV2 ? '正是它的主場：1 萬筆、500 欄以內，論文中 2.8 秒勝過調參 4 小時的基準集成' : '在 TabPFN‑2.5 的範圍內（5 萬筆、2,000 欄），原廠報告與調參 4 小時的 AutoGluon 相當') +
-        (gpu === 'yes' ? '；有 GPU 可在本機跑，資料不必上雲' : '；沒有 GPU 時本機會很慢，雲端 API 又要評估資料能不能出院——醫療資料這點常是關卡') + '。2.5 版之後的權重是非商用授權，臨床或商用部署要另談授權（查核 2026/11）']);
+        !pfnOK ? `超出設計範圍（2026 年 v3 為 100 萬筆、2,000 欄以內），這個規模先用 GBDT` :
+        (pfnV2 ? '在 2025 年論文測試的範圍內（1 萬筆、500 欄）：2.8 秒勝過調參 4 小時的樹模型組合' : '超出 2025 年論文的範圍，但在 v3 的設計範圍內（100 萬筆、2,000 欄），要自己驗證') +
+        (gpu === 'yes' ? '；有 GPU 可在本機跑，資料不必上雲' : '；沒有 GPU 時本機會很慢，雲端 API 又要評估資料能不能出院——醫療資料這點常是關卡') + '。v2.5 起商用須另簽授權（查核 2026/12）']);
       rows.push(['深度學習 MLP', n >= 100000 ? 'amber' : 'bad', n >= 100000 ? '資料量很大時才有機會追上；仍要和 GBDT 在同一切分下比較（M5）' : '在這個規模的表格資料上很少贏過樹模型，不建議當主力']);
       if (explain === 'must') rows.forEach(r => { if (/TabPFN|MLP|GBDT/.test(r[0])) r[2] += '。需要逐筆解釋時，要額外配 SHAP 並給臨床人員看得懂的說明（M9）'; });
       const col = { good: 'var(--good-soft)', amber: 'var(--amber-soft)', bad: 'var(--bad-soft)' }, tag = { good: '建議比較', amber: '可試，注意條件', bad: '不建議' };
       res.append(h('div', { style: { display: 'grid', gap: '6px', marginTop: '10px' } }, ...rows.map(([m, c, why]) => h('div', { style: { background: col[c], borderRadius: '8px', padding: '8px 12px' } }, h('b', null, m), h('span', { class: 'tag gray', style: { marginLeft: '8px' } }, tag[c]), h('div', { style: { fontSize: '13.5px', marginTop: '2px' } }, why)))));
       res.append(note(`你的條件：${fmt(n, 0)} 筆 × ${feat} 欄。不管選哪個模型，評估規則都一樣——同一切分、同一指標、先贏過 Logistic 這個最簡單的基準；新方法是「多一個值得比較的對手」，不是跳過比較的理由。${explain === 'must' ? '你勾了「每筆都要能解釋」：Logistic 的係數最直接，其餘模型要靠 SHAP 等事後解釋。' : ''}`));
     }
-    box.append(h('div', { class: 'row' }, U.slider('樣本數', 2, 5.3, 0.1, () => lg, v => lg = v, draw, v => fmt(nOf(+v), 0) + ' 筆'), U.slider('欄位數', 5, 3000, 5, () => feat, v => feat = v, draw, v => v + ' 欄')),
+    box.append(h('div', { class: 'row' }, U.slider('樣本數', 2, 6.5, 0.1, () => lg, v => lg = v, draw, v => fmt(nOf(+v), 0) + ' 筆'), U.slider('欄位數', 5, 3000, 5, () => feat, v => feat = v, draw, v => v + ' 欄')),
       h('div', { class: 'row', style: { marginTop: '6px' } }, lab('逐筆解釋'), seg([['some', '整體說得清楚就好'], ['must', '每筆都要能解釋']], () => explain, v => explain = v, draw), lab('GPU'), seg([['no', '沒有'], ['yes', '有']], () => gpu, v => gpu = v, draw)), res); draw();
   })();
 })();
