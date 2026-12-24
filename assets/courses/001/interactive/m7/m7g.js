@@ -29,8 +29,8 @@
         h('div', null, h('div', { style: { height: '10px', background: '#ebe7de', borderRadius: '5px' } }, h('div', { style: { width: Math.min(100, score(p) * 100) + '%', height: '10px', background: on ? C.accent : C.gray, borderRadius: '5px' } })), h('div', { style: { fontSize: '12px', color: 'var(--muted)', fontFamily: 'var(--mono)' } }, (mode === 'hybrid' ? '混合分數 ' : '相似度 ') + score(p).toFixed(2))))); });
       out.append(list);
       out.append(h('div', { class: 'kpi', style: { margin: '8px 0' } }, h('div', null, h('div', { class: 'k' }, '送給 LLM 的段落'), h('div', { class: 'v' }, picked.map(p => p[0]).join('、'))), h('div', null, h('div', { class: 'k' }, '答案有沒有被召回'), h('div', { class: 'v ' + (hit ? 'good' : 'bad') }, hit ? '有' : '沒有'))));
-      out.append(note(mode === 'top1' ? '段落 A 用字和問題幾乎一樣（0.89），排第一，但裡面沒有額度；答案在用字較不同的 B（0.81）。只取 Top-1，LLM 拿不到答案，就可能自己編一個數字——這就是 M8「召回對了、答案不對」的根源。' : mode === 'top3' ? 'Top-3 把 B 也帶進來，答案有了；代價是上下文變長，而且還要靠 LLM 從三段裡挑對。' : '加上關鍵字「額度」的混合檢索後，B 直接排到第一。像「額度、劑量、日期」這類要精確數字的問題，最適合混合檢索或表格欄位查詢。', hit ? '' : 'bad'));
-      out.append(card(h('b', null, '另外兩個陷阱'), h('ul', { style: { margin: '4px 0 0 1.2em', padding: 0, fontSize: '14px' } }, h('li', null, '中文要選對嵌入模型：英文語料訓練的模型處理中文明顯變差，看模型卡是否支援中文（如 bge-m3、multilingual-e5）。'), h('li', null, '換嵌入模型＝全部重算：不同模型的向量不在同一個空間，Dify 換嵌入模型時整個知識庫要重新索引、重新計費。'))));
+      out.append(note(mode === 'top1' ? '段落 A 用字和問題幾乎一樣（0.89），排第一，但裡面沒有額度；答案在用字較不同的 B（0.81）。只取 Top-1，LLM 拿不到答案，就可能自己編一個數字。' : mode === 'top3' ? 'Top-3 把 B 也帶進來，答案有了；代價是上下文變長，而且還要靠 LLM 從三段裡挑對。' : '加上關鍵字「額度」之後，B 排到第一。問「額度、劑量、日期」這類要精確數字的問題，適合再加關鍵字檢索，或直接查表。', hit ? '' : 'bad'));
+      out.append(card(h('b', null, '另外兩個陷阱'), h('ul', { style: { margin: '4px 0 0 1.2em', padding: 0, fontSize: '14px' } }, h('li', null, '選支援中文的嵌入模型：主要用英文訓練的模型，處理中文會變差。看模型卡有沒有寫支援中文，例如 bge-m3、multilingual-e5。'), h('li', null, '換模型，索引要重建：不同模型的向量不能互相比較。在 Dify 換嵌入模型，整個知識庫都要重新計算。'))));
       out.append(src('段落 A、B 與相似度 0.89／0.81 取自講義 M7 第 29 頁（示意）；C、D、E 與混合分數為教學補充。'));
     }
     el.append(out); draw();
@@ -39,22 +39,22 @@
   /* ========== P11 看懂規格表的五把尺（講義第 44 頁） ========== */
   (function () {
     const el = $('#w-ruler5'); if (!el) return;
-    const RU = ['① 參數量', '② 訓練資料', '③ 上下文長度', '④ 多模態', '⑤ 推理思考鏈'];
+    const RU = ['① 參數量', '② 訓練資料', '③ 上下文長度', '④ 多模態', '⑤ 推理能力'];
     const MODELS = [['模型甲', '4B 輕量', '繁中醫療比重高', '128K', '文字', '無'], ['模型乙', '14B 筆電可跑', '通用多語', '128K', '文字＋影像', '無'], ['模型丙', '大型 MoE（雲端）', '兆級通用語料', '1M', '文字＋影像＋語音', '有（慢、貴 5–20 倍）']];
     const TASK = [
       { n: '院內衛教問答（病歷不可出院）', need: [0, 1], pick: 0, why: '資料不能上雲，先看參數量能不能在院內機器跑，再看繁中醫療語料。甲夠用；別為簡單問答開推理模型。' },
       { n: '藥袋／檢驗單拍照轉文字', need: [3, 0], pick: 1, why: '關鍵是多模態（影像）。乙支援影像又能在筆電跑，比丙便宜也不必上傳照片。' },
-      { n: '長照給付多步試算 Agent', need: [4, 2], pick: 2, why: '要拆解條件、對照法規、產出結論，推理思考鏈決定 Agent 品質；上下文也要夠長放規定。丙最合適，但慢又貴，只在這類任務開。' },
-      { n: '把一整本 300 頁病歷丟進去問', need: [2], pick: -1, why: '標稱 1M Token 不代表全都記得住——上下文有 U 型記憶曲線，中間最容易被忽略。正解是 M8 的 RAG 精準檢索，而不是塞滿上下文。' }];
+      { n: '長照給付多步試算 Agent', need: [4, 2], pick: 2, why: '要拆解條件、對照規定、算出結論，所以看推理能力；上下文也要放得下規定。丙最合適，但比較慢也比較貴，只在這類任務用。數字最好交給程式算。' },
+      { n: '把一整本 300 頁病歷丟進去問', need: [2], pick: -1, why: '標示 1M tokens 不代表都用得好，中間的內容較容易被忽略。比較好的做法是用 RAG（M8）先找出相關段落。真實病歷也不能送進雲端。' }];
     let ti = 0; const out = h('div');
     function draw() {
       out.innerHTML = '';
       out.append(h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } }, TASK.map((t, i) => { const b = h('button', { class: 'btn' + (i === ti ? ' primary' : '') }, t.n); b.onclick = () => { ti = i; draw(); }; return b; })));
       const t = TASK[ti];
       const tb = h('table', { class: 'dt', style: { marginTop: '10px' } }, h('tr', null, h('th', null, '把尺'), MODELS.map((m, j) => h('th', { style: j === t.pick ? { background: '#d8eeea', color: 'var(--accent-ink)' } : null }, m[0] + (j === t.pick ? ' ✓' : '')))),
-        RU.map((r, i) => h('tr', null, h('td', { style: { fontWeight: t.need.includes(i) ? 700 : 400, color: t.need.includes(i) ? C.bad : 'var(--ink)' } }, r + (t.need.includes(i) ? '　★這題要看' : '')), MODELS.map((m, j) => h('td', { class: t.need.includes(i) ? 'hl' : '', style: { whiteSpace: 'normal' } }, m[i + 1])))));
+        RU.map((r, i) => h('tr', null, h('td', { style: { fontWeight: t.need.includes(i) ? 700 : 400, color: t.need.includes(i) ? C.bad : 'var(--ink)' } }, r + (t.need.includes(i) ? '　這題要看' : '')), MODELS.map((m, j) => h('td', { class: t.need.includes(i) ? 'hl' : '', style: { whiteSpace: 'normal' } }, m[i + 1])))));
       out.append(h('div', { class: 'tscroll' }, tb));
-      out.append(note(t.why + ' 不要背「今天哪個模型排第一」——榜首每隔幾個月就換；學會這五把尺，任何新模型發布都能在 2 分鐘內判斷適不適合你的專案。'));
+      out.append(note(t.why + ' 榜首每隔幾個月就換；會看這五項，新模型出來也能自己判斷。'));
       out.append(src('模型甲、乙、丙為虛構規格，用來練習判讀；實際選型請以各家最新 Model Card 為準。對應講義 M7 第 44 頁。'));
     }
     el.append(out); draw();

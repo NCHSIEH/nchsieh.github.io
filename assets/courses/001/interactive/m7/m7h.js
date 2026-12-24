@@ -83,8 +83,8 @@
       sq.run(steps);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
-      note('BPE 每一輪只做一件事：數出哪兩個相鄰單元最常一起出現，就把它們合併成一個新 token，加進詞表。常用詞（如「血糖」）很快就變成一個 token，少見的組合仍然拆成單字——所以同一段中文的 token 數，取決於模型的詞表學過多少中文。'),
-      src('語料為示意；講義第 63 頁用兩份長照教學文本實算：合併 400 輪後 token 數從 4,900 降到 2,578（52.6%）。'));
+      note('BPE 每一輪只做一件事：數出哪兩個相鄰單元最常一起出現，就把它們合併成一個新 token，加進詞表。常用詞（如「血糖」）很快就變成一個 token，少見的組合仍然拆成單字。所以同一段中文要幾個 token，看模型的詞表學過多少中文：講義第 15 頁的例句，GPT-4 要 25 個，GPT-4o 只要 17 個。'),
+      src('語料為示意；講義第 63 頁用兩份長照教學文本實算：合併 400 次後，token 數從 4,900 降到 2,578（原來的 52.6%）。'));
     onVisible(sv, play);
   })();
 
@@ -130,7 +130,7 @@
     const qb = QS.map(([q], i) => btn(['問題 1：有答案', '問題 2：像，但沒答案', '問題 3：完全無關'][i], () => { qi = i; qb.forEach((b, j) => b.classList.toggle('primary', j === i)); play(); }));
     qb[0].classList.add('primary');
     box.append(h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, ...qb), sv.parentNode,
-      note('RAG 不是讓模型「變聰明」，而是在回答前先去知識庫找出最接近的段落，塞進提示詞，要它只根據這些段落回答。三個問題對應三種結局：有答案就附出處回答；相似度過了門檻但段落裡沒有答案，要說資料不足；完全找不到就直接拒答。'),
+      note('RAG 沒有改變模型本身，而是在回答前先從知識庫找出最接近的段落，放進提示詞，要它只根據這些段落回答。模型不一定每次照做，所以仍要測試。三個問題對應三種結局：有答案就附出處回答；相似度過了門檻但段落裡沒有答案，要說資料不足；完全找不到就直接拒答。'),
       src('查詢 Q 與段落 A、B 的 4 維向量和門檻 0.50 同講義第 28 頁（cos(Q,A) = 0.985、cos(Q,B) = 0.171）；段落 C 與問題 2、3 為示意。'));
     onVisible(sv, play);
   })();
@@ -172,7 +172,7 @@
       glow.innerHTML = ''; const { bw, ax } = layout(r);
       st.textContent = '訓練時：梯度只流進 A 和 B，W₀ 完全不動';
       sq.run([300, next => tween(1600, p => { glow.innerHTML = ''; const k = Math.floor(p * 6); for (let i = 0; i < 3; i++) { const yy = Y0 + ((k * 37 + i * 71) % S); CI(glow, BX + bw / 2, yy, 3.5, { f: C.amber, op: .8 }); CI(glow, ax + ((k * 53 + i * 89) % S), Y0 + S / 2, 3.5, { f: C.accent, op: .8 }); } }, next),
-        next => { glow.innerHTML = ''; st.textContent = '推論時：把 B×A 加回 W₀（W = W₀ + BA），不增加任何推論延遲；也可以只存 A、B 當外掛'; next(); }]);
+        next => { glow.innerHTML = ''; st.textContent = '推論時：把 B×A 加回 W₀（W = W₀ + BA），推論時不會變慢；也可以只存 A、B 當外掛'; next(); }]);
     }
     const rb = RS.map(v => btn(`r = ${v}`, () => { r = v; rb.forEach(b => b.classList.toggle('primary', b === rb[RS.indexOf(v)])); play(); }));
     rb[3].classList.add('primary');
@@ -219,7 +219,7 @@
     const cb = [btn('情境 A：沒有給資料', () => { cs = 'A'; cb[0].classList.add('primary'); cb[1].classList.remove('primary'); play(); }), btn('情境 B：RAG 取回檢驗報告', () => { cs = 'B'; cb[1].classList.add('primary'); cb[0].classList.remove('primary'); play(); })];
     cb[0].classList.add('primary');
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, ...cb), sv.parentNode,
-      note('LLM 生成文字就是一直重複同一件事：根據前面所有字，算出下一個 token 的機率，挑一個接上去，再把它當成新的上下文。它沒有「這是真的嗎」這一步，只有「接下去順不順」，所以沒給資料時，會自信地寫出一個沒人量過的血糖值。'),
+      note('LLM 生成文字就是一直重複同一件事：根據前面所有字，算出下一個 token 的機率，挑一個接上去，再把它當成新的上下文。它沒有「這是真的嗎」這一步，只有「接下去順不順」。所以沒給資料時，可能用肯定的語氣寫出一個沒人量過的血糖值。'),
       src('第一步的機率同講義第 39 頁兩個情境；之後各步的機率為示意。'));
     onVisible(sv, play);
   })();

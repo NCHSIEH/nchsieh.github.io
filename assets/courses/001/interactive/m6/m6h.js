@@ -144,7 +144,7 @@
       sq.run(steps);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
-      note('TF-IDF 只看「多常出現」與「多少篇都有」：每篇都有的「病人」被壓到最低，只在 D1 出現的「三」反而最高。L2 正規化之後，每篇病歷都變成長度 1 的向量，兩篇的內積就是餘弦相似度。稀有不等於重要——數字、時間這類詞要另外決定怎麼處理。'),
+      note('TF-IDF 只看「多常出現」與「多少篇都有」：4 篇裡有 3 篇出現的「病人」權重最低，只在 D1 出現的「三」反而最高。L2 正規化之後，每篇病歷都變成長度 1 的向量，兩篇的內積就是餘弦相似度。稀有不等於重要——數字、時間這類詞要另外決定怎麼處理。'),
       src(`四篇語料、平滑公式與數字同講義第 23 頁（驗算：病人 ${wN[0].toFixed(3)}、主訴／胸痛／天 ${wN[1].toFixed(3)}、三 ${wN[3].toFixed(3)}）。`));
     onVisible(sv, play);
   })();
@@ -180,7 +180,7 @@
     const nb = [1, 2, 3].map(v => btn(['Unigram（n=1）', 'Bigram（n=2）', 'Trigram（n=3）'][v - 1], () => { NG = v; nb.forEach((b, i) => b.classList.toggle('primary', i === v - 1)); play(); }));
     nb[1].classList.add('primary');
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, ...nb), sv.parentNode,
-      note('N-gram 就是一個寬度 n 的視窗沿著句子滑：n = 1 只看單詞，n = 2 把相鄰兩個詞綁在一起，所以「否認_胸痛」和「胸痛」變成不同特徵。代價是特徵數暴增、多數組合只出現一次——實務上用 unigram＋bigram，並只留出現夠多次的 bigram。'),
+      note('N-gram 就是一個寬度 n 的視窗沿著句子滑：n = 1 只看單詞，n = 2 把相鄰兩個詞綁在一起，所以「否認_胸痛」和「胸痛」變成不同特徵。代價是特徵數暴增、多數組合只出現一次——實務上用 unigram＋bigram，並只留至少出現在 3 篇的 bigram。'),
       src('例句為講義第 23 頁的 D3「病人 否認 胸痛 但 有 頭痛」；三種切法的比較同講義第 27 頁。'));
     onVisible(sv, play);
   })();

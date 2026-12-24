@@ -20,7 +20,7 @@
   <header class="mhero">
     <div class="code">MODULE 6 · 第 11 週 · PHASE C</div>
     <h1>NLP 與文字探勘：讓電腦讀懂文字</h1>
-    <p class="lead">護理與健康領域最有價值的資料多半是文字：病歷、交班紀錄、問卷開放題、衛教諮詢。這一頁裡的斷詞器、TF-IDF、否定偵測、主題模型、去識別化都是真的在你的瀏覽器裡跑——可以輸入自己的句子試試看。</p>
+    <p class="lead">醫院裡很多資料是文字：病歷、交班紀錄、問卷開放題、衛教諮詢。這一頁裡的斷詞器、TF-IDF、否定偵測、主題模型、去識別化都是真的在你的瀏覽器裡跑——可以輸入自己的句子試試看。</p>
     <div class="chips"><span class="tag">手算例：四篇病歷 TF-IDF、Naive Bayes 垃圾信、Cohen's Kappa</span><span class="tag amber">隨堂 Lab：W12 上課前繳交（不另計分）</span><span class="tag gray">所有文本皆為虛構</span></div>
       <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
@@ -40,12 +40,12 @@
   <section class="part" id="p01" data-t="NLP 的三個時代">
     <div class="ph"><span class="num">01</span><div><h2>為什麼要學、NLP 的三個時代</h2><div class="en">RULES · STATISTICAL ML · DEEP LEARNING</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 4–5、7–9 頁（PART 01）</p>
-    <p class="one">你有一個資工背景的人沒有的優勢：你看得懂那些文字——知道「主訴」「否認」「PRN」是什麼意思。七十年來 NLP 換過三種做法，但新的沒有淘汰舊的：醫療場域今天仍大量使用規則式與 TF-IDF，因為可解釋、可稽核、不用算力。</p>
+    <p class="one">同一件跌倒，勾選欄位告訴你發生了什麼，文字才告訴你為什麼。七十年來 NLP 換過三種做法，新的沒有取代舊的：規則式和 TF-IDF 說得出判斷理由、不用太多算力，醫療現場仍在用。</p>
     <div class="concept">
-      <div><b>規則式（1950s–80s）</b>人工寫規則、關鍵字比對。完全可解釋，但規則會爆炸、換句話說就抓不到</div>
-      <div><b>統計與傳統 ML（1990s–2010s）</b>TF-IDF、Naive Bayes、主題模型。★ 本週主要內容；小資料仍好用</div>
+      <div><b>規則式（1950s–80s）</b>人寫規則、比對關鍵字。每一步都能說明，但換個說法就抓不到</div>
+      <div><b>統計與傳統 ML（1990s–2010s）</b>TF-IDF、Naive Bayes、主題模型。本週主要內容；幾百筆就能開始</div>
       <div><b>深度學習（2013–）</b>Word2Vec → BERT → GPT。懂上下文，但不易解釋。M7 深入</div>
-      <div><b>★ 實務：三者並用</b>規則式當安全網、模型抓委婉表達、人工覆核當最後一層</div>
+      <div><b>實務：三種串在一起</b>規則先保底，模型補漏，最後由人確認</div>
     </div>
     <div class="wd"><div class="wh"><h3>規則式的極限：用關鍵字找「跌倒相關」通報</h3><span class="tag amber">核心互動</span></div><p class="hint">勾選關鍵字，看八筆虛構通報哪些被抓到、哪些漏掉、哪些誤報。</p><div id="w-rule"></div></div>
     <div class="wd"><div class="wh"><h3>真實數字：台灣病安通報每季近 2 萬件</h3><span class="tag blue">TPR 2024 年第 3 季</span></div><p class="hint">TPR 2024 年第 3 季收案 19,500 件。調整「每件讀幾分鐘」與「要人工複核的比例」，算算一季要花多少人力——這就是文字探勘要解決的問題。對應講義 M6 第 5 頁。</p><div id="w-tpr"></div></div>
@@ -53,33 +53,33 @@
   <section class="part" id="p02" data-t="七步流程與前處理">
     <div class="ph"><span class="num">02</span><div><h2>文字探勘的七步流程與前處理</h2><div class="en">THE TEXT MINING PIPELINE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 11–13 頁（PART 02）</p>
-    <p class="one">②③④（清理、斷詞、正規化）就是 M1 的資料清理；⑤ 向量化就是特徵工程；⑥⑦ 完全沿用 M2／M3。文字探勘沒有新的演算法——難點在「把字變乾淨」。</p>
+    <p class="one">②③④（清理、斷詞、正規化）就是 M1 的資料清理；⑤ 向量化就是特徵工程；⑥⑦ 完全沿用 M2／M3。新的部分只有「把文字變成數字」。大部分時間花在 ②③④。</p>
     <div class="wd"><div class="wh"><h3>一句病歷的六個階段</h3><span class="tag amber">核心互動</span></div><p class="hint">一步一步往下走；注意停用詞表裡有沒有否定詞。</p><div id="w-pipe"></div></div>
     <div class="wd"><div class="wh"><h3>前處理的六個技巧：什麼時候「不要」做</h3><span class="tag blue">講義第 13 頁</span></div><div id="w-prep6"></div></div>
   </section>
   <section class="part" id="p03" data-t="中文斷詞">
-    <div class="ph"><span class="num">03</span><div><h2>★ 中文斷詞：這一步做不好，後面全白做</h2><div class="en">CHINESE WORD SEGMENTATION · 自訂詞典</div></div></div>
+    <div class="ph"><span class="num">03</span><div><h2>中文斷詞：切錯了，後面都會受影響</h2><div class="en">CHINESE WORD SEGMENTATION · 自訂詞典</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 15–19 頁（PART 03）</p>
-    <p class="one">英文天生有空格，中文沒有。同一串字可以有多種切法；專有名詞沒收錄就會被切碎。一份好的自訂詞典，對結果的提升通常大於換一個更厲害的模型。</p>
+    <p class="one">英文天生有空格，中文沒有。同一串字可以有多種切法；詞典沒收錄的術語就會切錯，所以醫療文本一定要補自訂詞典。</p>
     <div class="wd"><div class="wh"><h3>最大匹配法斷詞：自訂詞典改變了什麼</h3><span class="tag blue">講義第 16–17 頁</span><span class="tag amber">動畫</span></div><p class="hint">看斷詞器一次試幾個字、在哪裡查不到，切換「基本／＋自訂」詞典比較。</p><div id="w-mmanim"></div></div>
     <div class="wd"><div class="wh"><h3>迷你斷詞器（最大匹配法）＋ 自訂詞典</h3><span class="tag amber">核心互動</span></div><p class="hint">選句子或自己輸入；勾選要加入自訂詞典的醫療術語。也比較「正向」與「逆向」最大匹配的歧義。</p><div id="w-seg"></div></div>
     <div class="concept">
       <div><b>jieba（結巴）</b>簡體語料為主（可換繁體詞典），台灣用語較弱；輕量、快、易加詞典。適合社群貼文</div>
-      <div><b>CKIP Transformers（中研院）</b>★ 臺灣繁體語料訓練，本地用語準確；附詞性與 NER。適合醫療、公文</div>
+      <div><b>CKIP Transformers（中研院）</b>用臺灣繁體語料訓練，附詞性與 NER；要下載模型，速度較慢。適合病歷、公文</div>
       <div><b>詞典來源①②</b>ICD-10 中文名、健保藥品檔、LOINC；從自己資料找「被切成單字的連續序列」</div>
-      <div><b>詞典來源③④</b>科內縮寫（BP、I/O、NPO）與同義詞歸一；持續維護，當成科內資產</div>
+      <div><b>詞典來源③④</b>科內縮寫（BP、I/O、NPO）與同義詞歸一；指定人定期維護</div>
     </div>
   </section>
   <section class="part" id="p04" data-t="詞袋與 DTM">
     <div class="ph"><span class="num">04</span><div><h2>詞袋與文件—詞矩陣</h2><div class="en">BAG OF WORDS · DOCUMENT-TERM MATRIX</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 21、24 頁（PART 04 前段）</p>
-    <p class="one">每一列是一份文件、每一欄是一個詞、格子裡是次數——它真的只是一個袋子，裡面的詞沒有順序。真實資料通常 99% 以上是 0。</p>
+    <p class="one">每一列是一份文件、每一欄是一個詞、格子裡是次數——裡面的詞沒有順序，所以叫詞袋。真實資料通常 99% 以上是 0。</p>
     <div class="wd"><div class="wh"><h3>四篇病歷變成一張表</h3><span class="tag amber">互動</span></div><p class="hint">可以直接修改文件（詞與詞之間用空格隔開）。</p><div id="w-dtm"></div></div>
   </section>
   <section class="part" id="p05" data-t="TF-IDF">
-    <div class="ph"><span class="num">05</span><div><h2>TF-IDF：為什麼「病人」這個詞沒有價值</h2><div class="en">TERM FREQUENCY × INVERSE DOCUMENT FREQUENCY</div></div></div>
+    <div class="ph"><span class="num">05</span><div><h2>TF-IDF：為什麼「病人」的權重偏低</h2><div class="en">TERM FREQUENCY × INVERSE DOCUMENT FREQUENCY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 22–23 頁</p>
-    <p class="one">IDF：出現在越少篇文件裡的詞，越能代表這篇文件。「病人」4 篇中出現 3 篇 → 權重最低。公式（scikit-learn）：idf = ln((1+N)/(1+df)) + 1，再做 L2 正規化。</p>
+    <p class="one">IDF：出現在越少篇的詞，權重越高。「病人」4 篇中出現 3 篇，所以權重最低。權重高只代表別篇少見，不代表重要。公式（scikit-learn）：idf = ln((1+N)/(1+df)) + 1，再做 L2 正規化。</p>
     <div class="wd"><div class="wh"><h3>TF-IDF 一步步算：df → idf → 正規化</h3><span class="tag blue">講義第 23 頁</span><span class="tag amber">動畫</span></div><p class="hint">先數每個詞出現在幾篇，再算 idf，最後除以向量長度。</p><div id="w-tfidfanim"></div></div>
     <div class="wd"><div class="wh"><h3>四篇病歷的 TF-IDF 完整手算</h3><span class="tag amber">核心互動</span></div><div id="w-tfidf"></div></div>
     <!--lab-sec-->
@@ -89,13 +89,13 @@
   <section class="part" id="p06" data-t="探索性文字分析">
     <div class="ph"><span class="num">06</span><div><h2>探索性文字分析：先看詞頻長什麼樣</h2><div class="en">ZIPF'S LAW · STOP WORDS · MIN-COUNT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 25–26 頁</p>
-    <p class="one">詞頻極度不平均：少數幾個詞佔掉大半，剩下是一條長尾。不去停用詞，結果會被「的、了、是」淹沒；長尾的詞出現太少，統計上不可靠。</p>
+    <p class="one">詞頻很不平均：這份語料的前 20 個詞就占全部次數的 43%，後面拖著一條長尾。不去停用詞，每個主題都會塞滿「的、了、是」；只出現一兩次的詞，學不到規律。</p>
     <div class="wd"><div class="wh"><h3>護理紀錄語料的詞頻分布</h3><span class="tag amber">互動</span></div><div id="w-zipf"></div></div>
   </section>
   <section class="part" id="p07" data-t="N-gram 與否定偵測">
     <div class="ph"><span class="num">07</span><div><h2>N-gram 與否定偵測：把語序救回來</h2><div class="en">N-GRAMS · NEGEX-STYLE NEGATION SCOPE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 27–31 頁</p>
-    <p class="one">詞袋丟掉語序後，「否認發燒」與「發燒」幾乎沒有差別。順序建議：先加 bigram（免費）→ 不夠再加否定標記（便宜）→ 還不夠才考慮換模型。</p>
+    <p class="one">詞袋丟掉語序後，「否認發燒」與「發燒」幾乎沒有差別。由便宜的開始：先開 bigram，再加否定標記，還不夠才換模型。</p>
     <div class="wd"><div class="wh"><h3>N-gram 滑動視窗：把相鄰的詞綁在一起</h3><span class="tag blue">講義第 27 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換 n = 1／2／3，看視窗怎麼滑、會產生哪些特徵。</p><div id="w-ngramslide"></div></div>
     <div class="wd"><div class="wh"><h3>Unigram、Bigram、Trigram</h3><span class="tag amber">互動</span></div><div id="w-ngram"></div></div>
     <div class="wd"><div class="wh"><h3>否定範圍標記（NegEx 風格）</h3><span class="tag amber">核心互動</span></div><p class="hint">調整視窗大小、邊界、與去停用詞的順序，看哪些詞被加上 NEG_ 前綴。</p><div id="w-neg"></div></div>
@@ -105,13 +105,13 @@
   <section class="part" id="p08" data-t="關鍵詞抽取">
     <div class="ph"><span class="num">08</span><div><h2>關鍵詞抽取：找出真正有訊息量的詞</h2><div class="en">COUNT vs TF-IDF · TEXTRANK · KEYBERT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 32–33 頁</p>
-    <p class="one">只看詞頻，跑出來全是「住院、醫師、護理師」——每則留言都有，看了等於沒看。TF-IDF 加權之後，可以拿去開會討論的詞才浮出來。</p>
+    <p class="one">只看詞頻，跑出來全是「住院、醫師、護理師」——幾乎每則留言都有，幫不上忙。TF-IDF 加權之後，具體的問題才浮上來。</p>
     <div class="wd"><div class="wh"><h3>30 則滿意度留言：兩種排序</h3><span class="tag amber">核心互動</span></div><div id="w-kw"></div></div>
   </section>
   <section class="part" id="p09" data-t="Naive Bayes 手算">
     <div class="ph"><span class="num">09</span><div><h2>文本分類：Naive Bayes 手算</h2><div class="en">NAIVE BAYES · LAPLACE SMOOTHING</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 35 頁（PART 05）</p>
-    <p class="one">「天真」指的是它假設各個詞互相獨立——語言上明顯不成立，但它照樣好用。小資料（< 1 萬筆）的文本分類首選；中等資料改用邏輯斯迴歸，可以看係數。</p>
+    <p class="one">「天真」是指假設詞和詞互不影響。實際上不成立，分類卻常常夠用。1 萬筆以下可先試它或邏輯斯迴歸，再用相同切分比較。</p>
     <div class="wd"><div class="wh"><h3>這封信是垃圾信的機率</h3><span class="tag amber">核心互動</span></div><p class="hint">預設為講義例子（含「免費」、不含「會議」）。切換詞的有無、調整訓練資料的次數。</p><div id="w-nb"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=E2">E2 文本分類：詞袋 Naive Bayes</a></p>
@@ -120,7 +120,7 @@
   <section class="part" id="p10" data-t="解讀分類結果">
     <div class="ph"><span class="num">10</span><div><h2>完整解讀一次分類結果</h2><div class="en">異常事件通報：是否為「用藥相關」</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 36–37、41–42 頁</p>
-    <p class="one">準確率 93.7% 看起來很好，但全部猜「否」也有 92%。真正該看的是 Recall——漏掉的那幾筆才是風險所在。而係數表才是說服臨床單位的關鍵。</p>
+    <p class="one">準確率 93.7% 看起來很好，但全部猜「否」也有 92%。要看 Recall（真的是的抓到幾成）和 Precision（說「是」的有幾成真的是），也要看模型看重哪些詞。</p>
     <div class="wd"><div class="wh"><h3>混淆矩陣、指標與模型看重的詞</h3><span class="tag amber">互動</span></div><div id="w-cm"></div></div>
     <div class="wd"><div class="wh"><h3>放大到 600 筆：五類通報分類器</h3><span class="tag blue">600 筆異常事件通報</span></div><p class="hint">用藥、跌倒、管路、檢驗、其他。前 420 筆訓練、後 180 筆測試，Naive Bayes 在瀏覽器裡即時重訓。通報含套語、否定句與少量標註錯誤，跟真實資料一樣。</p><div id="w-inc"></div></div>
     <div class="wd"><div class="wh"><h3>交付一份文本分類結果時，該附上什麼</h3><span class="tag blue">講義第 41 頁・可當交件檢核</span></div><p class="hint">逐項勾選你的報告已經附上的內容。</p><div id="w-deliver"></div></div>
@@ -129,7 +129,7 @@
   <section class="part" id="p16" data-t="標註品質 Kappa">
     <div class="ph"><span class="num">11</span><div><h2>標註品質：Cohen's Kappa</h2><div class="en">INTER-ANNOTATOR AGREEMENT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 38–40 頁</p>
-    <p class="one">監督式學習的天花板是標註品質：兩個人標不一致的資料，模型不可能學得比人準。κ 太低不是換模型，是把標註規則寫清楚再重標一次。</p>
+    <p class="one">標註不一致，模型學到的答案就是亂的，評估分數也不可信。κ 太低時先別換模型，回頭把標註規則寫清楚，再標一次。</p>
     <div class="wd"><div class="wh"><h3>兩位護理師各標 100 筆「是否高風險」</h3><span class="tag amber">核心互動</span></div><div id="w-kappa"></div></div>
   </section>
   <section class="part" id="p15" data-t="文件相似度">
@@ -142,7 +142,7 @@
   <section class="part" id="p11" data-t="主題模型 NMF">
     <div class="ph"><span class="num">13</span><div><h2>主題模型：從沒有標籤的文字找主題</h2><div class="en">NMF · LDA · BERTOPIC</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 45–47 頁（PART 06）</p>
-    <p class="one">把文件—詞矩陣分解成「文件—主題」×「主題—詞」。演算法只給你詞的組合，主題的名字是你取的——這正是護理背景的優勢。</p>
+    <p class="one">把文件—詞矩陣分解成「文件—主題」×「主題—詞」。演算法只給你一組一組的詞，名字要由懂內容的人取。</p>
     <div class="wd"><div class="wh"><h3>在瀏覽器裡跑 NMF</h3><span class="tag amber">核心互動</span></div><p class="hint">80 則虛構的衛教諮詢（已斷詞）。改主題數、改前處理，看主題怎麼變；替每個主題命名。</p><div id="w-nmf"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=E4">E4 主題模型 LDA</a></p>
@@ -151,7 +151,7 @@
   <section class="part" id="p12" data-t="情感分析">
     <div class="ph"><span class="num">14</span><div><h2>情感分析：三種做法在同一句話上的差異</h2><div class="en">LEXICON · ML · ASPECT-BASED SENTIMENT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 49 頁（PART 07）</p>
-    <p class="one">病人滿意度的開放題，用整句情感分析幾乎沒有價值——一句話裡通常同時誇跟罵。要做的是「面向情感分析」：分別看每一個面向的好惡。</p>
+    <p class="one">病人滿意度的開放題，常在一句裡又誇又罵。只給整句一個分數，看不出該改哪裡；要分面向看，這叫面向情感分析。</p>
     <div class="wd"><div class="wh"><h3>整句 vs 面向</h3><span class="tag amber">核心互動</span></div><div id="w-senti"></div></div>
     <div class="wd"><div class="wh"><h3>一整年的留言：面向情感找出整體分數看不到的事</h3><span class="tag blue">1,200 則滿意度留言 × 6 個面向</span></div><p class="hint">每月 100 則。7–9 月停車場施工、10 月新叫號系統上線——看整句情感與面向情感誰看得出來。</p><div id="w-aspect"></div></div>
   </section>
@@ -159,13 +159,13 @@
     <div class="ph"><span class="num">15</span><div><h2>命名實體辨識與去識別化</h2><div class="en">NER · REDACTION · SURROGATE</div></div></div>
 <p class="lablink"><a href="../lab/exp.html?id=E6">E6 實驗｜BIO 標註與否定範圍</a></p>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 50、61–62 頁</p>
-    <p class="one">NER 是「病歷結構化」與「去識別化」共用的核心技術：把敘述變成可統計的欄位；也要先把人名、病歷號找出來才能遮蔽。不做去識別化，資料根本不能拿來分析。</p>
+    <p class="one">NER 是「病歷結構化」與「去識別化」共用的核心技術：把敘述變成可統計的欄位；也要先找出人名、病歷號，才能遮蔽。去識別化要在分析之前做。</p>
     <div class="wd"><div class="wh"><h3>規則式 NER：抽欄位、遮蔽、代換</h3><span class="tag amber">核心互動</span></div><p class="hint">文字可直接修改（請勿貼上真實病歷）。</p><div id="w-ner"></div></div>
   </section>
   <section class="part" id="p14" data-t="任務地圖">
     <div class="ph"><span class="num">16</span><div><h2>現代方法與任務地圖</h2><div class="en">ZERO-SHOT · SUMMARIZATION · TASK MAP</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 51–52 頁</p>
-    <p class="one">零樣本分類讓你「想出類別名稱」就能開始，不用標任何一筆資料。但醫療場域要能解釋「為什麼判成這一類」時，TF-IDF＋邏輯斯迴歸反而是對的選擇。</p>
+    <p class="one">先看任務，再看手上有沒有標註。零樣本分類給類別名稱就能先試；要說明是哪些詞影響判斷時，用 TF-IDF＋邏輯斯迴歸。</p>
     <div class="wd"><div class="wh"><h3>這個任務該用哪一代方法</h3><span class="tag amber">練習</span></div><div id="w-taskmap"></div></div>
   </section>
   <section class="part" id="p19" data-t="AI Studio 與作業">
@@ -188,12 +188,12 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 59–60 頁（PART 09）</p>
     <p class="one">一個沒處理否定的醫療文本分類器，可能把「否認自殺意念」判成高風險，也可能反過來漏掉真正的個案。</p>
     <div class="wd"><div class="wh"><h3>這是哪一種挑戰？</h3><span class="tag amber">練習</span></div><div id="w-chal"></div></div>
-    <div class="note warn"><b>去識別化不等於絕對安全：</b>罕見疾病＋特定年齡＋就診地區的組合仍可能識別出個人；自由文本的敘述（「本院唯一的某某手術個案」）也可能洩漏身分。★ 課程要求：一律使用公開資料集或完全虛構的資料，不碰真實病歷。</div>
+    <div class="note warn"><b>去識別化不等於絕對安全：</b>罕見疾病＋特定年齡＋就診地區的組合仍可能識別出個人；自由文本的敘述（「本院唯一的某某手術個案」）也可能洩漏身分。課程要求：一律使用公開資料集或完全虛構的資料，不碰真實病歷。</div>
   </section>
   <section class="part" id="p18" data-t="應用與五個問題">
     <div class="ph"><span class="num">19</span><div><h2>醫護應用與開題前的五個問題</h2><div class="en">APPLICATIONS · PROJECT CHECKLIST</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M6：第 64–68 頁（PART 10）</p>
-    <p class="one">文字探勘的價值：把「一個分數」變成「一份可以據以改善的診斷」。開始一個專題前，先過五個問題——前兩題過不了就換題目，不要硬做。</p>
+    <p class="one">文字探勘的價值：把「一個分數」變成「一份可以據以改善的診斷」。開始一個專題前，先過五個問題——前兩題有一題過不了，就先換題目。</p>
     <div class="wd"><div class="wh"><h3>六個可執行的應用方向</h3></div><div id="w-apps"></div></div>
     <div class="wd"><div class="wh"><h3>我的題目做得成嗎？</h3><span class="tag amber">互動</span></div><div id="w-five"></div></div>
     <div class="wd"><div class="wh"><h3>台灣醫院的護理紀錄 AI：文字生成走進護理站</h3><span class="tag blue">高雄榮總・阮綜合・中山附醫</span></div><p class="hint">三家醫院的做法、評估時要問什麼，以及去識別化與人在迴路。對應講義 M6 第 66 頁。</p><div id="w-nursing"></div></div>
@@ -216,12 +216,12 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m6a.js?v=20261214"></script>
-<script src="m6b.js?v=20261214"></script>
-<script src="m6c.js?v=20261214"></script>
-<script src="m6case.js?v=20261214"></script>
-<script src="m6e.js?v=20261214"></script>
-<script src="m6g.js?v=20261214"></script>
-<script src="m6h.js?v=265cf46976"></script>
+<script src="m6a.js?v=d6c27f2085"></script>
+<script src="m6b.js?v=30d370d792"></script>
+<script src="m6c.js?v=7433908d2d"></script>
+<script src="m6case.js?v=e22bbdcbdf"></script>
+<script src="m6e.js?v=e56d59c890"></script>
+<script src="m6g.js?v=2b3ae135cb"></script>
+<script src="m6h.js?v=ce3f65c138"></script>
 </body>
 </html>

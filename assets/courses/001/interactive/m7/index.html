@@ -20,14 +20,14 @@
   <header class="mhero">
     <div class="code">MODULE 7 · 第 12 週 · PHASE C</div>
     <h1>生成式 AI 基礎：從 Transformer 到 LLM</h1>
-    <p class="lead">這一週不碰工具，只弄懂原理。搞清楚 LLM 到底在做什麼，下三週在 Dify 裡設定的每一個欄位——Top-K、Temperature、上下文長度、模型選擇——你才知道自己在設什麼。每個概念都做成可以動手調的小實驗：拉溫度看機率分布變形、算一次衛教機器人的月成本、看上下文怎麼被塞爆。</p>
+    <p class="lead">這一週先弄懂原理。知道 LLM 在做什麼，下三週在 Dify 設定 Top-K、Temperature、上下文長度和模型時，才知道自己在調什麼。每個概念都有可以動手試的小實驗：調溫度看機率怎麼變、算一次衛教機器人的月成本、看上下文什麼時候放不下。</p>
     <div class="chips"><span class="tag">手算例：月成本估算、餘弦相似度</span><span class="tag amber">隨堂 Lab：W13 上課前繳交（不另計分）</span><span class="tag gray">模型機率與向量皆為示意</span></div>
       <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
         <li>說明生成式與判別式的差別，並判斷一個醫療場景該用哪一類模型　<a href="#p02">第 02 節</a></li>
         <li>估算 token 數與月成本，說明 token 與上下文上限的關係　<a href="#p04">第 04 節</a></li>
         <li>說明 Attention 的作用與代價，區分三種架構，並說明 RAG 為什麼要用兩種模型　<a href="#p05">第 05 節</a>、<a href="#p06">第 06 節</a>、<a href="#p07">第 07 節</a></li>
-        <li>依成本與風險在提示詞、RAG、微調之間選擇，並用 Temperature 穩定用詞　<a href="#p08">第 08 節</a>、<a href="#p09">第 09 節</a>、<a href="#p10">第 10 節</a></li>
+        <li>依成本與風險在提示詞、RAG、微調之間選擇，並用 Temperature 讓用詞更穩定　<a href="#p08">第 08 節</a>、<a href="#p09">第 09 節</a>、<a href="#p10">第 10 節</a></li>
         <li>用 10 題測試集評測雲端與本地模型，並辨認醫療場域的四條紅線　<a href="#p12">第 12 節</a>、<a href="#p16">第 16 節</a>、<a href="#p17">第 17 節</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M6 的詞袋與 TF-IDF（對照 Embedding）、M0 的 AI 基本概念。</span>
@@ -40,14 +40,14 @@
   <section class="part" id="p01" data-t="技術演進">
     <div class="ph"><span class="num">01</span><div><h2>技術演進：從一篇論文到會做事的 Agent</h2><div class="en">2017 → 2026</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 4–6 頁</p>
-    <p class="one">2017 年的技術突破到 2022 年 ChatGPT 才讓大眾感受到；2023 年之後每一年的主題都在往「能做事」移動。每次突破都會解決舊問題、同時製造新問題——目前這一輪的新問題，就是你們要處理的。</p>
+    <p class="one">2017 年的論文，五年後（ChatGPT）才走進大眾生活。2023 年起，每一年都更接近「會做事」。每次突破都解決了舊問題，也留下新問題。</p>
     <div class="wd"><div class="wh"><h3>點年份看那一年發生什麼</h3><span class="tag amber">互動</span></div><div id="w-timeline"></div></div>
   </section>
 
   <section class="part" id="p02" data-t="生成式 vs 判別式">
-    <div class="ph"><span class="num">02</span><div><h2>生成式與判別式：學的東西完全不同</h2><div class="en">P(y|x) vs P(x)</div></div></div>
+    <div class="ph"><span class="num">02</span><div><h2>生成式與判別式：學的東西不同</h2><div class="en">P(y|x) vs P(x)</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 10–12 頁（PART 01）</p>
-    <p class="one">判別式回答「是哪一類」，生成式產生「一個新的東西」。這也是為什麼生成式模型會「編」——它本來就是設計來產生新內容的，產生沒見過的文字是正常運作，不是故障。</p>
+    <p class="one">判別式回答「是哪一類」，生成式產生「一個新的東西」。生成式模型的工作就是產生新內容，寫出沒見過的句子是正常運作；但句子不一定是真的。</p>
     <div class="wd"><div class="wh"><h3>同一份資料：學分界線 vs 學分布</h3><span class="tag amber">核心互動</span></div><div id="w-gvd"></div></div>
     <div class="wd"><div class="wh"><h3>這個醫療場景該用哪一類？</h3><span class="tag amber">練習</span></div><div id="w-scene"></div></div>
   </section>
@@ -55,12 +55,12 @@
   <section class="part" id="p03" data-t="四種生成式架構">
     <div class="ph"><span class="num">03</span><div><h2>四種生成式架構</h2><div class="en">GAN · VAE · DIFFUSION · TRANSFORMER</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 7–8、13 頁</p>
-    <p class="one">另外三種在影像與科學資料上仍是主流，但所有主流 LLM 的底層都是 Transformer——本課程接下來全部聚焦在它。</p>
+    <p class="one">四種方法都能產生新內容。前三種多用在影像和科學資料；主流的 LLM 都以 Transformer 為底層，本課程接下來只談它。</p>
     <div class="concept">
-      <div><b>GAN</b>生成器造假、鑑別器抓假，對抗變強。多用於局部影像修補與合成訓練資料</div>
-      <div><b>VAE</b>壓縮到潛在空間再解碼。主要用在異常偵測與科學資料降維</div>
-      <div><b>Diffusion</b>從純雜訊開始一步步去噪。影像生成主流（DALL·E、Stable Diffusion）</div>
-      <div><b>★ Transformer</b>注意力機制、預測下一個 token。所有主流 LLM 的底層</div>
+      <div><b>GAN</b>一個造假、一個抓假，互相越練越強。用來合成影像與訓練資料</div>
+      <div><b>VAE</b>把資料壓縮成幾個數字，再還原回來。用在異常偵測與降維</div>
+      <div><b>Diffusion</b>從雜訊開始，一步步變清楚。影像生成的主流</div>
+      <div><b>Transformer</b>看前面的字，猜下一個字。主流 LLM 的底層</div>
     </div>
     <div class="wd"><div class="wh"><h3>Diffusion 的直覺：從雜訊一步步還原</h3><span class="tag amber">互動</span></div><div id="w-diff"></div></div>
     <div class="wd"><div class="wh"><h3>護理與健康科技的六個可行切入點</h3><span class="tag blue">講義第 8 頁</span></div><div id="w-entry"></div></div>
@@ -69,20 +69,20 @@
   <section class="part" id="p04" data-t="Token 與成本">
     <div class="ph"><span class="num">04</span><div><h2>Token：模型眼中的文字</h2><div class="en">TOKENIZATION · 計費 · 上下文上限</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 15–17 頁（PART 02）</p>
-    <p class="one">模型看不到「字」，只看到編號。這件事同時決定了你的帳單（輸入、輸出分開計價）、上下文上限，以及它為什麼數不清字數。</p>
-    <div class="wd"><div class="wh"><h3>Token 切切看（示意 tokenizer）</h3><span class="tag amber">互動</span></div><p class="hint">每個模型有自己的 tokenizer，切法各家不同；這裡用簡化規則示範。</p><div id="w-token"></div></div>
+    <p class="one">模型看不到「字」，只看到編號。這會影響費用（輸入和輸出分開計價）、一次能放多少內容，也讓它常數錯字數。</p>
+    <div class="wd"><div class="wh"><h3>Token 切切看</h3><span class="tag amber">互動</span></div><p class="hint">每個模型切法不同。先看講義第 15 頁的例句，在 GPT-4 與 GPT-4o 真正會切成幾個；再換成自己的句子試試（簡化規則）。</p><div id="w-token"></div></div>
     <div class="wd"><div class="wh"><h3>BPE：最常一起出現的兩個單元就合併</h3><span class="tag blue">講義第 15、63 頁</span><span class="tag amber">動畫</span></div><p class="hint">每一輪數出最常相鄰的組合、合併成新 token，看 token 數怎麼變少。</p><div id="w-bpe"></div></div>
-    <div class="wd"><div class="wh"><h3>算一次帳：衛教問答機器人的月成本</h3><span class="tag amber">核心互動</span></div><p class="hint">預設為講義數值；費率隨模型與時間變動，此處只示範算法。</p><div id="w-cost"></div></div>
+    <div class="wd"><div class="wh"><h3>算一次帳：衛教問答機器人的月成本</h3><span class="tag amber">核心互動</span></div><p class="hint">預設是講義第 16 頁的數字。費率是假設，只示範算法；實際價格請查官方頁面。</p><div id="w-cost"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=H1">H1 BPE 斷詞</a></p>
     <!--/lab-sec-->
   </section>
 
   <section class="part" id="p05" data-t="Attention">
-    <div class="ph"><span class="num">05</span><div><h2>Attention：一句話說完它在做什麼</h2><div class="en">ATTENTION IS ALL YOU NEED</div></div></div>
+    <div class="ph"><span class="num">05</span><div><h2>Attention：一個字怎麼參考其他字</h2><div class="en">ATTENTION IS ALL YOU NEED</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 19–21 頁（PART 03）</p>
-    <p class="one">每個查詢位置都有一列分數。逐列套用 softmax 後，用權重加總各位置的值向量。完整注意力矩陣的元素數與序列長度的平方成正比。</p>
-    <div class="wd"><div class="wh"><h3>「他」指的是誰？</h3><span class="tag amber">核心互動</span></div><p class="hint">點任一個字，看它把注意力放在哪裡（第 19 頁示意分數經 softmax 後的權重）。</p><div id="w-attn"></div></div>
+    <p class="one">處理一個字時，模型替每個字打分數，再用 softmax 換成加起來等於 1 的權重，照權重混合各字的資訊。每個字都要和每個字比對，所以長度變 2 倍，要算的格數變 4 倍。</p>
+    <div class="wd"><div class="wh"><h3>「他」指的是誰？</h3><span class="tag amber">核心互動</span></div><p class="hint">點任一個字，看它參考了哪些字。可以切換「分數」和「權重」，和講義第 19 頁對照。</p><div id="w-attn"></div></div>
     <div class="wd"><div class="wh"><h3>為什麼上下文有上限：長度的平方</h3><span class="tag amber">互動</span></div><div id="w-quad"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=H3">H3 Self-Attention</a></p>
@@ -92,7 +92,7 @@
   <section class="part" id="p06" data-t="三種 Transformer">
     <div class="ph"><span class="num">06</span><div><h2>三種 Transformer 架構</h2><div class="en">ENCODER-ONLY · DECODER-ONLY · ENCODER-DECODER</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 22–25 頁</p>
-    <p class="one">嵌入用 Encoder-only（把文字變向量）、生成用 Decoder-only（產生答案）——這是兩件不同的事，所以 Dify 的知識庫設定裡「嵌入模型」與「LLM」是兩個分開的下拉選單。</p>
+    <p class="one">三種架構的差別，在於處理一個字時看得到哪些字。常見的 RAG 用兩種模型：嵌入模型負責找資料，LLM 負責寫答案。所以 Dify 裡要分別選「嵌入模型」和「LLM」。</p>
     <div class="wd"><div class="wh"><h3>誰看得到誰：注意力遮罩</h3><span class="tag amber">互動</span></div><div id="w-mask"></div></div>
     <div class="wd"><div class="wh"><h3>這件事交給哪一種？</h3><span class="tag amber">練習</span></div><div id="w-arch3"></div></div>
     <!--lab-sec-->
@@ -103,9 +103,9 @@
   <section class="part" id="p07" data-t="Embedding">
     <div class="ph"><span class="num">07</span><div><h2>Embedding：語意的數學表示</h2><div class="en">SEMANTIC SPACE · COSINE SIMILARITY · RAG 召回</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 27–29 頁（PART 04）</p>
-    <p class="one">把問題與所有段落都轉成向量，挑距離最近的幾段餵給 LLM——所以查詢「血糖控制」召得回「糖尿病照護指引」，即使那份文件裡沒有這四個字。這就是 M8「知識檢索節點」的全部原理。</p>
-    <div class="wd"><div class="wh"><h3>語意空間與 RAG 召回</h3><span class="tag amber">核心互動</span></div><p class="hint">選一個查詢，調整 Top-K 與 Score 閾值（實務是幾百到幾千維，這裡畫成二維示意）。</p><div id="w-emb"></div></div>
-    <div class="wd"><div class="wh"><h3>餘弦相似度手算</h3><span class="tag amber">互動</span></div><p class="hint">預設為講義的 4 維示範向量；可以拖動段落 A 的數值。</p><div id="w-cos"></div></div>
+    <p class="one">把問題和所有段落都變成向量，挑最接近的幾段交給 LLM。查「血糖控制」也找得到「糖尿病照護指引」，因為比的是意思，不是字面。這就是 M8 知識檢索的原理。</p>
+    <div class="wd"><div class="wh"><h3>語意空間與 RAG 召回</h3><span class="tag amber">核心互動</span></div><p class="hint">預設是講義第 27 頁的例子（距離 0.28、0.35、0.98、2.87）。換一個問題，或調整 Top-K 和門檻看看。實際向量有幾百到幾千維，這裡畫成 2 維。</p><div id="w-emb"></div></div>
+    <div class="wd"><div class="wh"><h3>餘弦相似度手算</h3><span class="tag amber">互動</span></div><p class="hint">預設是講義第 28 頁的 4 維向量。拉動段落 A 的數值，看相似度和夾角怎麼變。</p><div id="w-cos"></div></div>
     <div class="wd"><div class="wh"><h3>從 600 句衛教語料，自己學出詞向量</h3><span class="tag blue">600 句衛教語料</span></div><p class="hint">每個詞的向量只來自「它周圍出現哪些詞」（共現次數 + PPMI 加權），在瀏覽器裡即時計算。看看「摔倒」和「跌倒」會不會自己靠在一起。</p><div id="w-ppmi"></div></div>
     <div class="wd"><div class="wh"><h3>Embedding 的陷阱：「像」不等於「有答案」</h3><span class="tag blue">講義第 29 頁</span></div><p class="hint">同一個問題，切換只取 Top-1、Top-3 與混合檢索，看答案所在的段落有沒有被送給 LLM。</p><div id="w-embtrap"></div></div>
     <!--lab-sec-->
@@ -116,18 +116,19 @@
   <section class="part" id="p08" data-t="預訓練、微調、推論">
     <div class="ph"><span class="num">08</span><div><h2>預訓練、微調、推論，與「讓模型懂你的領域」</h2><div class="en">PRETRAINING · FINE-TUNING · INFERENCE · RAG</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 31–34 頁（PART 05）</p>
-    <p class="one">三者成本相差約十個數量級。M8 的 Dify 只做第 ③ 階段——能換模型、改提示詞、接知識庫，但改不了模型本身。決策順序：先試提示詞 → 不夠加 RAG → 還不夠才考慮微調。</p>
+    <p class="one">三件事的花費差了約 10 個數量級。M8 的 Dify 只做第 ③ 階段：可以換模型、改提示詞、接知識庫，但改不了模型本身。從便宜的開始試：先改提示詞，不夠再加 RAG，還不夠才考慮微調。</p>
     <div class="wd"><div class="wh"><h3>三個階段的成本量級</h3></div><div id="w-stage"></div></div>
     <div class="wd"><div class="wh"><h3>該用提示詞、RAG 還是微調？</h3><span class="tag amber">練習</span></div><div id="w-route"></div></div>
     <div class="wd"><div class="wh"><h3>RAG 一次走完：檢索 → 過門檻 → 回答或拒答</h3><span class="tag blue">講義第 28–29、33–34 頁</span><span class="tag amber">動畫</span></div><p class="hint">三個問題、三種結局：有答案、像但沒答案、完全無關。</p><div id="w-ragflow"></div></div>
     <div class="wd"><div class="wh"><h3>微調的五種方式</h3><span class="tag blue">講義第 32 頁</span></div><div id="w-ft5"></div></div>
     <div class="wd"><div class="wh"><h3>LoRA：凍結大矩陣，只訓練兩個小矩陣</h3><span class="tag blue">講義第 32、63 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換秩 r，看要訓練的參數只有原矩陣的百分之幾。</p><div id="w-lora"></div></div>
+    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=H7">H7 LoRA 微調</a></p>
   </section>
 
   <section class="part" id="p09" data-t="Temperature 與 Top-p">
     <div class="ph"><span class="num">09</span><div><h2>推論參數：Temperature 與 Top-p</h2><div class="en">SAMPLING · NUCLEUS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 36–37、39 頁（PART 06 前段）</p>
-    <p class="one">它在調「下一個 token 的機率分布」：溫度低 → 分布尖銳、幾乎總選最高的；溫度高 → 分布拉平、什麼都可能被選中。降低溫度不能保證正確，仍須核對來源。</p>
+    <p class="one">溫度越低，越集中在第一名；溫度越高，越多詞有機會被抽到。溫度只影響怎麼挑詞，不會讓答案變正確，內容仍要核對來源。</p>
     <div class="wd"><div class="wh"><h3>「這位病人的病情⋯」下一個詞</h3><span class="tag amber">核心互動</span></div><div id="w-temp"></div></div>
     <div class="wd"><div class="wh"><h3>在瀏覽器裡訓練一個迷你語言模型</h3><span class="tag blue">600 句衛教語料</span></div><p class="hint">n-gram 語言模型：數「前面是這幾個詞時，下一個詞出現幾次」。原理和大型語言模型一樣都是預測下一個詞，只是看的前文很短。</p><div id="w-lm"></div></div>
     <div class="wd"><div class="wh"><h3>其他常見推論參數：醫療建議值與調錯後果</h3><span class="tag blue">講義第 37 頁</span></div><div id="w-params"></div></div>
@@ -137,9 +138,9 @@
   </section>
 
   <section class="part" id="p10" data-t="幻覺的成因">
-    <div class="ph"><span class="num">10</span><div><h2>幻覺：為什麼它不是 bug</h2><div class="en">HALLUCINATION</div></div></div>
+    <div class="ph"><span class="num">10</span><div><h2>幻覺：為什麼不是單純的故障</h2><div class="en">HALLUCINATION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 38、40–42 頁</p>
-    <p class="one">它挑的是「最像下一個字的東西」，不是「事實上正確的東西」。你不可能用提示詞「關掉」幻覺——只能用 RAG 提供事實、用程式碼接管數值、用人工覆核把關。這正是 M8 整個模組在做的事。</p>
+    <p class="one">模型判斷的是「接得順不順」，不是「對不對」。提示詞和 RAG 能減少幻覺，但不能保證完全消失。所以要補上三道防線：給資料（RAG）、數字交給程式算、重要內容由人確認。</p>
     <div class="wd"><div class="wh"><h3>一個字一個字往下接：自回歸生成與幻覺</h3><span class="tag blue">講義第 38–39 頁</span><span class="tag amber">動畫</span></div><p class="hint">比較沒給資料與 RAG 取回檢驗報告時，每一步的機率與最後寫出的句子。</p><div id="w-autoreg"></div></div>
     <div class="wd"><div class="wh"><h3>「病人的血糖值為 ___」</h3><span class="tag amber">核心互動</span></div><div id="w-hall"></div></div>
     <div class="wd"><div class="wh"><h3>同一個問題問 5 次：自我一致性能抓幻覺嗎？</h3><span class="tag blue">600 句衛教語料</span></div><p class="hint">用上面的 3-gram 模型，每個開頭各生成 5 次，算 5 個答案彼此用詞的重疊程度（Jaccard）。其中兩個詞語料裡完全沒有。</p><div id="w-self" style="overflow-x:auto"></div></div>
@@ -149,8 +150,8 @@
 
   <section class="part" id="p11" data-t="模型選型與推理模型">
     <div class="ph"><span class="num">11</span><div><h2>模型規模、選型與推理模型</h2><div class="en">PARAMETERS · CONTEXT · REASONING · MULTIMODAL</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 44–50 頁（PART 07）</p>
-    <p class="one">選模型真正該問的四個問題裡，沒有一個是「哪個模型在排行榜上最強」。推理模型會先想再答：思考過程可以被檢視，但成本高 5–20 倍，也不保證結論正確。</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 44–51 頁（PART 07）</p>
+    <p class="one">選模型先問四件事：資料能不能出去、中文好不好、付不付得起、換不換得掉。推理模型會先寫步驟再回答，方便人檢查；但比較慢，輸出可能多 5–20 倍，步驟也可能是錯的。</p>
     <div class="wd"><div class="wh"><h3>看懂規格表的五把尺：這個任務該看哪幾把？</h3><span class="tag blue">講義第 44 頁</span></div><p class="hint">選一個任務，表格會標出這題該看的尺，以及三個虛構模型裡哪一個最合適。</p><div id="w-ruler5"></div></div>
     <div class="wd"><div class="wh"><h3>選模型的四道關卡</h3><span class="tag amber">核心互動</span></div><div id="w-pick"></div></div>
     <div class="wd"><div class="wh"><h3>什麼任務值得用推理模型</h3><span class="tag amber">練習</span></div><div id="w-reason"></div></div>
@@ -160,16 +161,16 @@
   <section class="part" id="p12" data-t="部署：雲端 vs 本地">
     <div class="ph"><span class="num">12</span><div><h2>模型跑在哪裡：雲端 vs 本地</h2><div class="en">CLOUD API · OLLAMA · PRIVATE CLOUD</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 53–57 頁（PART 08）</p>
-    <p class="one">這一節決定的不是效能，是資料會不會離開你的機構。★ 課程鐵則：真實病歷、個案紀錄、諮商記錄一律不得送進雲端 API。</p>
+    <p class="one">先看資料會不會離開機構，再比能力和花費。課程規定：真實病歷、個案紀錄、諮商紀錄，一律不送進雲端 API。</p>
     <div class="wd"><div class="wh"><h3>我的電腦跑得動多大的模型？</h3><span class="tag amber">核心互動</span></div><div id="w-ram"></div></div>
     <div class="wd"><div class="wh"><h3>Ollama 十分鐘上手</h3><span class="tag">本模組唯一必做的環境建置</span></div><div id="w-ollama"></div></div>
-    <div class="wd"><div class="wh"><h3>台灣的繁中模型與在地評測：TAIDE × AIEC</h3><span class="tag blue">國科會・數位部 AIEC</span></div><p class="hint">切換兩個視角：TAIDE 怎麼一路換底模型，以及數位部 AIEC 的在地化評測結果。對應講義 M7 第 57 頁。</p><div id="w-taide"></div></div>
+    <div class="wd"><div class="wh"><h3>台灣的繁中模型與在地評測：TAIDE × AIEC</h3><span class="tag blue">國科會・數位部 AIEC</span></div><p class="hint">看 TAIDE 換過哪些底模，以及同一個模型考不同題目會差多少。對應講義 M7 第 57 頁。</p><div id="w-taide"></div></div>
   </section>
 
   <section class="part" id="p13" data-t="Hugging Face 與 AI Studio">
     <div class="ph"><span class="num">13</span><div><h2>Hugging Face 與 AI Studio 生成式範例</h2><div class="en">MODEL HUB · GGUF · HANDS-ON</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 59–63 頁（PART 09）</p>
-    <p class="one">Hugging Face 是找模型的第一站：看任務標籤、看模型卡（訓練資料、預期用途、已知限制）——授權條款一定要看。Ollama 下載的就是量化（GGUF）版本，所以筆電也跑得動。</p>
+    <p class="one">在 Hugging Face 找模型，依序看三個地方：任務標籤、模型卡與授權、檔案大小。Ollama 用的是壓縮過的 GGUF 檔，所以一般筆電也能試跑。</p>
     <div class="wd"><div class="wh"><h3>課堂實作</h3><span class="tag">可勾選進度</span></div><p><a href="../rmp.html?m=M7" class="btn">查詢 M7 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" download href="M7_AI_Studio.zip">下載 M7 AI Studio 範例</a> <a class="btn" download href="../downloads/M7_Data.zip">下載 M7 實作資料</a></p><p>兩包解壓到同一個 M7 資料夾，先讀 README。小模型從頭訓練，不使用預訓練權重。餐廳練習用檢索和範本回答。</p><div id="w-labs"></div></div>
   </section>
@@ -177,23 +178,23 @@
   <section class="part" id="p14" data-t="提示詞四層次">
     <div class="ph"><span class="num">14</span><div><h2>提示詞的四個層次</h2><div class="en">PROMPTING FUNDAMENTALS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 65–67 頁（PART 10）</p>
-    <p class="one">多數人停在層次 1–2，然後抱怨「AI 不好用」——差別不在模型，在你給了多少約束。層次 3 是「可以放進系統」與「不行」的分界線；層次 4 就是 M8 的四段式 System Prompt。</p>
+    <p class="one">問得越具體，輸出越穩定。加到層次 3，才適合放進系統測試；層次 4 就是 M8 四段式 System Prompt 的雛形。寫了規則仍要測試，模型不一定每次照做。</p>
     <div class="wd"><div class="wh"><h3>一層一層加上約束</h3><span class="tag amber">核心互動</span></div><p class="hint">需求：向 70 歲高血壓長者說明飲食注意事項。右邊是講義的節錄輸出。</p><div id="w-prompt"></div></div>
   </section>
 
   <section class="part" id="p15" data-t="上下文工程">
     <div class="ph"><span class="num">15</span><div><h2>上下文工程：這 5,000 個 token 怎麼分配</h2><div class="en">CONTEXT ENGINEERING · LOST IN THE MIDDLE · RERANK</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 51、68–69 頁</p>
-    <p class="one">System Prompt、召回段落、對話歷史、工具結果都在搶同一個空間。放在正中間的資訊最容易被忽略（Liu et al., 2024）——重要的東西放頭尾；召回段落要精不要多。</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 68–69 頁</p>
+    <p class="one">系統提示、召回段落、歷史對話和工具結果，都共用同一個空間。放在中間的資訊較容易被忽略（Liu et al., 2024），所以重要的放頭尾，段落只留最相關的幾段。</p>
     <div class="wd"><div class="wh"><h3>上下文預算模擬器</h3><span class="tag amber">核心互動</span></div><div id="w-ctx"></div></div>
   </section>
 
   <section class="part" id="p16" data-t="四條紅線">
     <div class="ph"><span class="num">16</span><div><h2>生成式 AI 在醫療場域的四條紅線</h2><div class="en">ETHICS · BRIDGE TO M8</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M7：第 71–73 頁（PART 11）</p>
-    <p class="one">不得提供診斷、不得提供處方與劑量、不得使用真實個案資料、輸出必須標示 AI 生成與免責。這四條在期末專題屬於「不符即扣分」項目。</p>
+    <p class="one">四條紅線：不下診斷、不開藥也不給劑量、不用真實病歷、要說明是 AI 產生的。這是期末專題的規定，比法規更嚴格，違反任何一條就扣分。</p>
     <div class="wd"><div class="wh"><h3>你的衛教機器人該怎麼回應？</h3><span class="tag amber">練習</span></div><div id="w-red"></div></div>
-        <div class="wd"><div class="wh"><h3>找出 AI 草稿裡的錯</h3><span class="tag amber">練習</span></div><p class="hint">依據：UCLA 的環境語音病歷隨機試驗（NEJM AI 2025；講義 M7 第 50 頁）。醫師回報草稿偶爾有臨床上有意義的錯誤，多為遺漏與人物、左右弄錯。以下對話與草稿為虛構。</p><div id="w-scribe"></div></div>
+        <div class="wd"><div class="wh"><h3>找出 AI 草稿裡的錯</h3><span class="tag amber">練習</span></div><p class="hint">依據：UCLA 的環境語音病歷隨機試驗（NEJM AI 2025；講義 M7 第 50 頁）。醫師回報草稿偶爾有臨床上重要的錯誤，多為遺漏與代名詞錯誤。左右弄錯是本課另外設計的例子。以下對話與草稿為虛構。</p><div id="w-scribe"></div></div>
     <div class="wd"><div class="wh"><h3>M7 的概念在 M8 變成什麼</h3></div><div id="w-bridge"></div></div>
     <div class="wd"><div class="wh"><h3>還有兩個容易忽略的問題</h3><span class="tag blue">講義第 72 頁</span></div><div id="w-two"></div></div>
   </section>
@@ -219,12 +220,12 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m7a.js?v=20261214"></script>
-<script src="m7b.js?v=20261214"></script>
-<script src="m7c.js?v=20261214"></script>
-<script src="m7case.js?v=20261214"></script>
-<script src="m7e.js?v=20261214"></script>
-<script src="m7g.js?v=20261214"></script>
-<script src="m7h.js?v=1aa63b35de"></script>
+<script src="m7a.js?v=7677d762aa"></script>
+<script src="m7b.js?v=6e5b125514"></script>
+<script src="m7c.js?v=5fd5faf221"></script>
+<script src="m7case.js?v=a4122e78b9"></script>
+<script src="m7e.js?v=183fd4054a"></script>
+<script src="m7g.js?v=1299fe7de6"></script>
+<script src="m7h.js?v=bcd75a113a"></script>
 </body>
 </html>
