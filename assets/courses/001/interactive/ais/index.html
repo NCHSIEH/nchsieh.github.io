@@ -20,9 +20,9 @@
   <header class="mhero">
     <div class="code">SUPPLEMENT · 全學期適用</div>
     <h1>RapidMiner AI Studio 入門與 Python 對照</h1>
-    <p class="lead">先講結論：你在 AI Studio 學到的東西，換到 Python 一步都不會少。這一頁把九個步驟的 1:1 對照、Set Role、Apply Model 的兩條輸入、Cross Validation 子流程與常見錯誤訊息，都做成可以自己點、自己接線、自己跑的小工具。</p>
-    <div class="chips"><span class="tag">九步驟 ↔ pandas／scikit-learn</span><span class="tag amber">開課前：學生版授權＋四個擴充套件</span><span class="tag gray">示範資料為仿 Titanic 結構的模擬乘客，非真實資料</span></div>
-    <p style="margin-top:12px"><a class="btn primary" href="../../補充教材._AI_Studio_範例與資料對照表/補充教材._AI_Studio_範例與資料對照表.pdf" target="_blank" rel="noopener">📄 範例與資料對照表（PDF）：每份講義用哪個 .rmp、哪份資料、放在 Repository 哪裡</a></p>
+    <p class="lead">在 AI Studio 學會的九個步驟，換到 Python 都找得到對應的寫法。這一頁可以自己點、自己接線、自己跑：Set Role、Apply Model 的兩條線、Cross Validation，還有常見錯誤訊息。</p>
+    <div class="chips"><span class="tag">九步驟 ↔ pandas／scikit-learn</span><span class="tag amber">開課前：學生版授權＋四個擴充套件</span><span class="tag gray">資料有兩種：模擬乘客 300 筆、真實 Titanic 891 人，各節會標明</span></div>
+    <p style="margin-top:12px"><a class="btn primary" href="../rmp.html">📂 AI Studio 流程與資料索引：118 個流程、用哪份資料、下載</a> <a class="btn" href="../../補充教材._AI_Studio_範例與資料對照表/補充教材._AI_Studio_範例與資料對照表.pdf" target="_blank" rel="noopener">📄 舊版對照表（PDF，2026/11 整理前的檔名）</a></p>
   <div class="note" id="outcomes"><b>學完這份補充教材，你要能做到</b>
     <ol style="margin:6px 0 4px 1.3em;padding:0">
       <li>說出九個步驟與 Python 的對應，特別是 Set Role 與 Apply Model　<a href="#p01">第 01 節</a>、<a href="#p02">第 10 節</a></li>
@@ -34,20 +34,20 @@
   </div>
   </header>
 
-  <section class="part" id="p01" data-t="★ 九步驟 1:1 對照">
-    <div class="ph"><span class="num">01</span><div><h2>★ 核心論點：流程與 Python 幾乎 1:1</h2><div class="en">NINE STEPS, TWO NOTATIONS</div></div></div>
+  <section class="part" id="p01" data-t="九個步驟對照">
+    <div class="ph"><span class="num">01</span><div><h2>核心論點：九個步驟，Python 都有對應</h2><div class="en">NINE STEPS, TWO NOTATIONS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 5 頁（PART 01）</p>
-    <p class="one">讀取 → 清理 → 特徵工程 → 設目標欄 → 切分 → 訓練 → 套用 → 評估 → 交叉驗證。只是換一種表達方式——一個用拖拉，一個用程式碼。未來要轉 Python，只需要學語法，不需要重學概念。</p>
+    <p class="one">讀取 → 清理 → 特徵工程 → 設目標欄 → 切分 → 訓練 → 套用 → 評估 → 交叉驗證。一個用方塊拉，一個用程式寫，做的事情一樣。以後要用 Python，補語法就好。</p>
     <div class="wd"><div class="wh"><h3>點一個步驟，看兩邊各長什麼樣</h3><span class="tag amber">核心互動</span></div><p class="hint">右邊是把九步驟組起來的完整 Python 程式；選到的那一步會標亮。</p><div id="w-nine"></div></div>
   </section>
   <section class="part" id="p03" data-t="為什麼這門課用它">
     <div class="ph"><span class="num">02</span><div><h2>為什麼這門課用 AI Studio</h2><div class="en">A SCAFFOLD FOR CONCEPTS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 6–8 頁</p>
-    <p class="one">AI Studio 不是「Python 的替代品」，是「學概念的鷹架」。護理與健康科技背景的你，要學的是「怎麼判斷」，而不是「怎麼寫迴圈」。</p>
+    <p class="one">AI Studio 不是「Python 的替代品」，是「學概念的鷹架」。這門課教你判斷，不要求會寫程式。</p>
     <div class="concept">
-      <div><b>① 把注意力留給方法</b>初學者常卡在縮排、套件安裝、版本不相容——這些跟資料科學一點關係都沒有</div>
-      <div><b>② 流程視覺化＝思路視覺化</b>Python 的流程藏在程式碼順序裡；AI Studio 的流程畫在畫布上，資料現在在哪一眼就看得到</div>
-      <div><b>③ 概念可完整遷移</b>學會 Set Role 就懂 y = df['label']；學會 Cross Validation 子流程就懂 cross_val_score()</div>
+      <div><b>① 注意力放在方法上</b>先不用處理縮排、套件安裝、版本不合</div>
+      <div><b>② 看得見資料怎麼流</b>流程畫在畫布上，每一條線都能停下來看中間結果</div>
+      <div><b>③ 換到 Python 也用得上</b>學會 Set Role 就懂 y = df['label']；學會 Cross Validation 子流程就懂 cross_val_score()</div>
     </div>
     <div class="wd"><div class="wh"><h3>那我到底要不要學 Python？</h3><span class="tag amber">練習</span></div><div id="w-learnpy"></div></div>
   <div class="wd"><div class="wh"><h3>真實案例：試算表悄悄截掉 15,841 例（英國 2020）</h3><span class="tag blue">PHE 2020/10</span></div><p class="hint">選匯入方式、拉檢驗所傳來的資料列數，看有幾列被截掉。再勾「匯入後用 Statistics 比對筆數」，看能不能當場發現。對應講義 AI Studio 入門第 7 頁。</p><div id="w-rowlimit"></div></div>
@@ -55,33 +55,33 @@
   <section class="part" id="p04" data-t="名稱沿革與定位">
     <div class="ph"><span class="num">03</span><div><h2>它是什麼、從哪來</h2><div class="en">YALE → RAPIDMINER → ALTAIR → SIEMENS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 10–11 頁（PART 02）</p>
-    <p class="one">名字換過好幾次，這是很多人搞混的原因。搜尋資料時用「RapidMiner」關鍵字往往找到更多內容；副檔名 .rmp 也還是 RapidMiner 的縮寫。</p>
+    <p class="one">它換過好幾次名字，所以網路上的教材叫法都不一樣。找資料時，用「RapidMiner」搜尋通常找到最多。</p>
     <div class="wd"><div class="wh"><h3>名稱沿革</h3><span class="tag amber">互動</span></div><div id="w-name"></div></div>
     <div class="wd"><div class="wh"><h3>同類工具與相對優勢</h3></div><div id="w-peers"></div></div>
   </section>
   <section class="part" id="p05" data-t="免費授權與安裝">
     <div class="ph"><span class="num">04</span><div><h2>如何取得免費授權、安裝與啟用</h2><div class="en">FREE LICENSE · INSTALL · EXTENSIONS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 13–15 頁（PART 03）</p>
-    <p class="one">完全免費、沒有功能閹割。但兩套授權系統（Altair One 與 RapidMiner）並存，選錯會卡關。建議在第一次上課前完成——課堂不會有時間等大家安裝。</p>
+    <p class="one">學生可以免費使用，功能完整。但有兩套授權系統，選錯就無法啟用。身分審核可能要 1–3 天，請在第一週上課前幾天就申請。</p>
     <div class="wd"><div class="wh"><h3>我該走哪一條路徑？</h3><span class="tag amber">互動</span></div><div id="w-license"></div></div>
     <div class="wd"><div class="wh"><h3>開課前安裝檢核</h3><span class="tag">可勾選進度</span></div><div id="w-install"></div></div>
   </section>
   <section class="part" id="p06" data-t="安裝常見問題">
     <div class="ph"><span class="num">05</span><div><h2>安裝與啟用的六個常見問題</h2><div class="en">TROUBLESHOOTING SETUP</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 16 頁</p>
-    <p class="one">最常見的是開範例檔出現紅色驚嘆號：課程範例大量使用 Text Processing 與 Deep Learning 運算子，沒裝就開不起來。</p>
+    <p class="one">開範例檔出現紅色驚嘆號，先查擴充套件：118 個課程流程中，有 61 個要另外裝才開得完整。</p>
     <div class="wd"><div class="wh"><h3>症狀 → 解法</h3><span class="tag amber">練習</span></div><div id="w-setupfix"></div></div>
   </section>
   <section class="part" id="p07" data-t="介面六大區塊">
     <div class="ph"><span class="num">06</span><div><h2>介面的六個區塊</h2><div class="en">INTERFACE MAP</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 18 頁（PART 04）</p>
-    <p class="one">六個區塊裡，你每天真正會用到的只有兩個：中間的畫布，與右下角的 Help。其他都能慢慢摸。</p>
+    <p class="one">先熟悉兩個就好：中間的畫布，和右下角的 Help。其他用到再學。</p>
     <div class="wd"><div class="wh"><h3>點區塊看說明</h3><span class="tag amber">互動</span></div><p class="hint">區塊配置示意圖，不是真實截圖——版本不同，面板位置可能略有差異。</p><div id="w-ui"></div></div>
   </section>
   <section class="part" id="p08" data-t="四個核心概念與 Role">
     <div class="ph"><span class="num">07</span><div><h2>四個核心概念：Process・Operator・Port・ExampleSet</h2><div class="en">AND THE ROLE THAT PANDAS DOESN'T HAVE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 19–21 頁</p>
-    <p class="one">ExampleSet ≈ pandas DataFrame：一列叫 Example、一欄叫 Attribute。但多了「Role」——pandas 沒有內建方式標記「哪一欄是 y」，AI Studio 把它做成欄位的屬性。</p>
+    <p class="one">ExampleSet ≈ pandas DataFrame：一列叫 Example、一欄叫 Attribute。它多了一層「Role（角色）」，直接在欄位上標記哪一欄是答案、哪一欄是編號。</p>
     <div class="wd"><div class="wh"><h3>四個概念對應 Python</h3></div><div id="w-concepts"></div></div>
     <div class="wd"><div class="wh"><h3>Set Role 練習：替每一欄設定角色，再按執行</h3><span class="tag amber">核心互動</span></div><div id="w-role"></div></div>
     <div class="wd"><div class="wh"><h3>Set Role 在做什麼：一張表怎麼變成 X 和 y</h3><span class="tag blue">講義第 20、23 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換三種設定，看模型拿到的 X 與 y 有什麼不同。</p><div id="w-roleanim"></div></div>
@@ -90,74 +90,74 @@
     <div class="ph"><span class="num">08</span><div><h2>你的第一個流程：六個運算子</h2><div class="en">RETRIEVE → SET ROLE → SPLIT → TREE → APPLY → PERFORMANCE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 22、42 頁</p>
     <p class="one">第 ⑤ 步最容易接錯：Apply Model 需要「兩個」輸入——模型從 Decision Tree 來、資料從 Split Data 的測試那條線來。Decision Tree 輸出的是「模型」不是預測值。</p>
-    <div class="wd"><div class="wh"><h3>自己接線、按 Ctrl+Enter 執行</h3><span class="tag amber">核心互動</span></div><p class="hint">點畫布上任一條連線＝「滑鼠中鍵看中間結果」。資料為 300 筆仿 Titanic 結構的模擬乘客。</p><div id="w-flow"></div></div>
+    <div class="wd"><div class="wh"><h3>自己接線、按 Ctrl+Enter 執行</h3><span class="tag amber">核心互動</span></div><p class="hint">講義的檔案 01_Six_Operators_Titanic_Baseline.rmp 還多一個 Select Attributes，只留 7 欄，避免用到救生艇編號（Life Boat）這種會洩漏答案的欄位。點畫布上任一條連線＝「滑鼠中鍵看中間結果」。資料為 300 筆仿 Titanic 結構的模擬乘客。</p><div id="w-flow"></div></div>
     <div class="wd"><div class="wh"><h3>Apply Model 做了什麼：模型是公式，套上去才有答案</h3><span class="tag blue">講義第 22、27 頁</span><span class="tag amber">動畫</span></div><p class="hint">Decision Tree 輸出的 mod 不是答案；切換「常見錯接」看連線為什麼變紅。</p><div id="w-applyanim"></div></div>
-    <div class="wd"><div class="wh"><h3>真實資料跑一次：Titanic 891 位乘客</h3><span class="tag blue">Titanic 891 位乘客</span></div><p class="hint">AI Studio 範例資料的完整真實版。選欄位、處理缺值、設深度與切分比例，決策樹在瀏覽器裡真的訓練；右邊同步產生對應的 Python。</p><div id="w-titanic"></div></div>
+    <div class="wd"><div class="wh"><h3>真實資料跑一次：Titanic 891 位乘客</h3><span class="tag blue">Titanic 891 位乘客</span></div><p class="hint">用 Kaggle 公開版的 891 人（AI Studio 內建的 Titanic 是 1,309 人）。選欄位、處理缺值、設深度與切分比例，決策樹在瀏覽器裡真的訓練；右邊同步產生對應的 Python。</p><div id="w-titanic"></div></div>
   </section>
   <section class="part" id="p10" data-t="子流程與資料型別">
     <div class="ph"><span class="num">09</span><div><h2>三個一定要弄懂的機制</h2><div class="en">ROLE · SUBPROCESS · DATA TYPE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 23、43 頁</p>
-    <p class="one">Cross Validation、Optimize Parameters、Loop 都是容器：雙擊進入內層畫布，裡面再放訓練與測試的流程——巢狀關係是畫出來的，比 cross_val_score() 更看得見在做什麼。</p>
+    <p class="one">Cross Validation、Optimize Parameters、Loop 都是容器：雙擊進入內層畫布，裡面再放訓練與測試的流程——左邊放訓練，右邊放測試。</p>
     <div class="wd"><div class="wh"><h3>Cross Validation 子流程＝cross_val_score()</h3><span class="tag amber">核心互動</span></div><div id="w-cv"></div></div>
     <div class="wd"><div class="wh"><h3>Cross Validation 子流程：十份輪流當考卷</h3><span class="tag blue">講義第 23、43 頁</span><span class="tag amber">動畫</span></div><p class="hint">黃色那一份是這一輪的考卷，其餘九份拿來訓練。</p><div id="w-cvanim"></div></div>
-    <div class="wd"><div class="wh"><h3>一次切分有多不可靠？60 次切分 vs 10 折交叉驗證</h3><span class="tag blue">Titanic 891 位乘客</span></div><p class="hint">同一個決策樹，換 60 種隨機切分各算一次測試準確率，再和 10 折交叉驗證比較。</p><div id="w-cvreal"></div></div>
+    <div class="wd"><div class="wh"><h3>一次切分有多不可靠？60 次切分 vs 10 折交叉驗證</h3><span class="tag blue">Titanic 891 位乘客</span></div><p class="hint">同一個決策樹，換 60 種隨機切分各算一次測試準確率，再和 10 折交叉驗證比較。這裡用真實乘客，講義第 43 頁用模擬資料，所以數字不同。</p><div id="w-cvreal"></div></div>
     <div class="wd"><div class="wh"><h3>型別不對，運算子就灰掉</h3><span class="tag amber">互動</span></div><div id="w-type"></div></div>
   </section>
   <section class="part" id="p02" data-t="運算子 ↔ Python 對照表">
     <div class="ph"><span class="num">10</span><div><h2>運算子 ↔ Python 對照表</h2><div class="en">OPERATOR LOOKUP</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 24–27 頁（PART 04）</p>
-    <p class="one">學會左邊那一欄，右邊那一欄你只需要查語法。名字幾乎一樣——因為兩邊用的是同一套演算法，只是包裝不同。</p>
+    <p class="one">先熟悉 AI Studio 那一欄，Python 的語法用到再查。兩邊的名字幾乎一樣，因為方法相同；但預設參數不同，數字會有些差異。</p>
     <div class="wd"><div class="wh"><h3>四張對照表（可搜尋）</h3><span class="tag amber">互動</span></div><div id="w-lookup"></div></div>
     <div class="wd"><div class="wh"><h3>對照小測：這個運算子在 Python 叫什麼？</h3><span class="tag amber">練習</span></div><div id="w-match"></div></div>
   </section>
   <section class="part" id="p11" data-t="內建演算法">
     <div class="ph"><span class="num">11</span><div><h2>內建演算法的四大家族</h2><div class="en">60+ BUILT-IN ALGORITHMS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 29–31 頁（PART 05）</p>
-    <p class="one">內建演算法逾 60 種，另可透過 Weka、H2O 與其他擴充套件再加上更多。★ 為本課程實際使用（依 277 個範例流程檔統計）。</p>
+    <p class="one">先看有沒有答案欄：有，看答案是類別還是數字，選分類或迴歸；沒有，用分群或降維。★ 是 118 個課程流程檔真的用到的，括號是用到它的檔數。</p>
     <div class="wd"><div class="wh"><h3>點演算法看 Python 對應與課程模組</h3><span class="tag amber">互動</span></div><div id="w-algo"></div></div>
   </section>
   <section class="part" id="p12" data-t="擴充套件生態">
-    <div class="ph"><span class="num">12</span><div><h2>擴充套件生態：功能靠 Extension 加上去</h2><div class="en">MARKETPLACE</div></div></div>
+    <div class="ph"><span class="num">12</span><div><h2>擴充套件：本課程先裝這四個</h2><div class="en">MARKETPLACE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 32–33 頁</p>
-    <p class="one">必裝四個：Text Processing、Deep Learning、H2O、Generative Models。Extensions → Marketplace 搜尋後點 Install，裝完必須重開軟體。全部免費——但別亂裝，裝太多會拖慢啟動。</p>
-    <div class="wd"><div class="wh"><h3>277 個流程檔的實際使用次數</h3><span class="tag amber">互動</span></div><div id="w-ext"></div></div>
+    <p class="one">開課前先裝 Text Processing、Deep Learning、H2O、Python Scripting，都免費。Extensions → Marketplace 搜尋，勾 Select for installation，按 Install packages，裝完重開軟體。其他等上到該模組再裝。</p>
+    <div class="wd"><div class="wh"><h3>118 個流程檔的實際使用次數</h3><span class="tag amber">互動</span></div><div id="w-ext"></div></div>
     <div class="wd"><div class="wh"><h3>紅色驚嘆號：缺的是哪個擴充套件？</h3><span class="tag amber">練習</span></div><div id="w-extq"></div></div>
   </section>
   <section class="part" id="p13" data-t="三大生產力工具">
-    <div class="ph"><span class="num">13</span><div><h2>除了畫布之外的三大工具</h2><div class="en">TURBO PREP · AUTO MODEL · DEPLOYMENTS</div></div></div>
+    <div class="ph"><span class="num">13</span><div><h2>畫布之外的三個工具</h2><div class="en">TURBO PREP · AUTO MODEL · DEPLOYMENTS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 34 頁</p>
-    <p class="one">Auto Model 可以用來建立基準線，但作業與專題必須自己拉流程——這門課要學的是「為什麼這樣做」，不是「怎麼按到結果」。Turbo Prep 改完記得一鍵轉成 Process。</p>
+    <p class="one">它們能省時間，但作業要交你自己拉的流程。Auto Model 只當比較的基準線；Turbo Prep 做完要按 Create Process，轉成流程。</p>
     <div class="concept">
-      <div><b>Turbo Prep 互動式資料準備</b>像 Excel 一樣看資料改資料；★ 改完要轉成 Process，否則無法重現</div>
-      <div><b>Auto Model 自動建模</b>自動試多種演算法並比較；★ 適合建立基準線，別直接交作業</div>
+      <div><b>Turbo Prep 互動式資料準備</b>像試算表一樣，邊看邊改。做完要轉成流程，否則別人無法重現</div>
+      <div><b>Auto Model 自動建模</b>自動比較多種模型。只當基準線，不能直接交作業</div>
       <div><b>Deployments 模型部署</b>發佈成服務、排程、REST API；免費版有功能限制</div>
     </div>
     <div class="wd"><div class="wh"><h3>這個情境該用哪個？</h3><span class="tag amber">練習</span></div><div id="w-tools3"></div></div>
   </section>
   <section class="part" id="p14" data-t="Execute Python">
-    <div class="ph"><span class="num">14</span><div><h2>Execute Python：兩個世界的橋樑</h2><div class="en">rm_main(data)</div></div></div>
+    <div class="ph"><span class="num">14</span><div><h2>Execute Python：在流程中間插一段程式</h2><div class="en">rm_main(data)</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 36 頁（PART 06）</p>
-    <p class="one">上游的 ExampleSet 會自動轉成 pandas DataFrame，你寫一個 rm_main(data) 函式處理它，回傳後再轉回 ExampleSet。有現成運算子就別寫——寫了就失去「流程看得見」的好處。</p>
+    <p class="one">上游的 ExampleSet 會自動轉成 pandas DataFrame，你寫一個 rm_main(data) 函式處理它，回傳後再轉回 ExampleSet。有現成運算子就用它，流程才看得懂。</p>
     <div class="wd"><div class="wh"><h3>選一段程式碼，看資料進出的樣子</h3><span class="tag amber">核心互動</span></div><div id="w-pyop"></div></div>
   </section>
   <section class="part" id="p15" data-t="AI Studio 還是 Python">
     <div class="ph"><span class="num">15</span><div><h2>AI Studio 還是 Python：怎麼選</h2><div class="en">NOT EITHER-OR</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 37 頁</p>
-    <p class="one">這不是二選一：實務常見做法是用 AI Studio 快速探索與建立基準線，確定方向後再用 Python 做正式實作與部署。工具會換，流程不會。</p>
+    <p class="one">不是二選一。常見的做法是先用 AI Studio 試方向、建立基準線，確定後再用 Python 正式實作。</p>
     <div class="wd"><div class="wh"><h3>這個情境比較適合哪一邊？</h3><span class="tag amber">練習</span></div><div id="w-which"></div></div>
     <div class="wd"><div class="wh"><h3>防洩漏看得見：Normalize 該放在切分前還是後？</h3><span class="tag blue">講義第 37 頁</span><span class="tag amber">動畫</span></div><p class="hint">上排是常見寫法，下排是防洩漏寫法；看測試資料有沒有參與計算。</p><div id="w-leakanim"></div></div>
   </section>
   <section class="part" id="p16" data-t="快捷鍵與錯誤排除">
     <div class="ph"><span class="num">16</span><div><h2>快捷鍵與常見錯誤訊息</h2><div class="en">SHORTCUTS · ERROR MESSAGES</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 38–39 頁</p>
-    <p class="one">滑鼠中鍵看中間結果是最被低估的功能，等同於 print(df.head())。錯誤訊息的前三個佔新手九成，而且都出在同一個原因：資料還沒準備好就接到建模運算子。</p>
+    <p class="one">每接一個運算子，就看一次中間結果。錯誤訊息的前三個原因相同：資料還沒準備好，就接到建模運算子。先檢查角色、型別、缺值。</p>
     <div class="wd"><div class="wh"><h3>值得記住的操作</h3></div><div id="w-keys"></div></div>
     <div class="wd"><div class="wh"><h3>看錯誤訊息，選解法</h3><span class="tag amber">練習</span></div><div id="w-errmsg"></div></div>
   </section>
   <section class="part" id="p17" data-t="資源、建議與限制">
     <div class="ph"><span class="num">17</span><div><h2>學習資源、實用建議與誠實說明</h2><div class="en">RESOURCES · HONEST LIMITATIONS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（AI Studio 補充教材）：第 40–41、44–47 頁（PART 06–07）</p>
-    <p class="one">任何工具都有限制，說得出限制才表示你真的了解它。老師打不開你的流程，就沒辦法給分。</p>
+    <p class="one">交作業前，換一台電腦開開看，老師打不開就沒辦法給分。寫報告時，也要主動說出工具的限制。</p>
     <div class="wd"><div class="wh"><h3>本學期待辦</h3><span class="tag">可勾選進度</span></div><div id="w-todo"></div></div>
     <div class="wd"><div class="wh"><h3>它做不到或不擅長的事</h3></div><div id="w-limits"></div></div>
   </section>
@@ -173,10 +173,10 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="aisa.js"></script>
-<script src="aisb.js"></script>
+<script src="aisa.js?v=77933be257"></script>
+<script src="aisb.js?v=28a40c8784"></script>
 <script src="aistitanic.js"></script>
-<script src="aisc.js"></script>
-<script src="aish.js?v=2a5493c1bd"></script>
+<script src="aisc.js?v=d84382635e"></script>
+<script src="aish.js?v=5dfd288cd5"></script>
 </body>
 </html>

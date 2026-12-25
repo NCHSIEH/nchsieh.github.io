@@ -26,8 +26,8 @@
 
   // ================= P01 =================
   (function () {
-    const ST = [['讀取資料', 'Read CSV / Retrieve', 'pd.read_csv()', '從 Repository 拉出資料，或讀外部 CSV。'], ['檢視與清理', 'Statistics / Replace Missing Values', 'df.describe()　df.dropna()', '先看分布與缺值，再決定怎麼補。'], ['特徵工程', 'Nominal to Numerical / Normalize', 'pd.get_dummies()　StandardScaler()', '類別轉數值、縮放。'], ['設定目標欄', '★ Set Role（label）', "y = df['label']", '★ 指定哪一欄是要預測的目標。概念完全相同，只是一個用拖拉、一個用程式碼。'], ['切分資料', 'Split Data', 'train_test_split()', '拉出兩條線：上面訓練、下面測試。'], ['訓練模型', 'Decision Tree / Naive Bayes ⋯', 'model.fit(X_train, y_train)', '輸入訓練資料，輸出一個「模型」（不是預測值）。'], ['套用模型', '★ Apply Model', 'model.predict(X_test)', '★ 把訓練好的模型套到新資料上；Apply Model ＝ model.predict()。'], ['評估', 'Performance (Classification)', 'classification_report()', '輸入帶預測的資料，輸出準確率、混淆矩陣。'], ['交叉驗證', '★ Cross Validation（巢狀子流程）', 'cross_val_score()', '★ AI Studio 把它做成可放進其他運算子的巢狀容器——反而比程式碼更看得見結構。']];
-    const CODE = [[null, 'import pandas as pd'], [null, 'from sklearn.model_selection import train_test_split, cross_val_score'], [null, 'from sklearn.tree import DecisionTreeClassifier'], [null, 'from sklearn.metrics import classification_report'], [null, ''], [0, "df = pd.read_csv('titanic.csv')"], [1, 'print(df.describe()); df = df.dropna()'], [2, "X = pd.get_dummies(df.drop(columns=['Survived']))"], [3, "y = df['Survived']"], [4, 'X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3)'], [5, 'model = DecisionTreeClassifier().fit(X_tr, y_tr)'], [6, 'pred = model.predict(X_te)'], [7, 'print(classification_report(y_te, pred))'], [8, 'print(cross_val_score(DecisionTreeClassifier(), X, y, cv=10).mean())']];
+    const ST = [['讀取資料', 'Read CSV / Retrieve', 'pd.read_csv()', '從 Repository 取出資料，或讀 CSV 檔。'], ['檢視與清理', 'Statistics / Replace Missing Values', 'df.describe()　df.fillna()', '先看分布與缺值，再決定怎麼補。'], ['特徵工程', 'Nominal to Numerical / Normalize', 'pd.get_dummies()　StandardScaler()', '類別轉數值、縮放。'], ['設定目標欄', '★ Set Role（label）', "y = df['label']", '指定哪一欄是答案。AI Studio 是在欄位上標記，Python 是存成變數 y。'], ['切分資料', 'Split Data', 'train_test_split()', '分成兩條線：上面 par1 給訓練，下面 par2 留著測試。'], ['訓練模型', 'Decision Tree / Naive Bayes ⋯', 'model.fit(X_train, y_train)', '輸入訓練資料，輸出一個「模型」（不是預測值）。'], ['套用模型', '★ Apply Model', 'model.predict(X_test)', '把學好的模型套到測試資料上。要接兩條線：模型和測試資料。'], ['評估', 'Performance (Classification)', 'classification_report()', '輸入帶預測的資料，輸出準確率、混淆矩陣。'], ['交叉驗證', '★ Cross Validation（巢狀子流程）', 'cross_val_score()', '雙擊打開，左邊放訓練，右邊放 Apply Model 和 Performance。']];
+    const CODE = [[null, 'import pandas as pd'], [null, 'from sklearn.model_selection import train_test_split, cross_val_score'], [null, 'from sklearn.tree import DecisionTreeClassifier'], [null, 'from sklearn.metrics import classification_report'], [null, ''], [0, "df = pd.read_csv('titanic.csv')"], [1, 'print(df.describe()); print(df.isna().sum())'], [2, "X = pd.get_dummies(df.drop(columns=['Survived']))"], [3, "y = df['Survived']"], [4, 'X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3)'], [5, 'model = DecisionTreeClassifier().fit(X_tr, y_tr)'], [6, 'pred = model.predict(X_te)'], [7, 'print(classification_report(y_te, pred))'], [8, 'print(cross_val_score(DecisionTreeClassifier(), X, y, cv=10).mean())']];
     const N = '①②③④⑤⑥⑦⑧⑨'; let k = 3; const out = h('div');
     function draw() { out.innerHTML = ''; const left = h('div', { style: { display: 'grid', gap: '4px' } });
       ST.forEach(([n, op, py], i) => { const on = i === k, b = h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 92px 1fr', gap: '6px', alignItems: 'center', cursor: 'pointer', border: '1.5px solid ' + (on ? 'var(--accent)' : 'var(--line)'), background: on ? 'var(--accent-soft)' : '#fff', borderRadius: '8px', padding: '5px 8px', fontSize: '13px' } }, h('span', { style: { fontFamily: 'var(--mono)', textAlign: 'right' } }, py), h('b', { style: { textAlign: 'center', color: 'var(--accent)' } }, `${N[i]} ${n}`), h('span', null, op)); b.onclick = () => { k = i; draw(); }; left.append(b); });
@@ -50,7 +50,7 @@
     let cat = '全部', q = ''; const out = h('div'), ctl = h('div');
     const inp = h('input', { type: 'text', placeholder: '搜尋：例如 predict、缺值、Join…', style: { width: '260px', padding: '5px 8px' } }); inp.oninput = () => { q = inp.value.trim().toLowerCase(); draw(); };
     ctl.append(row(seg(['全部', '資料處理', '特徵與切分', '建模', '套用與評估'].map(c => [c, c]), () => cat, v => cat = v, draw), inp));
-    const NOTE = { '資料處理': '★ 這幾張對照表建議印出來放在旁邊。', '特徵與切分': '★ Set Role 是 AI Studio 特有的：把「哪一欄是 y」變成欄位的屬性，而不是另外開一個變數。', '建模': '★ 名字幾乎一樣——因為兩邊用的是同一套演算法，只是包裝不同。', '套用與評估': '★ 交叉驗證在 AI Studio 是一個「容器」，訓練與測試流程放在它裡面——這個巢狀結構比 cross_val_score() 更看得見在做什麼。' };
+    const NOTE = { '資料處理': '建議把講義第 24–27 頁印出來，放在旁邊查。', '特徵與切分': 'Set Role 要特別記：AI Studio 是在欄位上標記「這是答案」，Python 是另外存成變數 y。', '建模': '兩邊的名字幾乎一樣，因為方法相同。但預設參數不同，數字會有些差異。', '套用與評估': '交叉驗證在 AI Studio 是一個「容器」：雙擊打開，訓練放左邊、測試放右邊。' };
     function draw() { out.innerHTML = ''; const R = OPS.filter(r => (cat === '全部' || r[0] === cat) && (!q || r.join(' ').toLowerCase().includes(q)));
       out.append(R.length ? tbl(['類別', '任務', 'AI Studio 運算子', 'Python（pandas／scikit-learn）'], R.map(r => [r[0], r[1], r[2], h('span', { style: { fontFamily: 'var(--mono)', fontSize: '13px' } }, r[3])])) : nt('找不到——換個關鍵字試試。'), cat !== '全部' ? nt(NOTE[cat]) : lbl(`共 ${R.length} 列`)); }
     $('#w-lookup').append(ctl, out); draw();
@@ -69,36 +69,36 @@
 
   // ================= P03 =================
   U.sorter('#w-learnpy', [
-    ['你已經能獨立完成一個完整專案（本課程結束時應該可以）', '該開始學 Python', '這時候拿對照表一列一列把語法補上去，會快非常多。'],
-    ['你要寫論文、要用最新的方法', '該開始學 Python', '最新演算法在 Python 生態永遠更快。'],
+    ['你已經能獨立完成一個完整專案（本課程結束時應該可以）', '該開始學 Python', '這時候拿對照表，一列一列把語法補上，會快很多。'],
+    ['你要寫論文、要用最新的方法', '該開始學 Python', '最新的方法通常先有 Python 版。'],
     ['你要跟工程團隊協作，把模型整合進既有系統', '該開始學 Python', '需要版本控制與自動化測試時，Python 比較合適。'],
     ['才第三週，九個步驟還在摸索', '先把概念弄懂', '先學語法再學概念的人，常常寫得出程式卻說不出為什麼。'],
     ['想用 Python 交作業，但說不出每一步在做什麼', '先把概念弄懂', '課程不禁止用 Python 交作業，但評分重點是你說得出每一步在做什麼。'],
-    ['遇到 AI Studio 真的做不到的事', '該開始學 Python', '先用 Execute Python 在熟悉的流程裡插一小段——這是溫和的起點。'],
+    ['遇到 AI Studio 真的做不到的事', '該開始學 Python', '先用 Execute Python，在熟悉的流程裡插一小段。'],
   ], ['該開始學 Python', '先把概念弄懂'], 'M10 的 Vibe Coding 也是一條路：請 AI 幫你把流程翻成程式碼。');
 
   // ================= P04 =================
   (function () {
-    const Y = [['2001–2007', 'YALE', '德國多特蒙德工業大學的研究專案（Yet Another Learning Environment）。'], ['2007–2022', 'RapidMiner Studio', '★ 最廣為人知的名字。大量教材、書籍、影片仍用這個名稱。'], ['2022–2024', 'RapidMiner（Altair 收購）', 'Altair 併購 RapidMiner。'], ['2024–2025', 'Altair AI Studio', 'Altair 時期的名稱。市面上多數教材、影片停在這個名字。'], ['2025–', '★ RapidMiner AI Studio', 'Siemens 併購 Altair 後，官方文件已改回這個名稱。最新版 2026.1.1（2026/04）。']];
+    const Y = [['2001–2007', 'YALE', '德國多特蒙德工業大學的研究專案（Yet Another Learning Environment）。'], ['2007–2022', 'RapidMiner Studio', '最多人知道的名字，很多書籍和影片仍這樣叫。'], ['2022–2024', 'RapidMiner（Altair 收購）', 'Altair 買下 RapidMiner。'], ['2024–2025', 'Altair AI Studio', 'Altair 時期的名稱，不少教材停在這個名字。'], ['2025–', 'RapidMiner AI Studio', 'Siemens 買下 Altair 後改用的名稱。課程流程以 2026.1.1 為準；官網最新版是 2609.0.2（2026/10）。']];
     let yi = 4; const out = h('div');
     function draw() { out.innerHTML = ''; out.append(h('div', { style: { display: 'flex', gap: '4px', flexWrap: 'wrap', marginBottom: '10px' } }, Y.map(([y, t], i) => { const b = h('button', { class: 'btn' + (i === yi ? ' on' : ''), style: { flex: '1 0 120px', flexDirection: 'column', alignItems: 'flex-start', display: 'flex' } }, h('b', null, y), h('span', { style: { fontSize: '12px' } }, t)); b.onclick = () => { yi = i; draw(); }; return b; })),
-      nt(h('span', null, h('b', null, `${Y[yi][0]}　${Y[yi][1]}：`), Y[yi][2])), nt('實務上：安裝檔、授權頁與社群仍大量並用兩個名字；本頁一律簡稱「AI Studio」。搜尋時用「RapidMiner」往往找到更多內容。', 'warn')); }
+      nt(h('span', null, h('b', null, `${Y[yi][0]}　${Y[yi][1]}：`), Y[yi][2])), nt('找資料時，用「RapidMiner」搜尋通常找到最多。本頁一律簡稱「AI Studio」。', 'warn')); }
     $('#w-name').append(out); draw();
   })();
-  $('#w-peers').append(h('div', { class: 'grid2' }, box('同類型的工具', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, 'KNIME——最接近的競品，也是視覺化流程'), h('li', null, 'Orange——教學導向，更輕量'), h('li', null, 'SAS Enterprise Miner——商業老牌，昂貴'), h('li', null, 'Azure ML Designer／SageMaker Canvas——雲端版'), h('li', null, '★ 共同點：視覺化流程＋低程式碼'))), box('AI Studio 的相對優勢', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, '★ 免費版功能完整'), h('li', null, '運算子數量多、每個都有說明與範例'), h('li', null, '★ 免費線上課程＋認證'), h('li', null, '全球逾 4,000 所大學使用'), h('li', null, '可與 Python／R 混用，不是封閉系統'))), { bg: 'var(--accent-soft)' }));
+  $('#w-peers').append(h('div', { class: 'grid2' }, box('同類型的工具', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, 'KNIME——最接近的競品，也是視覺化流程'), h('li', null, 'Orange——教學導向，更輕量'), h('li', null, 'SAS Enterprise Miner——商業軟體'), h('li', null, 'Azure ML Designer／SageMaker Canvas——雲端版'), h('li', null, '共同點：用拉的組流程，少寫程式'))), box('AI Studio 的相對優勢', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, '學生可以免費使用完整功能'), h('li', null, '運算子數量多、每個都有說明與範例'), h('li', null, '有免費線上課程和認證'), h('li', null, '全球逾 4,000 所大學使用'), h('li', null, '可與 Python／R 混用，不是封閉系統'))), { bg: 'var(--accent-soft)' }));
 
   // ================= P05 =================
   (function () {
     let who = 'stu', mail = 'school'; const ctl = h('div'), out = h('div');
     ctl.append(row(lbl('我是：'), seg([['stu', '學生'], ['tea', '教師'], ['ind', '一般使用者']], () => who, v => who = v, draw), lbl('　註冊用：'), seg([['school', '學校 email'], ['private', '私人信箱']], () => mail, v => mail = v, draw)));
-    const P = { stu: ['★ 路徑 A　學生版（Altair Student Edition）', ['搜尋 Altair Student Edition 頁面', '用學校 email（@ntunhs.edu.tw）註冊', '完成 email 驗證與學籍填寫', '以 Altair One 帳號啟用'], '12 個月、可續約至畢業、無功能限制——本課程建議走這條。'], tea: ['路徑 C　教師（Academic Hub）', ['到 Academic Hub 教師頁面', '申請課程用授權', '取得 8 模組 Course Kit', '可申請課堂批次授權'], '全球逾 4,000 所大學使用，含現成教材與認證。'], ind: ['路徑 B　個人版（RapidMiner Personal Edition）', ['到 my.rapidminer.com 註冊', '免費取得 Educational／Personal 授權', '下載 AI Studio 安裝', '於軟體內輸入授權'], '一年期可續；不含互動分析；過期未續會降為 1 萬列上限的免費版。走的是 RapidMiner 那套授權系統。'] };
+    const P = { stu: ['路徑 A　學生版（Altair Student Edition）', ['搜尋 Altair Student Edition，用學校 email（@ntunhs.edu.tw）註冊 Altair One', '收信驗證，等身分審核（可能要 1–3 天）', '到 Marketplace 的 Student Edition License 領授權碼（Get License）', '下載、安裝；第一次啟動選 Units License，用 Altair One 帳號登入'], '效期一年，到期可免費續約。修這門課請走這條。'], tea: ['路徑 C　教師（Academic Hub）', ['到 Academic Hub 教師頁面', '申請課程用授權', '取得 8 模組 Course Kit', '可申請課堂批次授權'], '附現成的教學投影片和題庫。'], ind: ['路徑 B　個人版（RapidMiner Personal Edition）', ['到 my.rapidminer.com 註冊', '免費取得 Educational／Personal 授權', '下載 AI Studio 安裝', '第一次啟動選 RapidMiner License，再貼上授權'], '效期一年；過期沒續，會降成最多 1 萬列的免費版。'] };
     function draw() { out.innerHTML = ''; const [t, st, d] = P[who], bad = mail === 'private' && who !== 'ind';
       out.append(box(t, h('div', null, h('ol', { style: { margin: '4px 0', paddingLeft: '20px' } }, st.map(x => h('li', null, x))), h('div', null, d)), { bg: bad ? 'var(--bad-soft)' : 'var(--accent-soft)', bd: bad ? 'var(--bad)' : 'var(--accent)' }),
-        bad ? nt('✗ 用私人信箱註冊會被導向付費頁面——一定要用學校 email。', 'bad') : nt('兩套授權系統（Altair One 與 RapidMiner）並存中，啟用出問題多半是選錯授權類型。顯示「找不到授權」時：Help → Manage Licenses → 手動貼上授權碼。', 'warn')); }
+        bad ? nt('✗ 用私人信箱註冊會被帶到付費頁面，請改用學校 email。', 'bad') : nt('有兩套授權系統，啟用失敗多半是選錯類型。顯示「找不到授權」時：Help → Manage Licenses，貼上授權碼。', 'warn')); }
     $('#w-license').append(ctl, out); draw();
   })();
   (function () {
-    const G = [['步驟一　註冊帳號', ['用學校 email 註冊 Altair 學生方案', '完成 email 驗證；到 Marketplace 的 Student Edition License 取得授權碼（Get License）']], ['步驟二　下載安裝檔', ['登入 Altair One → Marketplace，勾「Student Edition Bundle」，找 AI Studio → Software Downloads', '選對作業系統；檔案約 1–2 GB，安裝後約佔 3–4 GB']], ['步驟三　安裝與啟用', ['安裝路徑用預設值（★ 路徑含中文或空白可能啟動失敗）', '用 Altair One 帳號登入啟用']], ['步驟四　★ 四個擴充套件（Extensions → Marketplace）', ['Text Processing（M6 文字探勘）', 'Deep Learning（M5 深度學習：DL4J、CNN、LSTM）', 'H2O（M5 表格資料的深度學習與 GBM）', 'Generative Models（M7 生成式 AI）', '★ 裝完重新啟動軟體']], ['步驟五　驗證安裝', ['開啟課程範例中任一個 .rmp 檔', '按 Ctrl+Enter 能跑完並跳到 Results 頁', '對著 M0 範例的每一條連線點滑鼠中鍵，看資料在每一步長什麼樣']]];
+    const G = [['步驟一　註冊帳號', ['用學校 email 註冊 Altair 學生方案', '完成 email 驗證；到 Marketplace 的 Student Edition License 取得授權碼（Get License）']], ['步驟二　下載安裝檔', ['登出再登入 Altair One → Marketplace，篩選「Student Edition Bundle」，找 AI Studio → Software Downloads', '選對作業系統；檔案約 1–2 GB，安裝後約佔 3–4 GB']], ['步驟三　安裝與啟用', ['安裝位置用預設值，不要改', '第一次啟動選 Units License，用 Altair One 帳號登入']], ['步驟四　四個擴充套件（Extensions → Marketplace）', ['Text Processing（M6 文字探勘）', 'Deep Learning（M5 深度學習；會一起裝 ND4J Back End）', 'H2O（M2-2、M5 表格資料）：搜得到 Gradient Boosted Trees 就不用另外裝', 'Python Scripting（M5、M7–M10 的 Execute Python）', '每個都勾 Select for installation，按 Install packages，裝完重開軟體']], ['步驟五　驗證安裝', ['開啟課程範例中任一個 .rmp 檔', '按 Ctrl+Enter 能跑完並跳到 Results 頁', '對著 M0 範例的每一條連線點滑鼠中鍵，看資料在每一步長什麼樣']]];
     const st = Store.get('ais:install', {}); const out = h('div'); const total = G.reduce((a, g) => a + g[1].length, 0);
     function draw() { out.innerHTML = ''; let n = 0; const g = h('div', { class: 'grid2' });
       G.forEach(([t, items], gi) => g.append(box(t, h('div', null, items.map((x, i) => { const k = gi + '-' + i, c = h('input', { type: 'checkbox' }); c.checked = !!st[k]; if (st[k]) n++; c.onchange = () => { st[k] = c.checked; Store.set('ais:install', st); draw(); }; return h('label', { style: { display: 'block', fontSize: '14px', padding: '2px 0' } }, c, ' ' + x); })), { bd: gi === 3 ? 'var(--amber)' : 'var(--line)' })));
@@ -108,30 +108,30 @@
 
   // ================= P06 =================
   U.sorter('#w-setupfix', [
-    ['註冊時被導向付費頁面', '改用學校 email', '★ 一定要用學校 email 註冊。'],
-    ['啟動後顯示「授權過期」', '重新登入續約', '一年期授權到期；學生身分可續到畢業。'],
-    ['找不到授權／啟用失敗', '手動貼授權碼', '兩套授權系統選錯：Help → Manage Licenses 手動貼授權碼。'],
-    ['開啟範例檔出現紅色驚嘆號', '補裝擴充套件', '★ Extensions → Marketplace 補裝，重開軟體。最常見！'],
+    ['註冊時被導向付費頁面', '改用學校 email', '學生版要用學校 email 註冊。'],
+    ['啟動後顯示「授權過期」', '重新登入續約', '授權效期一年，到期可免費續約。'],
+    ['找不到授權／啟用失敗', '手動貼授權碼', '授權類型選錯了：Help → Manage Licenses，貼上授權碼。'],
+    ['開啟範例檔出現紅色驚嘆號', '補裝擴充套件', 'Extensions → Marketplace 補裝，再重開軟體。118 個課程流程中，有 61 個要另外裝擴充套件。'],
     ['軟體啟動很慢或當掉', '調高記憶體', '關掉其他程式；或在設定中調整 JVM 記憶體上限。'],
-    ['讀檔失敗，資料放在「D:\\課程資料\\第一週\\」', '改純英文路徑', '★ 把資料放到純英文路徑（如 D:\\data\\）。'],
+    ['讀檔失敗，資料放在「D:\\課程資料\\第一週\\」', '改純英文路徑', '讀不到檔案時，先把資料移到純英文路徑（如 D:\\data\\）。'],
   ], ['改用學校 email', '重新登入續約', '手動貼授權碼', '補裝擴充套件', '調高記憶體', '改純英文路徑']);
 
   // ================= P07 =================
   (function () {
     const A = [
       [1, '① 上方功能列', 10, 8, 700, 34, 'Design（設計）／Results（結果）／Turbo Prep／Auto Model／Deployments。執行完自動跳到 Results 頁。'],
-      [2, '② Repository', 10, 50, 150, 130, '資料與流程的檔案總管。★ 資料放這裡、流程用 Retrieve 取用——換電腦不會壞。'],
-      [3, '③ Operators', 10, 188, 150, 172, '運算子清單，依 Data Access／Blending／Modeling／Validation／Scoring 分層。★ 搜尋框直接打名稱最快。'],
-      [4, '④ Process 畫布', 168, 50, 384, 310, '★ 核心工作區：拖拉運算子、拉線連接輸入輸出埠。每條線＝資料的流向；Ctrl+Enter 執行；對著連線點按滑鼠中鍵看中間結果；亂掉時右鍵空白處 → Auto-Layout。'],
+      [2, '② Repository', 10, 50, 150, 130, '資料與流程的檔案總管。資料放這裡，流程用 Retrieve 讀，換電腦也能跑。'],
+      [3, '③ Operators', 10, 188, 150, 172, '運算子清單，依 Data Access／Blending／Modeling／Validation／Scoring 分層。在搜尋框打英文名稱最快。'],
+      [4, '④ Process 畫布', 168, 50, 384, 310, '把運算子拖進來，用線接起來。Ctrl+Enter 執行；對連線按滑鼠中鍵看中間結果；版面亂了，在空白處按右鍵 → Auto-Layout。'],
       [5, '⑤ Parameters', 560, 50, 150, 170, '選中的運算子有哪些參數可調（例如 Split Data 的比例、Decision Tree 的最大深度）。'],
-      [6, '⑥ Help', 560, 228, 150, 132, '★ 每個運算子都有完整說明、參數解釋與範例流程。看不懂就點它——比 Google 快。'],
+      [6, '⑥ Help', 560, 228, 150, 132, '點一個運算子，這裡就顯示說明、參數解釋和範例流程。'],
     ];
     let sel = 4; const out = h('div');
     function draw() { out.innerHTML = ''; const sv = svgBox(h('div'), 720, 370);
       A.forEach(([id, t, x, y, w, hh]) => { const daily = id === 4 || id === 6, on = id === sel, g = s('g', { style: 'cursor:pointer' }, sv);
         s('rect', { x, y, width: w, height: hh, rx: 8, fill: on ? 'var(--accent-soft)' : daily ? '#fdf7ec' : '#fff', stroke: on ? 'var(--accent)' : '#b9b4a8', 'stroke-width': on ? 2.5 : 1.2 }, g);
         s('text', { x: x + 10, y: y + 22, 'font-size': 13.5, 'font-weight': 700, text: t }, g);
-        if (daily) s('text', { x: x + w - 8, y: y + 22, 'text-anchor': 'end', 'font-size': 11.5, style: 'fill:#b45309', text: '★ 每天用' }, g);
+        if (daily) s('text', { x: x + w - 8, y: y + 22, 'text-anchor': 'end', 'font-size': 11.5, style: 'fill:#b45309', text: '每天用' }, g);
         g.addEventListener('click', () => { sel = id; draw(); }); });
       ['Retrieve', 'Set Role', 'Split Data', 'Decision Tree'].forEach((t, i) => { const x = 184 + i * 92; s('rect', { x, y: 170, width: 80, height: 34, rx: 6, fill: '#fff', stroke: '#2a7f78' }, sv); s('text', { x: x + 40, y: 191, 'text-anchor': 'middle', 'font-size': 11.5, text: t }, sv); if (i < 3) s('line', { x1: x + 80, x2: x + 92, y1: 187, y2: 187, stroke: '#2a7f78', 'stroke-width': 2 }, sv); });
       ['Data Access', 'Blending', 'Modeling', 'Validation', 'Scoring'].forEach((t, i) => s('text', { x: 24, y: 222 + i * 26, 'font-size': 12, style: 'fill:#6b675e', text: '▸ ' + t }, sv));
@@ -141,8 +141,8 @@
   })();
 
   // ================= P08 =================
-  $('#w-concepts').append(tbl(['概念', '是什麼', '對應到 Python 的什麼'], [['Process 流程', '整個分析流程，存成一個 .rmp 檔', '一個 .py 檔或 .ipynb notebook'], ['Operator 運算子', '流程中的一個處理步驟（一個方塊）', '一個函式呼叫，如 pd.read_csv() 或 model.fit()'], ['Port 埠', '運算子的輸入與輸出接點；連線就是資料的流向', '★ 函式的參數與回傳值。連線＝變數傳遞'], ['ExampleSet 資料集', 'AI Studio 的資料表格型別', '★ pandas DataFrame。列＝Example、欄＝Attribute']]),
-    h('div', { class: 'grid3', style: { marginTop: '10px' } }, box('.rmp', '★ 流程檔，本質是 XML。可放進 Git 但 diff 難讀。'), box('.rmhdf5table', 'Repository 裡的資料檔（HDF5）。★ 只能用 AI Studio 開；要給別人請另存 CSV。'), box('Repository', '受管理的資料夾結構。★ 用 Retrieve 取用，比寫死絕對路徑穩定。')));
+  $('#w-concepts').append(tbl(['概念', '是什麼', '對應到 Python 的什麼'], [['Process 流程', '整個分析流程，存成一個 .rmp 檔', '一個 .py 檔或 .ipynb notebook'], ['Operator 運算子', '流程中的一個處理步驟（一個方塊）', '一個函式呼叫，如 pd.read_csv() 或 model.fit()'], ['Port 埠', '運算子的輸入與輸出接點；連線就是資料的流向', '函式的參數與回傳值'], ['ExampleSet 資料集', 'AI Studio 的資料表格型別', 'pandas 的 DataFrame。一列叫 Example，一欄叫 Attribute']]),
+    h('div', { class: 'grid3', style: { marginTop: '10px' } }, box('.rmp', '流程檔，內容是 XML 文字。裡面沒有資料，交作業要另外附上。'), box('.rmhdf5table', 'Repository 裡的資料檔（HDF5）。用 AI Studio 打開；要給別人看，請另存 CSV。'), box('Repository', '受管理的資料夾結構。用 Retrieve 讀資料，換電腦也能跑。')));
   (function () {
     const COLS = [['id', '整數'], ['age', 'numerical'], ['sex', 'nominal'], ['bmi', 'numerical'], ['readmit', 'binominal']];
     const ROWS = [[1, 72, '男', 24.8, 'yes'], [2, 65, '女', 31.2, 'no'], [3, 81, '男', 22.1, 'yes'], [4, 58, '女', 27.5, 'no']];
@@ -159,7 +159,7 @@
       else { msg = '✓ 執行成功：readmit 是 label、id 不參與建模，其餘是特徵。這就是 Python 的 X 與 y。'; cls = ''; }
       const py = labels.length === 1 ? `y = df['${labels[0]}']\nX = df.drop(columns=[${drop.join(', ')}])   # 特徵：${feats.join(', ') || '（無）'}` : '# pandas 沒有內建方式標記「哪一欄是 y」\n# y 要另外開一個變數：y = df[...]';
       out.append(h('div', { class: 'tscroll' }, t), h('div', { class: 'grid2', style: { alignItems: 'start' } }, h('div', null, ttl('等價的 Python'), pre(py)), h('div', null, ttl('接到 Decision Tree 執行'), nt(msg, cls))),
-        lbl('五種常見 Role：regular（預設特徵）、★ label（目標）、id（識別碼）、weight（樣本權重）、prediction／confidence（模型輸出時自動加上）。')); }
+        lbl('五種常見 Role：regular（預設特徵）、label（答案）、id（識別碼）、weight（樣本權重）、prediction／confidence（模型輸出時自動加上）。')); }
     $('#w-role').append(out); draw();
   })();
 

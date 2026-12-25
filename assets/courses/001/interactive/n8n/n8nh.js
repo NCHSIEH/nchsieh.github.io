@@ -92,10 +92,10 @@
   (function () {
     const box = $('#w-mapping'); if (!box) return;
     const W = 860, H = 420, sv = svgBox(wrap(), W, H), sq = seq();
-    const RAW = { case_id: 'C017', transcript: '女兒說：「媽媽最近\n常忘記吃藥」', fc: '有', inc: '第二類 ' };
+    const RAW = { case_id: 'C017', transcript: '女兒說：「媽媽最近\n常忘記吃藥」', fc: '有', inc: '第 2 類 ' };
     const col = (x, t, c) => { R(sv, x, 14, 260, 262, { f: '#fbfaf6', st: C.line }); T(sv, x + 12, 36, t, { fs: 12.5, w: 700, c }); };
     col(14, '① 試算表的一列', C.blue); col(300, '② Set 節點：正規化', C.amber); col(586, '③ 送給 Dify 的 JSON body', C.accent);
-    const rowT = [['case_id', RAW.case_id], ['transcript', '女兒說：「媽媽最近⏎常忘記吃藥」'], ['外籍看護', RAW.fc], ['收入', '「第二類␣」（尾端多一個空格）']];
+    const rowT = [['case_id', RAW.case_id], ['transcript', '女兒說：「媽媽最近⏎常忘記吃藥」'], ['外籍看護', RAW.fc], ['收入', '「第 2 類␣」（多了空格）']];
     rowT.forEach(([k, v], i) => { T(sv, 26, 64 + i * 46, k, { fs: 10.5, mono: true, c: 'var(--muted)' }); T(sv, 26, 82 + i * 46, v, { fs: 11.5, w: 700 }); });
     const setL = [0, 1, 2].map(i => T(sv, 312, 72 + i * 50, '', { fs: 11, mono: true })), setL2 = [0, 1, 2].map(i => T(sv, 312, 90 + i * 50, '', { fs: 11, w: 700 }));
     const js = [0, 1, 2, 3, 4, 5, 6].map(i => T(sv, 598, 62 + i * 22, '', { fs: 10.5, mono: true }));
@@ -104,21 +104,21 @@
     let fixed = true;
     function play() {
       setL.forEach(t => t.textContent = ''); setL2.forEach(t => t.textContent = ''); js.forEach(t => { t.textContent = ''; t.style.fill = ''; }); resp.setAttribute('opacity', 0); s1.textContent = s2.textContent = '';
-      const SET = fixed ? [['有／無 → Yes／No', 'has_foreign_caregiver: "Yes"'], ['去空白＋改寫法', 'income_status: "第2類"'], ['JSON.stringify()', 'transcript：換行與引號被跳脫']] : [['（沒有 Set 節點）', '外籍看護: "有"'], ['', 'income_status: "第二類 "'], ['', 'transcript 原樣塞進字串']];
-      const BODY = fixed ? ['{ "inputs": {', '  "transcript": "女兒說：「媽媽最近\\n…」",', '  "has_foreign_caregiver": "Yes",', '  "income_status": "第2類" },', '  "query": "請依訪視紀錄執行長照 3.0 評估",', '  "response_mode": "blocking",', '  "user": "n8n-batch-C017" }']
-        : ['{ "inputs": {', '  "transcript": "女兒說：「媽媽最近', '常忘記吃藥」",', '  "has_foreign_caregiver": "有",', '  "income_status": "第二類 " },', '  "response_mode": "blocking",', '  "user": "n8n-batch-C017" }'];
+      const SET = fixed ? [['有／無 → 是／否', 'has_foreign_caregiver: "是"'], ['去掉所有空格', 'income_status: "第2類"'], ['JSON.stringify()', 'transcript：換行與引號被跳脫']] : [['（沒有 Set 節點）', '外籍看護: "有"'], ['', 'income_status: "第 2 類 "'], ['', 'transcript 原樣塞進字串']];
+      const BODY = fixed ? ['{ "inputs": {', '  "transcript": "女兒說：「媽媽最近\\n…」",', '  "has_foreign_caregiver": "是",', '  "income_status": "第2類" },', '  "query": "請依訪視紀錄執行長照 3.0 評估",', '  "response_mode": "blocking",', '  "user": "n8n-batch-C017" }']
+        : ['{ "inputs": {', '  "transcript": "女兒說：「媽媽最近', '常忘記吃藥」",', '  "has_foreign_caregiver": "有",', '  "income_status": "第 2 類 " },', '  "response_mode": "blocking",', '  "user": "n8n-batch-C017" }'];
       const BAD = fixed ? [] : [1, 2, 3, 4];
       sq.run([
-        next => { s1.textContent = '來源資料是人寫的：「有」、「第二類 」、逐字稿裡有換行和引號'; s2.textContent = 'Dify 的下拉變數只接受表單裡設定的那幾個字串，多一個空格都不行'; return tween(500, () => {}, next); }, 500,
+        next => { s1.textContent = '來源資料是人寫的：「有」、「第 2 類 」、逐字稿裡有換行和引號'; s2.textContent = 'Dify 的下拉變數只接受表單裡設定的那幾個字串，多一個空格都不行'; return tween(500, () => {}, next); }, 500,
         ...SET.map(([a, b], i) => next => { setL[i].textContent = a; setL2[i].textContent = b; setL2[i].style.fill = fixed ? C.amber : C.bad; return tween(RM ? 1 : 400, () => {}, next); }).flatMap(f => [f, 250]),
         next => { s1.textContent = '③ HTTP Request 把三個值放進 JSON body'; return tween(RM ? 1 : 900, p => BODY.forEach((l, i) => { if (p * BODY.length > i) { js[i].textContent = l; js[i].style.fill = BAD.includes(i) ? C.bad : ''; } }), next); }, 500,
         next => { if (fixed) { rR.setAttribute('fill', C.soft); rR.setAttribute('stroke', C.accent); rT.textContent = '200 OK　{"answer": "【長照 3.0 評估草稿】…"}'; rS.textContent = '下游 Set 節點用 {{ $json.answer }} 取出報告，寫回試算表那一列'; s1.textContent = '三個欄位都對上，Dify 才會開始跑流程'; s2.textContent = 'user 帶個案編號，日後在 Dify 後台可以追到是哪一筆'; }
-          else { rR.setAttribute('fill', '#fdecea'); rR.setAttribute('stroke', C.bad); rT.textContent = '400 Bad Request'; rS.textContent = '逐字稿的換行讓 JSON 斷掉；就算修好，「有」與「第二類 」也不在下拉選項裡，照樣被拒絕'; s1.textContent = '最常見的整合失敗：值對不上選項'; s2.textContent = '先在 n8n 用 Set 節點把資料轉成 Dify 要的寫法，再送出'; }
+          else { rR.setAttribute('fill', '#fdecea'); rR.setAttribute('stroke', C.bad); rT.textContent = '400 Bad Request'; rS.textContent = '逐字稿的換行讓 JSON 斷掉；就算修好，「有」與「第 2 類 」也不在下拉選項裡，照樣被拒絕'; s1.textContent = '最常見的整合失敗：值對不上選項'; s2.textContent = '先在 n8n 用 Set 節點把資料轉成 Dify 要的寫法，再送出'; }
           return tween(400, p => resp.setAttribute('opacity', p), next); }]);
     }
     const b1 = btn('有 Set 正規化', () => { fixed = true; b1.classList.add('primary'); b2.classList.remove('primary'); play(); }, 'primary'), b2 = btn('直接送出', () => { fixed = false; b2.classList.add('primary'); b1.classList.remove('primary'); play(); });
     box.append(h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, btn('▶ 重播', play), b1, b2), sv.parentNode,
-      note('串接兩個系統時，最常出錯的不是網路或金鑰，而是「同一個意思，兩邊寫法不一樣」。試算表寫「有」，Dify 只認 Yes；試算表多了一個空格，Dify 就說不在選項裡；逐字稿裡的換行沒有跳脫，整個 JSON 就壞掉。先用 Set 節點把資料轉成對方要的格式，是整合流程固定的一步。'),
+      note('串接兩個系統時，最常出錯的不是網路或金鑰，而是「同一個意思，兩邊寫法不一樣」。試算表寫「有」，Dify 只認「是」；試算表多了一個空格，Dify 就說不在選項裡；逐字稿裡的換行沒有跳脫，整個 JSON 就壞掉。先用 Set 節點把資料轉成對方要的格式，是整合流程固定的一步。'),
       src('欄位與 JSON 結構同講義第 79–80 頁；個案內容為虛構，Dify 實際錯誤訊息的文字可能不同。'));
     onVisible(sv, play);
   })();
@@ -153,8 +153,8 @@
         steps.push(next => { nd[3].setAttribute('stroke', C.good); log('Final Answer：明天降雨機率 62%，記得帶傘；台北 101 高 508 公尺。', C.good);
           s1.textContent = '兩輪就收尾：每一輪都在問「夠不夠回答」'; s2.textContent = '一題兩問，它自己拆成兩次工具呼叫——路徑不是你畫的'; s3.textContent = '這也是為什麼要設 Max Iterations：迴圈次數不是你能事先決定的'; next(); }); }
       else { for (let n = 1; n <= 10; n++) steps.push(lap(n, n === 1 ? '查天氣' : '上次失敗，換個寫法再查', `weather(city="${['Taipei', '台北', 'Taipei City', 'TPE', '臺北市'][n % 5]}")`, '錯誤：API 逾時', '還沒拿到資料'), 80);
-        steps.push(next => { itT.textContent = '上限'; nd.forEach(r => r.setAttribute('stroke', C.bad)); log('Agent stopped due to max iterations.', C.bad);
-          s1.textContent = '工具一直失敗：轉滿 10 輪（預設上限）才停下'; s2.textContent = '每一輪都要呼叫一次模型——沒有上限就會一直燒額度'; s3.textContent = '上線前：設好 Max Iterations、在 System Message 寫「查不到就說查不到」，並開錯誤通知'; s3.style.fill = C.bad; next(); }); }
+        steps.push(next => { itT.textContent = '上限'; nd.forEach(r => r.setAttribute('stroke', C.bad)); log('Max iterations (10) reached', C.bad);
+          s1.textContent = '工具一直失敗：轉滿 10 輪（預設上限）才停下'; s2.textContent = '每一輪都要呼叫一次模型；範例二把上限設成 5，早點停下來'; s3.textContent = '上線前：設好 Max Iterations、在 System Message 寫「查不到就說查不到」，並開錯誤通知'; s3.style.fill = C.bad; next(); }); }
       s3.style.fill = ''; sq.run(steps);
     }
     const b1 = btn('正常：兩個工具', () => { fail = false; b1.classList.add('primary'); b2.classList.remove('primary'); play(); }, 'primary'), b2 = btn('工具一直失敗', () => { fail = true; b2.classList.add('primary'); b1.classList.remove('primary'); play(); });

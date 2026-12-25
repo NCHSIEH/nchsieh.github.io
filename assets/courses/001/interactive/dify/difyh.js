@@ -124,11 +124,11 @@
   (function () {
     const box = $('#w-gates'); if (!box) return;
     const CAPS = { 2: 10020, 3: 15460, 4: 18580, 5: 24100, 6: 28070, 7: 32090, 8: 36180 };
-    const CASES = [['```json\n{"cms_level": "6"}\n```', '多包了 ```json'], ['{"cms_level": "第 7 級"}', '數字寫成中文'], ['{"cms_level": "重度"}', '沒有等級數字'], ['{"cms_level": 9}', '超出 2–8'], ['我認為是第 5 級。', '根本不是 JSON']];
-    function run(raw) { let s0 = raw.replace('```json', '').replace(/```/g, '').trim(), d; const log = [];
+    const CASES = [['```json\n{"cms_level": "6"}\n```', '多包了 ```json'], ['{"cms_level": "第 7 級"}', '寫成「第 7 級」'], ['{"cms_level": "重度"}', '沒有等級數字'], ['{"cms_level": 9}', '超出 2–8'], ['{"cms_level": "4-5"}', '寫成區間'], ['我認為是第 5 級。', '根本不是 JSON']];
+    function run(raw) { let s0 = raw.replace(/```json/g, '').replace(/```/g, '').trim(), d; const log = [];
       try { d = JSON.parse(s0); log.push(['ok', raw.includes('```') ? '清掉 ``` 後解析成功' : '解析成功']); } catch (e) { log.push(['fail', 'JSON 解析失敗']); return { log, at: 0 }; }
-      let lv = d.cms_level; if (typeof lv === 'string') { const m = lv.match(/([2-8])/); lv = m ? +m[1] : null; log.push([lv ? 'ok' : 'warn', lv ? `「${d.cms_level}」→ ${lv}` : `「${d.cms_level}」取不出 2–8`]); } else log.push(['ok', `已是整數 ${lv}`]);
-      if (!Number.isInteger(lv) || lv < 2 || lv > 8) { log.push(['fail', `等級值不合法：${lv}`]); return { log, at: 2 }; }
+      let lv = d.cms_level; if (typeof lv === 'string') { const m = lv.match(/^\s*(?:CMS\s*)?第?\s*([2-8])\s*級?\s*$/); lv = m ? +m[1] : null; log.push([lv ? 'ok' : 'warn', lv ? `「${d.cms_level}」→ ${lv}` : `「${d.cms_level}」不是單一等級`]); } else log.push(['ok', `已是整數 ${lv}`]);
+      if (!Number.isInteger(lv) || lv < 2 || lv > 8) { log.push(['fail', '等級不在 2–8']); return { log, at: 2 }; }
       log.push(['ok', '在 2–8 之間']); return { log, at: 3, lv }; }
     const W = 860, H = 380, sv = svgBox(wrap(), W, H), sq = seq();
     const GX = [210, 370, 530, 690], GN = ['① 清洗標記', '② 轉成整數', '③ 範圍驗證', '查表算金額'];
@@ -181,7 +181,7 @@
     const s1 = T(sv, 24, 352, '', { fs: 13.5, w: 700 }), s2 = T(sv, 24, 376, '', { fs: 12, c: 'var(--muted)' }), s3 = T(sv, 24, 398, '', { fs: 12, c: C.accent, w: 700 });
     let review = false;
     function play() {
-      const A1 = review ? ['狀態：無法判定', 'needs_review = True', '原因：等級值不合法'] : ['CMS 第 7 級（重度失能）', '每月額度上限 32,090 元', '一般戶自付 16%'];
+      const A1 = review ? ['狀態：無法判定', 'needs_review = True', '原因：等級不在 2–8'] : ['CMS 第 7 級（重度失能）', '每月額度上限 32,090 元', '一般戶自付 16%'];
       const A2 = review ? ['（未產生計畫）', '', '', ''] : ['BA07 協助沐浴及洗頭', 'BA16 代購或代領或代送服務', 'CA07 IADLs 復能照護', '費用由 Code 節點核算：未超過上限'];
       A1.forEach((t, i) => a1[i].textContent = t); A2.forEach((t, i) => a2[i].textContent = t); f1.forEach(t => t.textContent = ''); f2.forEach(t => t.textContent = ''); sec2.textContent = '二、建議照顧計畫與費用'; s1.textContent = s2.textContent = s3.textContent = '';
       sq.run([

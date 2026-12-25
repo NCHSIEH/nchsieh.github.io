@@ -52,7 +52,7 @@
         (use.includes(2) ? (miss === 'median' ? 'df["age"] = df["age"].fillna(df["age"].median())   # Replace Missing Values\n' : 'df = df.dropna(subset=["age"])                 # Filter Examples\n') : '') +
         `X = df[${JSON.stringify(cols)}]   # Select Attributes\ny = df["survived"]                            # Set Role → label\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, train_size=${ratio.toFixed(2)})            # Split Data\nmodel = DecisionTreeClassifier(max_depth=${depth},\n    min_samples_leaf=5).fit(X_tr, y_tr)        # Decision Tree\nprint(model.score(X_te, y_te))                # Apply Model + Performance`));
       g.append(lt, py); out.append(g);
-      let msg = `這是真實的鐵達尼號乘客資料（891 人、存活 342 人）。`;
+      let msg = `這是真實的鐵達尼號乘客資料（Kaggle 公開版，891 人、存活 342 人）。AI Studio 內建的 Titanic 是 1,309 人的完整版，所以數字會不同。`;
       if (!use.includes(1)) msg += `拿掉性別後，測試準確率只剩 ${pc(aTe)}——「婦女與小孩優先」讓性別成為最強的單一特徵。`;
       else msg += `樹的第一刀幾乎一定切在性別：女性存活率約 74%、男性約 19%。`;
       if (depth >= 6 && aTr - aTe > .05) msg += ` 深度 ${depth}：訓練集 ${pc(aTr)}、測試集 ${pc(aTe)}，差距 ${((aTr - aTe) * 100).toFixed(1)} 個百分點，開始在背訓練資料（過擬合）。`;
@@ -90,7 +90,7 @@
       U.lc(lc, [{ pts: curve.map(z => [z[0], z[1]]), color: C.accent, w: 2.4, dots: true }], { w: 420, h: 220, xmin: 1, xmax: 10, ymin: .74, ymax: .86, xt: [1, 2, 4, 6, 8, 10], xl: '深度', yl: '準確率', yfmt: v => Math.round(v * 100) + '%', marks: [{ x: depth, color: C.bad }],
         under: [(sv, x, y) => U.s('polygon', { points: curve.map(z => `${x(z[0])},${y(Math.min(.86, z[1] + z[2]))}`).concat(curve.slice().reverse().map(z => `${x(z[0])},${y(Math.max(.74, z[1] - z[2]))}`)).join(' '), fill: C.accent, 'fill-opacity': .12 }, sv)] });
       out.append(g);
-      out.append(note(`同一個模型、同一份資料，只是隨機切分不同，測試準確率就能從 ${pc(Math.min(...sp))} 跳到 ${pc(Math.max(...sp))}——如果你只切一次，剛好切到 ${pc(Math.max(...sp))}，就會以為模型很好。10 折交叉驗證讓每一筆資料都當過一次測試資料，給出平均 ${pc(S.mean(fd))} 和它的波動（± ${(S.sd(fd) * 100).toFixed(1)}）。用它來挑深度，才不會被運氣騙到。AI Studio 的 Cross Validation 運算子＝scikit-learn 的 cross_val_score(model, X, y, cv=10)。`));
+      out.append(note(`同一個模型、同一份資料，只是隨機切分不同，測試準確率就能從 ${pc(Math.min(...sp))} 跳到 ${pc(Math.max(...sp))}——如果你只切一次，剛好切到 ${pc(Math.max(...sp))}，就會以為模型很好。10 折交叉驗證讓每一筆資料都當過一次測試資料，給出平均 ${pc(S.mean(fd))} 和它的波動（± ${(S.sd(fd) * 100).toFixed(1)}）。用它來挑深度，比較不會被運氣影響。AI Studio 的 Cross Validation 運算子＝scikit-learn 的 cross_val_score(model, X, y, cv=10)。`));
     }
     box.append(out); draw();
   })();
@@ -112,11 +112,11 @@
       const found = lost > 0 && G.chk;
       res.append(h('div', { class: 'kpi', style: { margin: '10px 0' } }, kpi('被截掉', nf(lost) + ' 列', lost ? 'bad' : 'good'), kpi('有沒有人發現', lost === 0 ? '沒有遺漏' : found ? '當場發現' : '沒有', lost && !found ? 'bad' : 'good')));
       let msg;
-      if (lost === 0) msg = f === 'flow' ? '直接讀 CSV 沒有 65,536 或 1,048,576 列的上限；流程每一步都看得到，換一份資料重跑即可。' : '這次沒超過上限——但下週資料變多就可能超過，而且不會有人提醒你。';
+      if (lost === 0) msg = f === 'flow' ? '直接讀 CSV 沒有 65,536 或 1,048,576 列的上限；流程每一步都看得到，換一份資料重跑即可。' : '這次沒超過上限。但下週資料變多就可能超過，而且不會有提醒。';
       else if (found) msg = `Statistics 顯示匯入 ${nf(got)} 筆，和檢驗所說的 ${nf(rows)} 筆對不上，當場就知道少了 ${nf(lost)} 筆。英國那次只要做這個比對就會發現。`;
       else msg = `${nf(lost)} 列沒有任何錯誤訊息就消失了。英國 2020 年的情況更糟：每位個案在範本裡佔好幾列，一份 .xls 只裝得下約 1,400 例，9/25–10/2 共 15,841 例陽性沒進入接觸者追蹤。`;
       res.append(note(msg));
     }
-    box.append(h('div', { class: 'row' }, seg([['xls', '.xls（上限 65,536 列）'], ['xlsx', '.xlsx（上限 1,048,576 列）'], ['flow', 'AI Studio／Python']], () => f, v => f = v, draw), U.slider('檢驗所傳來的資料列數', 10000, 1500000, 5000, () => rows, v => rows = +v, draw, v => nf(+v) + ' 列')), ck('匯入後用 Statistics 比對筆數（M1 第 12 頁的習慣）', () => G.chk, v => G.chk = v), res); draw();
+    box.append(h('div', { class: 'row' }, seg([['xls', '.xls（上限 65,536 列）'], ['xlsx', '.xlsx（上限 1,048,576 列）'], ['flow', 'AI Studio／Python']], () => f, v => f = v, draw), U.slider('檢驗所傳來的資料列數', 10000, 1500000, 5000, () => rows, v => rows = +v, draw, v => nf(+v) + ' 列')), ck('匯入後用 Statistics 比對筆數（M1 第 11 頁）', () => G.chk, v => G.chk = v), res); draw();
   })();
 })();

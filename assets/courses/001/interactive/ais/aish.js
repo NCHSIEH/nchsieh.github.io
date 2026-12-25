@@ -86,15 +86,15 @@ T(sv, X0 + 5 * CW + 6, RY + 15, '← 角色 Role', { fs: 10.5, c: 'var(--muted)'
           return tween(700, p => cols.forEach((c, j) => { const r = roles[j]; if (r === 'id') c.g.setAttribute('opacity', 1 - .55 * p); }), next); }, 400,
         next => {
           if (mode === 'ok') { out.textContent = '✓ 可以訓練'; out.style.fill = C.good; out2.textContent = 'X＝age、sex、bmi；y＝readmit'; out3.textContent = 'pat_id 留在表上，方便事後對回病人'; s2.textContent = '等同 Python 的 X = df[[...]]、y = df["readmit"]——只是用角色「標」出來，不用拆表'; }
-          else if (mode === 'nolabel') { yb.setAttribute('stroke', C.bad); out.textContent = '✘ 執行失敗'; out.style.fill = C.bad; out2.textContent = 'Input example set does not'; out3.textContent = 'have a label attribute'; s2.textContent = '新手頭號報錯：模型找不到答案欄。回去加 Set Role，把目標欄設成 label'; }
-          else { xb.setAttribute('stroke', C.bad); out.textContent = '⚠ 會跑，但結果不可信'; out.style.fill = C.bad; out2.textContent = '病歷號被當成特徵：模型可能'; out3.textContent = '硬背「哪個編號會再入院」'; s2.textContent = '不會報錯，最危險：編號跟答案碰巧有關時，準確率虛高。識別碼一律設成 id'; }
+          else if (mode === 'nolabel') { yb.setAttribute('stroke', C.bad); out.textContent = '✘ 執行失敗'; out.style.fill = C.bad; out2.textContent = 'Input example set does not'; out3.textContent = 'have a label attribute'; s2.textContent = '最常見的報錯：模型找不到答案欄。回去加 Set Role，把目標欄設成 label'; }
+          else { xb.setAttribute('stroke', C.bad); out.textContent = '⚠ 會跑，但結果不可信'; out.style.fill = C.bad; out2.textContent = '病歷號被當成特徵：模型可能'; out3.textContent = '硬背「哪個編號會再入院」'; s2.textContent = '不會報錯，所以更危險：編號跟答案碰巧有關時，準確率會虛高。識別碼一律設成 id'; }
           return tween(300, () => {}, next); }]);
     }
     const MS = [['正確設定', 'ok'], ['忘了設 label', 'nolabel'], ['病歷號沒設 id', 'idleak']];
     const bs = MS.map(([t, m], i) => btn(t, () => { mode = m; bs.forEach((b, k) => b.classList.toggle('primary', k === i)); play(); })); bs[0].classList.add('primary');
     box.append(h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, btn('▶ 重播', play), ...bs), sv.parentNode,
       note('Role 不會改動任何數值，它只是告訴後面的運算子「這一欄拿來做什麼」。label 是答案 y、regular 是特徵 X、id 留著對回病人但不進模型。忘了設 label 會直接報錯；病歷號留在 regular 卻不會報錯，只會讓模型背編號——這種錯更難發現。'),
-      src('欄位與資料同講義第 20 頁（示意）；報錯訊息見第 39 頁，常見卡關比例見第 43 頁。'));
+      src('欄位與資料同講義第 20 頁（示意）；報錯訊息見第 39 頁，常見卡關點見第 43 頁。'));
     onVisible(sv, play);
   })();
 
@@ -158,7 +158,7 @@ T(sv, X0 + 5 * CW + 6, RY + 15, '← 角色 Role', { fs: 10.5, c: 'var(--muted)'
     const ACC = [.696, .764, .718, .685, .786, .741, .707, .775, .730, .718];
     const mean = ACC.reduce((a, b) => a + b) / 10, sd = Math.sqrt(ACC.reduce((a, b) => a + (b - mean) ** 2, 0) / 9);
     const W = 860, H = 390, sv = svgBox(wrap(), W, H), sq = seq();
-    T(sv, 24, 24, 'Titanic 891 人，平均分成 10 份（分層抽樣）', { fs: 12.5, w: 700 });
+    T(sv, 24, 24, '仿 Titanic 的模擬資料 891 筆，平均分成 10 份（分層抽樣）', { fs: 12.5, w: 700 });
     const FX = 24, FW = 80;
     const folds = ACC.map((_, i) => { const r = R(sv, FX + i * FW, 34, FW - 6, 34, { f: '#e7f2ef', st: C.accent, rx: 5 }); const t = T(sv, FX + i * FW + (FW - 6) / 2, 56, `第 ${i + 1} 份`, { a: 'middle', fs: 11, w: 700 }); return { r, t }; });
     // 內層畫布
@@ -182,13 +182,13 @@ T(sv, X0 + 5 * CW + 6, RY + 15, '← 角色 Role', { fs: 10.5, c: 'var(--muted)'
         return tween(RM ? 1 : (i < 2 ? 900 : 420), p => { mod.setAttribute('opacity', 1); mod.setAttribute('cx', lerp(200, 300, p)); if (p > .95) { accT.textContent = `Accuracy ${(v * 100).toFixed(1)}%`; dots[i].setAttribute('opacity', 1); } }, next); }, i < 2 ? 400 : 120));
       steps.push(next => { mod.setAttribute('opacity', 0); s1.textContent = `10 輪平均：${(mean * 100).toFixed(1)}% ± ${(sd * 100).toFixed(1)}%`; s2.textContent = '每一筆資料剛好當過一次考卷；報告時寫「平均 ± 標準差」';
         return tween(500, p => mL.setAttribute('opacity', p), next); }, 400,
-        next => { s3.textContent = '對照：只切一次 70/30，換 60 個亂數種子，準確率從 67.9% 跳到 76.5%（紅色區間）'; s4.textContent = '挑到好運的種子等於自欺欺人——作業與論文一律報 10 折交叉驗證的平均 ± 標準差';
+        next => { s3.textContent = '對照：只切一次 70/30，換 60 個亂數種子，準確率從 67.9% 跳到 76.5%（紅色區間）'; s4.textContent = '只報最高的那一次會高估模型。作業與論文都報 10 折交叉驗證的平均 ± 標準差';
           return tween(500, p => band.setAttribute('opacity', .7 * p), next); });
       sq.run(steps);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
       note('Cross Validation 是一個「容器」：雙擊進去，左欄放訓練、右欄放 Apply Model 與 Performance。外層把資料分 10 份，輪流拿 1 份當考卷、9 份訓練，跑 10 次再平均。比起只切一次，平均 ± 標準差才說得出「這個模型大概有多準、會晃多少」。等同 Python 的 cross_val_score(cv=10)。'),
-      src('每輪準確率為示意，平均 73.2%、標準差 3.4% 與單次切分 67.9%–76.5% 同講義第 43 頁實測。'));
+      src('每輪準確率為示意，平均 73.2%、標準差 3.4% 與單次切分 67.9%–76.5% 來自講義第 43 頁的模擬資料（仿 Titanic 結構 891 筆），不是真實乘客。'));
     onVisible(sv, play);
   })();
 

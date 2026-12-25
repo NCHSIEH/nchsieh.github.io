@@ -21,7 +21,7 @@
     <div class="code">SUPPLEMENT · 自動化與 Agent 工具 · 自學層級</div>
     <h1>n8n 入門與 AI Agent 實作</h1>
     <p class="lead">從沒用過 n8n，到自己動手做出一個會查資料、會用工具的 AI Agent，最後把 M8 的長照 3.0 Chatflow 接進 n8n，變成每天自動跑的批次產線。這一頁把安裝指令、Expression 取值、If 判斷、Agent 的子節點、$fromAI() 與批次呼叫 Dify 都做成可以自己操作的模擬。</p>
-    <div class="chips"><span class="tag">兩個動手範例：每日天氣提醒、多工具 AI Agent</span><span class="tag amber">★ n8n × Dify 長照 3.0 批次評估</span><span class="tag gray">Agent 迴圈、四段式提示、n8n vs Dify 選型等觀念見 M8；模擬器為教學示意</span></div>
+    <div class="chips"><span class="tag">兩個動手範例：每日天氣提醒、多工具 AI Agent</span><span class="tag amber">n8n × Dify 長照 3.0 批次評估</span><span class="tag gray">Agent 迴圈、四段式提示、n8n vs Dify 選型等觀念見 M8；模擬器為教學示意</span></div>
   <div class="note" id="outcomes"><b>學完這份講義，你要能做到</b>
     <ol style="margin:6px 0 4px 1.3em;padding:0">
       <li>在 Windows 上用 Docker 跑起 n8n，並說出它的定位與六個核心概念　<a href="#p01">第 01 節</a>、<a href="#p02">第 02 節</a>、<a href="#p03">第 03 節</a></li>
@@ -37,7 +37,7 @@
     <div class="ph"><span class="num">01</span><div><h2>n8n 是什麼：六個核心概念</h2><div class="en">NODE · WORKFLOW · TRIGGER · CREDENTIAL · EXECUTION · EXPRESSION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 4–8 頁（PART 01）</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p19">工具全景與 n8n／Dify 選型見 M8 第 19 節 →</a></div>
-    <p class="one">一個「用畫的」自動化平台：把不同服務串接起來，中間可以放邏輯判斷，也可以放一顆會思考的 AI Agent。共同骨架：Trigger（什麼時候）→ 抓資料或接收事件 → 判斷／處理 → 輸出或通知。</p>
+    <p class="one">用「畫流程圖」的方式做自動化：把不同服務接在一起，中間可以加判斷，也可以放一個 AI Agent。共同骨架：Trigger（什麼時候）→ 抓資料或接收事件 → 判斷／處理 → 輸出或通知。</p>
     <div class="concept">
       <div><b>n8n 是</b>開源可自架（fair-code）；400＋內建節點；原生支援 AI Agent；邏輯太複雜時有 Code 節點救援</div>
       <div><b>n8n 不是</b>不是資料庫；不是專門的 LLM 應用平台（RAG 不如 Dify 精緻）；自架版不是零維運</div>
@@ -49,7 +49,7 @@
   <section class="part" id="p02" data-t="Windows 安裝">
     <div class="ph"><span class="num">02</span><div><h2>Windows 安裝全流程：WSL2 → Docker Desktop → n8n</h2><div class="en">SELF-HOSTED · COMMUNITY EDITION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 10–15、17 頁（PART 02）</p>
-    <p class="one">只想先看看長什麼樣子 → 用 Cloud 免費試用；打算做專題、或會處理機構／健康資料 → 自架，資料不出自己的電腦。不需要安裝 Node.js，也不需要會用 Linux。</p>
+    <p class="one">只想先看看長什麼樣子 → 用 Cloud 免費試用；打算做專題、或會處理機構／健康資料 → 自架，流程和金鑰留在自己的電腦（呼叫雲端 AI 時，送出的內容仍會離開）。不需要安裝 Node.js，也不需要會用 Linux。</p>
     <div class="wd"><div class="wh"><h3>安裝檢核（每一步都有驗證方式）</h3><span class="tag">可勾選進度</span></div><div id="w-install"></div></div>
     <div class="wd"><div class="wh"><h3>啟動指令產生器</h3><span class="tag amber">核心互動</span></div><p class="hint">拿掉某個參數，看會出什麼事。</p><div id="w-cmd"></div></div>
     <div class="wd"><div class="wh"><h3>Docker volume：更新 n8n 時 workflow 為什麼不會不見</h3><span class="tag blue">講義第 14、18 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「沒有 -v」，看刪掉舊容器之後還剩什麼。</p><div id="w-volume"></div></div>
@@ -58,7 +58,7 @@
   <section class="part" id="p03" data-t="安裝問題排除">
     <div class="ph"><span class="num">03</span><div><h2>安裝常見問題與日常操作</h2><div class="en">TROUBLESHOOTING</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 16、18–19 頁</p>
-    <p class="one">卡關時的通則：先看 Docker Desktop 的 Containers 分頁確認容器狀態，再點該容器的 Logs 看錯誤訊息——九成問題在這裡就能定位。停止容器不會刪掉資料；資料存在 volume 裡，更新版本後 workflow 與憑證都會保留。</p>
+    <p class="one">卡關時的通則：先看 Docker Desktop 的 Containers 分頁確認容器狀態，再點該容器的 Logs 看錯誤訊息。停止容器不會刪掉資料；資料存在 volume 裡，更新版本後 workflow 與憑證都會保留。</p>
     <div class="wd"><div class="wh"><h3>症狀 → 處方</h3><span class="tag amber">練習</span></div><div id="w-fix"></div></div>
   <div class="wd"><div class="wh"><h3>真實案例：你的 n8n 有沒有 Ni8mare 漏洞？</h3><span class="tag blue">CVE-2026-21858・CVSS 10</span></div><p class="hint">選你自架的 n8n 版本與使用方式，看風險等級與該做什麼。對應講義 n8n 入門第 19 頁。</p><div id="w-n8nver"></div></div>
   </section>
@@ -73,15 +73,15 @@
   <section class="part" id="p05" data-t="資料流與 Expression">
     <div class="ph"><span class="num">05</span><div><h2>資料怎麼在節點之間流動：Item 與 Expression</h2><div class="en">EVERY NODE RUNS ONCE PER ITEM</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 28–30 頁（PART 04）</p>
-    <p class="one">每個節點輸出的都是一個陣列，裡面是一筆一筆的 item；節點會對每一筆 item 各執行一次——上一步輸出 10 筆，下一個 HTTP Request 就被呼叫 10 次。看到中括號 [ ]，取值就要加索引。</p>
+    <p class="one">每個節點輸出的都是一個陣列，裡面是一筆一筆的 item；節點會對每一筆 item 各執行一次：上一步輸出 10 筆，下一個 HTTP Request 就被呼叫 10 次。看到中括號 [ ]，取值就要加索引。</p>
     <div class="wd"><div class="wh"><h3>Expression 練習場</h3><span class="tag amber">核心互動</span></div><p class="hint">左邊是上一個節點（Open-Meteo）的輸出；在右邊輸入表達式，看算出來的值（支援 $json 的欄位與陣列取值）。</p><div id="w-expr"></div></div>
     <div class="wd"><div class="wh"><h3>Item 心智模型</h3><span class="tag amber">互動</span></div><div id="w-items"></div></div>
   </section>
 
   <section class="part" id="p06" data-t="範例一：每日天氣提醒">
-    <div class="ph"><span class="num">06</span><div><h2>★ 範例一：每日天氣提醒</h2><div class="en">SCHEDULE → HTTP REQUEST → IF → SET</div></div></div>
+    <div class="ph"><span class="num">06</span><div><h2>範例一：每日天氣提醒</h2><div class="en">SCHEDULE → HTTP REQUEST → IF → SET</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 32–39 頁（PART 05）</p>
-    <p class="one">不需要任何帳號、任何金鑰，人人都能做完。做完你會擁有「定時 → 抓資料 → 判斷 → 輸出」這個萬用骨架。Schedule Trigger 只有在 workflow 已發布（Publish）時才會真的定時執行。</p>
+    <p class="one">不需要任何帳號、任何金鑰，人人都能做完。做完你會擁有「定時 → 抓資料 → 判斷 → 輸出」這個基本骨架。Schedule Trigger 只有在 workflow 已發布（Publish）時才會真的定時執行。</p>
     <div class="wd"><div class="wh"><h3>工作流程模擬：照講義設定，也故意設錯看看</h3><span class="tag amber">核心互動</span></div><p class="hint">API 回傳數值為示範；實際每天不同，結構固定。</p><div id="w-weather"></div></div>
   </section>
 
@@ -89,7 +89,7 @@
     <div class="ph"><span class="num">07</span><div><h2>AI Agent 節點：root node＋三種 sub node</h2><div class="en">CHAT MODEL · MEMORY · TOOLS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 41–47 頁（PART 06）</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p14">Agent 思考迴圈與 Chain／Agent 選型見 M8 第 14 節 →</a></div>
-    <p class="one">官方規定：AI Agent 至少要連接一個 Chat Model 與一個 Tool 才能執行；Memory 選填。1.82 版起 AI Agent 統一為 Tools Agent——看到教學要你「選擇 Agent Type」，那是舊版教學。能用 Basic LLM Chain 說清楚的任務，用 Chain 更穩定。</p>
+    <p class="one">AI Agent 一定要接 Chat Model；n8n 官方文件也要求至少接一個 Tool，Memory 選填。1.82 版起 AI Agent 統一為 Tools Agent——看到教學要你「選擇 Agent Type」，那是舊版教學。能用 Basic LLM Chain 說清楚的任務，用 Chain 更穩定。</p>
     <div class="wd"><div class="wh"><h3>把插槽接起來</h3><span class="tag amber">核心互動</span></div><div id="w-agent"></div></div>
     <div class="wd"><div class="wh"><h3>AI Agent 的思考迴圈：資訊不夠就再呼叫一次工具</h3><span class="tag blue">講義第 47 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「工具一直失敗」，看迴圈怎麼撞到上限。</p><div id="w-agentloop"></div></div>
     <div class="wd"><div class="wh"><h3>Tools 的四種主要類型</h3></div><div id="w-tooltypes"></div></div>
@@ -104,14 +104,14 @@
   </section>
 
   <section class="part" id="p09" data-t="範例二：多工具 Agent">
-    <div class="ph"><span class="num">09</span><div><h2>★ 範例二：多工具 AI Agent Chatbot</h2><div class="en">CHAT TRIGGER · GEMINI · SIMPLE MEMORY · WIKIPEDIA · get_weather</div></div></div>
+    <div class="ph"><span class="num">09</span><div><h2>範例二：多工具 AI Agent Chatbot</h2><div class="en">CHAT TRIGGER · GEMINI · SIMPLE MEMORY · WIKIPEDIA · get_weather</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 54–60、62–66 頁（PART 08）</p>
-    <p class="one">Agent 不用你的工具時，九成不是模型笨，而是 Description 寫得不夠清楚。照講義 Step 7 的五句話測試：它要會自己挑對工具、記得上一句、不亂用工具、查不到時誠實說。</p>
+    <p class="one">Agent 不用你的工具時，多半是 Description 寫得不夠清楚，不是模型不夠好。照講義 Step 7 的五句話測試：它要會自己挑對工具、記得上一句、不亂用工具、查不到時誠實說。</p>
     <div class="wd"><div class="wh"><h3>測試對話（模擬）</h3><span class="tag amber">核心互動</span></div><p class="hint">切換設定再送出同一句話，比較 Agent 的行為。工具回傳與座標為示意。</p><div id="w-chat"></div></div>
   </section>
 
   <section class="part" id="p10" data-t="$fromAI()">
-    <div class="ph"><span class="num">10</span><div><h2>$fromAI()：讓 Agent 自己決定要傳什麼參數</h2><div class="en">ANY PUBLIC API → A TOOL IN TEN MINUTES</div></div></div>
+    <div class="ph"><span class="num">10</span><div><h2>$fromAI()：讓 Agent 自己決定要傳什麼參數</h2><div class="en">ANY PUBLIC API → A TOOL</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 61 頁</p>
     <p class="one">這些不是「取值」而是「提示」：Agent 依上下文自己想出該填的值，找不到線索時甚至會反問使用者。只在「連接到 AI Agent 的 Tool 節點」裡有效；key 只能用英數字、底線、連字號。</p>
     <div class="wd"><div class="wh"><h3>$fromAI() 產生器</h3><span class="tag amber">互動</span></div><div id="w-fromai"></div></div>
@@ -126,12 +126,12 @@
     <div class="wd"><div class="wh"><h3>Test URL vs Production URL：Publish 之後才一直收</h3><span class="tag blue">講義第 70 頁</span><span class="tag amber">動畫</span></div><p class="hint">一天 8 次請求，各被哪個網址收到？</p><div id="w-testprod"></div></div>
   </section>
 
-  <section class="part" id="p12" data-t="★ n8n × Dify 批次評估">
-    <div class="ph"><span class="num">12</span><div><h2>★ 實作：n8n × Dify 長照 3.0 批次評估</h2><div class="en">SCHEDULE → SHEETS → LOOP → HTTP (DIFY) → WRITE BACK → NOTIFY</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 73–84、87–88 頁（PART 10、11 與實戰實證）</p>
+  <section class="part" id="p12" data-t="n8n × Dify 批次評估">
+    <div class="ph"><span class="num">12</span><div><h2>實作：n8n × Dify 長照 3.0 批次評估</h2><div class="en">SCHEDULE → SHEETS → LOOP → HTTP (DIFY) → WRITE BACK → NOTIFY</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 73–83、87–88 頁（PART 10、11 與匯入檔）</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../dify/#p09">Dify 端的長照七節點流程見 Dify 實作手冊互動頁 →</a></div>
-    <p class="one">Dify 端完全不用改——它已經是一個可被呼叫的 API；n8n 端只需一個 HTTP Request 節點，就能把整套專業判斷變成流水線的一站。最常見的整合失敗：下拉選項的值對不上。</p>
-    <div class="wd"><div class="wh"><h3>批次模擬：8 筆虛構個案</h3><span class="tag amber">核心互動</span></div><p class="hint">依講義設定，也可以故意拔掉某一項看會出什麼錯。本頁依 M9 加上一條規則：Dify 回傳「無法判定／需人工覆核」的個案不寫回額度，改發通知給督導。</p><div id="w-batch"></div></div>
+    <p class="one">Dify 端完全不用改——它已經是一個可被呼叫的 API；n8n 端只需一個 HTTP Request 節點，就能把判斷接進每天自動跑的批次。最常見的整合失敗：下拉選項的值對不上，例如 Dify 只收「第1類」，寫成「第 1 類」就會被拒收。</p>
+    <div class="wd"><div class="wh"><h3>批次模擬：8 筆虛構個案</h3><span class="tag amber">核心互動</span></div><p class="hint">依講義設定，也可以故意拿掉某一項，看會出什麼錯。Dify 回傳「無法判定」的個案不寫回額度，改通知督導（M9）。</p><div id="w-batch"></div></div>
     <div class="wd"><div class="wh"><h3>從試算表到 Dify：三個欄位怎麼對上</h3><span class="tag blue">講義第 79–80 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「直接送出」，看沒有 Set 正規化時 Dify 回什麼。</p><div id="w-mapping"></div></div>
     <div class="wd"><div class="wh"><h3>放大到 500 筆：Batch Size、Wait 與 Retry 怎麼設？</h3><span class="tag blue">500 筆個案 × 模型速率上限</span></div><p class="hint">事件模擬：每份評估約 4,500–7,500 tokens，模型有每分鐘 token 與次數上限（免費額度沿用 Dify 頁的假設）。調整 Loop Over Items、Wait 與 Retry On Fail，看多少筆會失敗、要跑多久。</p><div id="w-rate"></div></div>
     <div class="wd"><div class="wh"><h3>n8n vs Dify：全面對照與情境選擇</h3><span class="tag amber">互動</span></div><div id="w-nvd"></div></div>
@@ -139,7 +139,7 @@
 
   <section class="part" id="p13" data-t="術語、測驗與回顧">
     <div class="ph"><span class="num">13</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 85–96 頁（延伸、實戰實證、總複習、回顧、27 詞速查表與參考文獻）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 84–86、89–96 頁（延伸、總複習、回顧、27 詞速查表與參考文獻）</p>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（10 題）</h3></div><div id="w-final"></div></div>
     <div class="wd"><div class="wh"><h3>重點回顧</h3></div><div id="w-review"></div></div>
@@ -148,10 +148,10 @@
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
-<script src="n8na.js"></script>
-<script src="n8nb.js?v=592e5841e2"></script>
-<script src="n8nc.js?v=6013ffaa2a"></script>
-<script src="n8ne.js"></script>
-<script src="n8nh.js?v=3edb7fdc3b"></script>
+<script src="n8na.js?v=e118ac4c65"></script>
+<script src="n8nb.js?v=7aec6060e1"></script>
+<script src="n8nc.js?v=73f588bd86"></script>
+<script src="n8ne.js?v=4ef419f242"></script>
+<script src="n8nh.js?v=59e6eba00c"></script>
 </body>
 </html>
