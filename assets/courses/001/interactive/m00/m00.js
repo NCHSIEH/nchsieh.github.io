@@ -1,0 +1,153 @@
+/* 00 課程地圖：週次時間軸、單元因果圖、評量試算、第一週檢核 */
+(function () {
+  'use strict';
+  const { h, $, s, Store } = U;
+  U.initModule('m00');
+  const PC = { A: ['#2b6cb0', '#ebf3fb'], B: ['#b24e1c', '#fbefe6'], C: ['#0d747e', '#e6f4f5'], X: ['#5d6774', '#eceae4'] };
+  const PN = { A: 'Phase A 資料科學基礎', B: 'Phase B 進階模型與深度學習', C: 'Phase C NLP 與生成式 AI 應用', X: '彈性週' };
+  const get = (k, d) => { const v = Store.get(k, d); return v && typeof v === 'object' ? v : d; };
+
+  // ================= P01 週次時間軸 =================
+  // [週, 日期, 階段, 單元, 主題, 里程碑[[類型, 說明, 連結, 連結文字]], 單元頁, 按鈕文字]
+  const WK = [
+    [1, '2/25', 'A', '00・M0', '課程介紹、導論與工具鏈建置', [['事', '選定題目方向，第 4 週前都還能調整', '../m0/#p11', '選題健檢']], '../m0/', 'M0 導論與工具鏈'],
+    [2, '3/4', 'A', 'M1', '資料存取、整理與合併', [['事', '上課前交一頁專案說明（不計分）', '../m0/#p10', '看專案界定'], ['事', 'Lab 1（算在課堂參與 10%）']], '../m1/', 'M1 資料工程'],
+    [3, '3/11', 'A', 'M1', '資料品質、探索與特徵工程', [['事', 'Lab 2（算在課堂參與 10%）']], '../m1/#p06', 'M1 遺失值與後續段落'],
+    [4, '3/18', 'A', 'M2-1', '監督式學習 I：迴歸', [['發', 'Task 1 案例研究：公布題目（占 30%，W10 發表）']], '../m2-1/', 'M2-1 迴歸'],
+    [5, '3/25', 'A', 'M2-2', '監督式學習 II：分類與模型評估', [], '../m2-2/', 'M2-2 分類'],
+    [6, '4/1', 'A', 'M3', '非監督式學習：分群與降維', [['發', '作業一 顧客分群（占 15%，W9 繳交）', '../m3/#p13', '看作業一']], '../m3/', 'M3 分群與降維'],
+    [7, '4/8', 'B', 'M4', '集成與異常偵測（關聯規則、時間序列課後自學）', [], '../m4/', 'M4 進階監督式學習'],
+    [8, '4/15', 'B', 'M5', '深度學習 I：基礎與網路設計', [['發', '作業二 深度學習分類器（占 15%，W12 繳交）', '../m5/#p21', '看作業二']], '../m5/', 'M5 深度學習'],
+    [9, '4/22', 'B', 'M5', '深度學習 II：CNN 與實務', [['交', '作業一 顧客分群（15%）：PDF、截圖、流程檔', '../m3/#p13', '看作業一']], '../m5/#p13', 'M5 卷積與 CNN'],
+    [10, '4/29', 'B', 'M9 前半', '倫理導論；期中發表 Task 1', [['交', 'Task 1 案例研究發表（30%）：簡報、流程檔、書面摘要', '../m9/#p19', '發表前檢核清單']], '../m9/', 'M9 倫理與偏誤'],
+    [11, '5/6', 'C', 'M6', 'NLP 與文字探勘', [], '../m6/', 'M6 NLP 與文字探勘'],
+    [12, '5/13', 'C', 'M7', '生成式 AI：從 Transformer 到 LLM', [['交', '作業二 深度學習分類器（15%）：PDF、截圖、流程檔', '../m5/#p21', '看作業二']], '../m7/', 'M7 生成式 AI 基礎'],
+    [13, '5/20', 'C', 'M8', 'Dify I：平台入門、Chatbot 與提示詞', [['發', '期末專題構想書（占 10%，W14 繳交）', '../m8/#p17', '看期末專題']], '../m8/', 'M8 Dify 應用開發'],
+    [14, '5/27', 'C', 'M8', 'Dify II：知識庫（RAG）', [['交', '期末專題構想書（10%）：2–3 頁 PDF', '../m8/#p17', '看期末專題']], '../m8/#p07', 'M8 RAG 與切塊'],
+    [15, '6/3', 'C', 'M8', 'Dify III：Workflow、Agent 與工具', [['事', '領取 M9 自我檢核清單，依構想書回饋修正', '../m9/#p19', '檢核清單']], '../m8/#p14', 'M8 Agent 思考迴圈'],
+    [16, '6/10', 'C', 'M9 後半', '可解釋性與責任邊界；期末發表 Demo', [['交', '專題 Demo（和 W18 報告合占 20%）：App 網址、DSL、Tracing 截圖', '../m9/#p19', '發表前檢核清單']], '../m9/#p11', 'M9 可解釋性與責任'],
+    [17, '6/17', 'C', 'M10', '自學：Vibe Coding，用 AI 寫程式（不授課）', [['事', '交自學紀錄，算在課堂參與 10%', '../m10/#p18', '自學紀錄']], '../m10/', 'M10 Vibe Coding'],
+    [18, '6/24', 'X', '彈性週', '期末報告與總結', [['交', '期末報告（和 W16 Demo 合占 20%）', '../m8/#p17', '看期末專題']], null, null],
+  ];
+  const KD = { 發: ['發布', 'blue'], 交: ['繳交／發表', 'bad'], 事: ['要做的事', 'gray'] };
+  (function () {
+    let cur = 1; const out = h('div', { class: 'cm-out', 'aria-live': 'polite' }), grid = h('div', { class: 'cm-weeks' });
+    const btns = WK.map(w => { const [c, bg] = PC[w[2]], due = w[5].some(m => m[0] === '交'), pub = w[5].some(m => m[0] === '發');
+      const b = h('button', { class: 'cm-wk', style: { background: bg, borderColor: c }, 'aria-label': `第 ${w[0]} 週 ${w[3]}${due ? '，有繳交或發表' : ''}${pub ? '，有作業發布' : ''}` }, h('span', { class: 'n', style: { color: c } }, 'W' + w[0]), h('b', null, w[3].replace('・', '・\u200b')), h('span', { class: 'mk' }, due ? h('i', { class: 'due' }, '交') : '', pub ? h('i', { class: 'pub' }, '發') : ''));
+      b.onclick = () => { cur = w[0]; draw(); }; grid.append(b); return b; });
+    function draw() {
+      btns.forEach((b, i) => { b.classList.toggle('on', i + 1 === cur); b.setAttribute('aria-pressed', i + 1 === cur); });
+      const w = WK[cur - 1]; out.innerHTML = '';
+      out.append(h('div', { class: 'row' }, h('b', { style: { fontSize: '18px' } }, `第 ${w[0]} 週：${w[4]}`)),
+        h('div', { class: 'row', style: { margin: '4px 0 8px' } }, h('span', { class: 'tag', style: { background: PC[w[2]][1], color: PC[w[2]][0] } }, PN[w[2]]), h('span', { style: { fontSize: '14px', color: 'var(--muted)' } }, `2027/${w[1]}（週四，暫定）`)));
+      if (!w[5].length) out.append(h('p', { class: 'cm-ms' }, '這一週沒有作業發布或繳交。'));
+      w[5].forEach(m => out.append(h('p', { class: 'cm-ms' }, h('span', { class: 'tag ' + KD[m[0]][1] }, KD[m[0]][0]), ' ', m[1], m[2] ? h('span', null, '　', h('a', { href: m[2] }, m[3])) : '')));
+      out.append(h('div', { class: 'row', style: { marginTop: '10px' } }, w[6] ? h('a', { class: 'btn primary', href: w[6], style: { textDecoration: 'none' } }, `前往 ${w[7]} →`) : h('span', { style: { fontSize: '14px', color: 'var(--muted)' } }, '這週沒有新單元，用來完成期末報告。')));
+    }
+    $('#w-weeks').append(grid, h('div', { class: 'legend', style: { margin: '10px 0' } }, h('span', null, h('i', { style: { background: '#c0392b' } }), '交＝繳交或發表'), h('span', null, h('i', { style: { background: '#2b6cb0' } }), '發＝作業發布'), ['A', 'B', 'C'].map(k => h('span', null, h('i', { style: { background: PC[k][1], border: '1px solid ' + PC[k][0] } }), 'Phase ' + k))), out);
+    draw();
+  })();
+
+  // ================= P02 單元因果圖 =================
+  // 代號: [階段, 名稱, 週次, 為什麼需要, 解決（與海報一致）, 連結]
+  const N = {
+    '00': ['A', '課程介紹', 'W1', '先知道整學期要做什麼、怎麼評分，才能選好題目。', '為什麼組織需要資料科學人才', '../'],
+    'M0': ['A', '導論與工具鏈', 'W1', '把模糊的需求寫成做得到的專案，後面每一步才有方向。', '模糊需求 → 可執行專案', '../m0/'],
+    'M1': ['A', '資料工程', 'W2–W3', '資料有缺值、離群值或洩漏，再好的模型也救不回來。', '髒資料 → 可建模資料', '../m1/'],
+    'M2-1': ['A', '迴歸', 'W4', '要預測一個數字，就用迴歸；切分與評估的觀念也從這裡開始。', '房價、業績、顧客終身價值預測', '../m2-1/'],
+    'M2-2': ['A', '分類', 'W5', '要判斷屬於哪一類，就用分類。混淆矩陣和交叉驗證後面還會一直用到。', '違約、流失、疾病風險分類', '../m2-2/'],
+    'M3': ['A', '分群與降維', 'W6', '手上沒有標準答案時，用分群和降維找出資料裡的結構。', '顧客分群、精準行銷（作業一）', '../m3/'],
+    'M4': ['B', '集成、異常與關聯', 'W7', '單一模型不夠準、異常又幾乎沒有標籤時，需要換一種做法。', '詐欺偵測、瑕疵檢測、商品推薦', '../m4/'],
+    'M5': ['B', '深度學習', 'W8–W9', '影像不是表格，很難靠人設計特徵，要讓網路自己學。', '影像分類、瑕疵辨識、糖尿病（作業二）', '../m5/'],
+    'M9 前半': ['B', '倫理導論', 'W10', '模型已經會影響個人，要檢查它對誰不準、對誰不公平。', '模型越強，愈要先問「這樣做對嗎」', '../m9/'],
+    'M6': ['C', 'NLP 與文字探勘', 'W11', '病歷、交班和問卷多半是文字，要先轉成可以分析的資料。', '客服文字分類、情感分析', '../m6/'],
+    'M7': ['C', '生成式 AI 基礎', 'W12', '先懂 token、RAG 和幻覺，到 Dify 才知道每個設定在調什麼。', '用 LLM 生成內容、初步問答系統', '../m7/'],
+    'M8': ['C', 'Dify 應用開發', 'W13–W15', '把模型、知識庫和程式組成別人能用的系統，期末專題就在這裡做。', '衛教 Chatbot、長照智能助理', '../m8/'],
+    'M9 後半': ['C', '可解釋性與責任', 'W16', '交給別人用之前，要說得出為什麼這樣判斷、出錯誰負責。', '上線前說明「為什麼這樣判斷」', '../m9/#p11'],
+    'M10': ['C', 'Vibe Coding', 'W17', '現成平台做不到時，請 AI 幫忙寫程式，把成果放上公開網址。', '把分析成果變成能上線的產品', '../m10/'],
+  };
+  // [前置, 後續, 傳下去的能力]：依各單元講義第 3 頁「需要先會」，與海報一致
+  const E = [
+    ['00', 'M0', '課程地圖'], ['M0', 'M1', '專案流程'], ['M1', 'M2-1', '缺值與離群、縮放、資料洩漏'], ['M2-1', 'M2-2', '建模流程與評估'], ['M1', 'M2-2', '資料洩漏'], ['M1', 'M3', '縮放'], ['M0', 'M3', '專案流程'],
+    ['M2-2', 'M4', '混淆矩陣與交叉驗證'], ['M1', 'M4', '資料洩漏'], ['M2-2', 'M5', 'Logistic 迴歸與交叉驗證'], ['M4', 'M5', '梯度提升樹'], ['M2-2', 'M9 前半', '混淆矩陣'], ['M5', 'M9 前半', '捷徑學習'],
+    ['M1', 'M6', '資料清理與特徵工程'], ['M2-2', 'M6', '分類評估'], ['M6', 'M7', '詞袋與 TF-IDF'], ['M0', 'M7', 'AI 基本概念'], ['M7', 'M8', 'Embedding 與 RAG、提示詞、四條紅線'],
+    ['M9 前半', 'M9 後半', '子群體稽核'], ['M5', 'M9 後半', 'CNN（Grad-CAM 要解釋的模型）'], ['M8', 'M10', 'Agent 與工具調用'], ['M9 後半', 'M10', '四條紅線'],
+  ];
+  (function () {
+    let cur = 'M2-2'; const map = h('div', { class: 'cm-map' }), out = h('div', { class: 'cm-out', 'aria-live': 'polite' }), B = {};
+    const sv = s('svg', { class: 'cm-lines', 'aria-hidden': 'true' }, map);
+    ['A', 'B', 'C'].forEach(p => { const r = h('div', { class: 'cm-nodes' }); Object.entries(N).filter(([, v]) => v[0] === p).forEach(([k, v]) => { const b = h('button', { class: 'cm-node', 'data-k': k, style: { borderColor: PC[p][0] } }, h('b', { style: { color: PC[p][0] } }, k), h('span', null, v[1])); b.onclick = () => { cur = k; draw(); }; B[k] = b; r.append(b); });
+      map.append(h('div', { class: 'cm-lane', style: { background: PC[p][1] } }, h('div', { class: 'cm-ph', style: { color: PC[p][0] } }, 'Phase ' + p), r)); });
+    function lines() {
+      sv.innerHTML = ''; const R = map.getBoundingClientRect(); sv.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
+      E.filter(e => e[0] === cur || e[1] === cur).forEach(([a, b]) => { const p = B[a].getBoundingClientRect(), q = B[b].getBoundingClientRect(), col = b === cur ? '#2b6cb0' : '#b45309';
+        // 同一列走上方弧線；跨列由上邊到下邊
+        const same = Math.abs(p.top - q.top) < 8, dn = q.top > p.top, off = b === cur ? -6 : 6;
+        const x1 = p.left + p.width / 2 - R.left + off, x2 = q.left + q.width / 2 - R.left + off, y1 = (same ? p.top : dn ? p.bottom : p.top) - R.top, y2 = (same ? q.top : dn ? q.top : q.bottom) - R.top, m = same ? y1 - 18 : (y1 + y2) / 2, d = same || dn ? -1 : 1;
+        s('path', { d: `M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2 + 5 * d}`, fill: 'none', stroke: col, 'stroke-width': 2.2 }, sv);
+        s('path', { d: `M${x2} ${y2} l-5 ${8 * d} h10 z`, fill: col }, sv); });
+    }
+    const list = (t, es, i, col, none) => h('div', { class: 'cm-list', style: { borderColor: col } }, h('b', { style: { color: col } }, t), es.length ? h('ul', null, es.map(e => h('li', null, h('button', { class: 'cm-link', onclick: () => { cur = e[i]; draw(); } }, e[i] + ' ' + N[e[i]][1]), '：' + e[2]))) : h('p', { style: { margin: '4px 0 0', fontSize: '14px' } }, none));
+    function draw() {
+      const pre = E.filter(e => e[1] === cur), nx = E.filter(e => e[0] === cur), P = new Set(pre.map(e => e[0])), Q = new Set(nx.map(e => e[1])), v = N[cur];
+      for (const k in B) { const b = B[k]; b.classList.toggle('sel', k === cur); b.classList.toggle('pre', P.has(k)); b.classList.toggle('nxt', Q.has(k)); b.classList.toggle('dim', k !== cur && !P.has(k) && !Q.has(k)); b.setAttribute('aria-pressed', k === cur); }
+      out.innerHTML = '';
+      out.append(h('b', { style: { fontSize: '18px' } }, `${cur} ${v[1]}`), h('span', { style: { marginLeft: '8px', fontSize: '14px', color: 'var(--muted)' } }, v[2]), h('p', { style: { margin: '4px 0 2px' } }, h('b', null, '為什麼需要：'), v[3]), h('p', { style: { margin: '0 0 10px' } }, h('b', null, '解決：'), v[4]),
+        h('div', { class: 'grid2' }, list('要先會', pre, 0, '#2b6cb0', '不需要，這裡是起點。'), list('會用在', nx, 1, '#b45309', cur === 'M10' ? '這是最後一個單元。' : '後面單元的「需要先會」沒有列到它；作業一和你的專題會用到。')),
+        h('div', { class: 'row', style: { marginTop: '12px' } }, h('a', { class: 'btn primary', href: v[5], style: { textDecoration: 'none' } }, cur === '00' ? '前往學習站首頁 →' : `前往 ${cur.split(' ')[0]} 互動頁 →`)));
+      lines();
+    }
+    $('#w-graph').append(map, h('div', { class: 'legend', style: { margin: '10px 0' } }, h('span', null, h('i', { style: { background: '#2b6cb0' } }), '藍＝要先會'), h('span', null, h('i', { style: { background: '#b45309' } }), '橘＝會用在')), out);
+    draw(); if (window.ResizeObserver) new ResizeObserver(lines).observe(map); else addEventListener('resize', lines);
+  })();
+
+  // ================= P03 評量總覽 =================
+  // [代號, 名稱, 占比, 發布, 繳交, 交付物, 顏色]
+  const A = [
+    ['part', '課堂參與', 10, '—', '整學期', 'Lab 完成度、討論與同儕回饋', '#5d6774'],
+    ['task1', 'Task 1 案例研究', 30, 'W4', 'W10 發表', '簡報、流程檔、書面摘要', '#2b6cb0'],
+    ['hw1', '作業一 顧客分群', 15, 'W6', 'W9 繳交', 'PDF、截圖、流程檔', '#6e3899'],
+    ['hw2', '作業二 深度學習分類器', 15, 'W8', 'W12 繳交', 'PDF、截圖、流程檔', '#b24e1c'],
+    ['plan', '期末專題 構想書', 10, 'W13', 'W14 繳交', '2–3 頁 PDF', '#28722d'],
+    ['demo', '期末專題 Demo＋報告', 20, '—', 'W16 Demo、W18 報告', 'App 網址、DSL、報告、Tracing 截圖', '#0d747e'],
+  ];
+  (function () {
+    const v = get('m00:score', {}); let goal = 80; const out = h('div', { class: 'cm-out', id: 'cm-res', 'aria-live': 'polite' }), inp = {};
+    const ok = x => typeof x === 'number' && x >= 0 && x <= 100, f1 = x => (Math.round(x * 10 + 1e-7) / 10).toFixed(1);
+    const read = i => i.value.trim() === '' ? null : Number(i.value);
+    const bar = h('div', { class: 'cm-bar', role: 'img', 'aria-label': A.map(a => `${a[1]} ${a[2]}%`).join('、') }, A.map(a => h('div', { style: { flex: a[2] + ' 0 0', background: a[6] } }, h('b', null, a[2] + '%'))));
+    const rows = A.map(a => { const i = h('input', { type: 'number', min: 0, max: 100, step: 'any', inputmode: 'decimal', placeholder: '未填', 'aria-label': a[1] + '分數', id: 'sc-' + a[0] }); if (ok(v[a[0]])) i.value = v[a[0]]; inp[a[0]] = i;
+      i.oninput = () => { const x = read(i); if (ok(x)) v[a[0]] = x; else delete v[a[0]]; Store.set('m00:score', v); draw(); };
+      return h('div', { class: 'cm-as' }, h('i', { style: { background: a[6] } }), h('div', { class: 't' }, h('b', null, a[1]), h('span', null, a[5])), h('div', { class: 'd' }, a[3] === '—' ? '' : a[3] + ' 發布 → ', h('b', null, a[4])), h('div', { class: 'p' }, a[2] + '%'), i); });
+    const gi = h('input', { type: 'number', min: 0, max: 100, id: 'sc-goal', 'aria-label': '目標總分' }); gi.value = goal; gi.oninput = () => { goal = read(gi); draw(); };
+    const clr = h('button', { class: 'btn sm' }, '清除分數'); clr.onclick = () => { A.forEach(a => { inp[a[0]].value = ''; delete v[a[0]]; }); Store.set('m00:score', v); draw(); };
+    function draw() {
+      out.innerHTML = ''; let bad = false, w = 0, sum = 0;
+      A.forEach(a => { const i = inp[a[0]], x = read(i), e = i.validity.badInput || (x !== null && !ok(x)); i.classList.toggle('err', e); if (e) bad = true; else if (x !== null) { w += a[2]; sum += a[2] * x; } });
+      const got = sum / 100, left = 100 - w, kp = (k, t) => h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v' }, t));
+      out.append(h('div', { class: 'kpi' }, kp('目前加權總分（未填當 0 分）', got.toFixed(2) + ' / 100'), kp('已填項目占比', w + '%'), kp('已填項目的平均', w ? f1(sum / w) : '—')));
+      let t; if (bad) t = '紅框的分數要在 0 到 100 之間，修正前不列入計算。';
+      else if (!ok(goal)) t = '目標總分要在 0 到 100 之間。';
+      else if (!w) t = '填入已知的分數，就能看到目前總分，以及剩下的項目平均要幾分。';
+      else if (!left) t = `六項都填完了，總分 ${got.toFixed(2)}，${sum >= goal * 100 ? '已達到' : '還沒達到'}目標 ${goal} 分。`;
+      else { const need = (goal * 100 - sum) / left; t = need <= 0 ? `已經達到目標 ${goal} 分，剩下 ${left}% 的項目仍要繳交。` : need > 100 ? `剩下 ${left}% 就算都拿滿分，總分是 ${(got + left).toFixed(2)}，達不到 ${goal} 分。` : `剩下 ${left}% 的項目平均要 ${(Math.ceil(need * 10 - 1e-7) / 10).toFixed(1)} 分，總分才會到 ${goal} 分。`; }
+      out.append(h('p', { id: 'cm-msg', style: { margin: '10px 0 0' } }, t));
+    }
+    $('#w-score').append(bar, h('div', { class: 'cm-tbl' }, rows), h('div', { class: 'row', style: { margin: '12px 0' } }, h('label', { class: 'ctl' }, '目標總分', gi), clr), out); draw();
+  })();
+
+  // ================= P04 第一週檢核 =================
+  const CK = [
+    ['pc', '帶筆電來上課', '建議記憶體 8GB 以上。深度學習那兩週比較吃資源，但一般筆電也能跑完，可以把 Epoch 調小。', '第 1 週帶來'],
+    ['ais', '試裝 RapidMiner AI Studio', '用學校 email 申請學生版授權。裝不起來也沒關係，第 1 週課堂會協助。', '第 1 週前', '../ais/#p05', '安裝步驟'],
+    ['disk', '確認磁碟空間', 'AI Studio 和課程檔案約需 5GB；之後要裝 Ollama 本機模型，再留 10GB。', '第 1 週前'],
+    ['topic', '想一個你在意的問題', '這是整學期的主線題目。還沒想到也可以，第 1 週會發選題示例一起討論。', '第 1 週課堂討論', '../m0/#p11', '選題健檢'],
+    ['key', '準備 Google 帳號', '之後在 Dify 會用它申請 Gemini 的 API 金鑰。免費額度常調整，以官網為準。', 'W12 前'],
+  ];
+  (function () {
+    const d = get('m00:first', {}), sum = h('p', { id: 'cm-cks', 'aria-live': 'polite', style: { margin: '10px 0 0', fontWeight: 600 } });
+    const draw = () => { const n = CK.filter(c => d[c[0]]).length, need = CK.slice(0, 4).filter(c => !d[c[0]]); sum.textContent = `完成 ${n} / ${CK.length}。` + (need.length ? `第 1 週還要處理：${need.map(c => c[1]).join('、')}。` : d.key ? '都準備好了。' : '第 1 週的項目都好了，Google 帳號 W12 前準備即可。'); };
+    $('#w-first').append(...CK.map(c => { const i = h('input', { type: 'checkbox', id: 'ck-' + c[0] }); i.checked = !!d[c[0]]; i.onchange = () => { d[c[0]] = i.checked; Store.set('m00:first', d); draw(); };
+      return h('div', { class: 'cm-ck' }, i, h('div', null, h('label', { for: 'ck-' + c[0] }, h('b', null, c[1])), ' ', h('span', { class: 'tag ' + (c[0] === 'key' ? 'gray' : 'amber') }, c[3]), h('p', null, c[2], c[4] ? h('span', null, ' ', h('a', { href: c[4] }, c[5])) : ''))); }), sum); draw();
+  })();
+})();

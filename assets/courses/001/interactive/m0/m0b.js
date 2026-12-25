@@ -46,7 +46,7 @@
 
   // ================= P08 工具 =================
   (function () {
-    const T = [['AI Studio（RapidMiner）', '主軸工具', 'W1–W11', '視覺化流程、不需程式基礎；課程既有流程檔最完整。原名 Altair AI Studio，Altair 併入 Siemens 後正式名稱為 RapidMiner AI Studio。', 'must'], ['Ollama', '輔助', 'W12 起', '本地端執行 LLM，資料不出你的機器（勿選 -cloud 雲端模型）。處理健康資料時是必要條件。', 'try'], ['Dify', 'Phase C 專屬', 'W13–W15、期末', '把模型變成可部署、可分享的應用；支援多家模型供應商。', 'later'], ['Anaconda／Jupyter', '延伸自學', '選讀', 'Python 延伸自學的配套教材；不列入評量。', 'opt'], ['n8n', '延伸自學', '補充教材', '把 Dify 應用接進排程與批次自動化。Dify 管知識與對話，n8n 管流程與整合。', 'opt']];
+    const T = [['AI Studio（RapidMiner）', '主軸工具', 'W1–W11 為主，M7–M10 也有少量', '視覺化流程、不需程式基礎；附 118 個流程檔。原名 Altair AI Studio，Altair 併入 Siemens 後正式名稱為 RapidMiner AI Studio。', 'must'], ['Ollama', '輔助', 'W12 起', '本地端執行 LLM，資料不出你的機器（勿選 -cloud 雲端模型）。處理健康資料時是必要條件。', 'try'], ['Dify', 'Phase C 專屬', 'W13–W15、期末', '把模型變成可部署、可分享的應用；支援多家模型供應商。', 'later'], ['Anaconda／Jupyter', '延伸自學', '選讀', 'Python 延伸自學的配套教材；不列入評量。', 'opt'], ['n8n', '延伸自學', '補充教材', '把 Dify 應用接進排程與批次自動化。Dify 管知識與對話，n8n 管流程與整合。', 'opt']];
     const TAG = { must: ['今天必裝', 'good'], try: ['今天可試裝', 'amber'], later: ['W13 前準備', 'blue'], opt: ['選讀', 'gray'] };
     const g = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(300px,100%),1fr))', gap: '10px' } });
     T.forEach(([n, r, w, d, k]) => g.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 12px', background: '#fff' } }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, n), h('span', { class: 'tag ' + TAG[k][1] }, TAG[k][0])), h('div', { style: { fontSize: '12.5px', color: 'var(--accent)', margin: '2px 0' } }, `${r}　·　${w}`), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d))));
