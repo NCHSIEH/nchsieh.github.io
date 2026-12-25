@@ -44,7 +44,7 @@
     function draw() { out.innerHTML = ''; const ret = P.k * P.chunk, llm1 = P.sp + P.tr + ret + P.out, llm2 = P.sp + 400 + ret + P.out, run = llm1 + llm2;
       const perMin = Math.min(10 / 2, 8000 / run), perDay = Math.min(100 / 2, 200000 / run), over = llm1 > 8000;
       out.append(kpi(['LLM 1 單次（逐字稿＋召回＋提示＋輸出）', fmt(llm1) + ' tokens', over ? 'bad' : ''], ['一次完整評估（兩個 LLM 節點）', fmt(run) + ' tokens'], ['每天約可跑', over ? '0（單次就超限）' : Math.floor(perDay) + ' 份', over ? 'bad' : ''], ['每分鐘約可跑', over ? '0' : perMin.toFixed(1) + ' 份']),
-        nt(over ? `LLM 1 單次就要 ${fmt(llm1)} tokens，超過每分鐘 8,000 的上限——請求會被拒。解法：降低 Top-K、縮短逐字稿，或改用付費模型。` : run > 8000 ? `兩個 LLM 節點合計 ${fmt(run)} tokens，超過每分鐘 8,000：第二個節點可能出現 429 錯誤。解法：縮短逐字稿、降低 Top-K，或改用付費方案。` : run > 4000 ? '同一分鐘內只能跑一份，多人同時測會排隊。' : '在免費額度內。手冊第 16 頁以一份約 7,000 tokens 估算：每分鐘 1 份，每天約 28 份。', over || run > 8000 ? 'bad' : run > 4000 ? 'warn' : ''), lbl('試算為粗估：Token 數依模型與文字內容而異；額度會變動，以 Groq 帳號頁面為準。')); }
+        nt(over ? `LLM 1 單次就要 ${fmt(llm1)} tokens，超過每分鐘 8,000 的上限——請求會被拒。解法：降低 Top-K、縮短逐字稿，或改用付費模型。` : run > 8000 ? `兩個 LLM 節點合計 ${fmt(run)} tokens，超過每分鐘 8,000：第二個節點可能出現 429 錯誤。解法：縮短逐字稿、降低 Top-K，或改用付費方案。` : run > 4000 ? '同一分鐘內只能跑一份，多人同時測會排隊。' : '在免費額度內。手冊第 16 頁以一份約 7,500 tokens 估算：每分鐘 1 份，每天約 26 份。', over || run > 8000 ? 'bad' : run > 4000 ? 'warn' : ''), lbl('試算為粗估：Token 數依模型與文字內容而異；額度會變動，以 Groq 帳號頁面為準。')); }
     $('#w-quota').append(ctl, out); draw();
   })();
 
