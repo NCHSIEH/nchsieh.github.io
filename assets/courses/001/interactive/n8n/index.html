@@ -133,7 +133,7 @@
     <p class="one">Dify 端完全不用改——它已經是一個可被呼叫的 API；n8n 端只需一個 HTTP Request 節點，就能把判斷接進每天自動跑的批次。最常見的整合失敗：下拉選項的值對不上，例如 Dify 只收「第1類」，寫成「第 1 類」就會被拒收。</p>
     <div class="wd"><div class="wh"><h3>批次模擬：8 筆虛構個案</h3><span class="tag amber">核心互動</span></div><p class="hint">依講義設定，也可以故意拿掉某一項，看會出什麼錯。Dify 回傳「無法判定」的個案不寫回額度，改通知督導（M9）。</p><div id="w-batch"></div></div>
     <div class="wd"><div class="wh"><h3>從試算表到 Dify：三個欄位怎麼對上</h3><span class="tag blue">講義第 79–80 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「直接送出」，看沒有 Set 正規化時 Dify 回什麼。</p><div id="w-mapping"></div></div>
-    <div class="wd"><div class="wh"><h3>放大到 500 筆：Batch Size、Wait 與 Retry 怎麼設？</h3><span class="tag blue">500 筆個案 × 模型速率上限</span></div><p class="hint">事件模擬：每份評估約 4,500–7,500 tokens，模型有每分鐘 token 與次數上限（免費額度沿用 Dify 頁的假設）。調整 Loop Over Items、Wait 與 Retry On Fail，看多少筆會失敗、要跑多久。</p><div id="w-rate"></div></div>
+    <div class="wd"><div class="wh"><h3>放大到 500 筆：Batch Size、Wait 與 Retry 怎麼設？</h3><span class="tag blue">500 筆個案 × 模型速率上限</span></div><p class="hint">事件模擬：每份評估約 7,000–8,000 tokens，模型有每分鐘 token 與次數上限（免費額度沿用 Dify 頁的假設）。調整 Loop Over Items、Wait 與 Retry On Fail，看多少筆會失敗、要跑多久。</p><div id="w-rate"></div></div>
     <div class="wd"><div class="wh"><h3>n8n vs Dify：全面對照與情境選擇</h3><span class="tag amber">互動</span></div><div id="w-nvd"></div></div>
   </section>
 
@@ -150,7 +150,7 @@
 <script src="../assets/case.js"></script>
 <script src="n8na.js?v=e118ac4c65"></script>
 <script src="n8nb.js?v=e60a575213"></script>
-<script src="n8nc.js?v=73f588bd86"></script>
+<script src="n8nc.js?v=db3c4272fe"></script>
 <script src="n8ne.js?v=4ef419f242"></script>
 <script src="n8nh.js?v=59e6eba00c"></script>
 </body>

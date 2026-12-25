@@ -152,7 +152,7 @@
     const E = [['忘記標準化特徵', '訓練不收斂或極慢', '縮放參數用訓練資料計算'], ['資料量太少卻用大網路', '嚴重過擬合', '先試小網路，看驗證曲線'], ['用測試集調參', '分數虛高，上線後變差', '切三份：訓練／驗證／測試'], ['標準化參數用全部資料算', '資料洩漏', '只用訓練資料算，再套用到其他資料'], ['多標籤問題用 Softmax', '機率被迫加總為 1', '多標籤要用 Sigmoid'], ['沒開早停', '一直訓練到過擬合', '留驗證資料，打開早停'], ['只看準確率', '有病的很少時，看不出漏診', '看 Recall、PR-AUC（M2-2）'], ['學習率沒調就說模型不好', 'Loss 亂跳或完全不動', '先調學習率，再換模型'], ['沒有跟簡單模型比', '不知道有沒有進步', '先跑 Logistic 和梯度提升樹'], ['時間序列資料隨機切分', '用未來的資料預測過去', '依時間切（M4）']];
     const st = Store.get('m5:err', {}); const out = h('div');
     function draw() { out.innerHTML = ''; E.forEach(([e, c, a], i) => { const cb = h('input', { type: 'checkbox' }); cb.checked = !!st[i]; cb.onchange = () => { st[i] = cb.checked; Store.set('m5:err', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '6px 4px', borderBottom: '1px solid var(--line)', cursor: 'pointer', alignItems: 'baseline' } }, cb, h('b', { class: 'mono', style: { color: 'var(--accent)', width: '22px' } }, i + 1), h('div', { style: { flex: 1 } }, h('b', null, e), h('span', { style: { color: 'var(--bad)', fontSize: '13px' } }, '　→ ' + c), h('div', { style: { fontSize: '13px', color: 'var(--muted)' } }, '避免：' + a)))); });
-      out.append(h('p', { class: 'ai' }, `我的專題已檢查 ${E.filter((_, i) => st[i]).length} / 10 項。依發生頻率排序；第 9 項最常被忽略：先花幾分鐘跑基準模型，再決定值不值得花兩週調深度學習。`)); }
+      out.append(h('p', { class: 'ai' }, `我的專題已檢查 ${E.filter((_, i) => st[i]).length} / 10 項。第 9 項最值得先做：先花幾分鐘跑基準模型，再決定值不值得花兩週調深度學習。`)); }
     $('#w-err').append(out); draw();
   })();
 
