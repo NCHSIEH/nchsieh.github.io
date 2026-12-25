@@ -76,7 +76,7 @@
 
   LAB.register({
     id: 'B3', group: 'B', title: 'Logistic 迴歸',
-    module: { name: 'M2-2 第 04 節', url: '../m2-2/#p04' },
+    module: { name: 'M2-2 第 03 節', url: '../m2-2/#p04' },
     goal: '看懂 Logistic 迴歸如何把線性組合 z 透過 Sigmoid 壓成機率，並用梯度下降旋轉決策邊界、調整機率門檻。',
     data: {
       name: 'clinic',

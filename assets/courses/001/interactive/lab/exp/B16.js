@@ -60,7 +60,7 @@
 
   LAB.register({
     id: 'B16', group: 'B', title: 'ROC 與 PR 曲線',
-    module: { name: 'M2-2 第 10 節', url: '../m2-2/#p10' },
+    module: { name: 'M2-2 第 12 節', url: '../m2-2/#p10' },
     goal: '把分類門檻從 1.0 逐步放寬到 0.0，追蹤每跨過一位病人時真陽性率 (TPR)、偽陽性率 (FPR) 與精確率 (Precision) 如何移動，並比較 ROC-AUC 與 PR-AUC。',
     data: {
       name: 'clinic_roc',

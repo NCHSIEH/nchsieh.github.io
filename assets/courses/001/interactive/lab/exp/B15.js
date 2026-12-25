@@ -70,7 +70,7 @@
 
   LAB.register({
     id: 'B15', group: 'B', title: 'Rule Induction 規則歸納',
-    module: { name: 'M2-2 第 11 節', url: '../m2-2/#p11' },
+    module: { name: 'M2-2 第 08 節', url: '../m2-2/#p11' },
     goal: '透過「循序覆蓋 (Sequential Covering / RIPPER)」學出條列式 IF–THEN 臨床規則：每學出一條高精確率規則就移除被覆蓋的病人，重複直到涵蓋正樣本，其餘走預設類別。',
     data: {
       name: 'clinic_rules',

@@ -79,7 +79,7 @@
 
   LAB.register({
     id: 'G2', group: 'G', title: 'ARIMA',
-    module: { name: 'M4 第 15 節', url: '../m4/#p15' },
+    module: { name: 'M4 第 18 節', url: '../m4/#p15' },
     goal: '看懂 ARIMA 如何先用差分（d）消除趨勢變平穩、用自相關 ACF 找滯後關聯，再用前 p 期做 AR(p) 迴歸並累加回原尺度預測。',
     data: {
       name: 'opd_arima',

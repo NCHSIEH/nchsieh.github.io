@@ -147,7 +147,7 @@
 
   LAB.register({
     id: 'B10', group: 'B', title: '支持向量機 SVM',
-    module: { name: 'M2-2 第 13 節', url: '../m2-2/#p13' },
+    module: { name: 'M2-2 第 09 節', url: '../m2-2/#p13' },
     goal: '看懂支持向量機如何透過 SMO 最佳化找出間隔最寬的決策邊界，並觀察支持向量與懲罰參數 C、核函數的影響。',
     data: {
       name: 'clinic_svm',

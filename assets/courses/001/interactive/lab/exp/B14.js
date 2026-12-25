@@ -77,7 +77,7 @@
 
   LAB.register({
     id: 'B14', group: 'B', title: '迴歸決策樹',
-    module: { name: 'M2-2 第 11 節', url: '../m2-2/#p11' },
+    module: { name: 'M2-2 第 08 節', url: '../m2-2/#p11' },
     goal: '不同於分類樹用 Gini／Entropy，迴歸決策樹 (Regression Tree) 挑選能讓「左右子節點 SSE 誤差平方和下降最多」的切點，並以每個葉節點的目標平均值輸出階梯狀預測。',
     data: {
       name: 'clinic_regtree',

@@ -21,7 +21,7 @@
 
   LAB.register({
     id: 'B4', group: 'B', title: 'k-NN：找最像的 K 位病人投票',
-    module: { name: 'M2-2 第 03 節', url: '../m2-2/#p03' },
+    module: { name: 'M2-2 第 10 節', url: '../m2-2/#p03' },
     goal: '看懂 k-NN 的四個動作：算距離、排序、取前 K 名、投票；並看到「先不先標準化」會不會改變答案。',
     data: {
       name: 'clinic', scenario: '門診健檢：用年齡與空腹血糖，判斷新病人是否有糖尿病',

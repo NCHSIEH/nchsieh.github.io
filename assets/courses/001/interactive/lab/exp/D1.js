@@ -90,7 +90,7 @@
 
   LAB.register({
     id: 'D1', group: 'D', title: 'Apriori',
-    module: { name: 'M4 第 12 節', url: '../m4/#p12' },
+    module: { name: 'M4 第 15 節', url: '../m4/#p12' },
     goal: '看懂 Apriori 如何從單項開始逐層產生候選、利用「子集不頻繁就剪枝」減少搜尋，並算出支持度、信賴度與增益度（lift）。',
     data: {
       name: 'rx_apriori',

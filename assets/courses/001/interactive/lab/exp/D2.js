@@ -122,7 +122,7 @@
 
   LAB.register({
     id: 'D2', group: 'D', title: 'FP-Growth',
-    module: { name: 'M4 第 13 節', url: '../m4/#p13' },
+    module: { name: 'M4 第 16 節', url: '../m4/#p13' },
     goal: '看懂 FP-Growth 如何只掃描資料兩次，把全部處方壓縮進一棵前綴樹（FP-tree），不產生候選集就直接挖出頻繁項目集。',
     data: {
       name: 'rx_fp',

@@ -82,7 +82,7 @@
 
   LAB.register({
     id: 'D4', group: 'D', title: '進階評估指標與負關聯',
-    module: { name: 'M4 第 12 節', url: '../m4/#p12' },
+    module: { name: 'M4 第 15 節', url: '../m4/#p12' },
     goal: '看懂為什麼光看 Support、Confidence 與 Lift 會在「零交易膨脹（Null Transactions）」時失真，並認識零不變性指標 Kulczynski、方向性指標 Conviction 與臨床互斥的「負關聯規則 A → ¬B」。',
     data: {
       name: 'rx_metrics',

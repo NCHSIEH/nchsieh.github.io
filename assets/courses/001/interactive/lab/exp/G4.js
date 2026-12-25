@@ -87,7 +87,7 @@
 
   LAB.register({
     id: 'G4', group: 'G', title: '季節分解 STL 與滯後特徵工程',
-    module: { name: 'M4 第 15 節', url: '../m4/#p15' },
+    module: { name: 'M4 第 18 節', url: '../m4/#p15' },
     goal: '看懂加法時間序列分解如何將門診量拆解為「趨勢 Trend + 季節 Seasonality + 殘差 Remainder」，並學會用 Windowing 將過去期數轉成 Lag-1、Lag-2 表格特徵交給機器學習迴歸預測。',
     data: {
       name: 'opd_stl',

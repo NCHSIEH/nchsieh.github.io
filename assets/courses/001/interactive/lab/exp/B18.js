@@ -106,7 +106,7 @@
 
   LAB.register({
     id: 'B18', group: 'B', title: '多元分類：OvR 與 Softmax',
-    module: { name: 'M2-2 第 04 節', url: '../m2-2/#p04' },
+    module: { name: 'M2-2 第 03 節', url: '../m2-2/#p04' },
     goal: '當目標超過兩類（正常／糖尿病前期／確診糖尿病）時，比較「一對多 (One-vs-Rest)」拆成三個二元分類器與「多元 Softmax 迴歸」直接聯合最佳化的差異。',
     data: {
       name: 'clinic_multiclass',

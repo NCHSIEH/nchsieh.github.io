@@ -74,7 +74,7 @@
 
   LAB.register({
     id: 'B13', group: 'B', title: '交叉驗證與網格搜尋',
-    module: { name: 'M2-2 第 08 節', url: '../m2-2/#p08' },
+    module: { name: 'M2-2 第 06 節', url: '../m2-2/#p08' },
     goal: '將 15 位病人切成 K 折輪流當驗證集（K-Fold Cross Validation），對 k-NN 的「是否標準化 × K=1,3,5」共 6 組超參數執行網格搜尋，找出平均驗證分數最高且最穩定的組合。',
     data: {
       name: 'clinic_cv',

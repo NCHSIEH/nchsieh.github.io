@@ -70,7 +70,7 @@
 
   LAB.register({
     id: 'A5', group: 'A', title: '不平衡資料與 SMOTE',
-    module: { name: 'M2-2 第 09 節', url: '../m2-2/#p09' },
+    module: { name: 'M2-2 第 07 節', url: '../m2-2/#p09' },
     goal: '看懂不平衡資料的三種重抽樣做法：過抽樣複製、欠抽樣丟棄，以及 SMOTE 如何在陽性鄰居連線上合成新樣本。',
     data: {
       name: 'readmit_imb',

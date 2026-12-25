@@ -110,7 +110,7 @@
 
   LAB.register({
     id: 'D3', group: 'D', title: '序列樣式探勘 PrefixSpan',
-    module: { name: 'M4 第 13 節', url: '../m4/#p13' },
+    module: { name: 'M4 第 16 節', url: '../m4/#p13' },
     goal: '看懂當資料有時間先後順序（第 1 次門診 → 第 2 次門診 → 第 3 次門診）時，PrefixSpan 如何透過「前綴投影（Prefix Projection）」挖出有序的臨床用藥軌跡。',
     data: {
       name: 'rx_seq',

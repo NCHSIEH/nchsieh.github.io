@@ -100,7 +100,7 @@
 
   LAB.register({
     id: 'B6', group: 'B', title: '決策樹',
-    module: { name: 'M2-2 第 11 節', url: '../m2-2/#p11' },
+    module: { name: 'M2-2 第 08 節', url: '../m2-2/#p11' },
     goal: '看懂決策樹如何把相鄰數值中點當候選切點，計算加權不純度下降，挑出最佳分裂逐層長出樹與矩形判定區。',
     data: {
       name: 'clinic',

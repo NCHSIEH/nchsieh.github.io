@@ -62,7 +62,7 @@
 
   LAB.register({
     id: 'G1', group: 'G', title: '指數平滑',
-    module: { name: 'M4 第 15 節', url: '../m4/#p15' },
+    module: { name: 'M4 第 18 節', url: '../m4/#p15' },
     goal: '看懂簡單指數平滑、Holt（加趨勢）與 Holt-Winters（加季節）如何逐期更新水準、趨勢與 12 個月季節指數來預測未來門診量。',
     data: {
       name: 'opd_es',

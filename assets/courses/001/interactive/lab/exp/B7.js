@@ -111,7 +111,7 @@
 
   LAB.register({
     id: 'B7', group: 'B', title: '隨機森林',
-    module: { name: 'M2-2 第 12 節', url: '../m2-2/#p12' },
+    module: { name: 'M2-2 第 13 節', url: '../m2-2/#p12' },
     goal: '看懂隨機森林的雙重隨機（重複抽樣 Bootstrap 與節點隨機挑特徵 mtry），以及袋外（OOB）驗證與多棵樹投票。',
     data: {
       name: 'readmit_rf',

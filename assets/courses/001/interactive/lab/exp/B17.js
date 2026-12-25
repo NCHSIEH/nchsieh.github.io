@@ -68,7 +68,7 @@
 
   LAB.register({
     id: 'B17', group: 'B', title: '高斯貝氏與線性判別 LDA',
-    module: { name: 'M2-2 第 05 節', url: '../m2-2/#p05' },
+    module: { name: 'M2-2 第 11 節', url: '../m2-2/#p05' },
     goal: '把單純貝氏推廣到連續數值特徵（Gaussian NB），並對照費雪線性判別分析（Fisher LDA）如何共用共變異數矩陣 Σ 求出直線決策邊界。',
     data: {
       name: 'clinic_lda',

@@ -39,7 +39,7 @@
 
   LAB.register({
     id: 'G3', group: 'G', title: '滑動視窗驗證',
-    module: { name: 'M4 第 15 節', url: '../m4/#p15' },
+    module: { name: 'M4 第 18 節', url: '../m4/#p15' },
     goal: '時間序列不能用會「用未來預測過去」的隨機 K-Fold！以滾動／擴張視窗 (Sliding / Expanding Window) 依時間順序切出訓練窗與未來驗證期，真實評估前瞻預測誤差 MAE。',
     data: {
       name: 'er_sliding',

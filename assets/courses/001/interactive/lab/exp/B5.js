@@ -62,7 +62,7 @@
 
   LAB.register({
     id: 'B5', group: 'B', title: 'Naive Bayes',
-    module: { name: 'M2-2 第 05 節', url: '../m2-2/#p05' },
+    module: { name: 'M2-2 第 11 節', url: '../m2-2/#p05' },
     goal: '看懂 Naive Bayes 如何從先驗機率與各特徵條件機率（含 Laplace 平滑）連乘並正規化，得出後驗機率。',
     data: {
       name: 'clinic_nb',
