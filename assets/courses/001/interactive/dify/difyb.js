@@ -113,7 +113,7 @@
     function draw() { out.innerHTML = ''; const [, said, code, okWithFc, alt] = R.find(r => r[0] === k), ok = fc === '否' || okWithFc;
       out.append(box(`${code}：${ok ? '○ 可用' : '× 禁用'}`, h('div', null, fc === '是' && !okWithFc ? h('div', null, '檢查 CSV 的 Foreign_Caregiver_Allowed 欄 = No → 剔除。', h('br'), h('b', null, '但需求還是要被滿足：'), alt) : fc === '是' ? 'Foreign_Caregiver_Allowed = Yes → 可以媒合。' : '無外籍看護：不必檢查排他欄位，依需求媒合即可（照顧服務 B 碼計入第一包月額度）。'), { bg: ok ? 'var(--good-soft)' : 'var(--bad-soft)', bd: ok ? 'var(--good)' : 'var(--bad)' }),
         pre('# LLM 2 System Prompt 片段（The Iron Rule）\n若 has_foreign_caregiver = 是：\n  1. 檢查【給付基準】中每個服務的 Foreign_Caregiver_Allowed 欄位。\n  2. 標示 No 者一律不得排入計畫（BA09、BA09a 到宅沐浴車是法規例外，標示為 Yes）。\n  3. 被剔除的需求，必須改推替代服務；沒有替代時，向使用者說明原因。\n  4. 不得自行寫出任何價格；金額只使用節點 4 提供的數值。'),
-        nt('規則要寫出來，不能期待模型自己記得。這條規則寫在 LLM 2 的 System Prompt，依據是 KB2 的 CSV 欄位。附檔的 KB2 已收錄 BA09、BA09a（限第 5–8 級）、CA07、CD02，都標示為 Yes。')); }
+        nt('規則要寫出來，不能期待模型自己記得。這條規則寫在 LLM 2 的 System Prompt，依據是 KB2 的 CSV 欄位。附檔 KB2 的 B、C 碼共 66 項，名稱和價格都依給付辦法附表四。標示為 Yes 的有 BA09、BA09a（限第 5–8 級）、日間照顧（BB）、家庭托顧（BC）、社區式服務（BD）和全部 C 碼。')); }
     $('#w-iron').append(ctl, out); draw();
   })();
 

@@ -182,7 +182,7 @@
     let review = false;
     function play() {
       const A1 = review ? ['狀態：無法判定', 'needs_review = True', '原因：等級不在 2–8'] : ['CMS 第 7 級（重度失能）', '每月額度上限 32,090 元', '一般戶自付 16%'];
-      const A2 = review ? ['（未產生計畫）', '', '', ''] : ['BA07 協助沐浴及洗頭', 'BA16 代購或代領或代送服務', 'CA07 IADLs 復能照護', '費用由 Code 節點核算：未超過上限'];
+      const A2 = review ? ['（未產生計畫）', '', '', ''] : ['BA07 協助沐浴及洗頭', 'BA16 代購或代領或代送服務', 'CA07 IADLs 復能、ADLs 復能照護', '費用由 Code 節點核算：未超過上限'];
       A1.forEach((t, i) => a1[i].textContent = t); A2.forEach((t, i) => a2[i].textContent = t); f1.forEach(t => t.textContent = ''); f2.forEach(t => t.textContent = ''); sec2.textContent = '二、建議照顧計畫與費用'; s1.textContent = s2.textContent = s3.textContent = '';
       sq.run([
         next => { s1.textContent = '標題與段落結構寫死在模板裡'; s2.textContent = '不是拜託 LLM「請照這個格式」，而是程式保證每一份都長一樣'; return tween(500, () => {}, next); }, 400,
