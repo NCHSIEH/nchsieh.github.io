@@ -104,8 +104,8 @@
     let fixed = true;
     function play() {
       setL.forEach(t => t.textContent = ''); setL2.forEach(t => t.textContent = ''); js.forEach(t => { t.textContent = ''; t.style.fill = ''; }); resp.setAttribute('opacity', 0); s1.textContent = s2.textContent = '';
-      const SET = fixed ? [['有／無 → Yes／No', 'has_foreign_caregiver: "Yes"'], ['去空白＋改寫法', 'income_status: "第 2 類"'], ['JSON.stringify()', 'transcript：換行與引號被跳脫']] : [['（沒有 Set 節點）', '外籍看護: "有"'], ['', 'income_status: "第二類 "'], ['', 'transcript 原樣塞進字串']];
-      const BODY = fixed ? ['{ "inputs": {', '  "transcript": "女兒說：「媽媽最近\\n…」",', '  "has_foreign_caregiver": "Yes",', '  "income_status": "第 2 類" },', '  "query": "請依訪視紀錄執行長照 3.0 評估",', '  "response_mode": "blocking",', '  "user": "n8n-batch-C017" }']
+      const SET = fixed ? [['有／無 → Yes／No', 'has_foreign_caregiver: "Yes"'], ['去空白＋改寫法', 'income_status: "第2類"'], ['JSON.stringify()', 'transcript：換行與引號被跳脫']] : [['（沒有 Set 節點）', '外籍看護: "有"'], ['', 'income_status: "第二類 "'], ['', 'transcript 原樣塞進字串']];
+      const BODY = fixed ? ['{ "inputs": {', '  "transcript": "女兒說：「媽媽最近\\n…」",', '  "has_foreign_caregiver": "Yes",', '  "income_status": "第2類" },', '  "query": "請依訪視紀錄執行長照 3.0 評估",', '  "response_mode": "blocking",', '  "user": "n8n-batch-C017" }']
         : ['{ "inputs": {', '  "transcript": "女兒說：「媽媽最近', '常忘記吃藥」",', '  "has_foreign_caregiver": "有",', '  "income_status": "第二類 " },', '  "response_mode": "blocking",', '  "user": "n8n-batch-C017" }'];
       const BAD = fixed ? [] : [1, 2, 3, 4];
       sq.run([

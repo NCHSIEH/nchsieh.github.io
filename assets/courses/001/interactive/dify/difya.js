@@ -15,7 +15,7 @@
   const box = (title, body, o = {}) => h('div', { style: { border: '1px solid ' + (o.bd || 'var(--line)'), background: o.bg || '#fff', borderRadius: '10px', padding: '10px 12px', fontSize: '14px', ...(o.st || {}) } }, title ? h('div', { style: { fontWeight: 700, marginBottom: '4px', color: o.tc || 'inherit' } }, title) : '', body);
   const ul = items => h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, items.map(x => h('li', null, x)));
   const fmt = n => Math.round(n).toLocaleString('en-US');
-  const CAPS = { 2: 10020, 3: 15460, 4: 18580, 5: 24100, 6: 28070, 7: 32090, 8: 36180 }, COPAY = { '一般戶': 16, '中低收': 5, '低收': 0 };
+  const CAPS = { 2: 10020, 3: 15460, 4: 18580, 5: 24100, 6: 28070, 7: 32090, 8: 36180 }, COPAY = { '一般戶': 16, '第2類': 5, '第1類': 0 };
   /* 兩種程式碼節點：原 PDF 寫法 vs 修正版 */
   function codeOriginal(str, inc) { let lv = 2, err = ''; try { const d = JSON.parse(str.replace(/```json/g, '').replace(/```/g, '').trim()); lv = d.cms_level === undefined ? 2 : d.cms_level; if (typeof lv === 'string' && /^\d+$/.test(lv)) lv = parseInt(lv, 10); } catch (e) { err = 'JSON Parse Error: ' + e.message; lv = 2; } const b = CAPS[lv] === undefined ? 10020 : CAPS[lv]; return { cms_level: lv, monthly_budget: b, copay_rate: COPAY[inc] ?? 16, err }; }
   function codeFixed(str, inc) { let d; try { d = JSON.parse(str.replace(/```json/g, '').replace(/```/g, '').trim()); } catch (e) { return { status: '無法判定', monthly_budget: null, needs_review: true, reason: 'JSON 解析失敗（可能被截斷）' }; }
@@ -81,13 +81,13 @@
   // ================= P07 =================
   (function () {
     const PRE = [['乾淨的 JSON', '{"cms_level": 8, "adl_score": 5}'], ['加了 ```json 標記', '```json\n{"cms_level": 8, "adl_score": 5}\n```'], ['等級是字串 "8"', '{"cms_level": "8", "adl_score": 5}'], ['被截斷', '{"cms_level": 8, "adl_sc'], ['等級超出範圍 9', '{"cms_level": 9, "adl_score": 5}'], ['等級寫成「第 8 級」', '{"cms_level": "第 8 級", "adl_score": 5}'], ['沒有等級欄位', '{"level": 8, "adl_score": 5}']];
-    let txt = PRE[1][1], inc = '低收'; const ctl = h('div'), out = h('div');
+    let txt = PRE[1][1], inc = '第1類'; const ctl = h('div'), out = h('div');
     const ta = h('textarea', { rows: 3, style: { width: '100%', fontFamily: 'var(--mono)', fontSize: '13.5px', padding: '6px 8px', borderRadius: '8px', border: '1px solid var(--line)' } }); ta.value = txt; ta.oninput = () => { txt = ta.value; draw(); };
-    ctl.append(row(...PRE.map(([n, t]) => h('button', { class: 'btn sm', onclick: () => { ta.value = txt = t; draw(); } }, n))), ta, row(lbl('身分別：'), seg([['一般戶', '一般戶'], ['中低收', '中低收'], ['低收', '低收']], () => inc, v => inc = v, draw)));
+    ctl.append(row(...PRE.map(([n, t]) => h('button', { class: 'btn sm', onclick: () => { ta.value = txt = t; draw(); } }, n))), ta, row(lbl('身分別（第1類含列冊低收、中低收）：'), seg([['一般戶', '一般戶'], ['第2類', '第2類'], ['第1類', '第1類']], () => inc, v => inc = v, draw)));
     const FIX = `import json, re
 CAPS = {2: 10020, 3: 15460, 4: 18580, 5: 24100,
         6: 28070, 7: 32090, 8: 36180}
-COPAY = {"低收": 0, "中低收": 5, "一般戶": 16}
+COPAY = {"第1類": 0, "第2類": 5, "一般戶": 16}
 
 def main(llm_result_str: str, income_status: str) -> dict:
     fail = lambda why: {"status": "無法判定", "monthly_budget": None,

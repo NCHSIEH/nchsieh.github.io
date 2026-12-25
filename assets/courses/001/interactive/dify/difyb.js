@@ -35,7 +35,7 @@
 
   // ================= 四層架構 =================
   (function () {
-    const L = [['① Input Layer 輸入層', ['transcript：訪視錄音轉文字（段落 Paragraph）', 'has_foreign_caregiver：外籍看護 Yes／No（下拉選項）', 'income_status：一般戶／中低收／低收（下拉選項）', '★ 會改變規則的變數做成表單，不讓 AI 從逐字稿裡猜']], ['② Data Layer 知識庫層', ['KB1 CMS 評估標準：Custom ### 分段＋高品質＋混合檢索', 'KB2 給付及支付基準（CSV，含 A~F 碼、價格、AI 邏輯引導欄）：通用或自動分段（讀 Header）；預覽確認「AI 邏輯引導」欄有被包含', 'KB3 額度上限表：Custom ### 分段＋高品質', '★ 本頁統一採 M8 的召回設定：Top-K 5、閾值 0.5、開啟 Rerank（原 PDF 為 Top-K 6–8）']], ['③ Logic Layer 推理層', ['LLM 1 評估：訪視文字 → 結構化 JSON（預估等級、ADL、認知功能疑慮）', 'Code 精算：清洗＋驗證＋查表算額度；無法判定時不給金額、轉人工覆核', 'LLM 2 規劃：媒合服務代碼、檢查外籍看護排他條款與預算分包']], ['④ Output Layer 呈現層', ['節點 6 模板：組合各節點結果，固定段落＋資料來源＋免責聲明', '節點 7 ★ 人為確認：照管專員／個管師核對後才送出（本頁補上）', '節點 8 回答：結構化 Markdown 報告']]];
+    const L = [['① Input Layer 輸入層', ['transcript：訪視錄音轉文字（段落 Paragraph）', 'has_foreign_caregiver：外籍看護 Yes／No（下拉選項）', 'income_status：一般戶／第2類／第1類（下拉選項）', '★ 會改變規則的變數做成表單，不讓 AI 從逐字稿裡猜']], ['② Data Layer 知識庫層', ['KB1 CMS 評估標準：Custom ### 分段＋高品質＋混合檢索', 'KB2 給付及支付基準（CSV，含 A~F 碼、價格、AI 邏輯引導欄）：通用或自動分段（讀 Header）；預覽確認「AI 邏輯引導」欄有被包含', 'KB3 額度上限表：Custom ### 分段＋高品質', '★ 本頁統一採 M8 的召回設定：Top-K 5、閾值 0.5、開啟 Rerank（原 PDF 為 Top-K 6–8）']], ['③ Logic Layer 推理層', ['LLM 1 評估：訪視文字 → 結構化 JSON（預估等級、ADL、認知功能疑慮）', 'Code 精算：清洗＋驗證＋查表算額度；無法判定時不給金額、轉人工覆核', 'LLM 2 規劃：媒合服務代碼、檢查外籍看護排他條款與預算分包']], ['④ Output Layer 呈現層', ['節點 6 模板：組合各節點結果，固定段落＋資料來源＋免責聲明', '節點 7 ★ 人為確認：照管專員／個管師核對後才送出（本頁補上）', '節點 8 回答：結構化 Markdown 報告']]];
     let k = 2; const out = h('div');
     function draw() { out.innerHTML = ''; const sv = svgBox(h('div'), 720, 210);
       L.forEach(([t], i) => { const y = 8 + i * 50, on = i === k, g = s('g', { style: 'cursor:pointer' }, sv); s('rect', { x: 10, y, width: 700, height: 42, rx: 8, fill: on ? 'var(--accent)' : i === 2 ? '#f1ecf9' : '#fff', stroke: '#2a7f78', 'stroke-width': 1.5 }, g); s('text', { x: 24, y: y + 26, 'font-size': 14, 'font-weight': 700, style: 'fill:' + (on ? '#fff' : '#222'), text: t }, g);
@@ -56,7 +56,7 @@
     };
     const P = { sc: 'A', fc: 'Yes', inc: '一般戶', variant: 'ok', confirmed: false, ran: false }; const ctl = h('div'), out = h('div');
     function build() { ctl.innerHTML = ''; ctl.append(row(seg(Object.keys(SC).map(k => [k, SC[k][0]]), () => P.sc, v => { P.sc = v; P.ran = false; P.confirmed = false; }, () => { build(); draw(); })),
-      row(lbl('外籍看護：'), seg([['Yes', 'Yes'], ['No', 'No']], () => P.fc, v => { P.fc = v; P.ran = false; P.confirmed = false; }, draw), lbl('　身分別：'), seg([['一般戶', '一般戶'], ['中低收', '中低收'], ['低收', '低收']], () => P.inc, v => { P.inc = v; P.ran = false; P.confirmed = false; }, draw)),
+      row(lbl('外籍看護：'), seg([['Yes', 'Yes'], ['No', 'No']], () => P.fc, v => { P.fc = v; P.ran = false; P.confirmed = false; }, draw), lbl('　身分別（第1類含列冊低收、中低收）：'), seg([['一般戶', '一般戶'], ['第2類', '第2類'], ['第1類', '第1類']], () => P.inc, v => { P.inc = v; P.ran = false; P.confirmed = false; }, draw)),
       row(lbl('LLM 1 這次的輸出：'), seg([['ok', '正常 JSON'], ['fence', '加了 ```json'], ['trunc', '被截斷']], () => P.variant, v => { P.variant = v; P.ran = false; P.confirmed = false; }, draw), h('button', { class: 'btn primary', onclick: () => { P.ran = true; P.confirmed = false; draw(); } }, '▶ 執行'))); }
     function draw() { out.innerHTML = ''; const [name, tr, q, kind, req] = SC[P.sc];
       out.append(box('節點 1 開始：表單與輸入', h('div', null, h('div', null, h('b', null, 'transcript：'), tr), h('div', null, h('b', null, 'has_foreign_caregiver：'), P.fc, '　', h('b', null, 'income_status：'), P.inc), h('div', null, h('b', null, 'sys.query：'), q)), { bg: '#fbfaf6' }));

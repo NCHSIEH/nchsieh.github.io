@@ -24,7 +24,7 @@
       ['等級超出範圍（1 或 9）', .03, lv => JSON.stringify({ cms_level: lv >= 5 ? 9 : 1 })],
       ['前面多了一句說明文字', .02, lv => '以下是評估結果：' + JSON.stringify({ cms_level: lv })]
     ];
-    const INC = ['一般戶', '中低收', '低收'];
+    const INC = ['一般戶', '第2類', '第1類'];
     let N = 200, seed = 1;
     function gen() {
       const r = U.rng(seed * 17 + N), cases = [];

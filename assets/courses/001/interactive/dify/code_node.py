@@ -33,7 +33,7 @@ def main(llm_result_str: str, income_status: str) -> dict:
                 raise ValueError("Invalid " + key)
         caps = {2: 10020, 3: 15460, 4: 18580, 5: 24100,
                 6: 28070, 7: 32090, 8: 36180}
-        rates = {"低收": 0, "中低收": 5, "一般戶": 16}
+        rates = {"第1類": 0, "第2類": 5, "一般戶": 16}
         if income_status not in rates:
             raise ValueError("Unknown income_status")
         return {"status": "ok", "reason": "Course example only; human review required",

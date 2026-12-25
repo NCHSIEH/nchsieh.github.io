@@ -13,7 +13,7 @@
     for(const key of ['major_problems','suggested_needs'])if(!Array.isArray(d[key])||!d[key].length||d[key].some(x=>typeof x!=='string'||!x.trim()))throw Error(key+' 必須是非空的文字陣列。');
     return d;
   }
-  function budget(level,income){if(!Number.isInteger(level)||!caps[level])throw Error('無效 CMS 等級。');const rates={'一般戶':16,'中低收':5,'低收':0};if(!(income in rates))throw Error('未知福利身分別。');return {cms_level:level,monthly_budget:caps[level],copay_rate:rates[income]};}
+  function budget(level,income){if(!Number.isInteger(level)||!caps[level])throw Error('無效 CMS 等級。');const rates={'一般戶':16,'第2類':5,'第1類':0};if(!(income in rates))throw Error('未知福利身分別。');return {cms_level:level,monthly_budget:caps[level],copay_rate:rates[income]};}
   function plan(level,income,foreign,rows){const b=budget(level,income);let monthly=0,separate=0;const blocked=[];for(const r of rows){if(!Number.isFinite(r.price)||r.price<0||!Number.isInteger(r.qty)||r.qty<0)throw Error('單價須為非負數；次數須為非負整數。');if(foreign&&r.allowed===false&&r.qty>0){blocked.push(r.code);continue}if(r.group==='EF')separate+=r.price*r.qty;else monthly+=r.price*r.qty;}return {...b,monthly,separate,blocked,over:Math.max(0,monthly-b.monthly_budget),copay:Math.round(Math.min(monthly,b.monthly_budget)*b.copay_rate/100),excess:Math.max(0,monthly-b.monthly_budget)};}
   function rank(rows,mode,weight,k,threshold){return rows.map(r=>({...r,score:mode==='vector'?r.v:mode==='full'?r.f:weight*r.v+(1-weight)*r.f})).filter(r=>r.score>=threshold).sort((a,b)=>b.score-a.score).slice(0,k);}
   const api={caps,parseAssessment,budget,plan,rank};root.HB=api;if(typeof module!=='undefined')module.exports=api;
