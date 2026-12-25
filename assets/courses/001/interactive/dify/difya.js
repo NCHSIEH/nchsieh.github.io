@@ -78,7 +78,7 @@
     function draw() { out.innerHTML = ''; const R = rng(P.seed * 13 + Math.round(P.t * 10)), runs = Array.from({ length: 5 }, () => { const d = Math.round((R() - .5) * 2 * P.t * 2.2); return Math.max(2, Math.min(8, 8 + Math.min(0, d) - (d > 0 ? d : 0))); });
       const kinds = new Set(runs).size, trunc = P.mt < NEED, shown = trunc ? FULL.slice(0, Math.round(FULL.length * P.mt / NEED)) : FULL;
       let ok = true; try { JSON.parse(shown); } catch (e) { ok = false; }
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'start' } }, h('div', null, ttl('5 次判定的等級'), h('div', null, runs.map(v => tok(`第 ${v} 級`, { b: true, bg: kinds > 1 ? 'var(--amber-soft)' : 'var(--good-soft)' }))), nt(P.t <= .3 ? (kinds > 1 ? '低溫仍有變動——Prompt 的判斷準則可能寫得不夠清楚。' : '低溫：5 次都一樣，可重現。評估與判定類一律 0–0.3。') : `Temperature ${P.t}：5 次出現 ${kinds} 種等級。同一個個案每次結果不同，就沒辦法稽核。長照附檔設的是 0.7，匯入後要改成 0.1。`, P.t <= .3 ? '' : 'warn')),
+      out.append(h('div', { class: 'grid2', style: { alignItems: 'start' } }, h('div', null, ttl('5 次判定的等級'), h('div', null, runs.map(v => tok(`第 ${v} 級`, { b: true, bg: kinds > 1 ? 'var(--amber-soft)' : 'var(--good-soft)' }))), nt(P.t <= .3 ? (kinds > 1 ? '低溫仍有變動——Prompt 的判斷準則可能寫得不夠清楚。' : '低溫：5 次都一樣，可重現。評估與判定類一律 0–0.3。') : `Temperature ${P.t}：5 次出現 ${kinds} 種等級。同一個個案每次結果不同，就沒辦法稽核。長照附檔的 Groq 版已設 0.1；Gemini 3.5 Flash-Lite 不吃這個設定，要靠結構化輸出和程式檢查。`, P.t <= .3 ? '' : 'warn')),
         h('div', null, ttl(`LLM 1 輸出（需要約 ${NEED} tokens）`), pre(shown + (trunc ? '…（被截斷）' : '')), nt(ok ? '✓ JSON 完整，下游程式碼節點可以解析。' : `✗ Max Tokens ${P.mt} 不夠：JSON 被截斷成不合法的字串，下游程式碼節點解析失敗。建議依輸出格式估算，再留 20% 餘裕（約 ${Math.ceil(NEED * 1.2)}）。`, ok ? '' : 'bad')))); }
     $('#w-temp').append(ctl, out); draw();
   })();
