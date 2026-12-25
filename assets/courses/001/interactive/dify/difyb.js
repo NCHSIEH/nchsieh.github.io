@@ -35,7 +35,7 @@
 
   // ================= 四層架構 =================
   (function () {
-    const L = [['① Input Layer 輸入層', ['transcript：訪視錄音轉文字（段落 Paragraph）', 'has_foreign_caregiver：外籍看護 是／否（下拉選項）', 'income_status：一般戶／第2類／第1類（下拉選項）', '會改變規則的變數做成表單，不讓 AI 從逐字稿裡猜；選項文字不要加空格']], ['② Data Layer 知識庫層', ['KB1 CMS 評估標準：Custom ### 分段＋高品質＋混合檢索', 'KB2 給付及支付基準（CSV，含 A~F 碼、價格、AI_Constraint 欄）：預設設定即可，一列變成一塊；預覽確認 AI_Constraint 和 Foreign_Caregiver_Allowed 都在', 'KB3 額度上限表：Custom ### 分段＋高品質', '附檔的召回設定：第一次 Top-K 8、閾值 0.5；第二次 Top-K 4、不設閾值。想省 Token，可照 M8 降到 5 再測']], ['③ Logic Layer 推理層', ['LLM 1 評估：訪視文字 → 結構化 JSON（預估等級、ADL、認知功能疑慮）', 'Code 精算：清洗＋驗證＋查表算額度；無法判定時不給金額、轉人工覆核', 'LLM 2 規劃：媒合服務代碼、檢查外籍看護排他條款與預算分包']], ['④ Output Layer 呈現層', ['節點 6 模板：組合各節點結果，固定段落＋資料來源＋免責聲明', '節點 7 直接回覆：顯示草稿', '流程之後 人工確認：照管專員／個管師核對後才能使用']]];
+    const L = [['① Input Layer 輸入層', ['transcript：訪視錄音轉文字（段落 Paragraph）', 'has_foreign_caregiver：外籍看護 是／否（下拉選項）', 'income_status：一般戶／第2類／第1類（下拉選項）', '會改變規則的變數做成表單，不讓 AI 從逐字稿裡猜；選項文字不要加空格']], ['② Data Layer 知識庫層', ['KB1 CMS 評估標準：Custom ### 分段＋高品質＋混合檢索', 'KB2 給付及支付基準（CSV，166 項，A～G 碼，含價格、AI_Constraint 欄）：預設設定即可，一列變成一塊；預覽確認 AI_Constraint 和 Foreign_Caregiver_Allowed 都在', 'KB3 額度上限表：Custom ### 分段＋高品質', '附檔的召回設定：第一次 Top-K 8、閾值 0.5；第二次 Top-K 4、不設閾值。想省 Token，可照 M8 降到 5 再測']], ['③ Logic Layer 推理層', ['LLM 1 評估：訪視文字 → 結構化 JSON（預估等級、ADL、認知功能疑慮）', 'Code 精算：清洗＋驗證＋查表算額度；無法判定時不給金額、轉人工覆核', 'LLM 2 規劃：媒合服務代碼、檢查外籍看護排他條款與預算分包']], ['④ Output Layer 呈現層', ['節點 6 模板：組合各節點結果，固定段落＋資料來源＋免責聲明', '節點 7 直接回覆：顯示草稿', '流程之後 人工確認：照管專員／個管師核對後才能使用']]];
     let k = 2; const out = h('div');
     function draw() { out.innerHTML = ''; const sv = svgBox(h('div'), 720, 210);
       L.forEach(([t], i) => { const y = 8 + i * 50, on = i === k, g = s('g', { style: 'cursor:pointer' }, sv); s('rect', { x: 10, y, width: 700, height: 42, rx: 8, fill: on ? 'var(--accent)' : i === 2 ? '#f1ecf9' : '#fff', stroke: '#2a7f78', 'stroke-width': 1.5 }, g); s('text', { x: 24, y: y + 26, 'font-size': 14, 'font-weight': 700, style: 'fill:' + (on ? '#fff' : '#222'), text: t }, g);
@@ -113,7 +113,7 @@
     function draw() { out.innerHTML = ''; const [, said, code, okWithFc, alt] = R.find(r => r[0] === k), ok = fc === '否' || okWithFc;
       out.append(box(`${code}：${ok ? '○ 可用' : '× 禁用'}`, h('div', null, fc === '是' && !okWithFc ? h('div', null, '檢查 CSV 的 Foreign_Caregiver_Allowed 欄 = No → 剔除。', h('br'), h('b', null, '但需求還是要被滿足：'), alt) : fc === '是' ? 'Foreign_Caregiver_Allowed = Yes → 可以媒合。' : '無外籍看護：不必檢查排他欄位，依需求媒合即可（照顧服務 B 碼計入第一包月額度）。'), { bg: ok ? 'var(--good-soft)' : 'var(--bad-soft)', bd: ok ? 'var(--good)' : 'var(--bad)' }),
         pre('# LLM 2 System Prompt 片段（The Iron Rule）\n若 has_foreign_caregiver = 是：\n  1. 檢查【給付基準】中每個服務的 Foreign_Caregiver_Allowed 欄位。\n  2. 標示 No 者一律不得排入計畫（BA09、BA09a 到宅沐浴車是法規例外，標示為 Yes）。\n  3. 被剔除的需求，必須改推替代服務；沒有替代時，向使用者說明原因。\n  4. 不得自行寫出任何價格；金額只使用節點 4 提供的數值。'),
-        nt('規則要寫出來，不能期待模型自己記得。這條規則寫在 LLM 2 的 System Prompt，依據是 KB2 的 CSV 欄位。附檔 KB2 的 B、C 碼共 66 項，名稱和價格都依給付辦法附表四。標示為 Yes 的有 BA09、BA09a（限第 5–8 級）、日間照顧（BB）、家庭托顧（BC）、社區式服務（BD）和全部 C 碼。')); }
+        nt('規則要寫出來，不能期待模型自己記得。這條規則寫在 LLM 2 的 System Prompt，依據是 KB2 的 CSV 欄位。附檔 KB2 共 166 項，名稱和價格都依給付辦法附表四（輔具用 115 年 7 月起的新版）。B、C 碼標示為 Yes 的有 BA09、BA09a（限第 5–8 級）、日間照顧（BB）、家庭托顧（BC）、社區式服務（BD）和全部 C 碼。')); }
     $('#w-iron').append(ctl, out); draw();
   })();
 
