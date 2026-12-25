@@ -72,7 +72,7 @@
       if (kind === 'full' && P.variant === 'trunc') llm1 = llm1.slice(0, 60);
       add('節點 3 LLM 1 評估', llm1, kind === 'full' && P.variant !== 'ok' ? 'warn' : 'ok');
       const oos = kind === 'out';
-      const code = oos ? { status: '範圍外', monthly_budget: null, needs_review: false } : codeFixed(llm1, P.inc);
+      const code = oos ? { status: '範圍外', monthly_budget: null, needs_review: false } : codeFixed(llm1, P.inc, P.fc);
       add('節點 4 Code 精算', JSON.stringify(code), code.status === 'ok' ? 'ok' : 'warn');
       let plan = [], refused = [];
       if (code.status === 'ok') {
@@ -94,7 +94,7 @@
       else if (code.status !== 'ok') rep.append(h('div', { style: { color: 'var(--amber)', fontWeight: 700 } }, '【預估等級】無法判定，請洽照管專員評估'), h('div', null, '【需要補充的資訊】'), ul(kind === 'short' ? ['進食、移位、如廁、沐浴各需要多少協助', '是否有失智或認知問題', '行走與跌倒狀況', '目前主要照顧者'] : ['系統未能取得完整的評估結果（' + (code.reason || '') + '），已轉人工覆核']));
       else { const budget = code.monthly_budget, cp = Math.round(budget * code.copay_rate / 100);
         rep.append(h('div', null, h('b', null, '【預估等級】'), `CMS 第 ${code.cms_level} 級（預估，正式等級以照管專員評估為準）`), h('div', null, h('b', null, '【照顧及專業服務月額度上限】'), `${fmt(budget)} 元；自負額比率 ${code.copay_rate}%（額度用滿時民眾自付上限約 ${fmt(cp)} 元）`), h('div', null, h('b', null, '【建議服務】')), tbl(['服務', '包別', '理由'], plan),
-          P.fc === '是' ? h('div', { style: { color: 'var(--bad)', fontSize: '13px' } }, `注意：聘外籍看護，照顧及專業服務額度只給付 30%（給付辦法第 10 條），應為 ${fmt(budget * .3)} 元。手冊的程式和附檔都還沒算進去，見手冊第 39 頁。`) : '',
+          P.fc === '是' ? h('div', { style: { color: 'var(--bad)', fontSize: '13px' } }, `注意：聘外籍看護，照顧及專業服務額度只給付 30%（給付辦法第 10 條），上面的額度已由節點 4 乘上 30%，原本是 ${fmt(CAPS[code.cms_level])} 元。`) : '',
           refused.length ? h('div', { style: { color: 'var(--bad)', marginTop: '4px' } }, h('b', null, '【未能安排】'), ul(refused)) : '', h('div', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, '【資料來源】KB1 CMS 評估標準、KB2 給付及支付基準、KB3 額度上限表；各碼支付價格依 KB2 查表。'));
       }
       rep.append(h('div', { style: { fontSize: '12.5px', color: 'var(--muted)', marginTop: '6px' } }, '本建議僅供參考，實際等級與給付以照管專員評估及核定結果為準。'));

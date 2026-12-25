@@ -18,13 +18,15 @@
   const CAPS = { 2: 10020, 3: 15460, 4: 18580, 5: 24100, 6: 28070, 7: 32090, 8: 36180 }, COPAY = { '一般戶': 16, '第2類': 5, '第1類': 0 };
   /* 兩種程式碼節點：原 PDF 寫法 vs 修正版 */
   function codeOriginal(str, inc) { let lv = 2, err = ''; try { const d = JSON.parse(str.replace(/```json/g, '').replace(/```/g, '').trim()); lv = d.cms_level === undefined ? 2 : d.cms_level; if (typeof lv === 'string' && /^\d+$/.test(lv)) lv = parseInt(lv, 10); } catch (e) { err = 'JSON Parse Error: ' + e.message; lv = 2; } const b = CAPS[lv] === undefined ? 10020 : CAPS[lv]; return { cms_level: lv, monthly_budget: b, copay_rate: COPAY[inc] ?? 16, err }; }
-  function codeFixed(str, inc) { /* 與手冊第 38–39 頁的 Python 逐行對應 */
+  function codeFixed(str, inc, fc = '否') { /* 與手冊第 38–39 頁的 Python 逐行對應 */
     const res = (status, lv, cap, rate, why) => ({ status, cms_level: lv, monthly_budget: cap, copay_rate: rate, bag3_cap: 40000, needs_review: status !== 'ok', reason: why });
     const fail = why => res('無法判定', null, null, null, why); let lv;
-    try { const d = JSON.parse(str.replace(/```json/g, '').replace(/```/g, '').trim()); if (!d || typeof d !== 'object' || Array.isArray(d)) throw Error(); lv = d.cms_level; } catch (e) { return fail('JSON 解析失敗'); }
+    try { const d = JSON.parse(/\{[\s\S]*\}/.exec(str)[0]); if (!d || typeof d !== 'object' || Array.isArray(d)) throw Error(); lv = d.cms_level; } catch (e) { return fail('JSON 解析失敗'); }
     if (typeof lv === 'string') { const m = /^\s*(?:CMS\s*)?第?\s*([2-8])\s*級?\s*$/.exec(lv); lv = m ? +m[1] : null; }
     if (!Number.isInteger(lv) || lv < 2 || lv > 8) return fail('等級不在 2–8');
-    return res('ok', lv, CAPS[lv], COPAY[inc] ?? 16, ''); }
+    if (COPAY[inc] === undefined) return fail('身分別不在清單');
+    if (!['是', '否'].includes(fc)) return fail('外籍看護要填「是」或「否」');
+    return fc === '是' ? res('ok', lv, CAPS[lv] * 30 / 100, COPAY[inc], '聘外籍看護，額度 × 30%') : res('ok', lv, CAPS[lv], COPAY[inc], ''); }
   const D = window.DIFY = { cap, row, lbl, nt, ttl, kpi, tok, tbl, pre, box, ul, fmt, CAPS, COPAY, codeOriginal, codeFixed };
 
   // ================= P03 =================
@@ -84,9 +86,9 @@
   // ================= P07 =================
   (function () {
     const PRE = [['乾淨的 JSON', '{"cms_level": 8, "adl_score": 5}'], ['加了 ```json 標記', '```json\n{"cms_level": 8, "adl_score": 5}\n```'], ['等級是字串 "8"', '{"cms_level": "8", "adl_score": 5}'], ['被截斷', '{"cms_level": 8, "adl_sc'], ['等級超出範圍 9', '{"cms_level": 9, "adl_score": 5}'], ['等級寫成「第 8 級」', '{"cms_level": "第 8 級", "adl_score": 5}'], ['沒有等級欄位', '{"level": 8, "adl_score": 5}']];
-    let txt = PRE[1][1], inc = '第1類'; const ctl = h('div'), out = h('div');
+    let txt = PRE[1][1], inc = '第1類', fc = '否'; const ctl = h('div'), out = h('div');
     const ta = h('textarea', { rows: 3, style: { width: '100%', fontFamily: 'var(--mono)', fontSize: '13.5px', padding: '6px 8px', borderRadius: '8px', border: '1px solid var(--line)' } }); ta.value = txt; ta.oninput = () => { txt = ta.value; draw(); };
-    ctl.append(row(...PRE.map(([n, t]) => h('button', { class: 'btn sm', onclick: () => { ta.value = txt = t; draw(); } }, n))), ta, row(lbl('身分別（第1類含列冊低收、中低收）：'), seg([['一般戶', '一般戶'], ['第2類', '第2類'], ['第1類', '第1類'], ['第 2 類', '第 2 類（多了空格）']], () => inc, v => inc = v, draw)));
+    ctl.append(row(...PRE.map(([n, t]) => h('button', { class: 'btn sm', onclick: () => { ta.value = txt = t; draw(); } }, n))), ta, row(lbl('身分別（第1類含列冊低收、中低收）：'), seg([['一般戶', '一般戶'], ['第2類', '第2類'], ['第1類', '第1類'], ['第 2 類', '第 2 類（多了空格）']], () => inc, v => inc = v, draw)), row(lbl('是否聘外籍看護：'), seg([['否', '否'], ['是', '是']], () => fc, v => fc = v, draw)));
     const FIX = `import json, re
 CAPS = {2: 10020, 3: 15460, 4: 18580, 5: 24100,
         6: 28070, 7: 32090, 8: 36180}   # 一般區每月額度（元）
@@ -97,28 +99,34 @@ def result(status, lv, cap, rate, why):
             'copay_rate': rate, 'bag3_cap': 40000,
             'needs_review': status != 'ok', 'reason': why}
 
-def main(llm_result_str, income_status):
+def main(llm_result_str, income_status, has_foreign_caregiver):
     fail = lambda why: result('無法判定', None, None, None, why)
-    try:  # 防呆一：清掉 \`\`\`json 標記，再解析
-        s = llm_result_str.replace('\`\`\`json', '').replace('\`\`\`', '')
-        lv = json.loads(s.strip()).get('cms_level')
+    try:  # 防呆一：只取 { } 裡的 JSON，丟掉標記和其他文字
+        s = re.search(r'\\{.*\\}', llm_result_str, re.S).group()
+        lv = json.loads(s).get('cms_level')
     except Exception:
         return fail('JSON 解析失敗')
     # 防呆二：「6」「第 6 級」「CMS 6」都轉成整數 6
     if isinstance(lv, str):
         m = re.fullmatch(r'\\s*(?:CMS\\s*)?第?\\s*([2-8])\\s*級?\\s*', lv)
         lv = int(m.group(1)) if m else None
-    # 防呆三：不是 2–8 的整數就停
+    # 防呆三：等級、身分別、外籍看護，有一項不確定就停
     if type(lv) is not int or not 2 <= lv <= 8:
         return fail('等級不在 2–8')
-    rate = COPAY.get(income_status, 16)   # 與附檔 .yml 相同
-    return result('ok', lv, CAPS[lv], rate, '')`;
-    function draw() { out.innerHTML = ''; const a = codeOriginal(txt, inc), b = codeFixed(txt, inc);
+    if income_status not in COPAY:
+        return fail('身分別不在清單')
+    if has_foreign_caregiver not in ('是', '否'):
+        return fail('外籍看護要填「是」或「否」')
+    cap, note = CAPS[lv], ''
+    if has_foreign_caregiver == '是':   # 給付辦法第 10 條
+        cap, note = cap * 30 // 100, '聘外籍看護，額度 × 30%'
+    return result('ok', lv, cap, COPAY[income_status], note)`;
+    function draw() { out.innerHTML = ''; const a = codeOriginal(txt, inc), b = codeFixed(txt, inc, fc);
       const silent = !a.err && a.cms_level === 2 && !/"cms_level":\s*2\b/.test(txt) || a.err || CAPS[a.cms_level] === undefined;
       out.append(h('div', { class: 'grid2', style: { alignItems: 'start' } },
-        box('原 PDF 寫法的結果', h('div', null, pre(JSON.stringify({ cms_level: a.cms_level, monthly_budget: a.monthly_budget, copay_rate: a.copay_rate }, null, 2)), a.err ? lbl('Tracing 裡只多一行：' + a.err) : '', silent ? nt(`使用者看到的是「每月額度 ${fmt(a.monthly_budget)} 元」，看不出這是退回預設值的結果——等於悄悄少算了給付。`, 'bad') : COPAY[inc] === undefined ? nt('自負額也算成 16%，沒有錯誤訊息。', 'bad') : nt('正常。')), { bd: silent ? 'var(--bad)' : 'var(--line)' }),
-        box('修正版的結果', h('div', null, pre(JSON.stringify(b, null, 2)), b.status === 'ok' ? nt(`查表：第 ${b.cms_level} 級 → ${fmt(b.monthly_budget)} 元；自負額比率 ${b.copay_rate}%。` + (COPAY[inc] === undefined ? '　注意：「第 2 類」多了空格，查不到就用預設值 16%，沒有任何錯誤訊息。正確應為「第2類」5%。補救寫法見手冊第 39 頁。' : ''), COPAY[inc] === undefined ? 'bad' : '') : nt('不給金額，標記需人工覆核；下游模板會顯示「無法判定，請洽照管專員」。', 'warn')), { bd: b.status === 'ok' ? (COPAY[inc] === undefined ? 'var(--bad)' : 'var(--good)') : 'var(--amber)' })),
-        h('details', null, h('summary', { style: { cursor: 'pointer', fontSize: '14px' } }, '看修正版的 Python（同手冊第 38–39 頁；貼上後，輸出變數要設 7 個）'), pre(FIX, { dark: true })),
+        box('原 PDF 寫法的結果', h('div', null, pre(JSON.stringify({ cms_level: a.cms_level, monthly_budget: a.monthly_budget, copay_rate: a.copay_rate }, null, 2)), a.err ? lbl('Tracing 裡只多一行：' + a.err) : '', silent ? nt(`使用者看到的是「每月額度 ${fmt(a.monthly_budget)} 元」，看不出這是退回預設值的結果——等於悄悄少算了給付。`, 'bad') : COPAY[inc] === undefined ? nt('自負額也算成 16%，沒有錯誤訊息。', 'bad') : fc === '是' ? nt('沒有算到外籍看護：依給付辦法第 10 條，額度只有 30%，這裡多報了。', 'bad') : nt('正常。')), { bd: silent ? 'var(--bad)' : 'var(--line)' }),
+        box('修正版的結果', h('div', null, pre(JSON.stringify(b, null, 2)), b.status === 'ok' ? nt(`查表：第 ${b.cms_level} 級 → ${fmt(CAPS[b.cms_level])} 元${fc === '是' ? ` × 30% ＝ ${fmt(b.monthly_budget)} 元（聘外籍看護，給付辦法第 10 條）` : ''}；自負額比率 ${b.copay_rate}%。`) : nt(`不給金額，標記需人工覆核；下游模板會顯示「無法判定，需人工覆核」和原因：${b.reason}。`, 'warn')), { bd: b.status === 'ok' ? 'var(--good)' : 'var(--amber)' })),
+        h('details', null, h('summary', { style: { cursor: 'pointer', fontSize: '14px' } }, '看修正版的 Python（同手冊第 38–39 頁，附檔 .yml 也是這份；自己做時，輸出變數要設 7 個）'), pre(FIX, { dark: true })),
         nt('兩層都要做：提示詞寫明「只輸出 JSON，不要 Markdown 標記」，程式碼再清洗與驗證。提示詞能要求格式，但不能保證。'));
     }
     $('#w-json').append(ctl, out); draw();

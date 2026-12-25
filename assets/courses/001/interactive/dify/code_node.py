@@ -1,5 +1,5 @@
 """Dify Code node teaching example. Historical course table, not current policy.
-Bind llm_result_str and income_status in the node's input panel.
+Bind llm_result_str, income_status and has_foreign_caregiver in the node's input panel.
 Route status='review' to human review; never continue with a default CMS level.
 Declare outputs: status/string, reason/string, cms_level/number,
 monthly_budget/number, copay_rate/number. -1 means unavailable, never an amount.
@@ -8,7 +8,8 @@ import json
 import re
 
 
-def main(llm_result_str: str, income_status: str) -> dict:
+def main(llm_result_str: str, income_status: str,
+         has_foreign_caregiver: str) -> dict:
     try:
         clean = re.sub(r"^```(?:json)?\s*", "", llm_result_str.strip(), flags=re.I)
         clean = re.sub(r"\s*```$", "", clean)
@@ -36,8 +37,13 @@ def main(llm_result_str: str, income_status: str) -> dict:
         rates = {"第1類": 0, "第2類": 5, "一般戶": 16}
         if income_status not in rates:
             raise ValueError("Unknown income_status")
+        if has_foreign_caregiver not in ("是", "否"):
+            raise ValueError("Unknown has_foreign_caregiver")
+        cap = caps[level]
+        if has_foreign_caregiver == "是":  # 給付辦法第 10 條
+            cap = cap * 30 // 100
         return {"status": "ok", "reason": "Course example only; human review required",
-                "cms_level": level, "monthly_budget": caps[level],
+                "cms_level": level, "monthly_budget": cap,
                 "copay_rate": rates[income_status]}
     except (ValueError, TypeError, AttributeError) as exc:
         return {"status": "review", "reason": str(exc), "cms_level": -1,

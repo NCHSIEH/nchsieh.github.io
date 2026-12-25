@@ -103,7 +103,7 @@
         else if (!P.str && /["\n]/.test(tr)) { st = 'err'; msg = 'JSON parameter needs to be valid JSON：逐字稿裡的引號弄壞了 JSON'; }
         else if (!['是', '否'].includes(fc) || !['一般戶', '第2類', '第1類'].includes(inc)) { st = 'err'; msg = `400 invalid_param：${!['是', '否'].includes(fc) ? `has_foreign_caregiver="${fc}"` : `income_status="${inc}"`} 不在選項內`; }
         else if (!P.loop && i >= 3) { if (P.retry && i < 5) { att = 2; } else { st = 'err'; msg = '429 too_many_requests：同時打太多請求' + (P.retry ? '（試滿 3 次仍失敗）' : ''); } }
-        if (!st) { if (lv == null) { st = P.hitl ? 'review' : 'wrote-unknown'; rep = '【預估等級】無法判定，請洽照管專員評估'; } else { st = 'ok'; rep = `【預估等級】CMS 第 ${lv} 級　【月額度上限】${CAPS[lv].toLocaleString()} 元${fc === '是' ? '　（外籍看護排他條款已套用）' : ''}`; } }
+        if (!st) { if (lv == null) { st = P.hitl ? 'review' : 'wrote-unknown'; rep = '【預估等級】無法判定，請洽照管專員評估'; } else { st = 'ok'; rep = `【預估等級】CMS 第 ${lv} 級　【月額度上限】${(fc === '是' ? CAPS[lv] * 30 / 100 : CAPS[lv]).toLocaleString()} 元${fc === '是' ? '　（聘外籍看護，已乘 30%）' : ''}`; } }
         R.push({ id, fc, inc, st, msg, att, rep }); });
       return R; }
     function draw() { out.innerHTML = '';
