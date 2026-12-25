@@ -38,7 +38,7 @@
         ds.append(row); });
       ds.append(h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--muted)' } }, ...Array.from({ length: 10 }, (_, i) => h('span', null, i + 1))));
       g.append(cal, ds); out.append(g);
-      out.append(note(`這是 ProPublica 2016 年公開的美國佛州真實資料。開發商說公平：同一個分數，兩群真的再犯的比例差不多（校準、PPV ${pc(st.非裔.ppv)} vs ${pc(st.白人.ppv)}）。ProPublica 說不公平：沒有再犯的人裡，非裔被判高風險的比例是白人的 ${(st.非裔.fpr / st.白人.fpr).toFixed(1)} 倍（${pc(st.非裔.fpr)} vs ${pc(st.白人.fpr)}）。兩邊的數字都對——當兩群的盛行率不同（${pc(st.非裔.base)} vs ${pc(st.白人.base)}），「校準」和「誤判率相等」在數學上不可能同時成立（Kleinberg 2016、Chouldechova 2017）。移動門檻看看：不論切在哪，FPR 的差距都還在。選哪一種公平，是價值判斷，不是技術問題。`, 'warn'));
+      out.append(note(`這是 ProPublica 2016 年公開的美國佛州真實資料。開發商說公平：同一個分數，兩群真的再犯的比例差不多（校準、PPV ${pc(st.非裔.ppv)} vs ${pc(st.白人.ppv)}）。ProPublica 說不公平：沒有再犯的人裡，非裔被判高風險的比例是白人的 ${(st.非裔.fpr / st.白人.fpr).toFixed(1)} 倍（${pc(st.非裔.fpr)} vs ${pc(st.白人.fpr)}）。兩邊的數字都對——當兩群的盛行率不同（${pc(st.非裔.base)} vs ${pc(st.白人.base)}），除非預測完全正確，「校準」和「誤判率相等」無法同時成立（Kleinberg 等，2017；Chouldechova，2017）。移動門檻看看：不論切在哪，FPR 的差距都還在。選哪一種公平，是價值判斷，不是技術問題。`, 'warn'));
     }
     box.append(out); draw();
   })();
@@ -163,7 +163,7 @@
       res.append(lab(name + '：讀數 92–96% 時，實際 SaO₂ < 88% 的比例'), bars);
       U.hbars(bars, [{ label: '黑人病人', value: b, color: C.bad }, { label: '白人病人', value: w, color: '#9aa3ad' }], { w: 760, lw: 90, rowH: 32, max: 22, fmt: v => v.toFixed(1) + '%' });
       res.append(h('div', { class: 'kpi', style: { margin: '10px 0' } }, kpi(`黑人病人 ${fmt(n, 0)} 位中被漏掉`, fmt(mb, 0), 'bad'), kpi(`白人病人 ${fmt(n, 0)} 位中被漏掉`, fmt(mw, 0)), kpi('倍數', (b / w).toFixed(1) + ' 倍')));
-      res.append(note(`同樣顯示「正常」的讀數，每 ${fmt(n, 0)} 位黑人病人約有 ${mb} 位其實血氧已經偏低，白人約 ${mw} 位。如果你的預警模型或「是否需要給氧」的標籤用的是這個讀數，模型會在黑人病人身上系統性低估風險——整體準確度看不出來，必須把誤差拆到子群體才看得到。這是量測偏誤：問題不在演算法，在輸入資料的量測工具。FDA 於 2025 年 1 月發布指引草案，要求血氧計用更多元膚色的受試者驗證。`));
+      res.append(note(`同樣顯示「正常」的讀數，每 ${fmt(n, 0)} 位黑人病人約有 ${mb} 位其實血氧已經偏低，白人約 ${mw} 位。如果你的預警模型或「是否需要給氧」的標籤用的是這個讀數，模型會在黑人病人身上系統性低估風險——整體準確度看不出來，要把誤差拆到各群體才看得到。這是測量偏誤：問題在輸入，不在演算法。FDA 於 2025 年 1 月發布指引草案，要求血氧計用更多元膚色的受試者驗證。`));
     }
     box.append(h('div', { class: 'row' }, seg([['um', '密西根大學世代'], ['mc', '多中心世代']], () => co, v => co = v, draw), U.slider('每群病人數', 100, 5000, 100, () => n, v => n = v, draw, v => fmt(+v, 0) + ' 位')), res); draw();
   })();

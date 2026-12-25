@@ -30,7 +30,7 @@
         U.s('text', { x: lw - 8, y: y + 15, 'text-anchor': 'end', text: n, style: `font-size:12.5px;fill:#1c2430;font-weight:${i >= 4 ? 700 : 400}` }, sv);
         U.s('rect', { x: Math.min(x(0), x(v)), y: y + 3, width: Math.abs(x(v) - x(0)), height: rowH - 12, rx: 3, fill: col }, sv);
         U.s('text', { x: v >= 0 ? x(v) + 6 : x(v) - 6, y: y + 18, 'text-anchor': v >= 0 ? 'start' : 'end', text: (v > 0 ? '+' : '') + v + '%', style: 'font-size:12px;font-family:var(--mono);fill:#1c2430' }, sv); });
-      out.append(note(`所有人都預測 AI 會讓任務變快 20–39%，連開發者自己做完後都覺得快了 20%——實際測量卻是慢了 19%。主觀感受和客觀測量差了將近 40 個百分點。${guess > 0 ? '你猜對了方向，很少人猜對。' : `你猜 ${guess}%，和大多數專家一樣。`}這不代表 AI 沒用：研究對象是在自己非常熟悉的大型專案上工作的資深開發者，工具也是 2025 年初的版本；對不熟悉的程式語言、小型新專案，結果可能完全不同。這門課要你學的正是這件事：用測量取代感覺——寫自學紀錄時，記下實際花的時間。`, 'warn'));
+      out.append(note(`所有人都預測 AI 會讓任務變快 20–39%，連開發者自己做完後都覺得快了 20%——實際測量卻是慢了 19%。主觀感受和客觀測量差了將近 40 個百分點。${guess > 0 ? '你猜對了方向，和大多數專家不同。' : `你猜 ${guess}%，和大多數專家一樣。`}這不代表 AI 沒用：研究對象是在自己非常熟悉的大型專案上工作的資深開發者，工具也是 2025 年初的版本；對不熟悉的程式語言、小型新專案，結果可能完全不同。METR 在 2026 年 2 月更新：後來的工具可能已經讓開發者變快，但資料有選樣問題，證據還很弱。所以寫自學紀錄時，請記下實際花的時間，不要只憑感覺。`, 'warn'));
     }
     box.append(out); draw();
   })();
@@ -45,7 +45,7 @@
     const V = [
       { n: '第 1 版', code: "const k = sex === 'F' ? 0.9 : 0.7;   // ← 男女常數寫反", f: (sex, age, scr) => { const F = sex === 'F', k = F ? .9 : .7, a = F ? -.241 : -.302; return 142 * Math.pow(Math.min(scr / k, 1), a) * Math.pow(Math.max(scr / k, 1), -1.2) * Math.pow(.9938, age) * (F ? 1.012 : 1); }, fix: '「女性算出來的 eGFR 好像偏高」→ AI 把常數改回來，但重寫時……' },
       { n: '第 2 版', code: 'Math.pow(Math.min(scr / k, 1), -1.2)   // ← max 寫成 min', f: (sex, age, scr) => { const F = sex === 'F', k = F ? .7 : .9, a = F ? -.241 : -.302; return 142 * Math.pow(Math.min(scr / k, 1), a) * Math.pow(Math.min(scr / k, 1), -1.2) * Math.pow(.9938, age) * (F ? 1.012 : 1); }, fix: '「肌酸酐 3.0 的病人怎麼是 G2？」→ AI 修好 max，但順手「整理」了常數……' },
-      { n: '第 3 版', code: 'Math.pow(0.993, age)   // ← 0.9938 被打成 0.993', f: (sex, age, scr) => { const F = sex === 'F', k = F ? .7 : .9, a = F ? -.241 : -.302; return 142 * Math.pow(Math.min(scr / k, 1), a) * Math.pow(Math.max(scr / k, 1), -1.2) * Math.pow(.993, age) * (F ? 1.012 : 1); }, fix: '「老人家的G 分類好像偏重」→ AI 改回 0.9938，並加上表單輸入處理……' },
+      { n: '第 3 版', code: 'Math.pow(0.993, age)   // ← 0.9938 被打成 0.993', f: (sex, age, scr) => { const F = sex === 'F', k = F ? .7 : .9, a = F ? -.241 : -.302; return 142 * Math.pow(Math.min(scr / k, 1), a) * Math.pow(Math.max(scr / k, 1), -1.2) * Math.pow(.993, age) * (F ? 1.012 : 1); }, fix: '「老人家的 G 分類好像偏重」→ AI 改回 0.9938，並加上表單輸入處理……' },
       { n: '第 4 版', code: 'const scr = parseInt(input.value);   // ← 小數被截掉', f: (sex, age, scr) => ref(sex, age, Math.max(.1, parseInt(scr))), fix: '「輸入 1.3 和 1.9 結果一樣」→ AI 改用 parseFloat。' },
       { n: '第 5 版', code: 'const scr = parseFloat(input.value);   // 與參考實作一致', f: ref, fix: '' }
     ];
@@ -61,13 +61,13 @@
       out.append(h('div', { class: 'row', style: { gap: '10px', flexWrap: 'wrap', marginBottom: '10px' } }, lab('版本'), seg(V.map((v, i) => [i, v.n]), () => vi, v => vi = v, draw), lab('熱圖顯示'), seg([['F', '女性'], ['M', '男性']], () => sex, v => sex = v, draw)));
       const r = RES[vi], v = V[vi];
       out.append(h('div', { style: { fontFamily: 'var(--mono)', fontSize: '13px', background: '#f4f2ed', borderRadius: '6px', padding: '6px 10px', marginBottom: '10px' } }, v.code));
-      out.append(h('div', { class: 'kpi', style: { marginBottom: '10px' } }, kpi('手寫 8 個測試（看G 分類）', `${r.hand.filter(Boolean).length} / 8 通過`, r.hand.every(Boolean) ? 'good' : 'bad'), kpi('一萬組隨機輸入：誤差 > 1', pc(r.bad), r.bad > .01 ? 'bad' : 'good'), kpi('G 分類判錯', (r.mis*100).toFixed(2)+"%", r.mis > .005 ? 'bad' : 'good'), kpi('高估且錯類／全部', pc(r.dang), r.dang > .005 ? 'bad' : ''), kpi('最大相對誤差', (r.maxE * 100).toFixed(0) + '%')));
+      out.append(h('div', { class: 'kpi', style: { marginBottom: '10px' } }, kpi('手寫 8 個測試（看 G 分類）', `${r.hand.filter(Boolean).length} / 8 通過`, r.hand.every(Boolean) ? 'good' : 'bad'), kpi('一萬組隨機輸入：誤差 > 1', pc(r.bad), r.bad > .01 ? 'bad' : 'good'), kpi('G 分類判錯', (r.mis*100).toFixed(2)+"%", r.mis > .005 ? 'bad' : 'good'), kpi('高估且錯類／全部', pc(r.dang), r.dang > .005 ? 'bad' : ''), kpi('最大相對誤差', (r.maxE * 100).toFixed(0) + '%')));
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
       const mx = h('div'); mx.append(sub('手寫測試 × 五個版本（✓＝G 分類和參考實作一樣）'));
       const tb = h('div', { style: { display: 'grid', gridTemplateColumns: '120px repeat(5,1fr)', gap: '3px', fontSize: '12.5px', minWidth: '340px' } });
       tb.append(h('b', null, '性別・年齡・肌酸酐'), ...V.map((x, i) => h('b', { style: { textAlign: 'center', color: i === vi ? C.accent : 'inherit' } }, x.n.replace('第 ', 'v').replace(' 版', ''))));
       HAND.forEach(([s0, a, c], t) => { tb.append(h('div', { style: { fontFamily: 'var(--mono)' } }, `${s0 === 'F' ? '女' : '男'} ${a} 歲 ${c}`)); RES.forEach((rr, i) => tb.append(h('div', { style: { textAlign: 'center', borderRadius: '4px', background: rr.hand[t] ? '#e3f1e8' : '#fbe3df', color: rr.hand[t] ? C.good : C.bad, fontWeight: 700, outline: i === vi ? '1.5px solid #1c2430' : 'none' } }, rr.hand[t] ? '✓' : '✗'))); });
-      tb.append(h('b', null, '一萬組G 分類錯'), ...RES.map((rr, i) => h('div', { style: { textAlign: 'center', fontFamily: 'var(--mono)', fontSize: '11.5px', color: rr.mis > .005 ? C.bad : C.good, fontWeight: i === vi ? 700 : 400 } }, pc(rr.mis))));
+      tb.append(h('b', null, '一萬組分類錯'), ...RES.map((rr, i) => h('div', { style: { textAlign: 'center', fontFamily: 'var(--mono)', fontSize: '11.5px', color: rr.mis > .005 ? C.bad : C.good, fontWeight: i === vi ? 700 : 400 } }, pc(rr.mis))));
       mx.append(h('div', { class: 'tscroll' }, tb));
       const hm = h('div'); hm.append(sub(`${v.n}的誤差熱圖（${sex === 'F' ? '女性' : '男性'}）：橫軸年齡、縱軸肌酸酐；紅＝高估、藍＝低估（誤差 10% 以上為最深色）`));
       const W = 420, H = 260, ml = 40, mb = 30, nx = 39, ny = 30, sv = U.svgBox(hm.appendChild(h('div')), W, H);
@@ -79,7 +79,7 @@
       g.append(mx, hm); out.append(g);
       if (v.fix) out.append(h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginTop: '6px' } }, '使用者回報 → ' + v.fix));
       let msg;
-      if (vi === 2) msg = `第 3 版最陰險：8 個手寫測試全部通過（只看G 分類），一萬組隨機輸入卻有 ${(r.mis*100).toFixed(2)+"%"} G 分類判錯——0.9938 被打成 0.993，誤差隨年齡越來越大（熱圖越往右越藍），只在接近G 分類邊界的病人身上才會改變G 分類。手動挑幾個數字試，很難剛好挑到。`;
+      if (vi === 2) msg = `第 3 版最難發現：8 個手寫測試全部通過（只看 G 分類），一萬組隨機輸入卻有 ${(r.mis*100).toFixed(2)+"%"} G 分類判錯——0.9938 被打成 0.993，誤差隨年齡越來越大（熱圖越往右越藍），只有接近分類邊界的病人才會被分錯。手動挑幾個數字試，很難剛好挑到。`;
       else if (vi === 1) msg = `第 2 版：肌酸酐高於 ${sex === 'F' ? '0.7' : '0.9'} 時本來該往下修正的項完全失效（熱圖上半部全紅），高估最多 ${(r.maxE * 100).toFixed(0)}%；${pc(r.dang)} 的輸入同時出現高估與分類錯誤。注意它是在「修第 1 版」時引入的：AI 改 A 壞 B，所以每次修改後都要重跑全部測試（回歸測試）。`;
       else if (vi === 3) msg = `第 4 版：parseInt 把 1.9 變成 1、0.8 變成 0（程式再補成 0.1），熱圖出現一條條色帶。手寫測試有 ${8 - r.hand.filter(Boolean).length} 個沒過，算是容易抓的錯；但如果你的手寫測試剛好都用整數肌酸酐，就會全部通過。`;
       else if (vi === 0) msg = `第 1 版：男女常數寫反。女性高估、男性低估（切換熱圖看兩邊顏色相反），手寫測試抓到 ${8 - r.hand.filter(Boolean).length} 個。`;
@@ -139,9 +139,9 @@
       const hits = scan(), realAll = FILES.reduce((a, f) => a + f.secret.size, 0), found = new Set(hits.filter(x => x.real).map(x => x.fi + ':' + x.li)), fp = hits.filter(x => !x.real);
       const pushed = []; FILES.forEach((f, fi) => { if (ignored(f.path)) return; f.secret.forEach(li => pushed.push({ fi, li, caught: found.has(fi + ':' + li) })); });
       const leak = pushed.filter(p => !p.caught);
-      out.append(h('div', { class: 'kpi', style: { marginBottom: '10px' } }, kpi('專案檔案', FILES.length + ' 個'), kpi('合成標記', realAll + ' 組'), kpi('掃描抓到', `${found.size} / ${realAll}`, found.size === realAll ? 'good' : 'bad'), kpi('誤報', fp.length + ' 處', fp.length > 3 ? 'bad' : ''), kpi('在模擬中會被納入提交 且沒被抓到', leak.length + ' 組', leak.length ? 'bad' : 'good')));
+      out.append(h('div', { class: 'kpi', style: { marginBottom: '10px' } }, kpi('專案檔案', FILES.length + ' 個'), kpi('合成標記', realAll + ' 組'), kpi('掃描抓到', `${found.size} / ${realAll}`, found.size === realAll ? 'good' : 'bad'), kpi('誤報', fp.length + ' 處', fp.length > 3 ? 'bad' : ''), kpi('在模擬中會被提交、又沒被抓到', leak.length + ' 組', leak.length ? 'bad' : 'good')));
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
-      const fl = h('div'); fl.append(sub(`${FILES.length} 個檔案（紅＝含合成標記、黃＝只有誤報、灰框＝被 .gitignore 排除不會推上去）。點方塊看內容。`));
+      const fl = h('div'); fl.append(sub(`${FILES.length} 個檔案（紅＝含合成標記、黃＝只有誤報、灰框＝被 .gitignore 排除，不會推上去）。點方塊看內容。`));
       const grid = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(18px,1fr))', gap: '3px' } });
       FILES.forEach((f, fi) => { const fh = hits.filter(x => x.fi === fi), hasReal = f.secret.size > 0, caught = [...f.secret].every(li => found.has(fi + ':' + li)), ig = ignored(f.path);
         const b = h('div', { title: f.path, style: { height: '20px', borderRadius: '3px', cursor: 'pointer', background: hasReal ? (caught ? '#e8a397' : C.bad) : fh.length ? '#f2d58a' : '#e5e1d8', outline: sel === fi ? '2px solid #1c2430' : ig ? '2px dashed #8a949f' : 'none', outlineOffset: '-2px', opacity: ig ? .5 : 1 } });
@@ -155,7 +155,7 @@
       g.append(fl, rt); out.append(g);
       const miss = [...Array(FILES.length).keys()].flatMap(fi => [...FILES[fi].secret].filter(li => !found.has(fi + ':' + li)).map(li => FILES[fi].path));
       let msg = '';
-      if (leak.length) msg = `目前有 ${leak.length} 組合成標記在模擬中會被納入提交 而且沒被抓到（${[...new Set(leak.map(p => FILES[p.fi].path))].join('、')}）。`;
+      if (leak.length) msg = `目前有 ${leak.length} 組合成標記在模擬中會被提交、又沒被抓到（${[...new Set(leak.map(p => FILES[p.fi].path))].join('、')}）。`;
       else msg = `目前沒有漏網的金鑰會被推上去。`;
       if (on.size === 1) msg += ' 只掃 OpenAI 金鑰是最常見的做法，但 AWS、Google、資料庫密碼都有自己的格式——把其他規則一個一個打開。';
       else if (!on.has('ent')) msg += ' 試著打開「高亂度長字串」規則：它能抓到格式沒有被特別列出的金鑰（例如 AWS 的 Secret），但也會把 package-lock.json 的雜湊值、git commit 編號誤報出來——規則越寬，誤報越多。';

@@ -19,7 +19,7 @@
 
   // ================= P01 =================
   (function () {
-    const E = [['1960s–70s', '結構化程式設計', ['GOTO → 結構化控制流', 'Fortran、COBOL、C', '抽象層級：機器 → 邏輯', '人要懂電腦怎麼運作']], ['1980s–90s', '物件導向', ['封裝、繼承、多型', 'C++、Java、Python', '抽象層級：邏輯 → 概念', '人用現實世界的比喻思考']], ['2000s–10s', '敏捷與 DevOps', ['快速迭代、持續整合', 'Scrum、Kanban、CI/CD', '抽象層級：程式 → 流程', '重點從寫得對變成交付得快']], ['2020s', 'AI 輔助開發', ['Copilot、ChatGPT、Cursor', '自然語言 → 程式碼', '抽象層級：概念 → 意圖', '★ 人描述要什麼，不描述怎麼做']]];
+    const E = [['1960s–70s', '結構化程式設計', ['GOTO → 結構化控制流', 'Fortran、COBOL、C', '抽象層級：機器 → 邏輯', '人要懂電腦怎麼運作']], ['1980s–90s', '物件導向', ['封裝、繼承、多型', 'C++、Java、Python', '抽象層級：邏輯 → 概念', '人用現實世界的比喻思考']], ['2000s–10s', '敏捷與 DevOps', ['快速迭代、持續整合', 'Scrum、Kanban、CI/CD', '抽象層級：程式 → 流程', '重點從寫得對變成交付得快']], ['2020s', 'AI 輔助開發', ['Copilot、ChatGPT、Cursor', '自然語言 → 程式碼', '抽象層級：概念 → 意圖', '人說要什麼，不必說怎麼做']]];
     let k = 3; const out = h('div');
     function draw() { out.innerHTML = ''; const W = 720, sv = svgBox(h('div'), W, 120);
       E.forEach(([y, t], i) => { const x = 20 + i * 175, yy = 90 - i * 22, on = i === k, g = s('g', { style: 'cursor:pointer' }, sv);
@@ -28,7 +28,7 @@
         s('text', { x: x + 80, y: yy + 6, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, style: 'fill:' + (on ? '#fff' : '#222'), text: t }, g);
         g.addEventListener('click', () => { k = i; draw(); }); });
       s('text', { x: 700, y: 16, 'text-anchor': 'end', 'font-size': 12, style: 'fill:#b45309', text: '抽象層級 ↑' }, sv);
-      out.append(cap(sv.parentNode, 720), box(`${E[k][0]}　${E[k][1]}`, ul(E[k][2]), { bg: 'var(--accent-soft)' }), nt('貫穿五十年的單一主線：抽象層級持續提高。Vibe Coding 是這條線的最新一段，不是斷裂式的革命。')); }
+      out.append(cap(sv.parentNode, 720), box(`${E[k][0]}　${E[k][1]}`, ul(E[k][2]), { bg: 'var(--accent-soft)' }), nt('五十年來方向都一樣：人離機器的細節越來越遠，越來越接近「我要什麼」。Vibe Coding 是這條線最新的一段，不是突然冒出來的革命。')); }
     $('#w-era').append(out); draw();
   })();
 
@@ -40,10 +40,10 @@
     function draw() { out.innerHTML = ''; const [n, d, rv, err, hu] = L[lv];
       const bar = h('div', { style: { display: 'flex', height: '30px', borderRadius: '8px', overflow: 'hidden', margin: '6px 0', fontSize: '13px', fontWeight: 700 } }, h('div', { style: { width: hu + '%', background: '#7a6fb0', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, hu > 15 ? '你寫' : ''), h('div', { style: { width: (100 - hu) + '%', background: '#2a7f78', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, 100 - hu > 15 ? 'AI 寫' : ''));
       out.append(h('div', { style: { fontSize: '18px', fontWeight: 700 } }, `Level ${lv}　${n}`), bar, lbl('程式碼由誰寫的比例（示意）'), h('div', { class: 'grid3', style: { marginTop: '8px' } }, box('做法', d), box('你審查什麼', rv), box('出錯的規模', err)),
-        nt(lv >= 3 ? '這是真正的 Karpathy 式 vibe coding。適合「不熟 × 低風險」的任務；碰到會影響真實決策的計算，就該往下調。' : lv === 2 ? '多數人在 Level 2–3 之間游走，依任務風險調整強度——這才是專業的用法。' : '你比 AI 更快知道要什麼時，用補全型就夠了。', lv === 4 ? 'warn' : '')); }
+        nt(lv >= 3 ? 'Karpathy 說的 vibe coding 就在這裡。適合「不熟 × 低風險」的任務；算錯會影響別人的程式，請改用 Level 1–2，自己逐行看過。' : lv === 2 ? '多數人平常在 Level 2–3 之間，依任務的風險調整。' : '你比 AI 更快知道要什麼時，用補全型就夠了。', lv === 4 ? 'warn' : '')); }
     $('#w-level').append(ctl, out); draw();
   })();
-  $('#w-agentic').append(tbl(['比較項目', 'Copilot 式（Level 1–2）', 'Agentic 式（Level 3–4）'], [['互動方式', '你寫，它補；以游標位置為中心', '你說目標，它規劃並執行多個步驟'], ['看得到多少', '當前檔案與少量上下文', '整個專案結構、依賴關係、測試檔'], ['能改幾個檔案', '通常一個', '可同時新增、修改、刪除多個檔案'], ['你審查什麼', '逐行看它補的程式碼', '它提出的計畫，以及最後的 diff'], ['出錯的規模', '小而局部，容易發現', '可能一次改壞很多地方，需靠版本控制救回'], ['適合的任務', '熟悉的程式碼、精細調整', '新功能、重構、你不熟的技術棧']]), nt('兩者不是取代關係：日常編輯用 Copilot 式，大工程用 Agentic 式。'));
+  $('#w-agentic').append(tbl(['比較項目', 'Copilot 式（Level 1–2）', 'Agentic 式（Level 3–4）'], [['互動方式', '你寫，它補；以游標位置為中心', '你說目標，它規劃並執行多個步驟'], ['看得到多少', '當前檔案與少量上下文', '整個專案結構、依賴關係、測試檔'], ['能改幾個檔案', '通常一個', '可同時新增、修改、刪除多個檔案'], ['你審查什麼', '逐行看它補的程式碼', '它提出的計畫，以及最後的 diff'], ['出錯的規模', '小而局部，容易發現', '可能一次改壞很多地方，需靠版本控制救回'], ['適合的任務', '熟悉的程式碼、精細調整', '新功能、重構、你不熟的技術棧']]), nt('兩種會交替使用：小地方微調用 Copilot 式；從零做原型、一次改很多檔案，用 Agentic 式，並先 commit。'));
 
   // ================= P03 =================
   U.sorter('#w-where', [
@@ -56,13 +56,13 @@
     ['臨床決策邏輯、給付金額計算', '要小心', 'M8；數字不生成，要查表並驗算。'],
     ['小型網頁工具、儀表板原型', '很適合', 'M10。'],
   ], ['很適合', '要小心'], '判準：這段程式碼算錯了，你有沒有辦法看出來？');
-  $('#w-link').append(h('div', { class: 'grid3' }, box('M7 生成式 AI → 本模組', ul(['Token、上下文、提示詞是直接的操作基礎', 'M7 輸出是文字，這裡是「會被執行的程式碼」', '程式碼可以被測試驗證——相對於一般文字生成的優勢'])), box('M8 Dify Agent → 本模組', ul(['Agentic coding 用的是完全相同的迴圈', '只是工具換成「讀檔、改檔、跑測試」', '「工具描述要寫清楚」「要有失敗分支」一樣適用'])), box('M9 倫理 → 本模組', ul(['AI 生成的程式碼一樣會有偏誤', '劑量、給付、風險分數必須人工驗證', '「我不知道這段程式碼在做什麼」在醫療場域不可接受']))));
+  $('#w-link').append(h('div', { class: 'grid3' }, box('M7 生成式 AI → 本模組', ul(['Token、上下文、提示詞是直接的操作基礎', 'M7 輸出是文字，這裡是「會被執行的程式碼」', '程式碼可以用測試抓到錯，這點比一般文字好查'])), box('M8 Dify Agent → 本模組', ul(['編碼助理用的是同一種迴圈', '只是工具換成「讀檔、改檔、跑測試」', '「工具描述要寫清楚」「要有失敗分支」一樣適用'])), box('M9 倫理 → 本模組', ul(['AI 生成的程式碼一樣會有偏誤', '劑量、給付、風險分數必須人工驗證', '看不懂的程式，請 AI 解釋到懂為止再用']))));
 
   // ================= P04 =================
-  $('#w-tools').append(tbl(['形態', '代表工具（例）', '設計哲學', '適合誰'], [['AI 編輯器', 'Cursor、Google Antigravity', '把 AI 織進編輯體驗的每一層；日常編輯與 AI 協作無縫切換', '需要一個順手的完整編輯環境；初學者相對友善'], ['終端機與雲端代理', 'Claude Code、OpenAI Codex', '在命令列或雲端直接運作，強調對整個程式碼庫的理解與自主的多檔案修改', '偏好命令列、需要處理複雜或大型專案的人'], ['編輯器外掛／平台整合', 'GitHub Copilot', '橫跨 VS Code 與 GitHub 生態，把 AI 嵌接進既有的開發流程', '已經在用 GitHub 的團隊；入門價位最低']]),
-    h('div', { class: 'grid3', style: { marginTop: '8px' } }, box('① 任務規模', '改幾行 → 補全型就夠；跨多個檔案 → 代理型。'), box('② 計費與用量', '多已轉向用量計費，代理模式特別耗用量；先用免費額度跑通。'), box('③ 資料會送到哪裡', '★ 真實個案資料是紅線；敏感專案改用本地模型（Ollama）。', { bd: 'var(--bad)' })), nt('這個領域變化極快，實際採用前請自行確認最新的功能與計費方式。', 'warn'));
+  $('#w-tools').append(tbl(['形態', '例子', '用起來像什麼', '適合誰'], [['AI 編輯器', 'Cursor、Google Antigravity、Devin Desktop', '打開來像 Word：左邊檔案、中間程式、右邊和 AI 對話', '想在一個視窗裡完成所有事；初學者好上手'], ['終端機與雲端代理', 'Claude Code、OpenAI Codex', '用打字下指令，AI 自己讀整個專案、改很多檔案', '不怕打指令，或專案比較大'], ['編輯器外掛', 'GitHub Copilot', '裝在 VS Code 裡，邊寫邊給建議', '已經在用 VS Code 或 GitHub 的人']]),
+    h('div', { class: 'grid3', style: { marginTop: '8px' } }, box('① 資料：有多敏感？', '公開法規、自己編的假資料可以用。真實病歷、身分證字號、院內帳密絕對不貼。', { bd: 'var(--bad)' }), box('② 壽命：要用多久？', '課堂原型、單頁工具，一個 HTML 檔就好。全院要用好幾年的系統，要有工程師審查和維護。'), box('③ 權限：AI 碰得到什麼？', '給它新開的空資料夾和假資料。正式資料庫的連線權限要先拿掉。')), nt('選工具前先答這三題（講義第 15 頁），有一題是紅燈就先停下來。功能和收費常變，安裝前請看官網。', 'warn'));
   (function () {
-    const Q = { '不熟-低': ['最適合 Agentic 模式', ['讓 AI 主導、你看結果', '學習效果也最好']], '不熟-高': ['★ 最危險的象限', ['AI 寫得出來、你看不出對錯', '做法：先找人審查，或不要用']], '熟悉-低': ['用補全型即可', ['你比 AI 更快知道要什麼', 'AI 負責打字，你負責思考']], '熟悉-高': ['可以用，但要逐行審查', ['AI 提案、你做最終決定', '務必寫測試驗證']] };
+    const Q = { '不熟-低': ['最適合 Agentic 模式', ['讓 AI 主導、你看結果', '學習效果也最好']], '不熟-高': ['最危險的一格', ['AI 寫得出來、你看不出對錯', '做法：先找人審查，或不要用']], '熟悉-低': ['用補全型即可', ['你比 AI 更快知道要什麼', 'AI 負責打字，你負責思考']], '熟悉-高': ['可以用，但要逐行審查', ['AI 提案、你做最終決定', '務必寫測試驗證']] };
     const T = [['做一個資料視覺化小工具', '不熟', '低'], ['臨床劑量計算邏輯', '不熟', '高'], ['熟悉的資料清理腳本', '熟悉', '低'], ['模型評估指標的計算', '熟悉', '高'], ['給家屬看的長照給付金額試算（第一次寫網頁）', '不熟', '高'], ['把自己的會議紀錄轉成表格', '熟悉', '低']];
     let f = '不熟', r = '高', ti = 1; const ctl = h('div'), out = h('div');
     function build() { ctl.innerHTML = ''; ctl.append(row(lbl('例子：'), ...T.map(([t, a, b], i) => h('button', { class: 'btn sm' + (i === ti ? ' on' : ''), onclick: () => { ti = i; f = a; r = b; build(); draw(); } }, t))), row(lbl('或自己選：你的熟悉度'), seg([['不熟', '不熟'], ['熟悉', '熟悉']], () => f, v => { f = v; ti = -1; }, () => { build(); draw(); }), lbl('　任務風險'), seg([['低', '低（做壞重來就好）'], ['高', '高（會影響真實決策）']], () => r, v => { r = v; ti = -1; }, () => { build(); draw(); }))); }
@@ -102,36 +102,36 @@
 
   // ================= P07 =================
   (function () {
-    const PRE = { task: [['壞例子', '幫我做一個病人資料管理系統'], ['好例子', '閱讀 @PRD.md 第 3 節，實作病人清單的篩選功能。只改 components/PatientList.tsx，不要動資料層。'], ['差一點', '幫我在病人清單加上篩選功能，順便把登入和報表也做一做。']], fix: [['壞例子', '這樣不對，再改一次'], ['好例子', '執行後出現這個錯誤：TypeError: Cannot read properties of undefined (reading \'map\')。預期是顯示 5 筆病人，實際得到空白畫面。'], ['差一點', '畫面怪怪的，金額好像算錯了，請修正。']] };
+    const PRE = { task: [['壞例子', '幫我做一個長照系統'], ['好例子（講義第 21 頁）', '看 @PRD.md 第 4 項，加上可申請的服務類別。只改 index.html 的結果區，不要動額度表。'], ['差一點', '幫我加上可申請的服務類別，順便把登入和報表也做一做。']], fix: [['壞例子', '這樣不對，再改一次'], ['好例子（講義第 21 頁）', '我選第 5 級、第 1 類，自付額顯示 3,856，應該是 0。'], ['好例子（有錯誤訊息）', '執行後出現這個錯誤：TypeError: Cannot read properties of undefined (reading \'map\')。預期是顯示 5 筆病人，實際得到空白畫面。'], ['差一點', '畫面怪怪的，金額好像算錯了，請修正。']] };
     let mode = 'task', txt = PRE.task[1][1]; const ctl = h('div'), out = h('div');
-    const ta = h('textarea', { rows: 3, style: { width: '100%', fontSize: '14.5px', padding: '6px 8px', borderRadius: '8px', border: '1px solid var(--line)' } }); ta.value = txt; ta.oninput = () => { txt = ta.value; draw(); };
+    const ta = h('textarea', { rows: 4, style: { width: '100%', fontSize: '14.5px', padding: '6px 8px', borderRadius: '8px', border: '1px solid var(--line)' } }); ta.value = txt; ta.oninput = () => { txt = ta.value; draw(); };
     function build() { ctl.innerHTML = ''; ctl.append(row(seg([['task', '任務 Prompt'], ['fix', '修正 Prompt']], () => mode, v => { mode = v; ta.value = txt = PRE[v][0][1]; }, () => { build(); draw(); }), ...PRE[mode].map(([n, t]) => h('button', { class: 'btn sm', onclick: () => { ta.value = txt = t; draw(); } }, n))), ta); }
     function draw() { out.innerHTML = ''; const t = txt;
-      const C = mode === 'task' ? [['明確的參照（@檔案、第幾節）', /@\S+|第\s*\S+\s*節|PRD/i.test(t)], ['單一目標（一次一件事）', !/系統|全部|所有功能|整個|順便|還有|和.*也/.test(t) && t.length > 6], ['明確的邊界（只改哪裡）', /只改|只修改|只動|不要動|不要更動|不要修改|不要改/.test(t)]] : [['貼完整錯誤訊息', /error|exception|錯誤[:：]|訊息[:：]|Traceback/i.test(t)], ['說明實際得到什麼', /實際|得到|顯示/.test(t)], ['說明預期是什麼', /預期|應該|應為|應顯示/.test(t)]];
+      const C = mode === 'task' ? [['明確的參照（@檔案、第幾節）', /@\S+|第\s*\S+\s*[節項]|PRD/i.test(t)], ['單一目標（一次一件事）', !/系統|全部|所有功能|整個|順便|還有|和.*也/.test(t) && t.length > 6], ['明確的邊界（只改哪裡）', /只改|只修改|只動|不要動|不要更動|不要修改|不要改/.test(t)]] : [['說出操作或貼上錯誤訊息', /error|exception|錯誤[:：]|訊息[:：]|Traceback|我選|我按|我輸入|執行後/i.test(t)], ['說明實際得到什麼', /實際|得到|顯示/.test(t)], ['說明預期是什麼', /預期|應該|應為|應顯示/.test(t)]];
       const vague = /不對|再改一次|怪怪|好像|爛|有問題/.test(t) && !C.every(c => c[1]), n = C.filter(c => c[1]).length;
       out.append(h('div', { style: { margin: '6px 0' } }, C.map(([k, ok]) => tok((ok ? '✓ ' : '✗ ') + k, { bg: ok ? 'var(--good-soft)' : 'var(--bad-soft)', c: ok ? 'var(--good)' : 'var(--bad)' })), vague ? tok('⚠ 形容詞多、證據少', { bg: 'var(--amber-soft)', c: 'var(--amber)' }) : ''),
-        nt(n === 3 ? (mode === 'task' ? '三個要素到齊：AI 知道看哪裡、做什麼、不能碰什麼。' : '錯誤訊息、實際、預期三樣給齊——成功率會高很多。') : mode === 'task' ? `缺 ${3 - n} 個要素。太大的任務 AI 會亂猜；不給邊界，它可能順手改了你不想動的檔案。` : `缺 ${3 - n} 樣證據。AI 看不到你的螢幕——「這樣不對」它不知道哪裡不對。`, n === 3 ? '' : 'warn'),
-        mode === 'task' ? lbl('第三種句型 System Prompt：在專案根目錄放規則檔（Cursor：.cursor/rules；Claude Code：CLAUDE.md；通用：AGENTS.md），寫技術棧、風格、命名、禁止事項、領域背景。') : ''); }
+        nt(n === 3 ? (mode === 'task' ? '三個要素到齊：AI 知道看哪裡、做什麼、不能碰什麼。' : '操作（或錯誤訊息）、實際結果、預期結果都有了，AI 才找得到原因。') : mode === 'task' ? `缺 ${3 - n} 個要素。太大的任務 AI 會亂猜；不給邊界，它可能順手改了你不想動的檔案。` : `缺 ${3 - n} 樣證據。AI 看不到你的螢幕——「這樣不對」它不知道哪裡不對。`, n === 3 ? '' : 'warn'),
+        mode === 'task' ? lbl('第三種句型是規則檔：把長期有效的規定寫成檔案，放在專案資料夾裡（Claude Code 用 CLAUDE.md，Cursor 用 .cursor/rules，通用的是 AGENTS.md）。') : ''); }
     build(); $('#w-diag').append(ctl, out); draw();
   })();
   (function () {
     const T = {
-      feat: ['新功能開發', [['節', 'N', '3'], ['功能', '功能名稱', '病人清單的篩選'], ['檔案', '檔案路徑', 'components/PatientList.tsx']], v => `閱讀 @PRD.md 第 ${v[0]} 節，實作${v[1]}。\n只修改 ${v[2]}，不要更動其他檔案。完成後說明你改了什麼。`],
-      bug: ['除錯', [['錯誤', '完整錯誤訊息', 'TypeError: Cannot read properties of undefined'], ['A', '預期行為', '顯示 5 筆資料'], ['B', '實際得到', '空白畫面']], v => `執行時出現以下錯誤：\n${v[0]}\n預期行為是${v[1]}，實際得到${v[2]}。請先說明你認為原因是什麼，再提出修改。`],
-      ref: ['重構', [['檔案', '檔案', 'utils/report.js']], v => `@${v[0]} 這個函式太長且難以測試。請拆分成數個單一職責的小函式，\n保持對外介面不變，並補上對應的測試。`],
-      exp: ['解釋既有程式碼', [['檔案', '檔案', 'src/App.jsx'], ['重點', '某個變數或流程', '自負額的計算']], v => `請逐段解釋 @${v[0]} 在做什麼，特別說明${v[1]}的用途。\n用我看得懂的方式說，假設我不熟這個框架。`],
-      test: ['寫測試', [['檔案', '檔案', 'src/calc.js'], ['函式', '函式名稱', 'copayOf'], ['框架', '測試框架', 'Vitest']], v => `為 @${v[0]} 的 ${v[1]} 撰寫測試，涵蓋正常情況、邊界值與錯誤輸入。\n使用 ${v[2]}。`],
+      feat: ['新功能開發', [['節', 'N', '4'], ['功能', '功能名稱', '可申請的服務類別'], ['檔案', '檔案名稱', 'index.html']], v => `看 @PRD.md 第 ${v[0]} 節，做出${v[1]}。\n只改 ${v[2]}，不要動其他檔案。做完告訴我你改了什麼。`],
+      bug: ['除錯', [['錯誤', '完整錯誤訊息', 'TypeError: Cannot read properties of undefined'], ['A', '預期行為', '顯示 5 筆資料'], ['B', '實際得到', '空白畫面']], v => `執行時出現這個錯誤：\n${v[0]}\n應該要${v[1]}，實際是${v[2]}。\n先說你認為原因是什麼，再動手改。`],
+      ref: ['整理程式', [['檔案', '檔案', 'utils/report.js']], v => `@${v[0]} 這段程式太長，不好測試。請拆成幾個小函式，\n用起來的結果要和原來一樣，並補上測試。`],
+      exp: ['解釋程式', [['檔案', '檔案', 'src/App.jsx'], ['重點', '某個變數或流程', '自付額的計算']], v => `請逐段解釋 @${v[0]} 在做什麼，特別說明${v[1]}。\n假設我沒有寫過程式。`],
+      test: ['寫測試', [['檔案', '檔案', 'src/calc.js'], ['函式', '函式名稱', 'copayOf'], ['框架', '測試框架', 'Vitest']], v => `幫 @${v[0]} 的 ${v[1]} 寫測試，要包含一般情況、邊界值和錯誤輸入。\n使用 ${v[2]}；如果我沒有安裝，請告訴我怎麼做。`],
     };
     let k = 'feat'; const val = {}; const ctl = h('div'), out = h('div');
     Object.keys(T).forEach(x => val[x] = T[x][1].map(f => f[2]));
     function build() { ctl.innerHTML = ''; ctl.append(row(seg(Object.keys(T).map(x => [x, T[x][0]]), () => k, v => k = v, () => { build(); draw(); })), h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '8px' } }, T[k][1].map((f, i) => { const e = h('input', { type: 'text', value: val[k][i], style: { width: f[0] === '錯誤' ? '360px' : '220px', padding: '4px 6px' } }); e.oninput = () => { val[k][i] = e.value; draw(); }; return h('label', { style: { fontSize: '13px', color: 'var(--muted)', display: 'flex', flexDirection: 'column' } }, f[1], e); }))); }
-    function draw() { out.innerHTML = ''; const t = T[k][2](val[k]); out.append(pre(t, { dark: true }), row(copyBtn(() => T[k][2](val[k])), lbl('共同點：明確的檔案參照、明確的範圍、明確的預期。'))); }
+    function draw() { out.innerHTML = ''; const t = T[k][2](val[k]); out.append(pre(t, { dark: true }), row(copyBtn(() => T[k][2](val[k])), lbl('共同點：說清楚看哪個檔案、做到哪裡為止、結果應該是什麼。'))); }
     build(); $('#w-tpl').append(ctl, out); draw();
   })();
 
   // ================= P08 =================
   (function () {
-    const S = [['初始化', '建立 GitHub 儲存庫；用 AI 產生專案骨架與 README；完成第一次 commit', 'git log 看得到第一筆紀錄；專案能在本機啟動'], ['規格', '寫一份 PRD.md：目標、使用者、功能清單、不做什麼', '一頁以內，且你自己看得懂'], ['Vibe Session', '三到五個 Prompt：資料結構 → 清單元件 → 新增與完成 → 篩選 → AI 拆解功能', '每個 Prompt 之後都執行一次，確認畫面真的動起來'], ['迭代與除錯', '跑不起來時貼錯誤訊息、貼實際輸出、說明預期', '每修好一個問題就 commit 一次'], ['測試', '請 AI 為核心邏輯補上測試並執行', '測試全部通過；故意改壞一行看測試會不會抓到'], ['部署', '推上 GitHub，在 Vercel 連接儲存庫自動部署；GitHub Actions 每次推送跑測試', '拿到公開網址，用手機打得開']];
+    const S = [['初始化', '建立 GitHub 儲存庫；用 AI 產生專案骨架與 README；完成第一次 commit', 'git log 看得到第一筆紀錄；專案能在本機啟動'], ['規格', '寫一份 PRD.md：目標、使用者、功能清單、不做什麼', '一頁以內，且你自己看得懂'], ['逐步生成', '三到五個 Prompt：資料結構 → 清單元件 → 新增與完成 → 篩選 → AI 拆解功能', '每個 Prompt 之後都執行一次，確認畫面真的動起來'], ['迭代與除錯', '跑不起來時貼錯誤訊息、貼實際輸出、說明預期', '每修好一個問題就 commit 一次'], ['測試', '請 AI 為核心邏輯補上測試並執行', '測試全部通過；故意改壞一行看測試會不會抓到'], ['部署', '推上 GitHub，在 Vercel 連接儲存庫自動部署；GitHub Actions 每次推送跑測試', '拿到公開網址，用手機打得開']];
     const st = Store.get('m10:tf', {}); const out = h('div');
     function draw() { out.innerHTML = ''; S.forEach(([t, d, c], i) => { const cb = h('input', { type: 'checkbox' }); cb.checked = !!st[i]; cb.onchange = () => { st[i] = cb.checked; Store.set('m10:tf', st); draw(); }; out.append(h('label', { style: { display: 'grid', gridTemplateColumns: '24px 130px 1fr 1fr', gap: '8px', padding: '7px 2px', borderBottom: '1px solid var(--line)', fontSize: '14px', alignItems: 'start' } }, cb, h('b', null, `${i + 1}　${t}`), h('span', null, d), h('span', { style: { color: 'var(--accent)' } }, '✓ ' + c))); });
       const n = S.filter((_, i) => st[i]).length; out.append(row(h('span', { class: 'tag ' + (n === S.length ? 'good' : 'gray') }, `檢查點 ${n} / ${S.length}`), lbl('技術棧：Next.js（React）、Tailwind CSS、TypeScript、Git＋GitHub、Vercel、GitHub Actions；資料存在瀏覽器記憶體，不接資料庫。'))); }
@@ -153,25 +153,25 @@
     const ST = [['① 想清楚', 5, true], ['② 第一個指令', 1, false], ['③ 看懂資料夾', 3, true], ['④ 迭代修正', 10, false], ['⑤ 本機測試', 3, false], ['⑥ 推上 GitHub', 5, true], ['⑦ 雲端部署', 5, true]];
     const sv = svgBox(h('div'), 720, 120), bw = 720 / 32;
     let x = 0; ST.forEach(([t, m, hard], i) => { const w = m * bw; s('rect', { x: x + 1, y: 20, width: w - 2, height: 40, rx: 4, fill: hard ? '#e0a34a' : '#7fb3ad' }, sv); s('text', { x: x + w / 2, y: 45, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, style: 'fill:#fff', text: m + ' 分' }, sv); s('text', { x: x + w / 2, y: 80 + (i % 2) * 16, 'text-anchor': 'middle', 'font-size': 12, text: t }, sv); x += w; });
-    s('text', { x: 0, y: 12, 'font-size': 11.5, style: 'fill:#b45309', text: '橘色＝學生最常卡住的階段（①③⑥⑦）' }, sv);
-    $('#w-seven').append(cap(sv.parentNode, 720), nt('想不清楚要做什麼 → 指令下得含糊；看不懂資料夾 → 只能一直重生成；⑥⑦ 做不出來 → 東西只存在自己電腦裡，沒辦法給別人用。'));
+    s('text', { x: 0, y: 12, 'font-size': 11.5, style: 'fill:#b45309', text: '橘色＝初學者較容易卡住的階段（①③⑥⑦）' }, sv);
+    $('#w-seven').append(cap(sv.parentNode, 720), nt('合計約 32 分鐘。① 想不清楚，指令就含糊，後面要多改好幾輪；③ 看不懂資料夾，只好一直叫 AI 重做；⑥⑦ 做不出來，東西只有自己看得到。'));
   })();
   (function () {
-    const F = [['做什麼', '單頁的長照給付試算器'], ['給誰用', '照管專員與家屬，手機也要能正常顯示'], ['輸入什麼', 'CMS 等級（2–8 的下拉選單）、身分別（一般戶／中低收／低收）'], ['輸出什麼', '每月給付額度上限、民眾自負額（金額與比率）、可申請的服務類別'], ['技術限制', '純前端、單一 HTML 檔、不要資料庫、不要引入額外套件']];
+    const F = [['做什麼', '單頁的長照給付試算器'], ['給誰用', '照管專員與家屬使用，手機也要能正常顯示'], ['輸入什麼', 'CMS 等級（2–8 的下拉選單）、身分別（一般戶、第 2 類、第 1 類）'], ['輸出什麼', '每月給付額度上限、民眾自付額（金額與比率）、可申請的服務類別'], ['技術限制', '純前端、單一 HTML 檔、不要資料庫、不要引入額外套件']];
     const v = F.map(f => f[1]); let data = true; const ctl = h('div'), out = h('div');
-    F.forEach(([k], i) => { const e = h('input', { type: 'text', value: v[i], style: { flex: 1, padding: '5px 8px', fontSize: '14px' } }); e.oninput = () => { v[i] = e.value.trim(); draw(); }; ctl.append(h('label', { style: { display: 'flex', gap: '8px', alignItems: 'center', margin: '4px 0' } }, h('b', { style: { width: '84px', fontSize: '14px' } }, `【${k}】`), e, h('button', { class: 'btn sm', onclick: () => { e.value = v[i] = ''; draw(); } }, '清空'))); });
-    ctl.append(row(check('附上額度資料，並要求「寫成查表，不要用計算公式」', () => data, x => data = x, draw)));
+    F.forEach(([k], i) => { const e = h('input', { type: 'text', value: v[i], style: { flex: 1, minWidth: 0, padding: '5px 8px', fontSize: '14px' } }); e.oninput = () => { v[i] = e.value.trim(); draw(); }; ctl.append(h('label', { style: { display: 'flex', gap: '8px', alignItems: 'center', margin: '4px 0' } }, h('b', { style: { width: '92px', flexShrink: 0, whiteSpace: 'nowrap', fontSize: '14px' } }, `【${k}】`), e, h('button', { class: 'btn sm', style: { flexShrink: 0 }, onclick: () => { e.value = v[i] = ''; draw(); } }, '清空'))); });
+    ctl.append(row(check('附上額度表和取整規則，並要求「寫成查表」', () => data, x => data = x, draw)));
     function draw() { out.innerHTML = '';
-      const prompt = `請幫我做一個【${v[0] || '……'}】${v[1] ? `，給【${v[1]}】使用` : ''}。\n` + (v[2] ? `\n輸入：${v[2]}` : '') + (v[3] ? `\n輸出：${v[3]}` : '') + (data ? '\n\n額度資料（請寫成查表，不要用計算公式）：\n第 2 級 10,020　第 3 級 15,460　第 4 級 18,580　第 5 級 24,100\n第 6 級 28,070　第 7 級 32,090　第 8 級 36,180\n自負額比率：一般戶 16%、中低收 5%、低收 0%' : '') + (v[4] ? `\n\n技術限制：${v[4]}\n請在頁面底部加上免責聲明：本試算僅供參考，實際給付以照管專員評估結果為準` : '') + '\n\n開始前，請先說明你的實作計畫。';
+      const prompt = `請做一個${v[0] || '……'}${v[1] ? `，給${v[1]}` : ''}。\n` + (v[2] ? `\n輸入：${v[2]}` : '') + (v[3] ? `\n輸出：${v[3]}` : '') + (data ? '\n\n額度請寫成查表，不要用公式推算。單位：元。\n第 2 級 10,020　第 3 級 15,460　第 4 級 18,580　第 5 級 24,100\n第 6 級 28,070　第 7 級 32,090　第 8 級 36,180\n自付比率：一般戶 16%、第 2 類 5%、第 1 類 0%。假設額度用滿，四捨五入到元。' : '') + (v[4] ? `\n\n技術限制：${v[4]}\n頁面底部固定顯示：「本試算僅供參考，實際給付額度以各縣市照管中心核定為準。」` : '') + '\n\n寫程式之前，先用 3–5 點說明你理解的需求和做法，等我確認再開始。';
       const R = [];
       if (!v[0]) R.push(['bad', '沒有「做什麼」：AI 只能自己猜要做什麼。']);
       if (!v[1]) R.push(['warn', '沒有「給誰用」：AI 不知道要不要做手機版——家屬多半用手機。']);
       if (!v[2] || !v[3]) R.push(['warn', '沒有寫清楚輸入／輸出：AI 會自己加一堆你不需要的功能。']);
-      if (!v[4]) R.push(['bad', '★ 沒有「技術限制」：AI 很可能給你 React＋Node.js＋資料庫的完整專案——殺雞用牛刀。']);
-      if (!data) R.push(['bad', '沒有給額度資料：金額會是 AI 生成的，不是你給的（回想 M7、M8 的「數字不生成」）。']);
+      if (!v[4]) R.push(['bad', '沒有「技術限制」：AI 很可能給你一整包 React＋資料庫，本機都不容易打開。']);
+      if (!data) R.push(['bad', '沒有給額度資料：金額會是 AI 自己編的（回想 M7、M8：數字要查表）。']);
       const single = v[4] && /單一\s*HTML|單一 HTML/.test(v[4]);
       const tree = single ? 'ltc-calculator/\n  └─ index.html      ← 結構＋樣式＋邏輯全在這裡' : 'ltc-calculator/\n  ├─ package.json\n  ├─ vite.config.js\n  ├─ index.html\n  ├─ src/\n  │   ├─ App.jsx\n  │   └─ components/ …\n  ├─ server/          ← 可能還有後端\n  ├─ prisma/          ← 可能還有資料庫\n  └─ node_modules/    ← 幾萬個檔案';
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'start' } }, h('div', null, ttl('產生的第一個指令'), pre(prompt, { dark: true }), copyBtn(() => prompt)), h('div', null, ttl('AI 可能產出的專案'), pre(tree), R.length ? h('div', null, R.map(([c, t]) => nt(t, c))) : nt('五件事都說清楚了，也把數字交給它查表——一次就做出剛好合用的東西。接下來：認真讀它的實作計畫，理解錯了就在這裡糾正，比做完再改省事十倍。')))); }
+      out.append(h('div', { class: 'grid2', style: { alignItems: 'start' } }, h('div', null, ttl('產生的第一個指令'), pre(prompt, { dark: true }), copyBtn(() => prompt)), h('div', null, ttl('AI 可能產出的專案'), pre(tree), R.length ? h('div', null, R.map(([c, t]) => nt(t, c))) : nt('五件事都說清楚了，也要求它查表。接下來認真讀它的計畫：理解錯了現在就糾正，比做完再改省事。')))); }
     $('#w-spec').append(ctl, out); draw();
   })();
 })();

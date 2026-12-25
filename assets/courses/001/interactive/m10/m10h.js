@@ -9,7 +9,7 @@
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
-  const T = (sv, x, y, t, o = {}) => s('text', { x, y, 'text-anchor': o.a || 'start', text: t, opacity: o.op ?? null, style: `font-size:${o.fs || 12}px;fill:${o.c || 'var(--ink)'};font-weight:${o.w || 400}${o.mono ? ';font-family:var(--mono)' : ''}` }, sv);
+  const T = (sv, x, y, t, o = {}) => s('text', { x, y, 'text-anchor': o.a || 'start', text: t, opacity: o.op ?? null, style: `font-size:${o.fs || 12}px;fill:${o.c || 'var(--ink)'};font-weight:${o.w || 400}${o.mono ? ';font-family:var(--mono);white-space:pre' : ''}` }, sv);
   const R = (sv, x, y, w, hh, o = {}) => s('rect', { x, y, width: Math.max(0, w), height: Math.max(0, hh), rx: o.rx ?? 6, fill: o.f || '#fff', stroke: o.st || C.line, 'stroke-width': o.sw || 1, 'stroke-dasharray': o.dash || null, opacity: o.op ?? null }, sv);
   const L = (sv, x1, y1, x2, y2, o = {}) => s('line', { x1, y1, x2, y2, stroke: o.c || C.gray, 'stroke-width': o.w || 1.5, 'stroke-dasharray': o.dash || null, opacity: o.op ?? null }, sv);
   const CI = (sv, cx, cy, r, o = {}) => s('circle', { cx, cy, r, fill: o.f || C.accent, stroke: o.st || 'none', 'stroke-width': o.sw || 1, 'stroke-dasharray': o.dash || null, opacity: o.op ?? null }, sv);
@@ -89,7 +89,7 @@
         next => { on(2); return tween(1200, p => fl.forEach((f, i) => { const q = Math.max(0, Math.min(1, p * 4 - i)); if (q > 0) { f.r.setAttribute('fill', '#fdf1e2'); f.v.textContent = '+' + Math.round(FILES[i][1] * q); } }), next); }, 300,
         next => { on(3); tst.textContent = '測試：3 / 5 通過 ✘'; tst.style.fill = C.bad; rst2.textContent = '它自己看報錯、再改一次'; return tween(900, () => {}, next); }, 400,
         next => { tst.textContent = '測試：5 / 5 通過 ✓'; tst.style.fill = C.good; fl[1].v.textContent = '+45'; return tween(600, () => {}, next); }, 300,
-        next => { on(4); const tot = 64 + 45 + 23 + 52; rst.textContent = `一次改了 4 個檔案、${tot} 行`; rst2.textContent = '測試全過 ≠ 邏輯正確：金額表、自負額比率仍要你逐項核對';
+        next => { on(4); const tot = 64 + 45 + 23 + 52; rst.textContent = `一次改了 4 個檔案、${tot} 行`; rst2.textContent = '測試全過 ≠ 邏輯正確：金額表、自付比率仍要你逐項核對';
           return tween(900, p => { br.setAttribute('width', tot / 200 * 600 * p); brT.setAttribute('x', 178 + tot / 200 * 600 * p); brT.textContent = tot + ' 行'; }, next); },
         next => { foot.textContent = 'Agentic 一次做完很多事，所以動手前一定先 git commit——改壞了才有退路。'; next(); }
       ]);
@@ -106,7 +106,7 @@
   (function () {
     const box = $('#w-context'); if (!box) return;
     const CAP = 10, W = 860, H = 370, sv = svgBox(wrap(), W, H), sq = seq();
-    const TURNS = [['你', '做長照試算器（金額一律查表）', 'rule'], ['AI', '計畫：3 個檔案'], ['你', '加上低收戶選項'], ['AI', '已修改 calc.js'], ['你', '按鈕改大一點'], ['AI', '已調整樣式'],
+    const TURNS = [['你', '做長照試算器（金額一律查表）', 'rule'], ['AI', '計畫：3 個檔案'], ['你', '加上第 1 類選項'], ['AI', '已修改 calc.js'], ['你', '按鈕改大一點'], ['AI', '已調整樣式'],
       ['你', '加列印功能'], ['AI', '已新增 print()'], ['你', '手機版跑版了'], ['AI', '已修 CSS'], ['你', '加第 8 級'], ['AI', '已加入，改用公式推算…', 'bad']];
     T(sv, 24, 26, '模型每次看得到的內容（上下文視窗，示意：只放得下 10 格）', { fs: 12.5, w: 700 });
     const X0 = 24, BW = 74, BY = 44, BH = 64;
@@ -161,7 +161,7 @@
     let fail = false;
     const lit = (i, col) => nd.forEach((n, k) => { n.r.setAttribute('fill', k === i ? (col || '#eef4fb') : k < i ? C.soft : '#fff'); n.r.setAttribute('stroke', k === i ? (col === '#fdecea' ? C.bad : C.blue) : C.line); });
     function play() {
-      lit(-1); liveT.textContent = 'v1　a3f9c2　「修正低收戶自負額為 0」'; live.setAttribute('fill', C.soft); live.setAttribute('stroke', C.accent); log.forEach(l => { l.textContent = ''; l.style.fill = ''; }); s1.textContent = s2.textContent = ''; clk.textContent = '0 秒';
+      lit(-1); liveT.textContent = 'v1　a3f9c2　「修正第 1 類自付額」'; live.setAttribute('fill', C.soft); live.setAttribute('stroke', C.accent); log.forEach(l => { l.textContent = ''; l.style.fill = ''; }); s1.textContent = s2.textContent = ''; clk.textContent = '0 秒';
       const go = (i, secs, msg, sub) => next => { lit(i); s1.textContent = msg; s2.textContent = sub || ''; const x0 = i ? nx(i - 1) + 68 : nx(0) + 68, x1 = nx(i) + 68;
         return tween(RM ? 1 : 700, p => { pk.setAttribute('cx', lerp(x0, x1, ease(p))); pk.setAttribute('cy', 90); clk.textContent = Math.round(lerp(secs[0], secs[1], p)) + ' 秒'; }, next); };
       const steps = [
@@ -195,8 +195,8 @@
       ['    if reply.tool_call is None:', 'fw'], ['        return reply.text             # 直接回答 → 結束', 'fw'], ['    result = run(reply.tool_call)     # 執行你寫的工具', 'you'],
       ['    messages.append(result)           # 寫回記憶，再繞一圈', 'fw'], ['return "已達上限，轉人工覆核"           # 護欄觸發', 'you']];
     const SC = [
-      { q: '第 4 級每月額度多少？', trace: [[0], [1, 2], [5, '呼叫 lookup_payment("4")', '{"level": "4", "amount": 18580}'], [6], [1, 2], [3, 4, '回答：第 4 級每月 18,580 元（查表），僅供參考，以照管專員評估為準']] },
-      { q: '我媽大概四級還五級吧？', trace: [[0], [1, 2], [5, '呼叫 lookup_payment("4或5")', '{"error": "轉人工覆核"}'], [6], [1, 2], [3, 4, '回答：等級需由照管專員確認，請洽 1966；確認後可再幫你查表']] },
+      { q: '第 4 級、一般戶，要自付多少？', trace: [[0], [1, 2], [5, '呼叫 lookup_ltc_payment(4, "一般戶")', '額度 18580、自付 2973'], [6], [1, 2], [3, 4, '回答：額度 18,580 元，用滿時自付 2,973 元（查表）。僅供參考，以照管中心核定為準']] },
+      { q: '我媽大概四級還五級吧？', trace: [[0], [1, 2], [5, '呼叫 lookup_ltc_payment("4或5", …)', 'error：invalid input'], [6], [1, 2], [3, 4, '回答：等級需由照管專員確認，請洽 1966；確認後可再幫你查表']] },
       { q: '幫我查所有縣市補助（工具一直失敗）', trace: [[0], ...[1, 2, 3, 4, 5].flatMap(k => [[1, 2], [5, `第 ${k} 輪：呼叫 search_subsidy(...)`, '{"error": "逾時"}'], [6]]), [7, '已達 MAX_TURNS = 5 → 停下來，轉人工覆核']] }];
     const W = 860, H = 380, sv = svgBox(wrap(), W, H), sq = seq();
     R(sv, 16, 14, 520, 216, { f: '#1f2933', st: 'none', rx: 8 });
@@ -229,7 +229,7 @@
     qb[0].classList.add('primary');
     box.append(h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, btn('▶ 重播', play), ...qb), sv.parentNode,
       note('所有 Agent 框架做的事都差不多：把對話交給 LLM、看它要不要呼叫工具、執行工具、把結果放回對話，再繞一圈。框架只幫你寫好這個迴圈；查表的工具函式、等級不確定時轉人工、最多跑幾輪——這些臨床邏輯與安全邊界，跟在 Dify 裡一樣，都要你自己決定、自己寫進去。'),
-      src('程式為教學用虛擬碼，結構對應講義第 57 頁的四步迴圈；lookup_payment 與 max_turns=5 同第 60 頁。各框架實際寫法不同，但都有工具、系統提示與迴圈上限這三樣設定。'));
+      src('程式為教學用虛擬碼，結構對應講義第 57 頁的四步迴圈；lookup_ltc_payment 與 max_turns=5 同第 60 頁。各框架實際寫法不同，但都有工具、系統提示與迴圈上限這三樣設定。'));
     onVisible(sv, play);
   })();
 

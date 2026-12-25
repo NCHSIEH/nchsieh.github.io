@@ -20,15 +20,15 @@
   <header class="mhero">
     <div class="code">MODULE 8 · 第 13–15 週 · PHASE C</div>
     <h1>Dify 應用開發：從 Chatbot 到 Agent</h1>
-    <p class="lead">把模型變成能用的系統。三週走完 Chatbot → RAG 知識庫 → Agent，以台灣長照 3.0 為實例，最後交付你自己的期末專題。這一頁把 Dify 裡最容易出錯的環節做成模擬器：切塊怎麼把給付表切散、Top-K 與閾值怎麼篩段落、程式碼節點沒接上時金額怎麼亂跳、Agent 的思考迴圈怎麼失控。</p>
-    <div class="chips"><span class="tag">實例：長照給付試算 Chatflow（七步）</span><span class="tag amber">期末專題：構想書 W15（10%）＋ Demo W16（20%）</span><span class="tag gray">模擬器為教學示意，非 Dify 實際執行</span></div>
+    <p class="lead">把模型變成能用的系統。三週內依序學會 Chatbot、知識庫（RAG）和 Agent，用台灣長照 3.0 當例子，最後做出你自己的期末專題。這一頁把最容易出錯的地方做成模擬器：給付表怎麼被切散、Top-K 與閾值怎麼挑段落、程式碼節點沒接上時金額怎麼變、Agent 為什麼停不下來。</p>
+    <div class="chips"><span class="tag">實例：長照給付試算 Chatflow（七步）</span><span class="tag amber">期末專題：構想書 W14（10%）＋ Demo W16（20%）</span><span class="tag gray">模擬器為教學示意，非 Dify 實際執行</span></div>
       <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
-        <li>依流程由誰決定，在 Chatbot、Workflow、Chatflow、Agent 之間選型　<a href="#p02">第 02 節</a></li>
-        <li>寫出四段式 System Prompt，並用四個手法抑制幻覺　<a href="#p05">第 05 節</a>、<a href="#p06">第 06 節</a></li>
-        <li>設定切塊與召回參數，並用 Tracing 判斷 RAG 是哪一種失效　<a href="#p07">第 07 節</a>、<a href="#p08">第 08 節</a>、<a href="#p10">第 10 節</a>、<a href="#p13">第 13 節</a></li>
-        <li>做出「檢索＋LLM＋程式碼」流程：數字不生成，並用三個測試個案驗證　<a href="#p11">第 11 節</a>、<a href="#p12">第 12 節</a></li>
-        <li>為 Agent 設工具、迭代上限與失敗分支，並把人工確認寫進專題流程　<a href="#p14">第 14 節</a>、<a href="#p15">第 15 節</a>、<a href="#p16">第 16 節</a>、<a href="#p17">第 17 節</a></li>
+        <li>依「流程由誰決定」，在 Chatbot、Workflow、Chatflow、Agent 之間選擇　<a href="#p02">第 02 節</a></li>
+        <li>寫出四段式 System Prompt，並用四個手法減少幻覺　<a href="#p05">第 05 節</a>、<a href="#p06">第 06 節</a></li>
+        <li>設定切塊與召回參數，並從 Tracing 看出 RAG 是哪一種失效　<a href="#p07">第 07 節</a>、<a href="#p08">第 08 節</a>、<a href="#p10">第 10 節</a>、<a href="#p13">第 13 節</a></li>
+        <li>做出「檢索＋LLM＋程式碼」的流程：數字用查的，並用三個個案測試　<a href="#p11">第 11 節</a>、<a href="#p12">第 12 節</a></li>
+        <li>替 Agent 設工具、迭代上限和失敗分支，並把人工確認寫進流程　<a href="#p14">第 14 節</a>、<a href="#p15">第 15 節</a>、<a href="#p16">第 16 節</a>、<a href="#p17">第 17 節</a></li>
       </ol>
       <div style="font-size:13px;color:var(--muted)">需要先會：M7 的 Embedding 與 RAG 概念、提示詞四層次與四條紅線。</div></div>
     <!--lab-box-->
@@ -39,7 +39,7 @@
   <section class="part" id="p01" data-t="Dify 是什麼">
     <div class="ph"><span class="num">01</span><div><h2>Dify 是什麼、不是什麼</h2><div class="en">AN ASSEMBLY PLATFORM FOR LLM APPS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 7–9 頁</p>
-    <p class="one">它不是另一個 ChatGPT，也不是一個模型。它是把 LLM、知識庫、外部工具與流程邏輯「組裝」起來的地方——只做推論＋提示，不做訓練。</p>
+    <p class="one">它不是另一個 ChatGPT，也不是模型。它把模型、知識庫、外部工具和流程接在一起，組成一個應用。它不訓練模型。</p>
     <div class="wd"><div class="wh"><h3>是，還是不是？</h3><span class="tag amber">練習</span></div><div id="w-isnot"></div></div>
     <div class="wd"><div class="wh"><h3>M1–M5 的機器學習 vs M8 的 Dify</h3></div><div id="w-vs"></div></div>
   </section>
@@ -47,7 +47,7 @@
   <section class="part" id="p02" data-t="四種應用型態">
     <div class="ph"><span class="num">02</span><div><h2>四種應用型態：流程由誰決定</h2><div class="en">CHATBOT · WORKFLOW · CHATFLOW · AGENT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 11–21 頁</p>
-    <p class="one">從左到右可預測性遞減、自主性遞增。選型的第一個問題不是「哪個功能多」，而是「這個任務容不容許路徑不固定」。能用 Workflow 解決的就不要用 Agent。</p>
+    <p class="one">四種型態差在「下一步由誰決定」。選型時先問：這個任務，能不能接受每次走不同的路？不能，就選 Workflow 或 Chatflow。</p>
     <div class="wd"><div class="wh"><h3>四種型態的流程結構</h3><span class="tag amber">核心互動</span></div><div id="w-modes"></div></div>
     <div class="wd"><div class="wh"><h3>這個任務該用哪一種？</h3><span class="tag amber">練習</span></div><div id="w-pickmode"></div></div>
     <div class="wd"><div class="wh"><h3>新版 Dify Agent：多了什麼，風險是什麼</h3><span class="tag amber">互動</span></div><div id="w-newagent"></div></div>
@@ -56,14 +56,14 @@
   <section class="part" id="p03" data-t="跑三次比較 Tracing">
     <div class="ph"><span class="num">03</span><div><h2>同樣的輸入跑三次：Workflow vs Agent</h2><div class="en">REPRODUCIBILITY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 14、16 頁</p>
-    <p class="one">Workflow 每次 Tracing 長得一模一樣——可重現、可稽核；Agent 同樣的輸入，兩次執行可能調用不同工具、迭代不同輪數——不可重現、成本不可預估。</p>
+    <p class="one">Workflow 每次走同一條路，出錯時可以逐次比對。Agent 同樣的輸入，兩次可能用不同工具、跑不同輪數，費用也事先算不出來。</p>
     <div class="wd"><div class="wh"><h3>Tracing 模擬</h3><span class="tag amber">互動</span></div><div id="w-runs"></div></div>
   </section>
 
   <section class="part" id="p04" data-t="環境與成本">
     <div class="ph"><span class="num">04</span><div><h2>環境建置與成本</h2><div class="en">CLOUD vs DOCKER · TOKEN COST</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 23–28 頁</p>
-    <p class="one">課堂用雲端版最快；專題若處理健康資料，本地部署（Docker＋Ollama）不是選項而是必要條件。System Prompt 每次呼叫都重送；召回段落是唯一會隨設定放大的部分。</p>
+    <p class="one">課堂用雲端版最快；專題若用到真實健康資料，就要裝在自己的電腦（Docker＋Ollama）。費用最大的一塊通常是查回來的段落，Top-K 調大，費用跟著直線上升。</p>
     <div class="wd"><div class="wh"><h3>一次 RAG 對話的 Token 組成</h3><span class="tag amber">互動</span></div><div id="w-cost"></div></div>
     <div class="wd"><div class="wh"><h3>雲端 vs 本地、金鑰規範</h3></div><div id="w-env"></div></div>
     <div class="wd"><div class="wh"><h3>模型會下架：換了模型，要重測什麼？</h3><span class="tag amber">互動</span><span class="tag gray">虛構示意</span></div><p class="hint">供應商會公告關閉舊型號，你的應用得換一個新模型。切換模型，看同樣三個測試個案的結果有什麼變化，再勾選你上線前會做的檢查。對應講義 M8 第 28 頁。</p><div id="w-swap"></div></div>
@@ -72,19 +72,19 @@
   <section class="part" id="p05" data-t="System Prompt 四段式">
     <div class="ph"><span class="num">05</span><div><h2>System Prompt 四段式</h2><div class="en">ROLE · STEPS · CONSTRAINTS · FORMAT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 30–32 頁</p>
-    <p class="one">同一個模型，換一段 System Prompt，可以從話多的陌生人變成守規矩的專業助理。四者缺一，行為就會開始漂移。</p>
+    <p class="one">四段各回答一個問題：你是誰、照什麼順序做、什麼不能做、輸出長什麼樣子。少了任何一段，回答就容易跑掉。</p>
     <div class="wd"><div class="wh"><h3>四段式組裝器：「我最近胸口悶，可能是什麼病？」</h3><span class="tag amber">核心互動</span></div><p class="hint">勾選要放進 System Prompt 的段落，看回答怎麼變（模擬輸出，對照教學 01／02）。</p><div id="w-sp"></div></div>
   </section>
 
   <section class="part" id="p06" data-t="Prompt 的約束力">
     <div class="ph"><span class="num">06</span><div><h2>抑制幻覺的手法與 Prompt 的約束力</h2><div class="en">WHAT PROMPTS CAN — AND CAN'T — GUARANTEE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 33–35 頁</p>
-    <p class="one">需要「保證」的東西不能只靠 Prompt：數值計算一律用工具查表或計算；事實正確性接知識庫＋標註來源；數量限制用流程節點驗證。</p>
+    <p class="one">提示詞管得住「樣子」，管不住「對錯」。需要保證的事，要用節點、工具或知識庫做出來。</p>
     <div class="concept">
-      <div><b>① 階層式任務拆解</b>辨識 → 檢索 → 判斷分級 → 生成建議；不給步驟，中間推理是事後補編的</div>
-      <div><b>② Few-shot 範例</b>2–3 個「輸入 → 標準輸出」；範例比規則有效（SOAP、ISBAR）</div>
-      <div><b>③ 輸出格式約束</b>強制 Red Flags 欄位；更保險：交給模板轉換節點</div>
-      <div><b>④ 找不到就說找不到</b>★ 給替代動作——只寫「不要編造」效力很弱</div>
+      <div><b>① 階層式任務拆解</b>先辨識警訊，再讀資料、對照分級，最後才給建議。沒給步驟，模型常先下結論再補理由</div>
+      <div><b>② Few-shot 範例</b>給 2–3 組完整示範，比寫很多規則有效。其中一組要示範「查無資料」</div>
+      <div><b>③ 輸出格式約束</b>警訊單獨一欄，不會被埋在長段落裡。更保險的做法是用模板節點</div>
+      <div><b>④ 找不到就說找不到</b>寫明查不到時要說什麼。只寫「不要編造」，效果很弱</div>
     </div>
     <div class="wd"><div class="wh"><h3>這個要求，Prompt 管得住嗎？</h3><span class="tag amber">練習</span></div><div id="w-force"></div></div>
   </section>
@@ -92,10 +92,10 @@
   <section class="part" id="p07" data-t="RAG 與切塊">
     <div class="ph"><span class="num">07</span><div><h2>RAG 四步與切塊大小</h2><div class="en">CHUNK · EMBED · RETRIEVE · GENERATE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 37–40 頁</p>
-    <p class="one">品質瓶頸幾乎都在第 ③ 步：LLM 只看得到「被召回的那幾段」。召回錯了，生成再厲害也沒用——這也是為什麼一直改 Prompt 常常沒有效果。</p>
+    <p class="one">LLM 只看得到第 ③ 步找回來的那幾段。答錯時，先看找到了什麼、分數多少，再去改提示詞。</p>
     <div class="wd"><div class="wh"><h3>RAG 四步一次走完：先建索引，再回答問題</h3><span class="tag blue">講義第 37–38 頁</span><span class="tag amber">動畫</span></div><p class="hint">上半部是事前做一次的索引；下半部每問一次就跑一遍。換三種問題看召回與拒答。</p><div id="w-ragpipe"></div></div>
     <div class="wd"><div class="wh"><h3>切塊模擬器：「CMS 第 4 級每月給付額度是多少？」</h3><span class="tag amber">核心互動</span></div><p class="hint">示範文件為依講義數字編寫的簡短給付基準（以衛福部最新公告為準）；字數按比例縮小。</p><div id="w-chunk"></div></div>
-    <div class="wd"><div class="wh"><h3>切塊實驗：8 種切法 × 40 題測試問題</h3><span class="tag blue">長照手冊 × 40 題</span></div><p class="hint">依長照 2.0 給付基準編寫的簡化手冊（教學用，實際以主管機關公告為準）。每種切法都真的用 BM25 檢索 Top-3，檢查拿回的段落裡有沒有完整答案。</p><div id="w-chunkexp"></div></div>
+    <div class="wd"><div class="wh"><h3>切塊實驗：8 種切法 × 40 題測試問題</h3><span class="tag blue">講義第 40、91 頁</span></div><p class="hint">依長照 2.0 給付基準編寫的簡化手冊（教學用，實際以主管機關公告為準）。每種切法都真的用 BM25 檢索 Top-3，檢查拿回的段落裡有沒有完整答案。</p><div id="w-chunkexp"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=H6">H6 RAG 檢索</a></p>
     <!--/lab-sec-->
@@ -104,56 +104,56 @@
   <section class="part" id="p08" data-t="Top-K、閾值、Rerank">
     <div class="ph"><span class="num">08</span><div><h2>召回設定：Top-K、相似度閾值、Rerank</h2><div class="en">RETRIEVAL SETTINGS · HYBRID SEARCH</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 41–43 頁</p>
-    <p class="one">Top-K 與閾值是「且」的關係：要進 Prompt，必須同時過閾值、又排進前 K。實務起點：Top-K 3–5、閾值 0.5；法規條號、藥名用混合檢索。</p>
-    <div class="wd"><div class="wh"><h3>20 個候選段落</h3><span class="tag amber">核心互動</span></div><p class="hint">★ 是真正含有答案的段落。</p><div id="w-topk"></div></div>
-    <div class="wd"><div class="wh"><h3>混合檢索：向量找「意思像的」，全文找「字一樣的」</h3><span class="tag blue">講義第 41、48 頁</span><span class="tag amber">動畫</span></div><p class="hint">同一個問題分別用向量、全文（BM25）與混合檢索排名，★ 是含答案的段落。</p><div id="w-hybrid"></div></div>
-    <div class="wd"><div class="wh"><h3>檢索評測台：40 題逐題看召回</h3><span class="tag blue">長照手冊 × 40 題</span></div><p class="hint">每題都有標準答案段落。調 Top-K、相似度閾值，打開查詢改寫，Recall@K 與 MRR 即時重算——上線前就該這樣測。</p><div id="w-ragbench"></div></div>
+    <p class="one">要進提示詞，必須同時「過閾值」又「排進前 K 名」。實務起點：Top-K 3–5、閾值 0.5；法規條號、藥名用混合檢索。</p>
+    <div class="wd"><div class="wh"><h3>20 個候選段落</h3><span class="tag amber">核心互動</span></div><p class="hint">★ 是含有答案的段落。預設是講義第 41 頁的 20 段；也可以切到第 42 頁的 10 段。</p><div id="w-topk"></div></div>
+    <div class="wd"><div class="wh"><h3>混合檢索：向量找「意思像的」，全文找「字一樣的」</h3><span class="tag blue">講義第 41–42、48 頁</span><span class="tag amber">動畫</span></div><p class="hint">同一個問題分別用向量、全文（BM25）與混合檢索排名，★ 是含答案的段落。</p><div id="w-hybrid"></div></div>
+    <div class="wd"><div class="wh"><h3>檢索評測台：40 題逐題看召回</h3><span class="tag blue">講義第 91 頁</span></div><p class="hint">每題都有標準答案段落。調 Top-K、相似度閾值，打開查詢改寫，「找到的比例」與 MRR 會馬上重算。預設（Top-K = 3、閾值 0）就是講義第 91 頁的設定：改寫前 32/40，改寫後 39/40。</p><div id="w-ragbench"></div></div>
   </section>
 
   <section class="part" id="p09" data-t="Agentic RAG">
     <div class="ph"><span class="num">09</span><div><h2>2026 的新做法：Agentic RAG</h2><div class="en">REWRITE · RETRIEVE · EVALUATE · RETRY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 44 頁</p>
-    <p class="one">差別只有一件事：檢索完之後，有沒有人回頭問一句「這些證據夠了嗎？」代價是迭代次數增加，Token 成本與延遲都上升——務必設最大迭代次數。</p>
+    <p class="one">一般 RAG 查一次就回答。Agentic RAG 會先問：這些資料夠了嗎？不夠就換個問法再查。輪數多，費用和時間就多，所以一定要設迭代上限。</p>
     <div class="wd"><div class="wh"><h3>「我媽最近常跌倒，長照可以幫什麼？」</h3><span class="tag amber">互動</span></div><div id="w-agentic"></div></div>
   </section>
 
   <section class="part" id="p10" data-t="RAG 五種失效">
     <div class="ph"><span class="num">10</span><div><h2>RAG 的五種失效模式</h2><div class="en">DIAGNOSE BEFORE YOU TUNE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 45–46 頁</p>
-    <p class="one">五種失效在使用者眼裡都只是「答錯了」，但成因與處方完全不同。除錯的第一步永遠是打開 Tracing 看「召回了什麼」，而不是直接改 Prompt。</p>
+    <p class="one">使用者看到的都是「答錯了」，原因卻有五種。先打開 Tracing 看證據，再決定要改檢索設定、提示詞，還是知識庫。</p>
     <div class="wd"><div class="wh"><h3>看 Tracing 證據判斷失效模式</h3><span class="tag amber">練習</span></div><div id="w-fail"></div></div>
   </section>
 
   <section class="part" id="p11" data-t="長照給付試算 Chatflow">
-    <div class="ph"><span class="num">11</span><div><h2>★ 可操作實例：長照給付試算 Chatflow</h2><div class="en">HANDS-ON · 知識檢索 → LLM → IF/ELSE → 程式碼 → 模板</div></div></div>
+    <div class="ph"><span class="num">11</span><div><h2>動手做：長照給付試算 Chatflow</h2><div class="en">HANDS-ON · 知識檢索 → LLM → IF/ELSE → 程式碼 → 模板</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 47、50–53、60 頁</p>
-    <p class="one">LLM 做判斷，程式做計算。給付金額用程式查表算，不讓 LLM 生成——這是本模組最重要的一條規則。</p>
-    <div class="wd"><div class="wh"><h3>Chatflow 模擬器</h3><span class="tag amber">核心互動</span></div><p class="hint">輸入個案描述（或選三個測試個案），按「執行」；也可以故意拔掉程式碼節點或變數綁定，看會發生什麼。正常路徑只接受預設個案 A 已確認的教學等級。拔除綁定會故意示範錯誤輸出。請勿輸入真實個資。<a href="https://1966.gov.tw/ltc/cp-6533-70777-207.html">衛福部申請與評估流程</a></p><div id="w-flow"></div></div>
+    <p class="one">LLM 讀文字、寫說明；程式查金額；等級以照管專員評估為準。給付金額不讓 LLM 寫，這是本模組最重要的規則。</p>
+    <div class="wd"><div class="wh"><h3>Chatflow 模擬器</h3><span class="tag amber">核心互動</span></div><p class="hint">輸入個案描述（或選三個測試個案），按「執行」；也可以故意拔掉程式碼節點或變數綁定，看會發生什麼。只有寫明「第 N 級」的描述會查出金額；沒寫等級，就會列出還缺什麼資訊。請勿輸入真實個資。<a href="https://1966.gov.tw/ltc/cp-6533-70777-207.html">衛福部申請與評估流程</a></p><div id="w-flow"></div></div>
     <div class="wd"><div class="wh"><h3>Step 2 知識檢索節點、Step 3 System Prompt</h3></div><div id="w-steps"></div></div>
   </section>
 
   <section class="part" id="p12" data-t="程式碼節點">
     <div class="ph"><span class="num">12</span><div><h2>程式碼節點與變數綁定</h2><div class="en">CODE NODE · VARIABLE BINDING</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 54–59 頁</p>
-    <p class="one">連線決定「順序」，變數綁定才決定「內容」。最常見的失敗：變數沒綁 → 下游收到空值 → LLM 沒有資料可用 → 開始自由發揮——看起來像幻覺，其實是接線問題。</p>
-    <div class="wd"><div class="wh"><h3>Step 5 程式碼節點：輸入什麼、輸出什麼</h3><span class="tag amber">核心互動</span></div><p class="hint">左邊是講義的 Python；右邊用同一條規則即時解析你輸入的 LLM 輸出文字。</p><div id="w-code"></div></div>
+    <p class="one">畫線只決定先後順序，資料要另外「綁定」才傳得過去。最常見的失敗是上下文忘了綁：LLM 收到空白，就自己編一段。看起來像幻覺，其實是接線問題。</p>
+    <div class="wd"><div class="wh"><h3>Step 5 程式碼節點：輸入什麼、輸出什麼</h3><span class="tag amber">核心互動</span></div><p class="hint">左邊是講義的 Python；右邊用同一條規則，檢查你輸入的等級欄位。</p><div id="w-code"></div></div>
     <div class="wd"><div class="wh"><h3>變數綁定對照</h3></div><div id="w-bind"></div></div>
   <div class="wd"><div class="wh"><h3>真實案例：聊天機器人說錯了，誰負責？（Air Canada 案）</h3><span class="tag blue">2024 BCCRT 149</span></div><p class="hint">勾選你的機器人做到哪些防護，看同一個問題（「喪親優惠可以事後申請嗎？」）會得到什麼回答，以及出事時機構站不站得住。對應講義 M8 第 57 頁。</p><div id="w-aircan"></div></div>
-  <div class="wd"><div class="wh"><h3>正面案例：LLM 只當介面，數字由演算法算（UpDoc）</h3><span class="tag blue">與 Air Canada 成對</span><span class="tag gray">數字為示意</span></div><p class="hint">同一個問題問五次：讓 LLM 直接回答金額，與金額由程式查表、LLM 只負責說明，差在哪？對應講義 M8 第 58 頁。</p><div id="w-updoc"></div></div>
+  <div class="wd"><div class="wh"><h3>正面案例：LLM 只當介面，數字由演算法算（UpDoc）</h3><span class="tag blue">與 Air Canada 成對</span><span class="tag gray">數字為示意</span></div><p class="hint">同一個問題問五次：讓 LLM 直接回答，和由程式查表，差在哪？對應講義 M8 第 58 頁。</p><div id="w-updoc"></div></div>
     <div class="wd"><div class="wh"><h3>數字不生成：本模組最重要的一條規則</h3><span class="tag amber">互動</span></div><div id="w-nogen"></div></div>
   </section>
 
   <section class="part" id="p13" data-t="除錯決策樹">
     <div class="ph"><span class="num">13</span><div><h2>除錯決策樹：答案不對時依序檢查什麼</h2><div class="en">TRACING · DEBUGGING ORDER</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 61–62 頁</p>
-    <p class="one">多數人一看到答案不對就改 Prompt——但如果 context 根本是空的，Prompt 改到天亮也沒用。Tracing 要看三個數字：召回段落數、各段相似度分數、LLM 收到的 context 長度。</p>
+    <p class="one">從 ① 開始依序問，哪一題答「否」，就停在那裡處理。先看三個數字：找到幾段、各段幾分、LLM 收到的 context 有多長。</p>
     <div class="wd"><div class="wh"><h3>選一個症狀，沿著樹走</h3><span class="tag amber">核心互動</span></div><div id="w-debug"></div></div>
   </section>
 
   <section class="part" id="p14" data-t="Agent 思考迴圈">
     <div class="ph"><span class="num">14</span><div><h2>Agent 的思考迴圈</h2><div class="en">THOUGHT → CALL TOOL → OBSERVATION → (REPEAT) → FINAL ANSWER</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 65–72 頁</p>
-    <p class="one">每一輪都由 LLM 自己決定：還缺什麼、要不要再調一次工具、什麼時候可以收手。工具描述要寫清楚——LLM 是靠「描述」決定何時調用它。</p>
+    <p class="one">想一下、做一步、看結果，再決定要不要繼續。上限就是這個迴圈的煞車：先設 5 次，任務複雜再加到 10 次。</p>
     <div class="wd"><div class="wh"><h3>「查一下肌少症」</h3><span class="tag amber">核心互動</span></div><div id="w-loop"></div></div>
     <div class="wd"><div class="wh"><h3>迭代上限：Agent 多想一輪，成本就多一截</h3><span class="tag blue">講義第 26、67 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「最大迭代 5 次／不設上限」，看累積 Token 怎麼長。</p><div id="w-itercap"></div></div>
     <div class="wd"><div class="wh"><h3>節點、Agent 類型、工具與 MCP</h3></div><div id="w-tools"></div></div>
@@ -163,26 +163,26 @@
   <section class="part" id="p15" data-t="異常處理">
     <div class="ph"><span class="num">15</span><div><h2>異常處理與 Fallback</h2><div class="en">429 · 503 · TIMEOUT · EMPTY RESULT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 74–75 頁</p>
-    <p class="one">流程不會永遠順利。每個會失敗的節點（工具調用、知識檢索、外部 API）都要有一條失敗分支；備援啟動時要明確告知使用者。專題「邏輯穩定性」20% 評的就是這一節。</p>
+    <p class="one">每一種失敗都先接好一條路，並且讓使用者知道發生了什麼。專題「邏輯穩定性」20%，評的就是這一節。</p>
     <div class="wd"><div class="wh"><h3>這個失敗該怎麼接？</h3><span class="tag amber">練習</span></div><div id="w-fallback"></div></div>
   </section>
 
   <section class="part" id="p16" data-t="Human-in-the-Loop">
     <div class="ph"><span class="num">16</span><div><h2>Human-in-the-Loop：三段式權責分工</h2><div class="en">FRONTLINE · AI SYSTEM · SUPERVISOR</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 76–78 頁</p>
-    <p class="one">AI 站在中間，但送出與拍板都在人手上。系統的定位是「把人的注意力放到對的地方」，不是「代替人做決定」。</p>
+    <p class="one">AI 在中間整理和提醒；送出、做決定的都是人。法律與專業責任不能交給系統。</p>
     <div class="wd"><div class="wh"><h3>居服員 ISBAR 通報：一則現場觀察走完三段</h3><span class="tag amber">互動</span></div><div id="w-hitl"></div></div>
     <div class="wd"><div class="wh"><h3>一個月 600 則通報：AI 分流 × 主管複核量</h3><span class="tag blue">600 則居服員 ISBAR 通報</span></div><p class="hint">每則通報有 AI 風險分數。分數過門檻就立即通知主管，其餘依分數排序，主管每天複核前幾則，剩下的週末批次看。</p><div id="w-triage"></div></div>
   </section>
 
   <section class="part" id="p17" data-t="期末專題">
-    <div class="ph"><span class="num">17</span><div><h2>期末專題：Dify Agent</h2><div class="en">PROPOSAL W15（10%）· DEMO W16（20%）</div></div></div>
+    <div class="ph"><span class="num">17</span><div><h2>期末專題：Dify Agent</h2><div class="en">PROPOSAL W14（10%）· DEMO W16（20%）</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 80–86 頁</p>
-    <p class="one">構想書要交系統架構藍圖：節點、工具、知識庫、分支、Fallback、人為確認點——六樣都要標出來。最後一個節點永遠是「人為確認」。</p>
+    <p class="one">構想書要交系統架構圖，標出六樣東西：節點、工具、知識庫、分支、Fallback（備援）、人為確認點。每條路最後都要走到「人為確認」。</p>
     <div class="wd"><div class="wh"><h3>構想書四項檢查</h3><span class="tag">可勾選</span></div><div id="w-proposal"></div></div>
-    <div class="wd"><div class="wh"><h3>把 Phase A/B 的模型接進 Dify：三條落地路徑</h3><span class="tag blue">講義第 85 頁</span></div><p class="hint">切換三條路徑，看第 2 步「ML 算風險」在 Dify 裡怎麼接，以及各自的取捨。</p><div id="w-phaseab"></div></div>
+    <div class="wd"><div class="wh"><h3>把 Phase A/B 的模型接進 Dify：三種接法</h3><span class="tag blue">講義第 85 頁</span></div><p class="hint">切換三條路徑，看第 2 步「ML 算風險」在 Dify 裡怎麼接，以及各有什麼優缺點。</p><div id="w-phaseab"></div></div>
     <div class="wd"><div class="wh"><h3>發表前自我檢核（依評分標準自動估分）</h3><span class="tag amber">可勾選</span></div><div id="w-rubric"></div></div>
-    <div class="wd"><div class="wh"><h3>Demo 跑通一次不叫穩定：10 題黃金測試集（Mini-Eval）</h3><span class="tag blue">講義第 79 頁</span></div><p class="hint">點每題切換通過／失敗，下方即時算四個驗收指標；也可以載入「改了一行 Prompt 之後」看回歸問題。</p><div id="w-minieval"></div></div>
+    <div class="wd"><div class="wh"><h3>Demo 跑通一次不叫穩定：10 題測試集（Mini-Eval）</h3><span class="tag blue">講義第 79 頁</span></div><p class="hint">點每題切換通過／失敗，下方即時算四個驗收指標；也可以載入「改了一行提示詞之後」，看哪些題目被弄壞。</p><div id="w-minieval"></div></div>
     <div class="wd"><div class="wh"><h3>選題建議：歷屆做過什麼</h3><span class="tag amber">互動</span></div><div id="w-topics"></div></div>
   </section>
 
@@ -190,14 +190,14 @@
     <div class="ph"><span class="num">18</span><div><h2>Dify 應用開發的八個常見錯誤</h2><div class="en">COMMON PITFALLS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 87–91 頁</p>
     <div class="wd"><div class="wh"><h3>我的專題已經避開了嗎？</h3><span class="tag">可勾選</span></div><div id="w-err"></div></div>
-    <div class="wd"><div class="wh"><h3>本模組 Dify 範例與實作清單</h3><span class="tag">可勾選進度</span></div><h4>重跑講義第 91 頁的實驗</h4><p>兩包解壓到同一個 M8 資料夾。用 AI Studio 依序開啟 01_chunk、02_retrieve、03_guard。資料包另附可貼到 Dify 程式碼節點的 Python 函式。</p><p><a href="../rmp.html?m=M8" class="btn">查詢 M8 流程新舊檔名與所需資料</a></p>
+    <div class="wd"><div class="wh"><h3>本模組 Dify 範例與實作清單</h3><span class="tag">可勾選進度</span></div><h4>重跑講義第 91 頁的實驗</h4><p>兩包解壓到同一個 M8 資料夾。用 AI Studio 依序開啟 M8_01_文件切塊、M8_02_檢索評估、M8_03_回答防護三個流程。資料包另附可貼到 Dify 程式碼節點的 Python 函式。</p><p><a href="../rmp.html?m=M8" class="btn">查詢 M8 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" download href="M8_AI_Studio.zip">AI Studio 範例</a> <a class="btn" download href="../downloads/M8_Data.zip">實作資料與 Dify 程式碼</a></p><div id="w-labs"></div></div>
   </section>
 
   <section class="part" id="p19" data-t="工具全景">
     <div class="ph"><span class="num">19</span><div><h2>不只有 Dify：工具全景與選型</h2><div class="en">n8n · FLOWISE · COZE · ZAPIER</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M8：第 92–101 頁</p>
-    <p class="one">判斷的關鍵問題：AI 是主角還是配角？AI 就是整個應用 → Dify；AI 只是流程中的一步 → n8n。實務上最強的組合是 n8n 負責整合與觸發＋Dify 負責 AI 推理。</p>
+    <p class="one">先問：AI 是主角，還是流程裡的一步？AI 就是整個應用，用 Dify；AI 只是其中一步，用 n8n。兩種都需要，就一起用：n8n 管進出，Dify 管判斷。</p>
     <div class="wd"><div class="wh"><h3>兩個軸看清楚各自的位置</h3><span class="tag amber">互動</span></div><div id="w-land"></div></div>
     <div class="wd"><div class="wh"><h3>AI 是主角還是配角？</h3><span class="tag amber">練習</span></div><div id="w-role"></div></div>
     <div class="wd"><div class="wh"><h3>n8n ＋ Dify：一筆資料跑完整條正式流程</h3><span class="tag blue">講義第 96–97 頁</span><span class="tag amber">動畫</span></div><p class="hint">藍點是一筆個案資料。切換「Dify 回 503」看失敗重試怎麼接回來。</p><div id="w-n8ndify"></div></div>
@@ -217,12 +217,12 @@
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m8a.js?v=20261214"></script>
-<script src="m8b.js?v=20261214"></script>
+<script src="m8a.js?v=2251bcd02b"></script>
+<script src="m8b.js?v=9ff36ef2dc"></script>
 <script src="m8kb.js?v=20261214"></script>
-<script src="m8c.js?v=20261214"></script>
-<script src="m8e.js?v=20261214"></script>
-<script src="m8g.js?v=20261214"></script>
-<script src="m8h.js?v=0afcb30b7b"></script>
+<script src="m8c.js?v=d120ec5741"></script>
+<script src="m8e.js?v=c0276cf327"></script>
+<script src="m8g.js?v=12055f73c2"></script>
+<script src="m8h.js?v=c87d10f0af"></script>
 </body>
 </html>

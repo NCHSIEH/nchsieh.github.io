@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <style>
 #w-egfr,#w-iter3{overflow-wrap:anywhere}
+#w-tools .dt td,#w-deploy .dt td{white-space:normal;min-width:88px}
 #w-egfr .grid2>*,#w-iter3 .grid2>*{min-width:0;max-width:100%}
 #w-egfr .tscroll,#w-iter3 pre{max-width:100%;overflow-x:auto}
 @media(max-width:620px){#w-egfr .grid2,#w-iter3 .grid2{display:block}#w-egfr .grid2>*,#w-iter3 .grid2>*{overflow-x:auto}#w-egfr pre,#w-iter3 pre{white-space:pre-wrap}#w-guardtest select{max-width:100%}}
@@ -25,7 +26,7 @@
   <header class="mhero">
     <div class="code">MODULE 10 · 第 17 週 · 彈性學習週自學模組</div>
     <h1>Vibe Coding：AI 驅動的軟體開發</h1>
-    <p class="lead">當自然語言變成新的程式語言——這對不寫程式的你，反而比對工程師更有意義。這一頁把「從一句話到一個網址」做成可以自己動手的模擬：寫五行規格產生第一個指令、測試一個藏著錯的長照給付試算器、模擬 git push 前的三個檢查、走一遍部署平台決策樹。</p>
+    <p class="lead">用平常說話的方式，就能請 AI 寫程式。對不寫程式的你，改變比工程師更大：原本做不出來的，現在做得出來。這一頁把「從一句話到一個網址」做成可以自己動手的模擬：寫五行規格產生第一個指令、測試一個藏著錯的長照給付試算器、模擬 git push 前的三個檢查、走一遍部署平台決策樹。</p>
     <div class="chips"><span class="tag">實例：長照給付試算器（七個階段，約 30–40 分鐘）</span><span class="tag amber">自學紀錄併入課堂參與分（10%）</span><span class="tag gray">工具與平台資訊為講義整理時點，以官方最新文件為準</span></div>
   <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
     <ol style="margin:6px 0 4px 1.3em;padding:0">
@@ -33,7 +34,7 @@
       <li>依形態選工具，並說明 MCP 與 M8 的工具調用是同一個概念　<a href="#p04">第 04 節</a>、<a href="#p05">第 05 節</a></li>
       <li>依六步工作流與三種句型下 Prompt，AI 卡住時用四個手法　<a href="#p06">第 06 節</a>、<a href="#p07">第 07 節</a>、<a href="#p09">第 09 節</a></li>
       <li>從一句話做到公開網址：五行規格、迭代、本機測試、GitHub、部署　<a href="#p10">第 10 節</a>、<a href="#p11">第 12 節</a>、<a href="#p12">第 11 節</a>、<a href="#p13">第 13 節</a>、<a href="#p14">第 14 節</a></li>
-      <li>辨認四類風險與六項最佳實踐，知道程式碼版 Agent 要自己補哪些護欄　<a href="#p15">第 15 節</a>、<a href="#p16">第 16 節</a></li>
+      <li>辨認五類風險與六項最佳實踐，知道程式碼版 Agent 要自己補哪些護欄　<a href="#p15">第 15 節</a>、<a href="#p16">第 16 節</a></li>
     </ol>
   </div>
   </header>
@@ -41,7 +42,7 @@
   <section class="part" id="p01" data-t="什麼是 Vibe Coding">
     <div class="ph"><span class="num">01</span><div><h2>什麼是 Vibe Coding</h2><div class="en">DEFINITION & ORIGIN</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 5–8 頁</p>
-    <p class="one">以自然語言描述需求，由大型語言模型生成程式碼的開發方式。重點不是「不用懂程式」，而是「不必從語法層次開始想問題」。這個詞由 Andrej Karpathy 在 2025 年 2 月提出。</p>
+    <p class="one">以自然語言描述需求，由大型語言模型生成程式碼的開發方式。不必會寫語法，但要說得清楚需求，也要自己驗收。這個詞由 Andrej Karpathy 在 2025 年 2 月提出。</p>
     <div class="concept">
       <div><b>開發者的角色</b>從「逐行撰寫」轉為「描述意圖、審查結果、引導修正」</div>
       <div><b>為什麼是現在</b>模型的程式生成能力在 2024–2025 跨過可用門檻；工具從「補全片段」進化為能讀整個專案的代理</div>
@@ -52,7 +53,7 @@
   <section class="part" id="p02" data-t="五級光譜">
     <div class="ph"><span class="num">02</span><div><h2>Vibe Coding 光譜：不是全有或全無</h2><div class="en">LEVEL 0 – 4</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 7–8 頁</p>
-    <p class="one">真正的 Karpathy 式 vibe coding 指的是 Level 3–4。實務上多數人在 Level 2–3 之間游走，且會依任務風險調整——這才是專業的用法。</p>
+    <p class="one">Karpathy 說的 vibe coding 是 Level 3–4。多數人平常在 Level 2–3 之間，依任務的風險調整。</p>
     <div class="wd"><div class="wh"><h3>拉動層級，看誰做什麼、你審查什麼</h3><span class="tag amber">核心互動</span></div><div id="w-level"></div></div>
     <div class="wd"><div class="wh"><h3>Copilot 式 vs Agentic 式</h3></div><div id="w-agentic"></div></div>
     <div class="wd"><div class="wh"><h3>同一個需求，兩種協作節奏：Copilot 式 vs Agentic 式</h3><span class="tag blue">講義第 8 頁</span><span class="tag amber">動畫</span></div><p class="hint">左邊是你寫一行、它補一段；右邊是你給目標、它跑整圈。看最後要你審查多少行。</p><div id="w-agentanim"></div></div>
@@ -60,7 +61,7 @@
   <section class="part" id="p03" data-t="為什麼你該學">
     <div class="ph"><span class="num">03</span><div><h2>為什麼你該學這個</h2><div class="en">QUALITATIVE, NOT QUANTITATIVE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 10–12 頁</p>
-    <p class="one">對工程師，價值在「快」，是量的改變；對健康照護背景的你，價值在「能不能」，是質的改變。風險是不知道自己不知道什麼——所以「怎麼驗證」比「怎麼生成」更重要。</p>
+    <p class="one">對工程師，AI 讓工作變快；對你，AI 讓原本做不到的事變得做得到。但畫面漂亮不代表算得對，所以要先學怎麼驗證。</p>
     <div class="wd"><div class="wh"><h3>資料科學工作流中，哪些環節可以 Vibe Code？</h3><span class="tag amber">練習</span></div><div id="w-where"></div></div>
     <div class="wd"><div class="wh"><h3>真實研究：覺得變快，實際變慢</h3><span class="tag blue">METR 2025：16 位開發者 × 246 個任務</span></div><p class="hint">METR 在 2025 年做的隨機對照實驗。先猜，再看結果。</p><div id="w-metr"></div></div>
     <div class="wd"><div class="wh"><h3>與課程其他模組的關係</h3></div><div id="w-link"></div></div>
@@ -68,26 +69,26 @@
   <section class="part" id="p04" data-t="工具生態與使用強度">
     <div class="ph"><span class="num">04</span><div><h2>2026 年的工具生態與使用強度</h2><div class="en">EDITOR · TERMINAL AGENT · PLATFORM</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 14–16 頁</p>
-    <p class="one">工具變化很快，但選擇的準則不會變：任務規模、計費方式、資料會送到哪裡。第三點對你們最重要——專題與作業不得使用真實個案資料，使用 AI 編碼工具時同樣適用。</p>
-    <div class="wd"><div class="wh"><h3>先分形態，再選工具（2026 年中）</h3></div><div id="w-tools"></div></div>
+    <p class="one">工具變得很快，但挑選的方法不會變：資料有多敏感、要用多久、AI 碰得到什麼。專題與作業不得使用真實個案資料，用 AI 編碼工具時也一樣。</p>
+    <div class="wd"><div class="wh"><h3>先分形態，再選工具（2026 年 12 月整理）</h3></div><div id="w-tools"></div></div>
     <div class="wd"><div class="wh"><h3>熟悉度 × 任務風險：該用什麼強度？</h3><span class="tag amber">核心互動</span></div><div id="w-quad"></div></div>
   </section>
   <section class="part" id="p05" data-t="MCP 與工具整合">
     <div class="ph"><span class="num">05</span><div><h2>MCP：把外部工具接給 AI 用</h2><div class="en">SAME IDEA AS M8 TOOL CALLING</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 17 頁</p>
-    <p class="one">Model Context Protocol：Anthropic 於 2024 年提出、現由 Linux Foundation 專案治理的開放協定。跟 W15 的 Dify Agent「工具調用」是同一個概念——共同原則也一樣：工具描述要寫清楚。</p>
+    <p class="one">Model Context Protocol：Anthropic 於 2024 年提出、現由 Linux Foundation 專案治理的開放協定。跟第 15 週的 Dify Agent「工具調用」是同一個概念——共同原則也一樣：工具描述要寫清楚。</p>
     <div class="wd"><div class="wh"><h3>Dify 的工具 vs 編碼助理的 MCP</h3><span class="tag amber">互動</span></div><div id="w-mcp"></div></div>
   </section>
   <section class="part" id="p06" data-t="六步工作流">
     <div class="ph"><span class="num">06</span><div><h2>六步工作流：從構想到上線</h2><div class="en">PLAN · SCAFFOLD · GENERATE · RUN · REVIEW · DEPLOY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 19–20 頁</p>
-    <p class="one">Vibe Coding 不是「想到什麼就叫 AI 做什麼」。有沒有先規劃，決定了你是在開發還是在許願。第 1 步最常被略過：花十分鐘寫規格，可以省下兩小時的來回修正。</p>
+    <p class="one">六步是一個迴圈，第 3 到第 5 步會重複很多次，全部對了才上線。第 1 步最常被跳過：先花十分鐘寫規格，比來回修改省時間。</p>
     <div class="wd"><div class="wh"><h3>點一步看「做什麼、產出什麼、最常見的錯」</h3><span class="tag amber">互動</span></div><div id="w-six"></div></div>
   </section>
   <section class="part" id="p07" data-t="提示詞三種句型">
     <div class="ph"><span class="num">07</span><div><h2>提示詞工程：三種必備句型與範本庫</h2><div class="en">SYSTEM · TASK · FIX</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 21–22 頁</p>
-    <p class="one">明確的檔案參照、明確的範圍、明確的預期——這三件事就是提示詞工程在編碼情境的全部重點。修正時給證據不給形容詞。</p>
+    <p class="one">長期規則寫成檔案，每次只交代一件事，出錯時說出「看到什麼、應該是什麼」。</p>
     <div class="wd"><div class="wh"><h3>Prompt 診斷器</h3><span class="tag amber">核心互動</span></div><p class="hint">輸入或選一個 Prompt，看它缺了哪幾個要素（以關鍵字粗略判斷，僅供練習）。</p><div id="w-diag"></div></div>
     <div class="wd"><div class="wh"><h3>範本庫：填空產生 Prompt</h3><span class="tag amber">互動</span></div><div id="w-tpl"></div></div>
     <div class="wd"><div class="wh"><h3>上下文視窗：為什麼規則要寫進 AGENTS.md</h3><span class="tag blue">講義第 21、25 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換兩種做法，看第 12 則訊息時，「金額一律查表」還在不在模型看得到的範圍裡。</p><div id="w-context"></div></div>
@@ -95,19 +96,19 @@
   <section class="part" id="p08" data-t="TaskFlow 實戰">
     <div class="ph"><span class="num">08</span><div><h2>實戰：TaskFlow 任務管理器</h2><div class="en">NEXT.JS · TAILWIND · VERCEL · GITHUB ACTIONS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 24 頁</p>
-    <p class="one">你不需要事先懂這些技術——這正是重點。你要練的是「描述需求、驗證結果、判斷方向」，而不是記住語法。規模刻意做小，讓你專注在流程本身。</p>
+    <p class="one">專案刻意做小，重點是熟悉流程。你不必先懂這些技術，要練的是說清楚需求、驗證結果。</p>
     <div class="wd"><div class="wh"><h3>六個步驟與檢查點</h3><span class="tag">可勾選</span></div><div id="w-taskflow"></div></div>
   </section>
   <section class="part" id="p09" data-t="AI 卡住時怎麼辦">
     <div class="ph"><span class="num">09</span><div><h2>AI 卡住時的四個手法</h2><div class="en">EVIDENCE · EXPLAIN FIRST · ROLL BACK · SWITCH</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 25–26 頁</p>
-    <p class="one">八成的卡關來自證據給得不夠——AI 看不到你的螢幕，你是它唯一的感官。連續改了三次還是壞的，通常是方向錯了：退回上一個好狀態，換一種說法重新描述。</p>
+    <p class="one">照順序試，前一招沒用才換下一招。AI 看不到你的螢幕，先把證據給足；連續改三次還是壞，多半是方向錯了，退回上一個好狀態再重講。</p>
     <div class="wd"><div class="wh"><h3>這個情況該用哪一招？</h3><span class="tag amber">練習</span></div><div id="w-stuck"></div></div>
   </section>
   <section class="part" id="p10" data-t="① 想清楚：五行規格">
-    <div class="ph"><span class="num">10</span><div><h2>★ 從無到有：① 想清楚、② 第一個指令</h2><div class="en">FIVE LINES BEFORE YOU START</div></div></div>
+    <div class="ph"><span class="num">10</span><div><h2>從無到有：① 想清楚、② 第一個指令</h2><div class="en">FIVE LINES BEFORE YOU START</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 28–33、68 頁</p>
-    <p class="one">多數教學只講 ②，但真正卡住學生的是 ①③⑥⑦。沒有「技術限制」，AI 很可能給你 React＋Node.js＋資料庫的完整專案——對這個需求是殺雞用牛刀。</p>
+    <p class="one">很多教學只教 ② 和 ④，初學者容易卡住的卻是 ①③⑥⑦。先寫下五行規格；「技術限制」最常忘記，沒寫的話 AI 可能給你一大包要安裝的東西。</p>
     <div class="wd"><div class="wh"><h3>七個階段的時間（合計約 30–40 分鐘）</h3></div><div id="w-seven"></div></div>
     <div class="wd"><div class="wh"><h3>五行規格產生器 → 第一個指令</h3><span class="tag amber">核心互動</span></div><p class="hint">清空任一欄，看 AI 可能怎麼「自己猜」。</p><div id="w-spec"></div></div>
     <div class="wd"><div class="wh"><h3>AI 收到指令後，通常會做三件事</h3><span class="tag amber">互動</span></div><div id="w-ai3"></div></div>
@@ -115,17 +116,17 @@
   <section class="part" id="p12" data-t="③ 看懂專案資料夾">
     <div class="ph"><span class="num">11</span><div><h2>③ 看懂 AI 產出的專案資料夾</h2><div class="en">SRC · PACKAGE.JSON · DIST · NODE_MODULES</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 34 頁</p>
-    <p class="one">只要記住四個：src/ 是你的程式碼、package.json 是設定、dist/ 是成品、node_modules/ 不要碰。要改功能，九成的時候是改 src/App.jsx。看不懂就問 AI：「請解釋這個專案裡每個檔案的用途，用表格列出。」</p>
+    <p class="one">只要記住四個：src/ 是你的程式碼、package.json 是設定、dist/ 是成品、node_modules/ 不要碰。本課用的是單一 HTML 檔；看到框架專案那種一大包，也只要認得這四個。看不懂就問 AI：「用表格列出每個檔案的用途，以及我該不該自己改它。」</p>
     <div class="wd"><div class="wh"><h3>點檔案看用途</h3><span class="tag amber">互動</span></div><div id="w-tree"></div></div>
   </section>
   <section class="part" id="p11" data-t="④⑤ 迭代與測試">
-    <div class="ph"><span class="num">12</span><div><h2>★ ④ 迭代修正與 ⑤ 本機測試</h2><div class="en">DESCRIBE THE SYMPTOM · TEST ALL 21 COMBINATIONS</div></div></div>
+    <div class="ph"><span class="num">12</span><div><h2>④ 迭代修正與 ⑤ 本機測試</h2><div class="en">DESCRIBE THE SYMPTOM · TEST ALL 21 COMBINATIONS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 35–38、69 頁</p>
-    <p class="one">描述現象，不要下指令：描述現象讓 AI 自己找原因，它會修正根源；直接下指令它只會改表面。7 個等級 × 3 種身分別＝21 種組合，點一點只要三分鐘，會抓到大部分錯誤。</p>
+    <p class="one">說出看到什麼、應該是什麼，讓 AI 去找原因；直接叫它「改成 0」，可能只改到那一格。7 個等級 × 3 種身分別＝21 種組合，逐格比對約三分鐘。</p>
     <div class="wd"><div class="wh"><h3>長照給付試算器：AI 做出來的各版本</h3><span class="tag amber">核心互動</span></div><p class="hint">第一版藏著幾個錯。先自己操作，再按「跑 21 種組合」對照講義的額度表。</p><div id="w-calc"></div></div>
     <div class="wd"><div class="wh"><h3>放大測試：AI 改了五版的 eGFR 函式</h3><span class="tag blue">8 個手寫測試 ＋ 10,000 組隨機輸入</span></div><p class="hint">成人 CKD-EPI 2021 公式。與 AI Studio 共用一萬筆合成輸入，年齡以歲計，肌酸酐單位為 mg/dL。只比較公式與 G 分類，不能用來診斷。</p><div id="w-egfr"></div></div>
     <div class="wd"><div class="wh"><h3>哪一句是好的修正 Prompt？</h3><span class="tag amber">練習</span></div><div id="w-phrase"></div></div>
-    <div class="wd"><div class="wh"><h3>④ 三輪真實的迭代：試算器一輪一輪變好</h3><span class="tag blue">講義第 37 頁</span></div><p class="hint">每一輪先測、再描述現象；切換「好的說法／常見的錯誤說法」，右邊看畫面怎麼變。</p><div id="w-iter3"></div></div>
+    <div class="wd"><div class="wh"><h3>④ 三輪真實的迭代：試算器一輪一輪變好</h3><span class="tag blue">講義第 37 頁</span></div><p class="hint">每一輪先測，再說出看到什麼。切換「好的說法／常見的錯誤說法」，右邊看畫面怎麼變。</p><div id="w-iter3"></div></div>
     <div class="wd"><div class="wh"><h3>⑤ 本機測試：五個一定要自己試的情境</h3><span class="tag amber">互動</span></div><div id="w-five10"></div></div>
   </section>
   <section class="part" id="p13" data-t="⑥ 推上 GitHub">
@@ -138,7 +139,7 @@
   <section class="part" id="p14" data-t="⑦ 雲端部署">
     <div class="ph"><span class="num">14</span><div><h2>⑦ 雲端部署：Vercel・Netlify・Firebase</h2><div class="en">THREE QUESTIONS DECIDE IT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 42–46 頁</p>
-    <p class="one">三者最關鍵的差別只有一欄：需不需要「資料庫＋登入」。免費額度對課程專題都綽綽有餘。「我這邊看起來沒問題」跟「別人打得開」是兩件事——部署的意義就在後者。</p>
+    <p class="one">差別主要在要不要登入和存資料。Netlify 免費版一個月約可正式部署 20 次，所以先在本機測好再推。「我這邊沒問題」和「別人打得開」是兩件事，記得請同學打開看看。</p>
     <div class="wd"><div class="wh"><h3>選型決策樹</h3><span class="tag amber">核心互動</span></div><div id="w-deploy"></div></div>
     <div class="wd"><div class="wh"><h3>連 GitHub 自動部署：push 一次，網址自己更新</h3><span class="tag blue">講義第 43、46 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「建置失敗」，看線上網址會不會壞掉。</p><div id="w-cicd"></div></div>
     <div class="wd"><div class="wh"><h3>部署後六個檢查</h3><span class="tag">可勾選</span></div><div id="w-post"></div></div>
@@ -147,9 +148,9 @@
   <section class="part" id="p15" data-t="品質保證與風險">
     <div class="ph"><span class="num">15</span><div><h2>品質保證與風險</h2><div class="en">AI GENERATES CODE, NOT ACCOUNTABILITY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 49–53 頁</p>
-    <p class="one">醫療場域的判準：如果這段程式碼算錯了，會有人受影響嗎？會的話，就必須有人能完整讀懂並負責——不能停在「AI 寫的、跑起來沒問題」。</p>
+    <p class="one">先問：「如果算錯了，最壞會發生什麼事？」會影響別人的程式，一定要有人看得懂並負責。</p>
     <div class="concept">
-      <div><b>版本控制</b>每個可運行狀態立刻 commit——AI 改壞時唯一的退路</div>
+      <div><b>版本控制</b>每次能用就 commit，AI 改壞時靠它退回去</div>
       <div><b>小步前進</b>一次一個功能；步伐越大，出錯越難定位</div>
       <div><b>審查變更</b>看 diff；看不懂就要它解釋，不要直接接受</div>
       <div><b>寫測試</b>故意改壞一行，確認測試真的會失敗</div>
@@ -164,7 +165,7 @@
   <section class="part" id="p16" data-t="用 Vibe Coding 做 Agent">
     <div class="ph"><span class="num">16</span><div><h2>用 Vibe Coding 做 Agent</h2><div class="en">PLATFORM · FRAMEWORK · HAND-WRITTEN</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M10：第 55–64 頁</p>
-    <p class="one">框架賣的是那個「迴圈」。你負責的仍是工具、提示與護欄——跟在 Dify 裡做的事其實一樣。Vibe Coding 讓「寫出來」變快，沒有讓「驗證」變快：沒有測試的 Agent 不能上線。</p>
+    <p class="one">框架幫你跑迴圈，你負責工具、提示與護欄，和在 Dify 裡做的一樣。AI 讓「寫出來」變快，沒有讓「驗證」變快：沒有測試的 Agent 不能上線。</p>
     <div class="wd"><div class="wh"><h3>三條路與 Dify ↔ 程式碼對照</h3><span class="tag amber">互動</span></div><div id="w-routes"></div></div>
     <div class="wd"><div class="wh"><h3>程式碼版 Agent 的迴圈：框架跑迴圈，你寫工具與護欄</h3><span class="tag blue">講義第 57、60 頁</span><span class="tag amber">動畫</span></div><p class="hint">左邊亮起的是正在執行的那一行；黃字是你要自己寫的部分。</p><div id="w-codeloop"></div></div>
     <div class="wd"><div class="wh"><h3>護欄模擬：拿掉一道，看會出什麼事</h3><span class="tag amber">核心互動</span></div><div id="w-guard"></div></div>
@@ -176,10 +177,10 @@
     <p class="one">本模組沒有正式授課，但有實作任務。三到五個 Prompt 通常足以完成一個小工具；第一次跑起來多半不會如預期——這是正常的，記錄下來就是收穫。</p>
     <div class="wd"><div class="wh"><h3>八個步驟</h3><span class="tag">可勾選進度</span></div><div id="w-lab"></div></div>
   <div class="wd"><div class="wh"><h3>重跑第 68–69 頁的測試</h3><span class="tag">AI Studio</span></div>
- <p>兩包解壓至同一個 M10 資料夾，依 README 設定 Python Scripting。先比較 21 組進位，再找出通過手寫測試卻仍有錯的公式版本。</p>
+ <p>兩包解壓到同一個 M10 資料夾，依 README 設定 Python Scripting。M10_01 應看到 21 列全部相符；M10_02 的 v3 應有 928 筆分錯；M10_03 應看到 22 列全部相符。</p>
  <p><a href="../rmp.html?m=M10" class="btn">查詢 M10 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="M10_AI_Studio.zip" download>AI Studio 範例</a> <a class="btn" href="../downloads/M10_Data.zip" download>實作資料</a></p>
- <h4>Agent 應該何時停止？</h4><p>選取 03_Agent_Guards 的離線測試案例，對照預期結果。數字為教學表試算額，其餘為停止原因。</p>
+ <h4>Agent 應該何時停止？</h4><p>選取 M10_03_代理防護_guardcases 的離線測試案例，對照預期結果。數字為教學表試算額，其餘為停止原因。</p>
  <div id="w-guardtest"><label>測試案例　<select aria-label="Agent 測試案例"></select></label><p aria-live="polite"></p></div>
  <p>延伸實驗　<a href="../lab/exp.html?id=H8">H8 工具呼叫與輪數上限</a>　<a href="../lab/exp.html?id=S9">S9 工作流程與人工覆核</a></p></div>
  </section>
@@ -201,11 +202,11 @@
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
-<script src="m10a.js?v=20261214"></script>
-<script src="m10b.js?v=20261214"></script>
-<script src="m10c.js?v=20261214"></script>
-<script src="m10e.js?v=20261214"></script>
-<script src="m10g.js?v=20261214"></script>
-<script src="m10h.js?v=01f07902a6"></script>
+<script src="m10a.js?v=6fb628d1f1"></script>
+<script src="m10b.js?v=4aa252a269"></script>
+<script src="m10c.js?v=9f9f57f786"></script>
+<script src="m10e.js?v=0bc9e1369d"></script>
+<script src="m10g.js?v=9a5f361c3a"></script>
+<script src="m10h.js?v=934e54441a"></script>
 </body>
 </html>

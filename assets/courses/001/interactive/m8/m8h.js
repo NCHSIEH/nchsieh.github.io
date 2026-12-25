@@ -113,7 +113,7 @@
           pass.forEach(i => { dots[i].c.setAttribute('r', 9); dots[i].c.setAttribute('fill', C.amber); });
           prC.textContent = pass.length ? `〔參考資料〕${pass.map(i => CH[i][0] + ' ' + CH[i][1]).join('／')}` : '〔參考資料〕（空）'; prQ.textContent = `〔問題〕${Q.q}`;
           return tween(500, p => pr.setAttribute('opacity', p), next); }, 350,
-        next => { ansT.textContent = Q.a; ansS.textContent = Q.s; ansS2.textContent = Q.kind === 'ok' ? 'LLM 只看得到被召回的這幾段——召回錯了，生成再厲害也救不回來' : '「找不到就說找不到」要寫進 System Prompt 的限制段';
+        next => { ansT.textContent = Q.a; ansS.textContent = Q.s; ansS2.textContent = Q.kind === 'ok' ? 'LLM 只看得到找回來的這幾段；找錯了，就答不對' : '「找不到就說找不到」要寫進 System Prompt 的限制段';
           ansR.setAttribute('fill', Q.kind === 'ok' ? C.soft : '#fdecea'); ansR.setAttribute('stroke', Q.kind === 'ok' ? C.accent : C.bad);
           return tween(500, p => ans.setAttribute('opacity', p), next); }];
     }
@@ -124,8 +124,8 @@
     const qb = QS.map((Q, i) => btn(['問題 1：查額度', '問題 2：跨兩個主題', '問題 3：知識庫外'][i], () => { qi = i; qb.forEach((b, j) => b.classList.toggle('primary', j === i)); play(false); }));
     qb[0].classList.add('primary');
     box.append(h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, btn('▶ 從索引重播', () => play(true)), ...qb), sv.parentNode,
-      note('上半部只做一次：文件切塊、每段轉成向量存起來。下半部每問一次就跑一遍：問題也轉成向量，找最近的幾段，同時過閾值、又排進前 K 的才放進提示詞。三個問題分別示範：有答案、答案分散在兩段、完全不在知識庫——第三種要靠拒答出口。'),
-      src('參數同講義第 38 頁（600 字＋15% 重疊、Top-K=5、閾值 0.5）；此處只畫 8 段、Top-K=3 方便看清楚，向量位置與相似度為示意。第 4 級 18,580 元為講義教學值，實際以衛福部公告為準。'));
+      note('上半部只做一次：文件切塊、每段轉成向量存起來。下半部每問一次就跑一遍：問題也轉成向量，找最近的幾段，同時過閾值、又排進前 K 的才放進提示詞。三個問題分別示範：有答案、答案分散在兩段、知識庫裡沒有。第三種要回答「查無相關資料」。'),
+      src('參數同講義第 38 頁（600 字、重疊 15%，60 頁文件約切成 120 塊；Top-K = 5、閾值 0.5）。這裡只畫 8 段、Top-K = 3，方便看清楚，向量位置與相似度為示意。第 4 級 18,580 元為講義教學值，實際以衛福部公告為準。'));
     onVisible(sv, () => play(true));
   })();
 
@@ -172,7 +172,7 @@
     const qb = QS.map((Q, i) => btn(['問題 1：精確數字', '問題 2：同義詞'][i], () => { qi = i; qb.forEach((b, j) => b.classList.toggle('primary', j === i)); play(); }));
     qb[0].classList.add('primary');
     box.append(h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, btn('▶ 重播', play), ...qb), sv.parentNode,
-      note('向量檢索比的是「意思像不像」，所以第 4 級、第 5 級這種只差一個數字的段落會被當成幾乎一樣；全文檢索比的是「字有沒有出現」，數字、條號、藥名抓得很準，但換個說法就找不到。混合檢索把兩份排名合起來，兩種失誤可以互相補位——這就是講義第 48 頁 Q3 的答案。'),
+      note('向量檢索比的是「意思像不像」，所以第 4 級、第 5 級這種只差一個數字的段落會被當成幾乎一樣；全文檢索比的是「字有沒有出現」，數字、條號、藥名抓得很準，但換個說法就找不到。混合檢索把兩份排名合起來，兩種失誤可以互補。這就是講義第 48 頁 Q3 的答案。'),
       src('相似度與 BM25 分數為示意。RRF（Reciprocal Rank Fusion）以 1/(60+名次) 加總兩邊排名，是常見的融合方式；Dify 的混合檢索可選「權重設定」或「Rerank 模型」，原理相同：兩路召回再合併排序。'));
     onVisible(sv, play);
   })();
@@ -222,8 +222,8 @@
     }
     const b1 = btn('最大迭代 5 次', () => { capOn = true; b1.classList.add('primary'); b2.classList.remove('primary'); play(); }, 'primary'), b2 = btn('不設上限', () => { capOn = false; b2.classList.add('primary'); b1.classList.remove('primary'); play(); });
     box.append(h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, btn('▶ 重播', play), b1, b2), sv.parentNode,
-      note('Agent 每多想一輪，就要把 System Prompt、前面每一輪的思考與工具回傳「整段重送」一次，所以每輪的 Token 越來越多，累積成本是加速往上衝，不是直線。迭代上限就是煞車：到了上限就走失敗分支，誠實告訴使用者並給替代管道，而不是讓它一直燒下去。'),
-      src('每輪 Token 為示意：首輪 1,500＋每輪新增上下文 600＋輸出 150；Workflow 一次約 2,750 tokens 取自講義第 24 頁。上限 5–10 次見講義第 26、75 頁（Dify 1.21 起 Chatflow 的 Agent 節點也可設單一工具的呼叫上限）；1966 為長照專線。'));
+      note('Agent 每多想一輪，就要把 System Prompt、前面每一輪的思考與工具回傳「整段重送」一次，所以每輪的 Token 越來越多，累積成本是加速往上衝，不是直線。迭代上限就是煞車：到了上限就走失敗分支，誠實告訴使用者並給替代管道，不讓它一直查下去。'),
+      src('每輪 Token 為示意：首輪 1,500＋每輪新增上下文 600＋輸出 150；Workflow 一次約 2,750 tokens 取自講義第 24 頁。上限先設 5 次、最多 10 次，見講義第 26、67、75 頁（Dify 1.21 起 Chatflow 的 Agent 節點也可設單一工具的呼叫上限）；1966 為長照專線。'));
     onVisible(sv, play);
   })();
 

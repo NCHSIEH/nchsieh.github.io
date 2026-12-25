@@ -66,8 +66,8 @@
       if (P.cut) dt.append(h('div', { style: { fontSize: '13px', color: C.bad, marginTop: '4px' } }, `答案「${q[2]}」剛好被切在兩塊的交界，沒有任何一塊含有完整答案。`));
       g.append(lcb, dt); out.append(g);
       const small = RES['60|0'], big = RES['500|0'];
-      let msg = `切太小（60 字）時有 ${small.cut} 題的答案被切成兩半，命中率只有 ${Math.round(small.hit * 100)}%；加 25% 重疊就把切斷的情況降到 ${RES['60|0.25'].cut} 題。切太大（500 字）命中率最高（${Math.round(big.hit * 100)}%），但那是因為這份手冊只有 ${fmt(FULL.length, 0)} 字——每題送進 3 塊就等於送了整份手冊的 ${Math.round(big.share * 100)}%。真實的長照手冊有幾百頁，這招不能用，而且塊越大，模型越容易被不相干的內容干擾、成本也越高。`;
-      msg += ` 實務起點：200–500 字（中文）、10–20% 重疊，再用 Tracing 看召回的段落調整。`;
+      let msg = `切太小（60 字）時有 ${small.cut} 題的答案被切成兩半，命中率只有 ${Math.round(small.hit * 100)}%；加 25% 重疊就把切斷的情況降到 ${RES['60|0.25'].cut} 題。切太大（500 字）命中率最高（${Math.round(big.hit * 100)}%），但那是因為這份手冊只有 ${fmt(FULL.length, 0)} 字——每題送進 3 塊就等於送了整份手冊的 ${Math.round(big.share * 100)}%。真的法規有幾百頁，不能這樣做；而且塊越大，模型越容易被不相干的內容干擾、成本也越高。`;
+      msg += ` 真實的條列式規定，可以從 500–600 字、重疊約 15% 開始，再做召回測試調整（講義第 40 頁）。`;
       out.append(note(msg));
     }
     box.append(out); draw();
@@ -185,9 +185,9 @@
       res.innerHTML = '';
       const n = Object.values(G).filter(Boolean).length;
       let ans, verdict, cls;
-      if (!G.kb) { ans = '「可以，您可以在購票後 90 天內申請退還差價。」（模型憑印象編出來的規定）'; verdict = '這就是 Air Canada 機器人的回答。仲裁庭認定公司沒有盡合理注意確保機器人正確，判賠 650.88 加幣差價，加利息與規費共 812.02 加幣。'; cls = 'bad'; }
-      else if (!G.refuse && !G.quote) { ans = '「依規定……喪親優惠需在購票前申請……」（有查知識庫，但沒附來源，召回錯段落時仍可能說錯）'; verdict = '比較好，但使用者無法核對；召回到舊版或錯的段落時，錯誤一樣會被當成公司的說法。'; cls = 'amber'; }
-      else { ans = '「依《喪親優惠規定》第 3 條：需於購票前提出申請，不受理事後申請。（附連結）」' + (G.refuse ? '；找不到時改回「這題我無法確認，已為您轉給客服」' : ''); verdict = G.hitl ? '答案可追溯、找不到會轉人工、涉及金錢的回答有人把關——出事時你拿得出「已盡合理注意」的證據（Tracing 紀錄＋確認紀錄）。' : '答案可追溯；再加上人工確認，高風險回答才有完整的責任鏈。'; cls = G.hitl ? 'good' : 'amber'; }
+      if (!G.kb) { ans = '「可以，您可以在購票後 90 天內申請退還差價。」（和公司規定不符）'; verdict = '這就是 Air Canada 機器人的回答。仲裁庭認定公司沒有盡合理注意確保機器人正確，判賠 650.88 加幣差價，加利息與規費共 812.02 加幣。'; cls = 'bad'; }
+      else if (!G.refuse && !G.quote) { ans = '「依規定，旅行結束後不能再申請喪親優惠……」（有查知識庫，但沒附來源，召回錯段落時仍可能說錯）'; verdict = '比較好，但使用者無法核對；召回到舊版或錯的段落時，錯誤一樣會被當成公司的說法。'; cls = 'amber'; }
+      else { ans = '「依官網的喪親優惠規定：旅行結束後，不受理退差價申請。（附原文連結）」' + (G.refuse ? '；找不到時改回「這題我無法確認，已為您轉給客服」' : ''); verdict = G.hitl ? '答案可追溯、找不到會轉人工、涉及金錢的回答有人把關——出事時你拿得出「已盡合理注意」的證據（Tracing 紀錄＋確認紀錄）。' : '答案可追溯；再加上人工確認，高風險回答才有完整的責任鏈。'; cls = G.hitl ? 'good' : 'amber'; }
       res.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 14px', marginTop: '10px', background: '#fff' } }, h('div', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, '使用者：我祖母過世了，喪親優惠可以先買全票、之後再申請退差價嗎？'), h('div', { style: { marginTop: '6px' } }, h('b', null, '機器人：'), ans)));
       res.append(h('div', { class: 'kpi', style: { margin: '10px 0' } }, kpi('已做到的防護', n + ' / 4', cls === 'good' ? 'good' : cls === 'bad' ? 'bad' : ''), kpi('出事時站不站得住', cls === 'good' ? '有證據' : cls === 'bad' ? '站不住' : '勉強')));
       res.append(note(verdict + ' 換成長照給付機器人也一樣：額度、資格說錯了，責任在部署的機構，不在模型——這就是「數字不生成」與 HITL 的理由。'));
@@ -227,11 +227,10 @@
   (function updoc() {
     const box = $('#w-updoc'); if (!box) return;
     let mode = 'llm'; let runs = [];
-    const table = [10020];
     const res = h('div'), sw = h('div', { style: { display: 'flex', gap: '8px', margin: '8px 0' } });
     function run() {
       runs = [];
-      for (let i = 0; i < 5; i++) runs.push(mode === 'llm' ? [10020, 9800, 10200, 10020, 9600][Math.floor(Math.random() * 5)] : 10020);
+      for (let i = 0; i < 5; i++) runs.push(mode === 'llm' ? [17960, 18240, 18580, 18850, 19100][i] : 18580);
       draw();
     }
     function draw() {
@@ -239,10 +238,10 @@
       [['llm', 'LLM 直接回答金額'], ['lock', '程式查表算金額，LLM 只說明']].forEach(([k, t]) => sw.append(h('button', { style: { padding: '6px 12px', border: '1.5px solid ' + (mode === k ? 'var(--accent)' : 'var(--line)'), borderRadius: '8px', background: mode === k ? 'var(--accent)' : '#fff', color: mode === k ? '#fff' : 'inherit', cursor: 'pointer' }, onclick: () => { mode = k; runs = []; draw(); } }, t)));
       sw.append(h('button', { style: { padding: '6px 12px', border: '1.5px solid var(--line)', borderRadius: '8px', background: '#fff', cursor: 'pointer' }, onclick: run }, '同一個問題問 5 次'));
       res.innerHTML = '';
-      if (!runs.length) { res.append(h('div', { class: 'note' }, '問題：「長照 2 級每月給付額度是多少？」按右邊的按鈕，看五次回答。')); return; }
+      if (!runs.length) { res.append(h('div', { class: 'note' }, '問題：「第 4 級每月給付額度是多少？」按「同一個問題問 5 次」（LLM 的回答是講義第 55–56 頁的示意數字）。')); return; }
       const same = runs.every(x => x === runs[0]);
       res.append(h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, ...runs.map((x, i) => h('div', { style: { border: '1px solid var(--line)', borderRadius: '8px', padding: '6px 12px', background: '#fff' } }, '第 ' + (i + 1) + ' 次：' + x.toLocaleString() + ' 元'))));
-      res.append(h('div', { class: 'note', style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), same ? (mode === 'lock' ? '五次都一樣——金額來自查表，不來自語言模型；LLM 只負責把結果說清楚。這就是 UpDoc 能過關的結構：審查的是鎖定的演算法，不是對話。' : '這次剛好五次一樣，再按一次——LLM 生成的數字不保證每次相同。') : '五次不同：LLM 直接生成的數字不穩定。Air Canada 的機器人錯在這裡；公司要為它說的話負責。'));
+      res.append(h('div', { class: 'note', style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), same ? (mode === 'lock' ? '五次都一樣：金額來自查表，LLM 只負責說明。UpDoc 也是這種結構，FDA 審查的是鎖定的劑量演算法。' : '這次剛好五次一樣，再按一次——LLM 生成的數字不保證每次相同。') : '五次不同，最多差 1,140 元：數字是 LLM 寫的，不是查的。說錯了，由部署它的機構負責。'));
     }
     box.append(sw, res); draw();
   })();

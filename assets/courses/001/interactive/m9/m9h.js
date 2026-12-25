@@ -53,7 +53,7 @@
   (function () {
     const box = $('#w-biaspipe'); if (!box) return;
     const ST = [['① 問題定義', '用「花費」代替「需求」', 'B 群看病少、花費低，需求被低估', 97, 82],
-      ['② 資料蒐集', '誰進得了資料庫', '偏鄉就醫紀錄少，B 群樣本不到三成', 95, 72],
+      ['② 資料蒐集', '誰進得了資料庫', '偏鄉就醫紀錄少，B 群的樣本比較少', 95, 72],
       ['③ 標註', '標註者主觀、不一致', '同樣狀況，B 群較常被標成「不需轉介」', 94, 66],
       ['④ 特徵選擇', '代理變數', '郵遞區號、院所層級把「非都會」帶回模型', 93, 61],
       ['⑤ 建模', '多數群主導', '損失函數被多數群主導，少數群被平均掉', 92, 56],
@@ -82,11 +82,11 @@
           gapP.setAttribute('d', pts.map((q, k) => (k ? 'L' : 'M') + q[0] + ' ' + q[1]).join(' ')); }, next); });
       const seqSteps = []; steps.forEach(st => { seqSteps.push(st, 650); });
       seqSteps.push(next => { cols[5].hd.setAttribute('fill', '#f4f5f7'); cols[5].hd.setAttribute('stroke', C.line);
-        s1.textContent = '走完六環：A 群找到 90%，B 群只剩 49%——每一環看起來都只差一點'; s2.textContent = '第 ① ② 環就決定了大半差距，後面的技術處理很難補回來；所以要從選題那天就逐環檢查'; return tween(300, () => {}, next); });
+        s1.textContent = '走完六環：A 群找到 90%，B 群只剩 49%，差 41 個百分點'; s2.textContent = '前兩環就占了一半以上的差距（23 個百分點），後面很難補回來'; return tween(300, () => {}, next); });
       sq.run(seqSteps);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
-      note('每一環單獨看，都只是一個「很合理」的技術決定，差距也只多幾個百分點；但它們會疊在一起。等到模型上線、使用者又照分數做事時，B 群需要幫忙的人已經有一半被漏掉。這也是為什麼偏誤檢查要從問題定義開始，不是模型做完再補。'),
+      note('每一環看起來都合理，差距只多幾個百分點，但會疊在一起：從 15 個百分點變成 41 個。B 群需要幫忙的人，最後有一半被漏掉。所以偏誤檢查要從選題開始。'),
       src('各環節的比例為示意，用來呈現「累積」的形狀；花費代替需求的機制見講義第 6–7 頁（Obermeyer et al., 2019）。'));
     onVisible(sv, play);
   })();
@@ -126,14 +126,14 @@
           next => { pts.push([sx(r), sy(sh)]); line.setAttribute('d', pts.map((q, k) => (k ? 'L' : 'M') + q[0] + ' ' + q[1]).join(' '));
             dots.push(CI(sv, sx(r), sy(sh), 5, { f: fix ? C.good : C.bad }), T(sv, sx(r), sy(sh) - 10, (sh * 100).toFixed(0) + '%', { a: 'middle', fs: 11.5, w: 700, mono: true, c: fix ? C.good : C.bad }));
             s1.textContent = fix ? `第 ${r + 1} 版：B 群占 ${(sh * 100).toFixed(0)}%` : `第 ${r + 1} 版：B 群只拿到 ${(sh * 100).toFixed(0)}% 的名額`;
-            s2.textContent = fix ? '標籤改成需求、低分者有人覆核：迴圈斷掉，名額回到依需求分配' : (r < 4 ? '沒拿到照護 → 就醫紀錄更少 → 下一版模型以為 B 群更「健康」' : '每重訓一次就更偏：模型沒有變壞，是它忠實學會了上一版造成的結果');
+            s2.textContent = fix ? '標籤改成需求、低分者有人覆核：迴圈斷掉，名額回到依需求分配' : (r < 4 ? '沒拿到照護 → 就醫紀錄更少 → 下一版模型以為 B 群更「健康」' : '每重訓一次就更偏，因為訓練資料裡有上一版造成的結果');
             return tween(200, () => {}, next); }, 300);
       }
       sq.run(steps);
     }
     const b1 = btn('照原本做法重訓', () => { fix = false; b1.classList.add('primary'); b2.classList.remove('primary'); play(); }, 'primary'), b2 = btn('改用需求標籤＋人工覆核', () => { fix = true; b2.classList.add('primary'); b1.classList.remove('primary'); play(); });
     box.append(h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } }, btn('▶ 重播', play), b1, b2), sv.parentNode,
-      note('部署之後，模型的決定會變成下一版的訓練資料。B 群一開始就因為「花費低」被低估，沒拿到照護，下一年的就醫紀錄更少，重新訓練後被低估得更厲害——偏誤會自己長大。打斷迴圈的方法不是調模型參數，而是換掉有偏的標籤，並在低分區留人工覆核。'),
+      note('部署之後，模型的決定會變成下一版的訓練資料。B 群一開始就因為「花費低」被低估，沒拿到照護，下一年的就醫紀錄更少，重新訓練後就被低估得更多。要打斷迴圈，得換掉有偏的標籤，並讓人再看一次低分的病人，調模型參數沒有用。'),
       src('兩群各 1,000 人、需求分布相同；B 群「花費／需求」比例每版遞減（0.80 → 0.48），為示意數字。講義第 53 頁的模擬資料：依花費排序前 200 名，非都會區只占 11%，依需求排序則占 29%（母體 30%）。'));
     onVisible(sv, play);
   })();
@@ -144,7 +144,7 @@
   (function () {
     const box = $('#w-shapley'); if (!box) return;
     const F = [['年齡 68', COL[0]], ['BMI 27.4', COL[2]], ['血糖 156', COL[1]]];
-    const V = { '': .357, '0': .40, '1': .39, '2': .62, '01': .48, '02': .70, '12': .58, '012': .857 };
+    const V = { '': .3571, '0': .4301, '1': .3694, '2': .5651, '01': .4940, '02': .7501, '12': .6802, '012': .8570 };   // m9_fairness_shap_audit.py 重算：C01、背景 14 筆
     const key = s0 => [...s0].sort().join('');
     const ORD = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
     const contrib = o => { const c = [0, 0, 0]; let cur = ''; o.forEach(f => { const nx = key(cur + f); c[f] = V[nx] - V[cur]; cur = nx; }); return c; };
@@ -170,13 +170,13 @@
         const fm = v => (v >= 0 ? '+' : '') + v.toFixed(3); s2.textContent = `年齡 ${fm(c[0])}、BMI ${fm(c[1])}、血糖 ${fm(c[2])}——同一個特徵，排的位置不同，分到的功勞就不同`;
         return tween(700, p => layRow(rw, c, ease(p)), next); }, 450));
       steps.push(next => { s1.textContent = `平均起來：年齡 +${PHI[0].toFixed(3)}、BMI +${PHI[1].toFixed(3)}、血糖 +${PHI[2].toFixed(3)}`;
-        s2.textContent = `0.357 + ${PHI[0].toFixed(3)} + ${PHI[1].toFixed(3)} + ${PHI[2].toFixed(3)} = ${(0.357 + PHI[0] + PHI[1] + PHI[2]).toFixed(3)}：剛好等於預測值（加總公理）`;
+        s2.textContent = `0.357 + ${PHI[0].toFixed(3)} + ${PHI[1].toFixed(3)} + ${PHI[2].toFixed(3)} = ${(0.357 + PHI[0] + PHI[1] + PHI[2]).toFixed(3)}：剛好等於預測值`;
         return tween(800, p => { let x = .357; [0, 1, 2].forEach(f => { const v = PHI[f] * ease(p); avg[f].rc.setAttribute('x', sx(x)); avg[f].rc.setAttribute('width', Math.max(0, sx(x + v) - sx(x))); avg[f].tt.setAttribute('x', sx(x + v / 2)); avg[f].tt.textContent = p > .9 ? '+' + PHI[f].toFixed(3) : ''; x += v; }); }, next); });
       sq.run(steps);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重播', play, 'primary')), sv.parentNode,
-      note('只看一種加入順序，功勞會因為排在誰後面而大不相同：年齡最先加入只分到 +0.04，接在血糖與 BMI 之後卻有 +0.28；BMI 甚至可能是負的。這是因為特徵之間會互相影響。SHAP 把所有順序都走一遍再平均，所以三個數字加起來剛好等於「預測 − 基準」。但它分的是「模型分數」的功勞，不代表改變這個特徵，病人的真實風險就會跟著降。'),
-      src('三個 SHAP 值同講義第 53 頁個案 C01（基準 0.357、預測 0.857；年齡 +0.135、BMI +0.070、血糖 +0.295）；各子集合的中間機率為示意，選來讓平均結果與講義一致。'));
+      note('只看一種加入順序，分到的功勞會不一樣：年齡最先加入只有 +0.07，排在 BMI 和血糖後面是 +0.18，只排在血糖後面則是 +0.19。SHAP 把 6 種順序都算一遍再平均，三個數字加起來剛好等於「預測 − 基準」。它分配的是模型分數，不代表改變這個特徵，病人的風險就會下降。'),
+      src('講義第 53 頁個案 C01。中間每一步的機率都由 outpatient_shap_14.csv 的 14 筆資料算出：沒加入的特徵，用 14 位病人的值代入再平均。'));
     onVisible(sv, play);
   })();
 
@@ -211,7 +211,7 @@
       sq.run(steps);
     }
     box.append(h('div', { class: 'row', style: { gap: '8px' } }, btn('▶ 重新抽樣', play, 'primary')), sv.parentNode,
-      note('子群體稽核拆得越細，每組人數越少，數字就越會亂跳。陽性 300 人的群體，20 次抽樣都落在真實值附近；只有 3 人時，同一個模型可能看起來很好，也可能看起來很糟。報告子群體指標時要附上樣本數與 95% 信賴區間，太小的組別寫「資料不足，需補樣本」，而不是直接下結論。'),
+      note('子群體稽核拆得越細，每組人數越少，數字就越會亂跳。陽性 300 人的群體，20 次抽樣都落在真實值附近；只有 3 人時，同一個模型可能看起來很好，也可能看起來很糟。報告子群體指標時要附上樣本數與 95% 信賴區間，人太少的組別，寫「資料不足」就好，不要下結論。'),
       src('真實召回率 0.62 與抽樣為模擬；區間用 Wilson 法。講義第 53 頁：65–79 歲男性、非都會區、榮民眷屬共 17 人，3 名陽性找出 2 人，召回率 0.667，區間 [0.208, 0.939]。'));
     onVisible(sv, play);
   })();
