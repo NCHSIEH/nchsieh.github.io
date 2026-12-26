@@ -124,7 +124,7 @@
     if (mob) { mob.onchange = () => { const el = $('#' + mob.value); if (el) el.scrollIntoView({ behavior: 'smooth' }); }; topIn.append(mob); }
     const prog = () => { $('#ptxt').textContent = `完成 ${done.size} / ${parts.length}`; $('#pbar').style.width = (done.size / parts.length * 100) + '%'; };
     parts.forEach((p, i) => {
-      const num = String(i + 1).padStart(2, '0');
+      const num = p.dataset.partNumber || String(i + 1).padStart(2, '0');
       const a = h('a', { href: '#' + p.id, 'data-id': p.id }, h('span', { class: 'n' }, num), h('span', null, p.dataset.t), h('span', { class: 'ck' }, '✓'));
       side.append(a);
       const opt = mob ? h('option', { value: p.id }, `${num} ${p.dataset.t}`) : null;

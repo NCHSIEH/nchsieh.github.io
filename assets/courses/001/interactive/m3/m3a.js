@@ -22,7 +22,7 @@
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, h('span', { style: { fontSize: '14px', color: 'var(--muted)' } }, '群數 K'), seg([2, 3, 4, 5, 6].map(v => [v, 'K = ' + v]), () => k, v => k = v, draw)),
         h('div', { class: 'grid2' }, h('div', null, h('b', { style: { fontSize: '14px' } }, '你拿到的資料：全部同色'), cap(a, 400)), h('div', null, h('b', { style: { fontSize: '14px' } }, `K-Means 的輸出：K = ${k}`), cap(b, 400))),
         h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '組內平方和 Inertia'), h('div', { class: 'v' }, fmt(km.inertia, 0))), h('div', null, h('div', { class: 'k' }, '平均 Silhouette'), h('div', { class: 'v ' + (sil > .6 ? 'good' : '') }, sil.toFixed(3)))),
-        h('div', { class: 'note', style: { fontSize: '14px' } }, `這就是講義第 6 頁的 180 位模擬病人。你給 K = ${k}，它就分成 ${k} 群，不會說你給錯。哪一個 K 才對？演算法無法回答，要靠指標（第 04 節），再加上你的專業判斷。`)); }
+        h('div', { class: 'note', style: { fontSize: '14px' } }, `這就是講義第 6 頁的 180 位模擬病人。你給 K = ${k}，它就分成 ${k} 群，不會說你給錯。哪一個 K 才對？演算法無法回答，要靠指標（第 05 節），再加上你的專業判斷。`)); }
     $('#w-nok').append(out); draw();
   })();
 

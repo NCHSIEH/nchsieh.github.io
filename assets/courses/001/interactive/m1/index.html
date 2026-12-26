@@ -11,7 +11,8 @@
  :is(#w-type,#w-agg,#w-impute,#w-rslider)>div{max-width:100%;overflow-x:auto;overflow-wrap:anywhere}
  :is(#w-type,#w-agg,#w-impute,#w-rslider) input{max-width:100%;min-width:0}
 }
-</style></head>
+</style><link rel="stylesheet" href="../assets/course.css">
+</head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
@@ -21,13 +22,20 @@
 </div></div>
 
 <div class="layout">
-<nav class="side" id="side"><div class="mh">M1 · 14 個段落</div></nav>
+<nav class="side" id="side"></nav>
 <main>
-  <header class="mhero">
+  <header class="mhero" id="overview">
+    <div class="cover"><div class="intro">
     <div class="code">MODULE 1 · 第 2–3 週 · PHASE A</div>
     <h1>資料工程：從原始資料到可建模</h1>
-    <p class="lead">模型選錯還可以換，資料處理錯了，後面全部都是錯的。每一節都有一個可以動手的工具，並標出「這一步做錯會怎樣」。</p>
-    <div class="chips"><span class="tag">貫穿資料：門診整合模擬資料 765 筆 · 300 位病人</span><span class="tag amber">AI Studio Module 1–10</span><span class="tag gray">教學用模擬資料，非真實病人資料</span></div>
+    <p>從 765 列門診紀錄，整理出 751 次不同的就診。<br>接上檢驗資料後，怎麼確認每一列仍是一次就診？</p>
+      <div class="actions"><a href="#p01">開始學習　→</a><a href="#p13">門診實作</a><a href="#p14">本週作業</a></div></div>
+      <div class="demo" data-demo="m1"><div><label for="demo-range">清理步驟</label><output for="demo-range"></output></div>
+      <svg viewBox="0 0 300 116" aria-hidden="true"></svg>
+      <input id="demo-range" type="range" min="0" max="2" value="1">
+      <small aria-live="polite"></small></div>
+    </div>
+    <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">貫穿資料：門診整合模擬資料 765 筆 · 300 位病人</span><span class="tag amber">AI Studio Module 1–10</span><span class="tag gray">教學用模擬資料，非真實病人資料</span></div>
     <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
         <li>做 Join 前後比對筆數，並說明一對多為什麼會讓筆數暴增而不報錯　<a href="#p05">第 05 節</a></li>
@@ -38,15 +46,16 @@
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M0 的專案流程（先切分再補值）與 AI Studio 基本操作。</span>
     </div>
-    <!--lab-box-->
+    </details><details><summary>演算法實驗室 · 10 個實驗</summary>
     <div class="note labbox"><b>演算法實驗室：這個單元有 10 個實驗可以一步一步跑</b>（按「下一步」看每個中間數字，可改資料、匯出 CSV 到 AI Studio 對答案）<span class="sec">核心：<a href="../lab/exp.html?id=S1">S1 資料前處理流程</a>、<a href="../lab/exp.html?id=A1">A1 遺失值補值</a>、<a href="../lab/exp.html?id=A2">A2 標準化與正規化</a>、<a href="../lab/exp.html?id=A3">A3 離散化</a>、<a href="../lab/exp.html?id=A4">A4 類別編碼</a>、<a href="../lab/exp.html?id=A6">A6 特徵選擇</a></span><span class="sec adv">進階：<a href="../lab/exp.html?id=A7">A7 IQR 離群值與縮尾</a>、<a href="../lab/exp.html?id=A8">A8 偏態轉換與穩健縮放</a>、<a href="../lab/exp.html?id=A9">A9 衍生特徵與共線性 VIF</a>、<a href="../lab/exp.html?id=A10">A10 資料洩漏實證對照</a></span><span class="sec"><a href="../lab/">→ 看全部 86 個實驗</a></span></div>
-    <!--/lab-box-->
+    </details></div><small>首頁圖解採用教學示例，可拖動滑桿試算。</small>
   </header>
 
   <!-- ============ P01 ============ -->
-  <section class="part" id="p01" data-t="資料品質六維度">
+  <section class="part" data-part-number="01" style="--chapter:#2c67b5" data-group="資料準備" id="p01" data-t="資料品質六維度">
     <div class="ph"><span class="num">01</span><div><h2>為什麼這段最花時間</h2><div class="en">WHY DATA WORK DOMINATES · 資料品質的六個維度</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 5–9 頁（PART 01）</p>
+    <p class="ask">同一位病人有多次就診，也有多筆檢驗。直接合併兩張表，誰會被重複計算？</p>
     <p class="one">資料準備約佔資料工作者 38% 的時間（Anaconda 2022）。它決定了後面所有模型的上限。</p>
     <div class="wd"><div class="wh"><h3>六個維度</h3><span class="tag">點卡片看例子</span></div><div id="w-dims"></div>
       <p class="ai">檢查順序建議：有效性 → 完整性 → 唯一性 → 一致性 → 正確性 → 時效性。前三項用 Statistics 就能看出大半。（DAMA UK, 2013）</p></div>
@@ -59,9 +68,10 @@
   </section>
 
   <!-- ============ P02 ============ -->
-  <section class="part" id="p02" data-t="資料存取與匯入">
+  <section class="part" data-part-number="02" style="--chapter:#0e7a84" id="p02" data-t="資料存取與匯入">
     <div class="ph"><span class="num">02</span><div><h2>資料存取與匯入</h2><div class="en">ACCESSING DATA · 最常見的三個坑</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 11–16 頁（PART 02）</p>
+    <p class="ask">匯入資料後，怎麼發現病歷號的前導零消失了？</p>
     <p class="one">一半以上的下游問題，是在讀檔這一步種下的。匯入後立刻接 Statistics，看「筆數、欄位數、每欄型態、極值」四件事。</p>
     <div class="grid2">
       <div class="wd"><div class="wh"><h3>坑 1｜編碼：Big5 與 UTF-8</h3></div><p class="hint">選檔案實際的編碼與讀取時設定的編碼。台灣政府開放資料 UTF-8 與 Big5 並存（規範優先 UTF-8）。</p><div id="w-enc"></div></div>
@@ -77,9 +87,10 @@
   </section>
 
   <!-- ============ P03 ============ -->
-  <section class="part" id="p03" data-t="型態與角色">
+  <section class="part" data-part-number="03" style="--chapter:#6b49a8" id="p03" data-t="型態與角色">
     <div class="ph"><span class="num">03</span><div><h2>型態與角色</h2><div class="en">TYPES AND ROLES</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 18–21 頁（PART 03）</p>
+    <p class="ask">就診序號和費用都寫成數字，兩者都適合拿來算平均嗎？</p>
     <p class="one">「型態」決定能做什麼運算，「角色」決定這個欄位在建模中扮演什麼。ID 留成 regular，模型可能學到病歷號的順序。</p>
     <div class="wd"><div class="wh"><h3>幫貫穿資料的 15 個欄位設定型態與角色</h3><span class="tag amber">互動</span></div>
       <p class="hint">參考範例值選擇，按「檢查」對答案。提示：有兩個欄位預測當下拿不到。</p><div id="w-roles"></div></div>
@@ -88,9 +99,10 @@
   </section>
 
   <!-- ============ P04 ============ -->
-  <section class="part" id="p04" data-t="篩選、排序與聚合">
+  <section class="part" data-part-number="04" style="--chapter:#ad511b" id="p04" data-t="篩選、排序與聚合">
     <div class="ph"><span class="num">04</span><div><h2>篩選、排序與聚合</h2><div class="en">FILTER · SORT · AGGREGATE · PIVOT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 23–25 頁（PART 04）</p>
+    <p class="ask">如果一列要代表一位病人，多次就診的紀錄該怎麼整理？</p>
     <p class="one">把資料整理成「一列代表一個分析單位」。要預測「這個病人會不會再就診」，一列就該是一位病人。</p>
     <div class="concept">
       <div><b>Filter Examples</b>篩選列：欄位 運算子 值</div><div><b>Select Attributes</b>篩選欄</div><div><b>Aggregate</b>多列壓成一列，改變分析單位</div><div><b>Pivot / De-Pivot</b>長寬表互轉</div>
@@ -102,9 +114,10 @@
   </section>
 
   <!-- ============ P05 ============ -->
-  <section class="part" id="p05" data-t="Join 四種類型">
+  <section class="part" data-part-number="05" style="--chapter:#267450" data-group="合併與清理" id="p05" data-t="Join 四種類型">
     <div class="ph"><span class="num">05</span><div><h2>合併：Join 的四種類型</h2><div class="en">JOINING TABLES · 本模組最容易出錯的地方</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 27–30 頁（PART 05）</p>
+    <p class="ask">一位病人有 3 次就診、2 筆檢驗。只用病歷號合併，會得到幾列？</p>
     <p class="one">筆數不對不會報錯，只會讓後面的分析全部建在錯的資料上。每做一次 Join，就在旁邊接一個 Statistics。</p>
     <div class="wd"><div class="wh"><h3>一對多 Join：主檔為什麼被複製</h3><span class="tag blue">講義第 28 頁</span><span class="tag amber">動畫</span></div><p class="hint">逐列看左表去右表找鍵值；找到幾筆就產生幾列。再切到「先 Aggregate 再 Join」比較。</p><div id="w-joinanim"></div></div>
     <div class="wd"><div class="wh"><h3>Join 實驗台</h3><span class="tag amber">互動</span></div>
@@ -115,9 +128,10 @@
   </section>
 
   <!-- ============ P06 ============ -->
-  <section class="part" id="p06" data-t="遺失值">
+  <section class="part" data-part-number="06" style="--chapter:#2c67b5" id="p06" data-t="遺失值">
     <div class="ph"><span class="num">06</span><div><h2>遺失值</h2><div class="en">MISSING DATA · 先問為什麼缺，再決定怎麼補</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 32–43 頁（PART 06）</p>
+    <p class="ask">急診病人較常缺體重。刪掉這些紀錄，哪一群人會變少？</p>
     <p class="one">「這欄有 30% 缺失，要刪還是補？」沒有標準答案——要先判斷遺失機制。</p>
     <div class="concept">
       <div><b>MCAR 完全隨機遺失</b>缺失與已觀測及未觀測值無關。先核對收集流程與刪列影響。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4121561/" target="_blank" rel="noopener">MCAR 與 MAR 的區別</a></div>
@@ -142,9 +156,10 @@
   </section>
 
   <!-- ============ P07 ============ -->
-  <section class="part" id="p07" data-t="離群值">
+  <section class="part" data-part-number="07" style="--chapter:#0e7a84" id="p07" data-t="離群值">
     <div class="ph"><span class="num">07</span><div><h2>離群值</h2><div class="en">OUTLIERS · 找出來之後呢？</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 45–48 頁（PART 07）</p>
+    <p class="ask">看到極端的血壓值，你會先查單位、查原始紀錄，還是保留並標記？</p>
     <p class="one">商業資料的預設是「找出來處理掉」；醫療資料的預設應該是「找出來看清楚」——極端值往往正是你要找的人。</p>
     <div class="wd"><div class="wh"><h3>三種視角：直方圖、盒鬚圖、標準差法</h3><span class="tag amber">互動</span></div>
       <p class="hint">模擬舒張壓 300 筆。加入極端值，觀察標準差法的門檻如何被「撐寬」（遮蔽效應），盒鬚圖則較穩健。</p><div id="w-out"></div></div>
@@ -156,9 +171,10 @@
   </section>
 
   <!-- ============ P08 ============ -->
-  <section class="part" id="p08" data-t="重複與不一致">
+  <section class="part" data-part-number="08" style="--chapter:#6b49a8" id="p08" data-t="重複與不一致">
     <div class="ph"><span class="num">08</span><div><h2>重複與不一致</h2><div class="en">DUPLICATES &amp; INCONSISTENCY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 50–52 頁（PART 08）</p>
+    <p class="ask">同一個病歷號出現兩次，怎麼分辨重複匯入和兩次就診？</p>
     <p class="one">「看起來一樣」跟「電腦覺得一樣」是兩件事。不統一的話，1 個類別會被當成 4 個。</p>
     <div class="wd"><div class="wh"><h3>標準化工作台（貫穿資料真實數字）</h3><span class="tag amber">互動</span></div>
       <p class="hint">逐一開啟清理步驟，看不重複值的數量怎麼降下來。</p><div id="w-norm"></div></div>
@@ -168,9 +184,10 @@
   </section>
 
   <!-- ============ P09 ============ -->
-  <section class="part" id="p09" data-t="相關與共線性">
+  <section class="part" data-part-number="09" style="--chapter:#ad511b" data-group="特徵與建模" id="p09" data-t="相關與共線性">
     <div class="ph"><span class="num">09</span><div><h2>相關與共線性</h2><div class="en">CORRELATION &amp; COLLINEARITY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 54–58 頁（PART 09）</p>
+    <p class="ask">兩個欄位提供的資訊高度重疊，迴歸係數會怎麼變？</p>
     <p class="one">兩個欄位講的是同一件事，迴歸就分不清效果歸誰。|r| ≥ 0.8 是警戒區；更嚴謹看 VIF（&gt;10，嚴格用 5）。</p>
     <div class="wd"><div class="wh"><h3>|r| 長什麼樣？</h3><span class="tag amber">互動</span></div><div id="w-rslider"></div></div>
     <div class="wd"><div class="wh"><h3>手算 r：六位病人</h3></div><p class="hint">直接改表格裡的血壓數字，每一步會即時重算。</p><div id="w-hand"></div></div>
@@ -182,9 +199,10 @@
   </section>
 
   <!-- ============ P10 ============ -->
-  <section class="part" id="p10" data-t="正規化與標準化">
+  <section class="part" data-part-number="10" style="--chapter:#267450" id="p10" data-t="正規化與標準化">
     <div class="ph"><span class="num">10</span><div><h2>正規化與標準化</h2><div class="en">NORMALIZATION &amp; STANDARDIZATION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 60–65 頁（PART 10）</p>
+    <p class="ask">把身高從公尺換成公分，哪些模型的結果會改變？</p>
     <p class="one">用到「距離」或「權重大小」的演算法需要縮放；樹模型只比大小，不需要。縮放參數只能從訓練集計算。</p>
     <div class="wd"><div class="wh"><h3>縮放在數線上怎麼移動：Min-Max、Z-Score、Robust</h3><span class="tag blue">講義第 60–61 頁</span><span class="tag amber">動畫</span></div><p class="hint">點上方切換縮放方式，看同一組收縮壓在數線上怎麼移動；再勾選極端值 180 重看一次。</p><div id="w-scaleanim"></div></div>
     <div class="wd"><div class="wh"><h3>公式實驗：Min-Max、Z-Score、Robust</h3></div><div id="w-scalef"></div></div>
@@ -198,9 +216,10 @@
   </section>
 
   <!-- ============ P11 ============ -->
-  <section class="part" id="p11" data-t="特徵工程">
+  <section class="part" data-part-number="11" style="--chapter:#2c67b5" id="p11" data-t="特徵工程">
     <div class="ph"><span class="num">11</span><div><h2>特徵工程</h2><div class="en">FEATURE ENGINEERING · 把領域知識變成欄位</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 67–72 頁（PART 11）</p>
+    <p class="ask">只知道出生年和就診日，如何估計就診時的年齡？</p>
     <p class="one">好的特徵來自領域知識，不是來自演算法。演算法不知道 BMI 24 那裡有一條線，但你知道。</p>
     <div class="wd"><div class="wh"><h3>六種手法：用一位病人看衍生欄位</h3></div><div id="w-fe"></div></div>
     <div class="wd"><div class="wh"><h3>分箱：等距、等頻、臨床切點</h3><span class="tag amber">互動</span></div><div id="w-bin"></div></div>
@@ -212,9 +231,10 @@
   </section>
 
   <!-- ============ P12 ============ -->
-  <section class="part" id="p12" data-t="資料洩漏">
+  <section class="part" data-part-number="12" style="--chapter:#0e7a84" id="p12" data-t="資料洩漏">
     <div class="ph"><span class="num">12</span><div><h2>資料洩漏</h2><div class="en">DATA LEAKAGE · 做對每一步卻得到假的好成績</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 74–80 頁（PART 12）</p>
+    <p class="ask">今天要預測 30 天內會不會回診，現在看得到結案註記嗎？</p>
     <p class="one">每一步都做對了，指標卻好得不合理——八成是洩漏，而且它不會報錯。</p>
     <div class="wd"><div class="wh"><h3>五種洩漏：分別在流程的哪一步混進來</h3><span class="tag blue">講義第 74 頁</span></div><p class="hint">點紅色標籤看每一種洩漏怎麼混入、後果多嚴重、在 AI Studio 怎麼擋。</p><div id="w-leak5"></div></div>
     <div class="wd"><div class="wh"><h3>時間洩漏：預測那一刻拿得到嗎？</h3><span class="tag amber">互動</span></div><p class="hint">預測時點＝出院。點每個欄位，標成「可以用」或「洩漏」。</p><div id="w-time"></div></div>
@@ -227,12 +247,13 @@
   </section>
 
   <!-- ============ P13 ============ -->
-  <section class="part" id="p13" data-t="門診資料健檢實驗室">
+  <section class="part" data-part-number="13" style="--chapter:#6b49a8" data-group="實作與作業" id="p13" data-t="門診資料健檢實驗室">
     <div class="ph"><span class="num">13</span><div><h2>實驗室：門診資料健檢與清理</h2><div class="en">HANDS-ON LAB · M1_門診主檔.csv ＋ M1_檢驗結果.csv</div></div></div>
     <p><a href="../rmp.html?m=M1" class="btn">查詢 M1 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="./M1_AI_Studio.zip" download>下載 M1 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M1_Data.zip">下載 M1 實作資料（ZIP）</a></p>
     <p>　含 15 個流程檔與資料對照表。請解壓兩個 ZIP，依對照表設定資料讀取位置。</p>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 82–85、92 頁（PART 13）</p>
+    <p class="ask">先記下原始筆數，再逐步清理。哪一步讓就診筆數改變了？</p>
     <p class="one">用貫穿資料把整條前處理鏈跑一次，右側「對答案」會隨你的步驟亮燈。完成後可下載清理後的 CSV，與 AI Studio 結果比對。</p>
     <div class="wd"><div class="wh"><h3>先看一遍：一鍵播放整條前處理鏈</h3><span class="tag blue">用貫穿資料即時計算</span></div><p class="hint">按播放，看每一步之後列數、寫法種類與「還沒處理的問題」怎麼變；也可以點步驟條跳到任一步。看完再到下面自己動手做。</p><div id="w-pipe"></div></div>
     <div id="w-lab"></div>
@@ -240,9 +261,10 @@
   </section>
 
   <!-- ============ P14 ============ -->
-  <section class="part" id="p14" data-t="作業與重點回顧">
+  <section class="part" data-part-number="14" style="--chapter:#ad511b" id="p14" data-t="作業與重點回顧">
     <div class="ph"><span class="num">14</span><div><h2>作業、術語與回顧</h2><div class="en">TAKE-HOME · GLOSSARY · REVIEW</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M1：第 86–91、93–104 頁（PART 14、實驗室、術語、回顧）</p>
+    <p class="ask">你的清理決定改變了哪些分布？用處理前後的數據說明。</p>
     <p class="one">帶回家作業：選一份有品質問題的公開資料集，完成從原始資料到可建模的完整前處理。第 4 週上課前繳交。</p>
     <div class="wd"><div class="wh"><h3>七個必做任務（進度清單）</h3></div><div id="w-tasks"></div></div>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
@@ -253,7 +275,7 @@
 </main>
 </div>
 
-<script src="../assets/common.js"></script>
+<script src="../assets/common.js?v=m0rev2"></script>
 <script src="../assets/case.js"></script>
 <script src="data.js?v=8f92b4cf80"></script>
 <script src="m1a.js?v=9ac63f954b"></script>
@@ -261,9 +283,11 @@
 <script src="m1c.js?v=3dea68b155"></script>
 <script src="m1d.js?v=f1ae93e097"></script>
 <script src="m1case.js?v=f774e1f9fb"></script>
-<script src="m1e.js?v=f931c871a9"></script>
+<script src="m1e.js?v=rev2-f931c871a9"></script>
 <script src="m1f.js?v=c272337538"></script>
 <script src="m1g.js?v=d354edb3db"></script>
 <script src="m1h.js?v=564bcc4418"></script>
+<script src="../assets/course-nav.js"></script>
+<script src="../assets/course-demo.js"></script>
 </body>
 </html>

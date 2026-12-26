@@ -5,41 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M2-2 分類：從 k-NN 到集成方法 · 互動學習</title>
 <link rel="stylesheet" href="../assets/style.css">
-<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style></head>
+<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style><link rel="stylesheet" href="../assets/course.css">
+</head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
   <span class="meta">/ M2-2 分類</span>
   <span class="sp"></span>
-  <span class="meta" id="ptxt">完成 0 / 14</span><div class="pbar"><i id="pbar"></i></div>
+  <span class="meta" id="ptxt">完成 0 / 16</span><div class="pbar"><i id="pbar"></i></div>
 </div></div>
 
 <div class="layout">
-<nav class="side" id="side"><div class="mh">M2-2 · 14 個段落</div></nav>
+<nav class="side" id="side"></nav>
 <main>
-  <header class="mhero">
+  <header class="mhero" id="overview">
+    <div class="cover"><div class="intro">
     <div class="code">MODULE 2-2 · 第 5 週 · PHASE A</div>
     <h1>分類：從 k-NN 到集成方法</h1>
-    <p class="lead">本課程份量最重的單元：五種演算法、完整評估體系、不平衡處理、集成方法。每一節都用同一個情境——出院準備服務的風險分層——並讓你親手調門檻、k 值、樹的深度與森林的大小。</p>
-    <div class="chips"><span class="tag">貫穿案例：30 天非計畫性再入院（盛行率約 6%）</span><span class="tag amber">AI Studio：Loan Risk 六門檻 · HR Churn · 自動模型選擇</span><span class="tag gray">圖表為教學用模擬資料</span></div>
+    <p>個管師只能追蹤兩成出院病人，該先聯絡誰？<br>用 30 天非計畫性再入院風險，練習選擇分類門檻。</p>
+      <div class="actions"><a href="#p01">開始學習　→</a><a href="#practice">門檻實作</a><a href="#p14">本週作業</a></div></div>
+      <div class="demo" data-demo="m2-2"><div><label for="demo-range">追蹤比例</label><output for="demo-range"></output></div>
+      <svg viewBox="0 0 300 116" aria-hidden="true"></svg>
+      <input id="demo-range" type="range" min="5" max="50" value="20">
+      <small aria-live="polite"></small></div>
+    </div>
+    <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">貫穿案例：30 天非計畫性再入院（盛行率約 6%）</span><span class="tag amber">AI Studio：Loan Risk 六門檻 · HR Churn · 自動模型選擇</span><span class="tag gray">圖表為教學用模擬資料</span></div>
     <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
         <li>把「預測再入院」寫成清楚的目標定義：時間窗、事件、分母、預測時點　<a href="#p02">第 02 節</a></li>
         <li>手算混淆矩陣六指標，並說明盛行率改變時 PPV、NPV 為什麼要重算　<a href="#p07">第 05 節</a></li>
         <li>用 ROC／PR、期望成本與校準選門檻，說明 0.5 只是軟體預設　<a href="#p08">第 06 節</a></li>
-        <li>處理類別不平衡：取樣只在訓練集做，並用分層 CV 回報平均 ± 標準差　<a href="#p09">第 07 節</a>、<a href="#p10">第 12 節</a></li>
+        <li>處理類別不平衡：取樣只在訓練集做，並用分層 CV 回報平均 ± 標準差　<a href="#p09">第 07 節</a>、<a href="#p10">第 13 節</a></li>
         <li>比較 Logistic、樹、森林與提升，並用勝算比與印出的樹向臨床人員解釋　<a href="#p13">第 09 節</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M2-1 的迴歸建模流程與評估、M1 的資料洩漏。</span>
     </div>
-    <!--lab-box-->
+    </details><details><summary>演算法實驗室 · 15 個實驗</summary>
     <div class="note labbox"><b>演算法實驗室：這個單元有 15 個實驗可以一步一步跑</b>（按「下一步」看每個中間數字，可改資料、匯出 CSV 到 AI Studio 對答案）<span class="sec">核心：<a href="../lab/exp.html?id=S2">S2 監督式學習流程（含 CV）</a>、<a href="../lab/exp.html?id=A5">A5 不平衡資料與 SMOTE</a>、<a href="../lab/exp.html?id=B3">B3 Logistic 迴歸</a>、<a href="../lab/exp.html?id=B4">B4 k-NN：找最像的 K 位病人投票</a>、<a href="../lab/exp.html?id=B5">B5 Naive Bayes</a>、<a href="../lab/exp.html?id=B6">B6 決策樹</a>、<a href="../lab/exp.html?id=B7">B7 隨機森林</a>、<a href="../lab/exp.html?id=B10">B10 支持向量機 SVM</a>、<a href="../lab/exp.html?id=B13">B13 交叉驗證與網格搜尋</a></span><span class="sec adv">進階：<a href="../lab/exp.html?id=B14">B14 迴歸決策樹</a>、<a href="../lab/exp.html?id=B15">B15 Rule Induction 規則歸納</a>、<a href="../lab/exp.html?id=B16">B16 ROC 與 PR 曲線</a>、<a href="../lab/exp.html?id=B17">B17 高斯貝氏與線性判別 LDA</a>、<a href="../lab/exp.html?id=B18">B18 多元分類：OvR 與 Softmax</a>、<a href="../lab/exp.html?id=B19">B19 機率校準與 Brier 分數</a></span><span class="sec"><a href="../lab/">→ 看全部 86 個實驗</a></span></div>
-    <!--/lab-box-->
+    </details></div><small>首頁圖解採用教學示例，可拖動滑桿試算。</small>
   </header>
 
-  <section class="part" id="p01" data-t="分類 101 與案例">
+  <section class="part" data-part-number="01" style="--chapter:#2c67b5" data-group="課堂必講" id="p01" data-t="分類 101 與案例">
     <div class="ph"><span class="num">01</span><div><h2>分類 101 與貫穿案例</h2><div class="en">CLASSIFICATION BASICS · 出院準備服務的風險分層</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 6–8 頁（PART 01）</p>
+    <p class="ask">模型給出再入院機率後，怎麼把機率轉成一份追蹤名單？</p>
     <p class="one">分類預測的是「屬於哪一類」。但好的分類器給你的不只是類別——還有機率。醫療場域幾乎都應該用 Soft 分類。</p>
     <div class="concept">
       <div><b>情境</b>個管師人力只夠追蹤兩成出院病人，要建 30 天再入院風險模型</div>
@@ -49,9 +58,10 @@
     </div>
     <div class="wd"><div class="wh"><h3>Hard 與 Soft 分類</h3><span class="tag amber">互動</span></div><p class="hint">Hard 只給「會／不會」；Soft 先給機率，可以排序、也可以依場域調門檻。</p><div id="w-soft"></div></div>
   </section>
-  <section class="part" id="p02" data-t="定義目標變數">
+  <section class="part" data-part-number="02" style="--chapter:#0e7a84" id="p02" data-t="定義目標變數">
     <div class="ph"><span class="num">02</span><div><h2>定義目標變數</h2><div class="en">DEFINING THE TARGET · 最容易被輕忽的一步</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 10–14、16–17 頁（PART 02–03）</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 10–14 頁（PART 02）</p>
+    <p class="ask">計畫性化療回診要算進再入院嗎？改變定義會影響哪些人？</p>
     <p class="one">「預測再入院」聽起來很明確，實際動手至少要做四個決定。目標定義寫不清楚的專案，做出來的模型無法被任何人使用。</p>
     <div class="concept">
       <div><b>時間窗</b>14、30 還是 90 天？窗越短事件越少（更不平衡）</div>
@@ -62,9 +72,15 @@
     <div class="wd"><div class="wh"><h3>同一份資料，不同時間窗</h3><span class="tag amber">互動</span></div><div id="w-window"></div></div>
     <div class="wd"><div class="wh"><h3>分組陽性率：一眼看出誰是強特徵</h3></div><div id="w-group"></div></div>
   </section>
-  <section class="part" id="p04" data-t="Logistic 迴歸">
-    <div class="ph"><span class="num">03</span><div><h2>Logistic 迴歸</h2><div class="en">LOGISTIC REGRESSION · SIGMOID · 勝算比</div></div></div>
+  <section class="part" data-part-number="03" style="--chapter:#6b49a8" id="features" data-t="特徵工程與資料切分">
+    <div class="ph"><span class="num">03</span><div><h2>特徵工程與資料切分</h2><div class="en">FEATURES &amp; SPLITTING</div></div></div>
+    <p class="ai">對應講義 M2-2：第 16–17 頁</p>
+    <p class="ask">陽性率只有 6%，怎麼讓每一折都有足夠的陽性個案？</p>
+    <div class="concept"><div><b>分層切分</b>讓各折的陽性比例接近原始資料。</div><div><b>合併稀少類別</b>先在訓練折辨認罕見類別，再套用相同規則。</div><div><b>折內縮放</b>只用訓練折估計平均數和標準差。</div></div>    <div class="wd"><div class="wh"><h3>不分層時，某一折可能一個陽性都沒有</h3><span class="tag amber">互動</span></div><div id="w-strat"></div></div></section>
+  <section class="part" data-part-number="04" style="--chapter:#ad511b" id="p04" data-t="Logistic 迴歸">
+    <div class="ph"><span class="num">04</span><div><h2>Logistic 迴歸</h2><div class="en">LOGISTIC REGRESSION · SIGMOID · 勝算比</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 19–26 頁（PART 04）</p>
+    <p class="ask">一個特徵增加一單位，如何從係數算出勝算比？</p>
     <p class="one">醫學文獻出現頻率最高的模型：輸出機率、係數可轉成勝算比（OR）。它幾乎永遠應該是你的第一個正式模型。</p>
     <div class="wd"><div class="wh"><h3>Sigmoid：把任意數字壓成機率</h3><span class="tag amber">互動</span></div><div id="w-sig"></div></div>
     <div class="wd"><div class="wh"><h3>係數 → 勝算比</h3><span class="tag amber">互動</span></div><div id="w-or"></div></div>
@@ -73,24 +89,27 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B3">B3 Logistic 迴歸</a>、<a href="../lab/exp.html?id=B18">B18 多元分類：OvR 與 Softmax</a></p>
     <!--/lab-sec-->
   </section>
-  <section class="part" id="p06" data-t="混淆矩陣家族">
-    <div class="ph"><span class="num">04</span><div><h2>混淆矩陣家族</h2><div class="en">THE CONFUSION MATRIX FAMILY · 整個單元最重要的一節</div></div></div>
+  <section class="part" data-part-number="05" style="--chapter:#267450" id="p06" data-t="混淆矩陣家族">
+    <div class="ph"><span class="num">05</span><div><h2>混淆矩陣家族</h2><div class="en">THE CONFUSION MATRIX FAMILY · 整個單元最重要的一節</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 28–29、32–33 頁（PART 05）與第 56 頁</p>
+    <p class="ask">漏掉高風險病人和多打一通電話，分別落在矩陣的哪一格？</p>
     <p class="one">六個指標全部來自同一張 2×2 表，但回答完全不同的問題。不平衡時，Accuracy 可能輸給「什麼都不做」。</p>
     <div class="wd"><div class="wh"><h3>1,000 位病人的混淆矩陣</h3><span class="tag amber">核心互動</span></div><p class="hint">先看講義的模型（門檻 0.5：抓到 45、漏掉 15、誤報 60），再換門檻，看四格與各指標怎麼變；右欄是「全判不會」的對照。</p><div id="w-cm"></div></div>
     <div class="wd"><div class="wh"><h3>機器學習 × 醫學用語對照</h3></div><div id="w-terms"></div></div>
     <div class="wd"><div class="wh"><h3>多元分類的 3×3 混淆矩陣，與 F1 在懲罰什麼</h3><span class="tag blue">講義第 32–33 頁</span></div><p class="hint">第一頁切換要聚焦的檢傷等級，看 Recall、Precision 怎麼從矩陣算出來；第二頁拉 Precision 與 Recall，比較算術平均與 F1。</p><div id="w-cm3"></div></div>
   </section>
-  <section class="part" id="p07" data-t="盛行率陷阱">
+  <section class="part" data-part-number="05" style="--chapter:#267450" id="p07" data-t="盛行率陷阱">
     <div class="ph"><span class="num">05</span><div><h2>盛行率陷阱</h2><div class="en">PREVALENCE · 同一個模型，兩種結論</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 30–31 頁（PART 05 盛行率）</p>
+    <p class="ask">敏感度和特異度不變，換到盛行率較低的社區，陽性預測值會怎麼變？</p>
     <p class="one">敏感度與特異度是模型的性質；PPV 與 NPV 隨部署場域的盛行率大幅變動。醫院驗證良好的模型直接推到社區，會製造大量無謂的複檢。</p>
     <div class="wd"><div class="wh"><h3>每 1,000 人裡，誰被喊陽性？</h3><span class="tag amber">核心互動</span></div><div id="w-prev"></div></div>
     <div class="wrong"><b>這一步做錯會怎樣：</b>醫院驗證時 PPV 66.7%，搬到盛行率 1% 的社區篩檢只剩 15.4%——誤報是真陽性的 5.5 倍。專題涉及篩檢者，必須說明目標場域的盛行率。</div>
   </section>
-  <section class="part" id="p08" data-t="ROC、PR 與門檻">
+  <section class="part" data-part-number="06" style="--chapter:#2c67b5" data-group="評估與實作" id="p08" data-t="ROC、PR 與門檻">
     <div class="ph"><span class="num">06</span><div><h2>ROC、PR 曲線與門檻</h2><div class="en">ROC · PR · THRESHOLD · COST · CALIBRATION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 35–48 頁（PART 06）</p>
+    <p class="ask">如果只能追蹤兩成病人，你會把門檻設在哪裡？</p>
     <p class="one">模型輸出機率，門檻才決定判成哪一類。0.5 只是軟體預設，不是自然法則——這是本單元最重要的一句話。</p>
     <div class="wd"><div class="wh"><h3>ROC 曲線是怎麼一格一格畫出來的</h3><span class="tag blue">講義第 35 頁</span><span class="tag amber">動畫</span></div><p class="hint">30 位病人依分數排序。門檻每往下移一位，曲線就往上（抓到）或往右（誤報）走一格。</p><div id="w-rocbuild"></div></div>
     <div class="wd"><div class="wh"><h3>一條曲線＝全部門檻</h3><span class="tag amber">核心互動</span></div><p class="hint">換門檻，ROC 與 PR 上的點同步移動。ROC 選模型，PR 定門檻。</p><div id="w-roc"></div></div>
@@ -105,9 +124,10 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=S2">S2 監督式學習流程</a>、<a href="../lab/exp.html?id=B16">B16 ROC 與 PR 曲線</a></p>
     <!--/lab-sec-->
   </section>
-  <section class="part" id="p09" data-t="類別不平衡">
+  <section class="part" data-part-number="07" style="--chapter:#0e7a84" id="p09" data-t="類別不平衡">
     <div class="ph"><span class="num">07</span><div><h2>類別不平衡</h2><div class="en">IMBALANCED DATA · 五種處理與三個鐵則</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 50–56 頁（PART 07）</p>
+    <p class="ask">若先做過取樣再切分，測試集可能出現哪些訓練資料的複本？</p>
     <p class="one">醫療的重要事件幾乎都是少數類。你要找的人，正好是資料裡最稀少的人。永遠先試調門檻，其次類別權重。</p>
     <div class="wd"><div class="wh"><h3>五種處理在資料上的差別</h3><span class="tag amber">互動</span></div><div id="w-imb"></div></div>
     <div class="wd"><div class="wh"><h3>SMOTE 在做什麼：在少數類之間內插</h3><span class="tag blue">講義第 54 頁</span><span class="tag amber">動畫</span></div><p class="hint">按播放看 SMOTE 一次合成一個樣本：選點、找鄰居、在連線上取一個位置。</p><div id="w-smote"></div></div>
@@ -118,9 +138,10 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=A5">A5 不平衡資料與 SMOTE</a></p>
     <!--/lab-sec-->
   </section>
-  <section class="part" id="p11" data-t="決策樹">
+  <section class="part" data-part-number="08" style="--chapter:#6b49a8" id="p11" data-t="決策樹">
     <div class="ph"><span class="num">08</span><div><h2>決策樹</h2><div class="en">DECISION TREES · GINI · 剪枝</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 59–68 頁（PART 08）</p>
+    <p class="ask">沿著樹走一次，哪一個問題最先改變病人的分類？</p>
     <p class="one">一連串是／否問題把資料逐層切開。它是醫療場域最受歡迎的模型——因為可以整棵印出來。</p>
     <div class="wd"><div class="wh"><h3>Gini 手算：兩個候選切點選哪個？</h3><span class="tag amber">互動</span></div><div id="w-gini"></div></div>
     <div class="wd"><div class="wh"><h3>深度旋鈕：又是那條過擬合曲線</h3><span class="tag amber">核心互動</span></div><div id="w-depth"></div></div>
@@ -131,9 +152,10 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B6">B6 決策樹</a>、<a href="../lab/exp.html?id=B14">B14 迴歸決策樹</a>、<a href="../lab/exp.html?id=B15">B15 Rule Induction 規則歸納</a></p>
     <!--/lab-sec-->
   </section>
-  <section class="part" id="p13" data-t="模型比較與選擇">
+  <section class="part" data-part-number="09" style="--chapter:#ad511b" id="p13" data-t="模型比較與選擇">
     <div class="ph"><span class="num">09</span><div><h2>模型比較與選擇</h2><div class="en">THE BIG COMPARISON</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 70–73 頁（PART 09）</p>
+    <p class="ask">如果需要向個管師逐步解釋預測，你會怎麼選模型？</p>
     <p class="one">沒有永遠的冠軍，只有適不適合你的場域。實務流程：Logistic 建基準 → 樹看結構 → 森林／提升拚效能 → 依可解釋性需求決定部署。</p>
     <div class="wd"><div class="wh"><h3>你的情況適合誰？</h3><span class="tag amber">互動</span></div><p class="hint">勾選你的需求，看哪些模型同時符合。</p><div id="w-pick"></div></div>
     <div class="wd"><div class="wh"><h3>四個模型同場比較</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">勾選模型，瀏覽器會用同一份訓練集真的訓練一次，再在同一份測試集上比 ROC、AUC 與實務指標。</p><div id="w-arena"></div></div>
@@ -142,9 +164,20 @@
     <!--/lab-sec-->
     <div class="wd"><div class="wh"><h3>四種模型，四種邊界：同一份資料並排看</h3><span class="tag blue">講義第 70–71 頁・瀏覽器即時訓練</span></div><p class="hint">同一份資料分別用 Logistic、決策樹、k-NN、隨機森林訓練，比較底色的判定區域與訓練／測試準確率。</p><div id="w-bound4"></div></div>
   </section>
-  <section class="part" id="p03" data-t="k-NN">
-    <div class="ph"><span class="num">10</span><div><h2>k-NN：最直覺的分類器 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">k-NEAREST NEIGHBORS</div></div></div>
+  <section class="part" data-part-number="10" style="--chapter:#267450" id="practice" data-t="AI Studio 實作">
+    <div class="ph"><span class="num">10</span><div><h2>AI Studio 實作</h2><div class="en">HANDS-ON LABS</div></div></div>
+    <p class="ai">對應講義 M2-2：第 75–83 頁</p>
+    <p class="ask">保持 Loan Risk 的折外預測不變，比較六個門檻下的漏判與誤報。</p>
+    <p><a href="../rmp.html?m=M2-2" class="btn">查詢 M2-2 流程新舊檔名與所需資料</a></p>
+    <p><a class="btn primary" href="./M2-2_AI_Studio.zip" download>下載 M2-2 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M2-2_Data.zip">下載 M2-2 實作資料（ZIP）</a></p>
+    <p>　含 23 個流程檔與資料對照表。請解壓兩個 ZIP，依對照表設定資料讀取位置。</p>
+    
+    <div class="wd"><div class="wh"><h3>Loan Risk 六門檻紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">執行 4.3.3 Loan Risk/M2-2_09_貸款CV_loan.rmp，取第二輸出的折外預測。使用 confidence(Bad Loan)，以該分數 ≥ 門檻判陽性。填入 0 至 1 的指標，無預測陽性時 Precision 留白。AUC 一律用原始分數計算。</p><div id="w-loan"></div></div>
+    </section>
+  <section class="part" data-part-number="11" style="--chapter:#2c67b5" data-group="課後延伸・自學" id="p03" data-t="k-NN">
+    <div class="ph"><span class="num">11</span><div><h2>k-NN：最直覺的分類器 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">k-NEAREST NEIGHBORS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 85–90 頁（PART 11）</p>
+    <p class="ask">改變鄰居數量，離分類邊界最近的個案會改判嗎？</p>
     <p class="one">它只是把訓練資料背起來，新個案來時看最像的 k 個鄰居怎麼樣。第一步忘了正規化，整個模型就只看值域最大的那個特徵。</p>
     <div class="wd"><div class="wh"><h3>手算：P6 會不會再入院？</h3><span class="tag amber">互動</span></div><p class="hint">切換 k 與是否正規化，看最近鄰居與投票結果怎麼變。</p><div id="w-knnhand"></div></div>
     <div class="wd"><div class="wh"><h3>k 值如何改變決策邊界</h3><span class="tag amber">核心互動</span></div><p class="hint">k 小 → 邊界破碎、記住雜訊；k 大 → 邊界平滑、可能欠擬合。看訓練與測試正確率怎麼分岔。</p><div id="w-knnmap"></div></div>
@@ -153,9 +186,10 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B4">B4 k-NN：找最像的 K 位病人投票</a></p>
     <!--/lab-sec-->
   </section>
-  <section class="part" id="p05" data-t="Naive Bayes 與其他分類器">
-    <div class="ph"><span class="num">11</span><div><h2>Naive Bayes 與其他分類器 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">單純貝氏</div></div></div>
+  <section class="part" data-part-number="12" style="--chapter:#0e7a84" id="p05" data-t="Naive Bayes 與其他分類器">
+    <div class="ph"><span class="num">12</span><div><h2>Naive Bayes 與其他分類器 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">單純貝氏</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 92–100 頁（PART 12：Naive Bayes 與 SVM、LDA、神經網路）</p>
+    <p class="ask">兩個特徵高度相關時，單純貝氏可能重複計入哪些資訊？</p>
     <p class="one">它假設特徵彼此獨立——明知是錯的。但這個假設讓它快得離譜，而且只要「哪一類分數較高」的排序對了就夠用。</p>
     <div class="wd"><div class="wh"><h3>手算：發燒＋咳嗽，是流感嗎？</h3><span class="tag amber">互動</span></div><p class="hint">調整先驗與條件機率，看後驗怎麼變；試試把先驗調高到 30%。</p><div id="w-nb"></div></div>
     <!--lab-sec-->
@@ -164,9 +198,10 @@
     <div class="wd"><div class="wh"><h3>其他分類器速覽</h3></div><div id="w-others"></div></div>
     <div class="wd"><div class="wh"><h3>SVM：在所有分得開的直線裡，找間隔最寬的那條</h3><span class="tag blue">講義第 95 頁</span><span class="tag amber">動畫</span></div><p class="hint">按播放讓直線旋轉一圈，右圖記錄每個方向能撐出的間隔寬度，最寬的就是 SVM 的答案。</p><div id="w-svm"></div></div>
   </section>
-  <section class="part" id="p10" data-t="交叉驗證">
-    <div class="ph"><span class="num">12</span><div><h2>交叉驗證 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">STRATIFIED CV · NESTED CV · LEARNING CURVE</div></div></div>
+  <section class="part" data-part-number="13" style="--chapter:#6b49a8" id="p10" data-t="交叉驗證">
+    <div class="ph"><span class="num">13</span><div><h2>交叉驗證 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">STRATIFIED CV · NESTED CV · LEARNING CURVE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 103–110 頁（PART 13）</p>
+    <p class="ask">換一批驗證資料，模型分數會差多少？</p>
     <p class="one">單次切分的分數換一次亂數種子就變了。交叉驗證給你平均值，還附贈標準差：「5-fold stratified CV：AUC 0.81 ± 0.03」。</p>
     <div class="concept">
       <div><b>k-fold</b>切 k 份輪流驗證，每筆都在折外評估一次</div>
@@ -174,7 +209,7 @@
       <div><b>巢狀 CV</b>內層選超參數、外層估效能，避免分數系統性偏高</div>
       <div><b>Group split</b>同一病人多筆紀錄，要以病人為單位切分</div>
     </div>
-    <div class="wd"><div class="wh"><h3>不分層時，某一折可能一個陽性都沒有</h3><span class="tag amber">互動</span></div><div id="w-strat"></div></div>
+    <p><a href="#features">回到第 03 節，操作分層切分實驗 →</a></p>
     <div class="wd"><div class="wh"><h3>學習曲線：資料夠了嗎？</h3></div><div id="w-lc"></div></div>
     <div class="wd"><div class="wh"><h3>巢狀交叉驗證：選參數與估效能要分開</h3><span class="tag blue">講義第 107 頁</span></div><p class="hint">點外層、內層各列看資料怎麼切；下方模擬「候選超參數越多，單層 CV 報出的分數偏高越多」。</p><div id="w-nested"></div></div>
     <div class="wd"><div class="wh"><h3>切分與驗證的五個檢查</h3><span class="tag blue">講義第 108 頁</span></div><div id="w-five"></div></div>
@@ -182,9 +217,10 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B13">B13 交叉驗證與網格搜尋</a></p>
     <!--/lab-sec-->
   </section>
-  <section class="part" id="p12" data-t="集成方法">
-    <div class="ph"><span class="num">13</span><div><h2>集成方法 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">VOTING · BAGGING · RANDOM FOREST · BOOSTING</div></div></div>
+  <section class="part" data-part-number="14" style="--chapter:#ad511b" id="p12" data-t="集成方法">
+    <div class="ph"><span class="num">14</span><div><h2>集成方法 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">VOTING · BAGGING · RANDOM FOREST · BOOSTING</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 112–122 頁（PART 14）</p>
+    <p class="ask">如果每棵樹都犯一樣的錯，投票還有幫助嗎？</p>
     <p class="one">一群各自不完美、但錯得不一樣的模型，投票的結果比任何單一成員更可靠。Bagging 治「不穩」，Boosting 治「學不夠」。</p>
     <div class="wd"><div class="wh"><h3>為什麼投票有效</h3><span class="tag amber">互動</span></div><div id="w-vote"></div></div>
     <div class="wd"><div class="wh"><h3>森林越大，邊界越平滑</h3><span class="tag amber">核心互動</span></div><div id="w-rf"></div></div>
@@ -194,14 +230,10 @@
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B7">B7 隨機森林</a></p>
     <!--/lab-sec-->
   </section>
-  <section class="part" id="p14" data-t="實作、作業與回顧">
-    <div class="ph"><span class="num">14</span><div><h2>實作、作業與回顧</h2><div class="en">HANDS-ON · TAKE-HOME · REVIEW</div></div></div>
-    <p><a href="../rmp.html?m=M2-2" class="btn">查詢 M2-2 流程新舊檔名與所需資料</a></p>
-    <p><a class="btn primary" href="./M2-2_AI_Studio.zip" download>下載 M2-2 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M2-2_Data.zip">下載 M2-2 實作資料（ZIP）</a></p>
-    <p>　含 23 個流程檔與資料對照表。請解壓兩個 ZIP，依對照表設定資料讀取位置。</p>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M2-2：第 75–83、123–130、138–150 頁（PART 10、15、術語對照、重點回顧與參考文獻）</p>
-    <div class="wd"><div class="wh"><h3>Loan Risk 六門檻紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">執行 4.3.3 Loan Risk/M2-2_09_貸款CV_loan.rmp，取第二輸出的折外預測。使用 confidence(Bad Loan)，以該分數 ≥ 門檻判陽性。填入 0 至 1 的指標，無預測陽性時 Precision 留白。AUC 一律用原始分數計算。</p><div id="w-loan"></div></div>
-    <div class="wd"><div class="wh"><h3>作業任務（分類篇）</h3></div><div id="w-tasks"></div></div>
+  <section class="part" data-part-number="15" style="--chapter:#267450" data-group="作業與回顧" id="p14" data-t="分類作業與回顧">
+    <div class="ph"><span class="num">15</span><div><h2>分類作業與回顧</h2><div class="en">TAKE-HOME · REVIEW</div></div></div>
+    <p class="ai">對應講義 M2-2：第 123–130、138–150 頁</p>
+    <p class="ask">用混淆矩陣說明你的門檻會漏掉多少人，又需要多少追蹤名額。</p><div class="wd"><div class="wh"><h3>作業任務（分類篇）</h3></div><div id="w-tasks"></div></div>
     <div class="wd"><div class="wh"><h3>必答思考題（寫入報告）</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think22"></div></div>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（10 題）</h3></div><div id="w-final"></div></div>
@@ -210,7 +242,15 @@
   </section>
 </main>
 </div>
-<script src="../assets/common.js"></script>
+<script src="../assets/common.js?v=m0rev2"></script>
+<script>
+if(!U.Store.get('m22:split-v1')){
+  const done=new Set(U.Store.get('m22:done',[]))
+  for(const [oldId,newId] of [["p14","practice"],["p10","features"]]) if(done.has(oldId)) done.add(newId)
+  U.Store.set('m22:done',[...done])
+  U.Store.set('m22:split-v1',true)
+}
+</script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
 <script src="m22a.js?v=ad0ba071c4"></script>
@@ -221,5 +261,7 @@
 <script src="m22f.js?v=1c85ad3eaa"></script>
 <script src="m22g.js?v=ebdcc8fa15"></script>
 <script src="m22h.js?v=99f8dd1ec2"></script>
+<script src="../assets/course-nav.js"></script>
+<script src="../assets/course-demo.js"></script>
 </body>
 </html>
