@@ -50,7 +50,7 @@
       ['輸入', ...(H ? ['隱藏層'] : []), '輸出'].forEach((t, i) => U.s('text', { x: xs[i], y: 212, 'text-anchor': 'middle', text: t, style: 'font-size:12px' }, sv));
       const a = accOf(m.f, T.X, T.y);
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 400), h('div', null, cap(net, 300), kpi(['隱藏神經元', String(H)], ['可學參數', String(m.nparam)], ['測試準確率', (a * 100).toFixed(1) + '%', a > .9 ? 'good' : a < .7 ? 'bad' : '']),
-        nt(H === 0 ? '0 個隱藏神經元＝邏輯斯迴歸：只能畫一條直線，圈形的資料怎麼畫都分不開。' : act === 'linear' ? '隱藏層用「線性」激活：疊再多層還是一條直線（見第 04 節）。' : H <= 2 ? `只有 ${H} 個隱藏神經元：每個神經元畫一條直線，組合起來能切出簡單的形狀，但還圈不住。` : `${H} 個隱藏神經元各自畫一條線，輸出層把它們組合成封閉的邊界——這就是「學出特徵的組合」。`, H === 0 || act === 'linear' ? 'warn' : '')))); }
+        nt(H === 0 ? '0 個隱藏神經元＝邏輯斯迴歸：只能畫一條直線，圈形的資料怎麼畫都分不開。' : act === 'linear' ? '隱藏層用「線性」激活：疊再多層還是一條直線（見第 02 節）。' : H <= 2 ? `只有 ${H} 個隱藏神經元：每個神經元畫一條直線，組合起來能切出簡單的形狀，但還圈不住。` : `${H} 個隱藏神經元各自畫一條線，輸出層把它們組合成封閉的邊界——這就是「學出特徵的組合」。`, H === 0 || act === 'linear' ? 'warn' : '')))); }
     ctl.append(row(slider('隱藏神經元數', 0, 16, 1, () => H, v => H = v, draw), lbl('激活'), seg([['relu', 'ReLU'], ['tanh', 'Tanh'], ['linear', '線性（無激活）']], () => act, v => act = v, draw)));
     $('#w-nn').append(ctl, out); draw();
   })();
@@ -88,7 +88,7 @@
     let n = 10; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const Ls = Array.from({ length: n }, (_, i) => i + 1), b = h('div');
       lc(b, [{ pts: Ls.map(l => [l, Math.log10(.25 ** l)]), color: C.bad, w: 2.4, dots: true }, { pts: Ls.map(l => [l, 0]), color: C.accent, w: 2.4, dots: true }], { w: 460, h: 240, xmin: 1, xmax: n, ymin: Math.min(-1, Math.floor(Math.log10(.25 ** n))), ymax: .5, yfmt: t => '10^' + Math.round(t), xl: '往回傳了幾層', yl: '梯度剩下的比例', legend: [['Sigmoid（每層 ×0.25）', C.bad], ['ReLU（正區每層 ×1）', C.accent]], legW: 160 });
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi([`Sigmoid ${n} 層後`, (.25 ** n).toExponential(1), 'bad'], ['ReLU', '1']), nt(`Sigmoid 的導數最大只有 0.25。往回傳 ${n} 層，最好的情況也只剩 0.25^${n} ≈ ${(.25 ** n).toExponential(1)}——前面幾層幾乎學不動（梯度消失）。處方：隱藏層改用 ReLU、加捷徑（第 17 節的 ResNet）、批次正規化。反過來，一直乘大於 1 的數就是梯度爆炸，Loss 會變成 NaN；處理方法是梯度裁剪、降低學習率。`)))); }
+      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi([`Sigmoid ${n} 層後`, (.25 ** n).toExponential(1), 'bad'], ['ReLU', '1']), nt(`Sigmoid 的導數最大只有 0.25。往回傳 ${n} 層，最好的情況也只剩 0.25^${n} ≈ ${(.25 ** n).toExponential(1)}——前面幾層幾乎學不動（梯度消失）。處方：隱藏層改用 ReLU、加捷徑（第 07 節的 ResNet）、批次正規化。反過來，一直乘大於 1 的數就是梯度爆炸，Loss 會變成 NaN；處理方法是梯度裁剪、降低學習率。`)))); }
     ctl.append(row(slider('層數', 2, 20, 1, () => n, v => n = v, draw)));
     $('#w-vanish').append(ctl, out); draw();
   })();

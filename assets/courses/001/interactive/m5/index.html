@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M5 深度學習：從神經網路到 CNN · 互動學習</title>
 <link rel="stylesheet" href="../assets/style.css">
-<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style></head>
+<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style><link rel="stylesheet" href="../assets/course.css">
+<style>
+nav.side a{padding-block:4px}
+nav.side .n{white-space:nowrap}
+.cover h1{font-size:clamp(22px,2.15vw,34px);text-wrap:balance}
+.cover .demo b{color:#8fe0df;font-size:16px}
+.cover .demo svg text{font:600 12px var(--mono)}
+.cover .demo svg .bright{fill:#132c53}
+.mhero>small a{font-weight:600}
+@media(max-width:430px){.cover h1{font-size:clamp(18px,5.4vw,23px)}.actions a{padding:8px 7px}}
+</style></head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
@@ -15,31 +25,38 @@
 </div></div>
 
 <div class="layout">
-<nav class="side" id="side"><div class="mh">M5 · 22 個段落</div></nav>
+<nav class="side" id="side"></nav>
 <main>
-  <header class="mhero">
+  <header class="mhero" id="overview"><div class="cover"><div class="intro">
     <div class="code">MODULE 5 · 第 8–9 週 · PHASE B</div>
     <h1>深度學習：從神經網路到 CNN</h1>
-    <p class="lead">兩週弄清楚三件事：神經網路到底在算什麼、Layers 怎麼設計、以及最重要的——什麼時候「不該」用深度學習。頁面裡的神經網路都是真的在你的瀏覽器裡訓練：加隱藏神經元看邊界變彎、調學習率看它發散、把網路加大看它開始背答案。</p>
-    <div class="chips"><span class="tag">手算例：三特徵前向傳播、5×5 卷積</span><span class="tag amber">作業二：深度學習分類器設計（15%，W12 繳交）</span><span class="tag gray">圖表為教學用模擬資料</span></div>
+    <p>神經網路怎麼從影像找出邊緣？<br>拖動卷積核，看看明暗交界處的數字怎麼變。</p>
+    <div class="actions"><a href="#p01">第 8 週・基礎</a><a href="#p13">第 9 週・CNN</a><a href="#p21">作業二</a></div></div>
+    <div class="demo"><div><label for="scan">卷積核位置</label><output for="scan"></output></div>
+      <svg viewBox="0 0 300 116" aria-hidden="true"></svg>
+      <input id="scan" type="range" min="1" max="9" value="2">
+      <small aria-live="polite"></small>
+    </div></div>
+    <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">手算例：三特徵前向傳播、5×5 卷積</span><span class="tag amber">作業二：深度學習分類器設計（15%，W12 繳交）</span><span class="tag gray">圖表為教學用模擬資料</span></div>
     <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
-        <li>手算前向傳播，說明激活函數與梯度下降各在做什麼　<a href="#p03">第 03 節</a>、<a href="#p04">第 04 節</a>、<a href="#p05">第 05 節</a></li>
-        <li>依任務設定輸出層；從 Loss 曲線判斷過擬合並依順序處理　<a href="#p06">第 06 節</a>、<a href="#p10">第 10 節</a>、<a href="#p11">第 11 節</a></li>
-        <li>手算卷積並算輸出尺寸，說明 CNN 為什麼比全連接省參數　<a href="#p13">第 13 節</a>、<a href="#p14">第 14 節</a></li>
-        <li>說明遷移學習與 Fine-tune，並依參數量與用途比較經典架構　<a href="#p15">第 15 節</a>、<a href="#p16">第 16 節</a>、<a href="#p17">第 17 節</a></li>
-        <li>判斷何時不該用深度學習：表格小資料先建基準，影像要外部驗證　<a href="#p18">第 18 節</a>、<a href="#p19">第 19 節</a></li>
+        <li>手算前向傳播，說明激活函數與梯度下降各在做什麼　<a href="#p03">第 02 節・手算</a>、<a href="#p04">第 02 節・激活</a>、<a href="#p05">第 02 節・梯度</a></li>
+        <li>依任務設定輸出層；從 Loss 曲線判斷過擬合並依順序處理　<a href="#p06">第 03 節・輸出層</a>、<a href="#p10">第 04 節・損失</a>、<a href="#p11">第 04 節・過擬合</a></li>
+        <li>手算卷積並算輸出尺寸，說明 CNN 為什麼比全連接省參數　<a href="#p13">第 05 節・卷積</a>、<a href="#p14">第 05 節・池化</a></li>
+        <li>說明遷移學習與 Fine-tune，並依參數量與用途比較經典架構　<a href="#p15">第 06 節・遷移</a>、<a href="#p16">第 07 節・架構</a>、<a href="#p17">第 07 節・ResNet</a></li>
+        <li>判斷何時不該用深度學習：表格小資料先建基準，影像要外部驗證　<a href="#p18">第 08 節・選型</a>、<a href="#p19">第 09 節・醫學影像</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M2-2 的 Logistic 迴歸與交叉驗證、M4 的梯度提升樹基準線。</span>
     </div>
-    <!--lab-box-->
+    </details><details><summary>演算法實驗室 · 8 個實驗</summary>
     <div class="note labbox"><b>演算法實驗室：這個單元有 8 個實驗可以一步一步跑</b>（按「下一步」看每個中間數字，可改資料、匯出 CSV 到 AI Studio 對答案）<span class="sec">核心：<a href="../lab/exp.html?id=S4">S4 深度學習流程</a>、<a href="../lab/exp.html?id=F1">F1 神經網路：前向與反向傳播</a>、<a href="../lab/exp.html?id=F2">F2 優化器比較</a>、<a href="../lab/exp.html?id=F3">F3 CNN：卷積與池化</a></span><span class="sec adv">進階：<a href="../lab/exp.html?id=F4">F4 RNN 與 LSTM</a>、<a href="../lab/exp.html?id=F5">F5 Autoencoder</a>、<a href="../lab/exp.html?id=F6">F6 激活函數、BN 與 Dropout</a>、<a href="../lab/exp.html?id=F7">F7 殘差連接與遷移學習</a></span><span class="sec"><a href="../lab/">→ 看全部 86 個實驗</a></span></div>
-    <!--/lab-box-->
+    </details></div><small>講義第 36 頁　橘框是輸入範圍，綠框是對應的輸出。<a href="#p13">到第 05 節逐格手算 →</a></small>
   </header>
 
-  <section class="part" id="p01" data-t="誰決定特徵">
+  <section class="part" data-part-number="01" style="--chapter:#2c67b5" data-group="第 8 週・神經網路" id="p01" data-t="誰決定特徵">
     <div class="ph"><span class="num">01</span><div><h2>深度學習到底是什麼：誰決定特徵</h2><div class="en">FEATURE ENGINEERING vs REPRESENTATION LEARNING</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 7–8 頁（PART 01）</p>
+    <p class="ai" style="margin:-2px 0 8px">大綱 01　·　M5 講義 第 7–8 頁（PART 01）</p>
+    <p class="ask">從影像辨認病灶時，哪些特徵需要人先定義，哪些可以由模型學出來？</p>
     <p class="one">深度學習不是「更厲害的模型」，而是把「想特徵」這件事交給模型。影像和語音很難用手寫出特徵，所以最適合它；代價是比較難說明模型看到了什麼。</p>
     <div class="concept">
       <div><b>傳統 ML（M1–M4）</b>特徵由「你」決定：病灶大小、密度、邊緣清晰度……想出欄位，模型才有東西可學</div>
@@ -51,16 +68,18 @@
     <div class="wd"><div class="wh"><h3>三個必須先建立的觀念</h3><span class="tag blue">講義第 8 頁</span></div><div id="w-three"></div></div>
   </section>
 
-  <section class="part" id="p02" data-t="一堆邏輯斯迴歸">
+  <section class="part" data-part-number="02" style="--chapter:#0e7a84" id="p02" data-t="一堆邏輯斯迴歸">
     <div class="ph"><span class="num">02</span><div><h2>神經網路＝一堆邏輯斯迴歸串起來</h2><div class="en">FROM LOGISTIC REGRESSION TO A NEURAL NETWORK</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 10–11 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">大綱 02　·　M5 講義 第 10–11 頁</p>
+    <p class="ask">資料點圍成一圈時，一條直線能把內外兩類分開嗎？</p>
     <p class="one">一個神經元就是一個 Logistic 迴歸：先加權求和，再通過激活函數。隱藏層是好幾個並排，各自學一種特徵組合；輸出層再把它們合成答案。講義用的例子是 4 個隱藏神經元。</p>
     <div class="wd"><div class="wh"><h3>加隱藏神經元，看邊界怎麼彎</h3><span class="tag amber">核心互動</span></div><p class="hint">網路在瀏覽器裡即時訓練。0 個隱藏神經元＝邏輯斯迴歸。</p><div id="w-nn"></div></div>
   </section>
 
-  <section class="part" id="p03" data-t="前向傳播手算">
-    <div class="ph"><span class="num">03</span><div><h2>前向傳播：完整手算一次</h2><div class="en">FORWARD PROPAGATION · 三個特徵預測 30 天再入院</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 12 頁</p>
+  <section class="part" data-part-number="02" style="--chapter:#0e7a84" id="p03" data-t="前向傳播手算">
+    <div class="ph"><span class="num">02</span><div><h2>前向傳播：完整手算一次</h2><div class="en">FORWARD PROPAGATION · 三個特徵預測 30 天再入院</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 03　·　M5 講義 第 12 頁</p>
+    <p class="ask">依序算出加權和、隱藏層輸出和最後的機率。哪一步引入了非線性？</p>
     <p class="one">每個神經元只做兩件事：① 加權求和（輸入 × 權重 ＋ 偏差）② 通過激活函數。每一步都不難，難的是真實網路有上百萬個權重要一起調。</p>
     <div class="wd"><div class="wh"><h3>3 → 2（ReLU）→ 1（Sigmoid）</h3><span class="tag amber">核心互動</span></div><p class="hint">預設為講義數值；拖動輸入或權重，看每一步怎麼變。</p><div id="w-fwd"></div></div>
     <!--lab-sec-->
@@ -68,17 +87,19 @@
     <!--/lab-sec-->
   </section>
 
-  <section class="part" id="p04" data-t="激活函數">
-    <div class="ph"><span class="num">04</span><div><h2>激活函數：非線性從哪裡來</h2><div class="en">SIGMOID · TANH · RELU · LEAKY RELU</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 13、23–24 頁</p>
+  <section class="part" data-part-number="02" style="--chapter:#0e7a84" id="p04" data-t="激活函數">
+    <div class="ph"><span class="num">02</span><div><h2>激活函數：非線性從哪裡來</h2><div class="en">SIGMOID · TANH · RELU · LEAKY RELU</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 04　·　M5 講義 第 13、23–24 頁</p>
+    <p class="ask">拿掉所有非線性激活函數，再疊十層能畫出彎曲的邊界嗎？</p>
     <p class="one">少了激活函數，疊再多層，算出來還是一條直線。隱藏層最常用 ReLU；輸出層看任務。</p>
     <div class="wd"><div class="wh"><h3>四個函數與它們的導數</h3><span class="tag amber">互動</span></div><div id="w-act"></div></div>
     <div class="wd"><div class="wh"><h3>梯度消失：導數一層一層連乘</h3><span class="tag amber">互動</span></div><div id="w-vanish"></div></div>
   </section>
 
-  <section class="part" id="p05" data-t="梯度下降與優化器">
-    <div class="ph"><span class="num">05</span><div><h2>訓練在做什麼：梯度下降與優化器</h2><div class="en">GRADIENT DESCENT · BACKPROPAGATION · ADAM</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 14–16 頁</p>
+  <section class="part" data-part-number="02" style="--chapter:#0e7a84" id="p05" data-t="梯度下降與優化器">
+    <div class="ph"><span class="num">02</span><div><h2>訓練在做什麼：梯度下降與優化器</h2><div class="en">GRADIENT DESCENT · BACKPROPAGATION · ADAM</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 05　·　M5 講義 第 14–16 頁</p>
+    <p class="ask">把學習率放大十倍，損失會下降得更快，還是在谷底兩側來回跳動？</p>
     <p class="one">梯度下降：在損失曲面上，往下坡最陡的方向走一步，步伐大小就是學習率。反向傳播：把誤差一層層往回傳，算出每個權重該調多少。Loss 亂跳時，先檢查學習率。</p>
     <div class="wd"><div class="wh"><h3>反向傳播：誤差怎麼一層層往回傳</h3><span class="tag blue">講義第 12、14 頁</span><span class="tag amber">動畫</span></div><p class="hint">同講義第 12 頁的網路：先往右算出預測，再把誤差往左傳、調整每一條權重。</p><div id="w-backprop"></div></div>
     <div class="wd"><div class="wh"><h3>學習率選錯會發生什麼</h3><span class="tag amber">核心互動</span></div><div id="w-gd"></div></div>
@@ -88,9 +109,10 @@
     <!--/lab-sec-->
   </section>
 
-  <section class="part" id="p06" data-t="層堆疊與輸出層">
-    <div class="ph"><span class="num">06</span><div><h2>Layers 設計：層堆疊與輸出層</h2><div class="en">DENSE · RELU · DROPOUT · OUTPUT LAYER</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 18–21 頁（PART 03 前段）</p>
+  <section class="part" data-part-number="03" style="--chapter:#6b49a8" id="p06" data-t="層堆疊與輸出層">
+    <div class="ph"><span class="num">03</span><div><h2>Layers 設計：層堆疊與輸出層</h2><div class="en">DENSE · RELU · DROPOUT · OUTPUT LAYER</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 06–07　·　M5 講義 第 18–21 頁（PART 03 前段）</p>
+    <p class="ask">同一張影像可以有多個標籤時，輸出層要用 Softmax 還是 Sigmoid？</p>
     <p class="one">在 AI Studio，DL4J 版是一層一層拖進子流程，H2O 版只要填一串數字。先從小網路試起，再看加大之後驗證分數有沒有變好。</p>
     <div class="wd"><div class="wh"><h3>疊一個網路，算參數量</h3><span class="tag amber">核心互動</span></div><div id="w-arch"></div></div>
     <div class="wd"><div class="wh"><h3>層數與寬度怎麼決定：參數量和樣本數比一比</h3><span class="tag blue">講義第 20 頁</span></div><p class="hint">切換幾種常見設定，看參數量和樣本數差幾倍。這個比值只是提醒，不是規定；有沒有過擬合，要看驗證曲線。</p><div id="w-width"></div></div>
@@ -98,16 +120,18 @@
     <div class="wd"><div class="wh"><h3>這個任務的輸出層怎麼設</h3><span class="tag amber">練習</span></div><div id="w-out"></div></div>
   </section>
 
-  <section class="part" id="p07" data-t="標準化與初始化">
-    <div class="ph"><span class="num">07</span><div><h2>訓練前必做：標準化與權重初始化</h2><div class="en">STANDARDIZATION · WEIGHT INITIALIZATION · VANISHING / EXPLODING</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 22 頁</p>
+  <section class="part" data-part-number="03" style="--chapter:#6b49a8" id="p07" data-t="標準化與初始化">
+    <div class="ph"><span class="num">03</span><div><h2>訓練前必做：標準化與權重初始化</h2><div class="en">STANDARDIZATION · WEIGHT INITIALIZATION · VANISHING / EXPLODING</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 08　·　M5 講義 第 22 頁</p>
+    <p class="ask">如果每個隱藏神經元都從相同的權重開始，訓練後會學到不同的特徵嗎？</p>
     <p class="one">輸入的尺度差太多，訓練會很慢或停住，所以要先標準化。權重不能全設成一樣，否則每個神經元算出的東西都相同，等於只有一個。</p>
     <div class="wd"><div class="wh"><h3>同一個網路、四種起跑方式</h3><span class="tag amber">核心互動</span></div><div id="w-init"></div></div>
   </section>
 
-  <section class="part" id="p08" data-t="表格資料的嵌入層">
-    <div class="ph"><span class="num">08</span><div><h2>表格資料的嵌入層</h2><div class="en">EMBEDDING · 上萬種代碼怎麼處理</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 25–26 頁</p>
+  <section class="part" data-part-number="03" style="--chapter:#6b49a8" id="p08" data-t="表格資料的嵌入層">
+    <div class="ph"><span class="num">03</span><div><h2>表格資料的嵌入層</h2><div class="en">EMBEDDING · 上萬種代碼怎麼處理</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 09　·　M5 講義 第 25–26 頁</p>
+    <p class="ask">面對上萬種代碼，用一小組數字表示每種代碼，能省下多少空間？</p>
     <p class="one">診斷碼有上萬種：One-Hot 會維度爆炸，而且 I10（高血壓）與 I11 的距離跟 I10 與 S72（股骨骨折）一模一樣。嵌入層把類別變成「有距離關係的連續向量」。</p>
     <div class="wd"><div class="wh"><h3>One-Hot 距離 vs 嵌入距離</h3><span class="tag amber">互動</span></div><p class="hint">點兩個診斷碼比較距離。嵌入位置為示意（講義的例子是 16 維，由模型學出來；這裡畫成 2 維）。</p><div id="w-emb"></div></div>
     <div class="wd"><div class="wh"><h3>嵌入層真的學出來：24 個診斷碼自己分群</h3><span class="tag blue">3,000 次住院 × 24 個診斷碼</span></div><p class="hint">模型只看每個碼的病人「30 天再入院」與「住院超過 14 天」，在瀏覽器裡即時訓練 2 維嵌入。顏色（器官系統）是事後上的，模型不知道。</p><div id="w-embreal"></div></div>
@@ -117,24 +141,27 @@
     <!--/lab-sec-->
   </section>
 
-  <section class="part" id="p09" data-t="Epoch、Batch、Iteration">
-    <div class="ph"><span class="num">09</span><div><h2>Epoch、Batch、Iteration</h2><div class="en">三個最常搞混的詞</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 28 頁（PART 04 前段）</p>
+  <section class="part" data-part-number="04" style="--chapter:#b64b18" data-group="第 8 週・訓練與驗證" id="p09" data-t="Epoch、Batch、Iteration">
+    <div class="ph"><span class="num">04</span><div><h2>Epoch、Batch、Iteration</h2><div class="en">三個最常搞混的詞</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 10　·　M5 講義 第 28 頁（PART 04 前段）</p>
+    <p class="ask">一輪訓練會更新幾次權重？試著改變每批的樣本數。</p>
     <p class="one">Batch＝一次送進網路的樣本數；Iteration＝權重更新一次；Epoch＝整個訓練集掃過一遍。小批次比較抖、省記憶體，有時泛化較好；大批次比較穩。常從 32 或 64 開始試。</p>
     <div class="wd"><div class="wh"><h3>Epoch、Batch、Iteration：資料一批批送進網路</h3><span class="tag blue">講義第 28 頁</span><span class="tag amber">動畫</span></div><p class="hint">換不同 batch_size，看更新次數與損失曲線的抖動怎麼變。</p><div id="w-ebianim"></div></div>
     <div class="wd"><div class="wh"><h3>算一算更新幾次</h3><span class="tag amber">互動</span></div><div id="w-ebi"></div></div>
   </section>
 
-  <section class="part" id="p10" data-t="讀懂 Loss 曲線">
-    <div class="ph"><span class="num">10</span><div><h2>讀懂 Loss 曲線：四種樣態與處方</h2><div class="en">HEALTHY · OVERFITTING · UNDERFITTING · UNSTABLE</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 29 頁</p>
+  <section class="part" data-part-number="04" style="--chapter:#b64b18" id="p10" data-t="讀懂 Loss 曲線">
+    <div class="ph"><span class="num">04</span><div><h2>讀懂 Loss 曲線：四種樣態與處方</h2><div class="en">HEALTHY · OVERFITTING · UNDERFITTING · UNSTABLE</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 11　·　M5 講義 第 29 頁</p>
+    <p class="ask">訓練損失持續下降，驗證損失卻開始上升。你會保留哪一輪的模型？</p>
     <p class="one">訓練時最常看的就是這張圖。先看驗證線往哪走，再看兩條線差多遠。</p>
     <div class="wd"><div class="wh"><h3>判讀練習：這是哪一種？</h3><span class="tag amber">練習</span></div><div id="w-lossq"></div></div>
   </section>
 
-  <section class="part" id="p11" data-t="對付過擬合">
-    <div class="ph"><span class="num">11</span><div><h2>對付過擬合的六招</h2><div class="en">EARLY STOPPING · CAPACITY · DROPOUT · L2</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 30 頁</p>
+  <section class="part" data-part-number="04" style="--chapter:#b64b18" id="p11" data-t="對付過擬合">
+    <div class="ph"><span class="num">04</span><div><h2>對付過擬合的六招</h2><div class="en">EARLY STOPPING · CAPACITY · DROPOUT · L2</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 12　·　M5 講義 第 30 頁</p>
+    <p class="ask">固定驗證資料，先縮小網路再試 Dropout。哪個改動縮小了訓練與驗證的差距？</p>
     <p class="one">照編號由 ① 往後試，一次只改一樣：先早停，再縮小網路，最後才加 Dropout 與正則化。</p>
     <div class="wd"><div class="wh"><h3>Dropout：訓練時隨機關燈，預測時全開</h3><span class="tag blue">講義第 30 頁</span><span class="tag amber">動畫</span></div><p class="hint">每次更新關掉的神經元都不一樣；右邊統計每個神經元被關掉幾次。</p><div id="w-dropout"></div></div>
     <div class="wd"><div class="wh"><h3>過擬合實驗室：80 筆資料、你決定網路</h3><span class="tag amber">核心互動</span></div><p class="hint">按「訓練」後網路在瀏覽器中跑 300 個 epoch（約 1–2 秒）。</p><div id="w-ovf"></div></div>
@@ -149,16 +176,18 @@
     </div>
   </section>
 
-  <section class="part" id="p12" data-t="H2O 與 AI Studio">
-    <div class="ph"><span class="num">12</span><div><h2>AI Studio 的三種實作與 H2O 參數</h2><div class="en">NEURAL NET · H2O DEEP LEARNING · DL4J</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 31–33 頁</p>
+  <section class="part" data-part-number="04" style="--chapter:#b64b18" id="p12" data-t="H2O 與 AI Studio">
+    <div class="ph"><span class="num">04</span><div><h2>AI Studio 的三種實作與 H2O 參數</h2><div class="en">NEURAL NET · H2O DEEP LEARNING · DL4J</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 13　·　M5 講義 第 31–33 頁</p>
+    <p class="ask">同一份表格資料換成 H2O 訓練，哪些設定會影響模型大小？</p>
     <p class="one">表格資料用 H2O 版，影像用 DL4J 版。H2O 預設會自動標準化和補缺值，前面就不必再做一次。</p>
     <div class="wd"><div class="wh"><h3>H2O 參數逐項解釋</h3><span class="tag">點參數展開</span></div><div id="w-h2o"></div></div>
   </section>
 
-  <section class="part" id="p13" data-t="卷積運算手算">
-    <div class="ph"><span class="num">13</span><div><h2>卷積運算：一步一步算給你看</h2><div class="en">CONVOLUTION · KERNEL · STRIDE · PADDING</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 35–36 頁（PART 05 前段）</p>
+  <section class="part" data-part-number="05" style="--chapter:#2c7a4b" data-group="第 9 週・CNN 與遷移學習" id="p13" data-t="卷積運算手算">
+    <div class="ph"><span class="num">05</span><div><h2>卷積運算：一步一步算給你看</h2><div class="en">CONVOLUTION · KERNEL · STRIDE · PADDING</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 14　·　M5 講義 第 35–36 頁（PART 05 前段）</p>
+    <p class="ask">把卷積核向右移一格，為什麼輸出會從 0 變成 30？</p>
     <p class="one">全連接網路處理影像有三個問題：參數太多、丟掉位置關係、換個位置就不認得。卷積用同一組權重掃過整張圖，每次只看附近的像素。真正訓練時，卷積核的數值由模型自己學出來。</p>
     <div class="wd"><div class="wh"><h3>5×5 影像 × 3×3 卷積核</h3><span class="tag amber">核心互動</span></div><p class="hint">點輸入格子切換明暗；點輸出格子看它怎麼算出來的。</p><div id="w-conv"></div></div>
     <!--lab-sec-->
@@ -166,9 +195,10 @@
     <!--/lab-sec-->
   </section>
 
-  <section class="part" id="p14" data-t="池化與 CNN 流程">
-    <div class="ph"><span class="num">14</span><div><h2>池化與 CNN 完整流程</h2><div class="en">POOLING · FLATTEN · 層級特徵</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 37–39 頁</p>
+  <section class="part" data-part-number="05" style="--chapter:#2c7a4b" id="p14" data-t="池化與 CNN 流程">
+    <div class="ph"><span class="num">05</span><div><h2>池化與 CNN 完整流程</h2><div class="en">POOLING · FLATTEN · 層級特徵</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 15　·　M5 講義 第 37–39 頁</p>
+    <p class="ask">經過一次池化，影像的高度、寬度和通道數分別怎麼變？</p>
     <p class="one">每經過一組卷積和池化，圖變小、通道變多，最後攤平交給分類層。池化讓模型比較耐得住小幅移動，但不是完全不受影響。</p>
     <div class="wd"><div class="wh"><h3>最大池化 vs 平均池化</h3><span class="tag amber">互動</span></div><div id="w-pool"></div></div>
     <div class="wd"><div class="wh"><h3>自己畫一張圖，看 6 個卷積核各看到什麼</h3><span class="tag amber">核心互動</span></div><p class="hint">在畫布上用滑鼠或手指畫，或點範例。每個核：卷積＋ReLU（26×26）→ 2×2 最大池化（13×13）。</p><div id="w-featmap"></div></div>
@@ -176,24 +206,27 @@
     <div class="wd"><div class="wh"><h3>CNN 形狀計算器：影像怎麼逐層變小、變厚</h3><span class="tag blue">講義第 39 頁</span></div><p class="hint">一層一層加上卷積與池化，看每層輸出尺寸與參數量；切換 Same／Valid 看差別。</p><div id="w-cnnshape"></div></div>
   </section>
 
-  <section class="part" id="p15" data-t="遷移學習">
-    <div class="ph"><span class="num">15</span><div><h2>遷移學習：不要從零開始訓練</h2><div class="en">FEATURE EXTRACTION · PARTIAL / FULL FINE-TUNING</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 41–44 頁（PART 06）</p>
+  <section class="part" data-part-number="06" style="--chapter:#ac3d70" id="p15" data-t="遷移學習">
+    <div class="ph"><span class="num">06</span><div><h2>遷移學習：不要從零開始訓練</h2><div class="en">FEATURE EXTRACTION · PARTIAL / FULL FINE-TUNING</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 16　·　M5 講義 第 41–44 頁（PART 06）</p>
+    <p class="ask">只有少量標註影像時，你會先訓練哪些層？</p>
     <p class="one">淺層學到的邊緣，在一般照片和醫學影像上都用得到。自己的影像越少，就凍結越多層。醫學影像通常不多，多半停在特徵抽取或部分微調。</p>
     <div class="wd"><div class="wh"><h3>該凍結幾層？</h3><span class="tag amber">核心互動</span></div><div id="w-tl"></div></div>
   </section>
 
-  <section class="part" id="p16" data-t="經典架構與參數">
-    <div class="ph"><span class="num">16</span><div><h2>經典 CNN 架構與設計理由</h2><div class="en">SIMPLECNN · VGG · SQUEEZENET · XCEPTION</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 46–49、51–52 頁（PART 07 前段）</p>
+  <section class="part" data-part-number="07" style="--chapter:#2c67b5" id="p16" data-t="經典架構與參數">
+    <div class="ph"><span class="num">07</span><div><h2>經典 CNN 架構與設計理由</h2><div class="en">SIMPLECNN · VGG · SQUEEZENET · XCEPTION</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 17　·　M5 講義 第 46–49、51–52 頁（PART 07 前段）</p>
+    <p class="ask">比較兩個準確率接近的模型。若要在手機上執行，還要看哪些數字？</p>
     <p class="one">每個架構都在解決前一代留下的問題。VGG：堆疊 3×3 取代大卷積核；SqueezeNet／Xception：把參數變少，塞得進裝置。</p>
     <div class="wd"><div class="wh"><h3>四種設計的參數量計算</h3><span class="tag amber">核心互動</span></div><div id="w-params"></div></div>
     <div class="wd"><div class="wh"><h3>六個架構：大小 vs 用途</h3></div><div id="w-zoo"></div></div>
   </section>
 
-  <section class="part" id="p17" data-t="ResNet 與演進">
-    <div class="ph"><span class="num">17</span><div><h2>ResNet：殘差連接解決了什麼</h2><div class="en">RESIDUAL CONNECTION · x + F(x)</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 50、53、55–57 頁</p>
+  <section class="part" data-part-number="07" style="--chapter:#2c67b5" id="p17" data-t="ResNet 與演進">
+    <div class="ph"><span class="num">07</span><div><h2>ResNet：殘差連接解決了什麼</h2><div class="en">RESIDUAL CONNECTION · x + F(x)</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 18–19　·　M5 講義 第 50、53、55–57 頁</p>
+    <p class="ask">捷徑連接讓輸入多走了一條路。這對訓練更深的網路有什麼幫助？</p>
     <p class="one">只是一直疊層，深的網路反而更差，連訓練錯誤都變高，這叫退化，不是過擬合。原論文認為它也不像是梯度消失造成的，而是太深很難訓練到位。加一條捷徑，讓資料直接跳過幾層，就能做到上百層。</p>
     <div class="wd"><div class="wh"><h3>梯度傳回第一層還剩多少</h3><span class="tag amber">核心互動</span></div><div id="w-res"></div></div>
     <div class="wd"><div class="wh"><h3>架構設計思想的演進</h3></div><div id="w-evo"></div></div>
@@ -204,17 +237,19 @@
     <!--/lab-sec-->
   </section>
 
-  <section class="part" id="p18" data-t="什麼時候不該用">
-    <div class="ph"><span class="num">18</span><div><h2>什麼時候不該用深度學習</h2><div class="en">WHEN NOT TO USE DEEP LEARNING · 本模組最重要的一節</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 59–61 頁（PART 08）</p>
+  <section class="part" data-part-number="08" style="--chapter:#bc3838" data-group="第 9 週・選型與應用" id="p18" data-t="什麼時候不該用">
+    <div class="ph"><span class="num">08</span><div><h2>什麼時候不該用深度學習</h2><div class="en">WHEN NOT TO USE DEEP LEARNING · 本模組最重要的一節</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 20　·　M5 講義 第 59–61 頁（PART 08）</p>
+    <p class="ask">只有幾千筆表格資料時，先用哪些模型建立比較基準？</p>
     <p class="one">深度學習是處理影像、語音、長文本的專門工具，不是全面升級版。在表格上輸給 XGBoost，往往不是調參不夠好，而是工具和資料不合。</p>
     <div class="wd"><div class="wh"><h3>四道關卡</h3><span class="tag amber">核心互動</span></div><div id="w-gate"></div></div>
     <div class="wd"><div class="wh"><h3>同一個問題，該用什麼工具</h3><span class="tag amber">練習</span></div><div id="w-cases"></div></div>
   </section>
 
-  <section class="part" id="p19" data-t="醫學影像的挑戰">
-    <div class="ph"><span class="num">19</span><div><h2>醫學影像的六個挑戰與捷徑學習</h2><div class="en">SHORTCUT LEARNING · EXTERNAL VALIDATION · AUGMENTATION</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 63–67 頁（PART 09）</p>
+  <section class="part" data-part-number="09" style="--chapter:#6b49a8" id="p19" data-t="醫學影像的挑戰">
+    <div class="ph"><span class="num">09</span><div><h2>醫學影像的六個挑戰與捷徑學習</h2><div class="en">SHORTCUT LEARNING · EXTERNAL VALIDATION · AUGMENTATION</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 21　·　M5 講義 第 63–67 頁（PART 09）</p>
+    <p class="ask">模型在原醫院表現很好，換一家醫院就失準。它可能從影像角落學到了什麼？</p>
     <p class="one">模型分數很高，看的卻可能不是病灶。Zech 等人（2018）的肺炎模型，同院 AUC 0.931，換到外院降到 0.815；只看影像，CNN 就能認出來自哪家醫院。</p>
     <div class="wd"><div class="wh"><h3>捷徑學習模擬：院內 vs 外院</h3><span class="tag amber">核心互動</span></div><div id="w-short"></div></div>
     <div class="wd"><div class="wh"><h3>這種資料增強可以嗎？</h3><span class="tag amber">練習</span></div><div id="w-aug"></div></div>
@@ -223,45 +258,50 @@
     <div class="wd"><div class="wh"><h3>醫學影像深度學習的六個特殊挑戰</h3><span class="tag blue">講義第 63 頁</span></div><div id="w-six"></div></div>
   </section>
 
-  <section class="part" id="p20" data-t="自動化與模型的一生">
-    <div class="ph"><span class="num">20</span><div><h2>自動化、模型的一生與十個常見錯誤</h2><div class="en">HYPERPARAMETER SEARCH · DATA DRIFT · TOP-10 MISTAKES</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 69–75 頁（PART 10）</p>
+  <section class="part" data-part-number="10" style="--chapter:#90610c" id="p20" data-t="自動化與模型的一生">
+    <div class="ph"><span class="num">10</span><div><h2>自動化、模型的一生與十個常見錯誤</h2><div class="en">HYPERPARAMETER SEARCH · DATA DRIFT · TOP-10 MISTAKES</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 22–24　·　M5 講義 第 69–75 頁（PART 10）</p>
+    <p class="ask">檢驗儀器更換後，哪些訊號可以提醒你重新評估模型？</p>
     <p class="one">讓工具幫你試參數，你把時間花在判斷上。多數專題只做到訓練。系統能不能用下去，要看上線後有沒有人監測和再訓練。</p>
     <div class="wd"><div class="wh"><h3>網格搜尋 vs 隨機搜尋：同樣 9 次預算</h3><span class="tag amber">互動</span></div><div id="w-search"></div></div>
     <div class="wd"><div class="wh"><h3>上線後：模型會安靜地變差</h3><span class="tag amber">互動</span></div><div id="w-drift"></div></div>
     <div class="wd"><div class="wh"><h3>十個常見錯誤自我檢查</h3></div><div id="w-err"></div></div>
   </section>
 
-  <section class="part" id="p21" data-t="實作與作業二">
-    <div class="ph"><span class="num">21</span><div><h2>AI Studio 實作與作業二</h2><div class="en">HANDS-ON LABS · WIRING &amp; BENCHMARKS · ASSIGNMENT 2（15%）</div></div></div>
+  <section class="part" data-part-number="實作" style="--chapter:#4a5b75" data-group="實作、作業與複習" id="p21" data-t="實作與作業二">
+    <div class="ph"><span class="num">實作</span><div><h2>AI Studio 實作與作業二</h2><div class="en">HANDS-ON LABS · WIRING &amp; BENCHMARKS · ASSIGNMENT 2（15%）</div></div></div>
     <p><a href="../rmp.html?m=M5" class="btn">查詢 M5 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="./M5_AI_Studio.zip" download>下載 M5 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M5_Data.zip">下載 M5 實作資料（ZIP）</a></p>
     <p> 含流程、驗算程式與說明。請解壓兩個 ZIP，設定影像路徑。使用預訓練模型時，請另備權重。</p>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 33、44、54、71、76–80 頁（實作、接線實證與作業二）</p>
+    <p class="ai" style="margin:-2px 0 8px">大綱 25　·　M5 講義 第 33、44、54、71、76–80 頁（實作、接線實證與作業二）</p>
+    <p class="ask">固定分層五折的切法，比較基準模型和五組網路。網路變大時，驗證表現也變好了嗎？</p>
     <p class="one">作業二：深度學習分類器設計。W8 發布、W12 繳交。任務一占 40%、任務二 35%、任務三 25%。不得使用任何真實醫療影像或病歷資料。</p>
     <div class="wd"><div class="wh"><h3>四個實作</h3><span class="tag">可勾選進度</span></div><div id="w-labs"></div></div>
     <div class="wd"><div class="wh"><h3>任務一紀錄表：基準線＋五組網路</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">Pima Indians Diabetes。填入訓練與驗證分數，會自動算差距；超過 0.05 會提醒你檢查 Loss 曲線。</p><div id="w-t1"></div></div>
     <div class="wd"><div class="wh"><h3>三個任務檢查清單</h3></div><div id="w-tasks"></div></div>
   </section>
 
-  <section class="part" id="p22" data-t="術語、測驗與回顧">
-    <div class="ph"><span class="num">22</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M5：第 81–95 頁（回顧、實驗室、名詞速查表與參考文獻）</p>
+  <section class="part" data-part-number="回顧" style="--chapter:#4a5b75" id="p22" data-t="術語、測驗與回顧">
+    <div class="ph"><span class="num">回顧</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">M5 講義 第 81–95 頁（回顧、實驗室、名詞速查表與參考文獻）</p>
+    <p class="ask">先說明何時該用深度學習，再用測驗檢查自己的判斷。</p>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（12 題）</h3></div><div id="w-final"></div></div>
     <div class="wd"><div class="wh"><h3>本模組重點回顧</h3></div><div id="w-review"></div></div>
   </section>
 </main>
 </div>
-<script src="../assets/common.js"></script>
+<script src="../assets/common.js?v=m0rev2"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/ml.js"></script>
-<script src="m5a.js?v=80327d3d62"></script>
-<script src="m5b.js?v=95a9d829ae"></script>
-<script src="m5c.js?v=04d1bf3840"></script>
+<script src="m5a.js?v=m5rev-80327d3d62"></script>
+<script src="m5b.js?v=m5rev-95a9d829ae"></script>
+<script src="m5c.js?v=m5rev-04d1bf3840"></script>
 <script src="m5case.js?v=d25ef72001"></script>
-<script src="m5e.js?v=6a13d6b996"></script>
+<script src="m5e.js?v=m5rev-6a13d6b996"></script>
 <script src="m5g.js?v=f7de40c587"></script>
 <script src="m5h.js?v=205b92f0d2"></script>
+<script src="../assets/course-nav.js"></script>
+<script src="cover.js"></script>
 </body>
 </html>
