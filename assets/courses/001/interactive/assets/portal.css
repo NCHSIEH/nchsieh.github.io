@@ -1,0 +1,32 @@
+.portal{max-width:1140px;margin:24px auto 0;padding:36px 42px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:32px;background:radial-gradient(ellipse at 95% 105%,#195577,transparent 65%),linear-gradient(105deg,#102345,#203f75);color:white;border-radius:18px;box-shadow:0 10px 24px #15376a19}
+.term{font:700 13px var(--mono);letter-spacing:.12em;color:#8fe0df}
+.portal h1{font-size:clamp(30px,3.2vw,45px);color:white;margin:12px 0}
+.portal h1 span{color:#8fe0df;margin-left:.35em}
+.portal p{color:#dbe8ff;line-height:1.85;margin:0}
+.portal nav a{color:white;text-decoration:none}
+.map-title{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700;margin-bottom:12px}
+.map-title span{font-size:14px;color:#9ee6e1}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.map-grid a{display:grid;padding:13px 18px;background:#ffffff0d;border:1px solid #aecfff50;border-radius:10px;font-weight:600}
+.map-grid b{font:700 14px var(--mono);color:#8fe0df;margin-bottom:5px}
+.map-grid a:hover,.map-grid a:focus-visible{background:#ffffff22;border-color:#8fe0df}
+#courses,#downloads{scroll-margin-top:80px;margin-top:24px}
+.wrap .sect-h{flex-wrap:wrap;gap:6px 16px}
+.wrap .filters{margin-bottom:18px}
+.wrap .mods{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.mods .card{border:1px solid var(--line);border-top:4px solid var(--chapter);padding:20px;min-width:0;transition:.2s;--chapter:#2c67b5}
+.mods .card:nth-child(3n+2){--chapter:#0e7a84}
+.mods .card:nth-child(3n){--chapter:#6b49a8}
+.mods .code,.mods .sub .c{color:var(--chapter);font-weight:700}
+.mods .card h3{font-size:19px}
+.mods .sub{padding:6px;font-size:14px}
+.mods .card:hover{box-shadow:0 10px 24px #15376a16}
+.demo.week .weeks{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:17px 0}
+.weeks span{display:grid;place-items:center;aspect-ratio:1;border-radius:5px;background:#456997;font:600 13px var(--mono)}
+.weeks .B{background:#984e2e}.weeks .C{background:#12696d}.weeks .X{background:#566781}
+.weeks .active{outline:2px solid white;background:#8fe0df;color:#14274a}
+.week small{min-height:3.2em}
+.cm-wk:hover,.cm-node:hover{transform:translateY(-2px)}
+@media(max-width:1180px){.portal{margin:18px 20px 0;padding:28px}}
+@media(max-width:900px){.portal{grid-template-columns:1fr;gap:24px}}
+@media(max-width:640px){.portal{margin:12px;padding:20px 16px}.portal h1{font-size:clamp(21px,6.6vw,30px)}.portal p{font-size:14px}.portal p br{display:none}.portal .actions{gap:5px}.portal .actions a{font-size:12px;padding:8px 7px}.map-grid a{padding:10px;font-size:14px}.map-grid{gap:7px}.wrap{padding-inline:12px}.wrap .sect-h small{font-size:13px}.cm-weeks{grid-template-columns:repeat(3,minmax(0,1fr))}.week .weeks{gap:3px}.weeks span{font-size:11px}}

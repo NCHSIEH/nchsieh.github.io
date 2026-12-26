@@ -32,12 +32,18 @@
   const KD = { 發: ['發布', 'blue'], 交: ['繳交／發表', 'bad'], 事: ['要做的事', 'gray'] };
   (function () {
     let cur = 1; const out = h('div', { class: 'cm-out', 'aria-live': 'polite' }), grid = h('div', { class: 'cm-weeks' });
+    const week = $('#week')
+    week.oninput = () => { cur = Number(week.value); draw(); }
     const btns = WK.map(w => { const [c, bg] = PC[w[2]], due = w[5].some(m => m[0] === '交'), pub = w[5].some(m => m[0] === '發');
       const b = h('button', { class: 'cm-wk', style: { background: bg, borderColor: c }, 'aria-label': `第 ${w[0]} 週 ${w[3]}${due ? '，有繳交或發表' : ''}${pub ? '，有作業發布' : ''}` }, h('span', { class: 'n', style: { color: c } }, 'W' + w[0]), h('b', null, w[3].replace('・', '・\u200b')), h('span', { class: 'mk' }, due ? h('i', { class: 'due' }, '交') : '', pub ? h('i', { class: 'pub' }, '發') : ''));
       b.onclick = () => { cur = w[0]; draw(); }; grid.append(b); return b; });
     function draw() {
       btns.forEach((b, i) => { b.classList.toggle('on', i + 1 === cur); b.setAttribute('aria-pressed', i + 1 === cur); });
       const w = WK[cur - 1]; out.innerHTML = '';
+      week.value = cur;
+      $('.week output').textContent = '第 '+cur+' 週 · '+w[1];
+      $('.week small').textContent = w[4];
+      $('.weeks').innerHTML = WK.map(row=>'<span class="'+row[2]+(row[0]===cur?' active':'')+'">'+row[0]+'</span>').join('');
       out.append(h('div', { class: 'row' }, h('b', { style: { fontSize: '18px' } }, `第 ${w[0]} 週：${w[4]}`)),
         h('div', { class: 'row', style: { margin: '4px 0 8px' } }, h('span', { class: 'tag', style: { background: PC[w[2]][1], color: PC[w[2]][0] } }, PN[w[2]]), h('span', { style: { fontSize: '14px', color: 'var(--muted)' } }, `2027/${w[1]}（週四，暫定）`)));
       if (!w[5].length) out.append(h('p', { class: 'cm-ms' }, '這一週沒有作業發布或繳交。'));
