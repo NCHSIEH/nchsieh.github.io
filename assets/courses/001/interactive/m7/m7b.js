@@ -12,6 +12,29 @@
   // ================= P09 Temperature =================
   (function () {
     const W = ['穩定', '良好', '改善', '惡化', '波動', '起伏'], Z = [2.0, 1.5, 1.4, .8, .6, .5]; let T = .7, P = 1, seed = 1; const ctl = h('div'), out = h('div');
+    // The preview uses the same scores and temperature function as the full lab.
+    (function previewTemperature(){
+      const panel=document.querySelector('.cover .demo');
+      if(!panel) return;
+      const range=panel.querySelector('input'), chart=panel.querySelector('svg');
+      function update(){
+        const temp=Number(range.value), probs=softT(Z,temp);
+        panel.querySelector('output').textContent=temp.toFixed(1);
+        const percent=p=>(100*p).toFixed(1)+'%';
+        chart.setAttribute('aria-label',W.map((w,i)=>w+' '+percent(probs[i])).join('，'));
+        chart.innerHTML=W.map((w,i)=>{
+          const y=24*i+3;
+          return `<g transform="translate(0,${y})">
+            <text x="0" y="14">${w}</text>
+            <rect x="43" y="2" width="191" height="14" rx="4" fill="#ffffff17"/>
+            <rect x="43" y="2" width="${191*probs[i]}" height="14" rx="4" fill="${i===0?'#86e8da':'#91bdf8'}"/>
+            <text x="299" y="14" text-anchor="end">${percent(probs[i])}</text></g>`;
+        }).join('');
+        panel.querySelector('small').textContent='「穩定」被選中的機率為 '+percent(probs[0]);
+      }
+      range.addEventListener('input',update);
+      update();
+    })();
     function draw() { out.innerHTML = ''; const p = softT(Z, T), ord = p.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]); let c = 0; const nuc = new Set(); ord.forEach(([v, i]) => { if (c < P - 1e-9) { nuc.add(i); c += v; } }); const pn = p.map((v, i) => nuc.has(i) ? v : 0), sn = S.sum(pn), pf = pn.map(v => v / sn);
       const r = rng(seed * 97 + Math.round(T * 100)), draws = Array.from({ length: 20 }, () => W[samp(pf, r)]), uniq = new Set(draws).size;
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, ttl(`Temperature ${T.toFixed(1)}、Top-p ${P.toFixed(2)} 之下的機率`), bars(W.map((w, i) => [w, p[i], i === 0, !nuc.has(i)]))), h('div', null, ttl('「這位病人的病情 ___」抽樣 20 次'), h('div', { style: { margin: '6px 0' } }, draws.map(d => tok(d, { bg: d === '穩定' ? '#d7ece9' : d === '惡化' ? '#fbe3df' : undefined }))), kpi(['出現幾種不同的詞', String(uniq), uniq > 3 ? 'bad' : 'good'], ['候選池（Top-p 內）', nuc.size + ' 個']))),
@@ -41,7 +64,7 @@
     const A = { out: null, zh: null, n: 500, lock: null }; const out = h('div');
     function draw() { out.innerHTML = ''; const Q = [['out', '① 資料能不能出機構？', '真實病歷一律不送進雲端 API；去掉姓名後，仍要確認機構的資安規定', ['可以（公開或虛構資料）', '不可以']], ['zh', '② 台灣的用語和規定，它答得好嗎？用自己的題目測過了嗎？', '國際排行榜多用英文題目。任務一先做 10 題，期末專題再擴充到 20 題', ['測過了', '還沒']], ['lock', '④ 以後換得掉嗎？有沒有只能用某一家的功能？', '知識庫、提示詞和測試題，要和模型分開保存', ['沒有，好換', '有']]];
       Q.forEach(([k, q, d, o]) => out.append(h('div', { style: { padding: '7px 4px', borderBottom: '1px solid var(--line)' } }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('b', null, q), h('div', { style: { fontSize: '13px', color: 'var(--muted)' } }, d)), seg(o.map((t, i) => [i, t]), () => A[k], v => A[k] = v, draw)))));
-      out.append(h('div', { style: { padding: '7px 4px' } }, h('b', null, '③ 用量變大，付得起嗎？'), slider('預期每天問答次數', 50, 20000, 50, () => A.n, v => A.n = v, draw), h('span', { style: { fontSize: '13px', color: 'var(--muted)', marginLeft: '8px' } }, `以第 04 節的單次 US$0.000627 估算：雲端月成本 ≈ US$${(A.n * 30 * .000627).toFixed(1)}；如果是 Agent、每次跑 5 輪，約 US$${(A.n * 30 * .000627 * 5).toFixed(0)}`)));
+      out.append(h('div', { style: { padding: '7px 4px' } }, h('b', null, '③ 用量變大，付得起嗎？'), slider('預期每天問答次數', 50, 20000, 50, () => A.n, v => A.n = v, draw), h('span', { style: { fontSize: '13px', color: 'var(--muted)', marginLeft: '8px' } }, `以第 02 節的單次 US$0.000627 估算：雲端月成本 ≈ US$${(A.n * 30 * .000627).toFixed(1)}；如果是 Agent、每次跑 5 輪，約 US$${(A.n * 30 * .000627 * 5).toFixed(0)}`)));
       out.insertBefore(out.children[3], out.children[2]); const cand = [['雲端 API', A.out !== 1, '能力最強、上手最快；按 token 計費'], ['本地 Ollama（7B–8B）', true, '資料留在自己的電腦；能力中等，台灣用語要另外測'], ['私有雲／地端企業版', true, '依合約和設定限定範圍；花費高、要採購']];
       out.append(h('div', { class: 'grid3', style: { marginTop: '8px' } }, cand.map(([n, ok, d]) => h('div', { style: { border: '2px solid ' + (ok ? C.accent : C.bad), borderRadius: '10px', padding: '8px 10px', background: ok ? '#fff' : 'var(--bad-soft)', opacity: ok ? 1 : .7 } }, h('b', null, (ok ? '✓ ' : '✗ ') + n), h('div', { style: { fontSize: '13px', color: 'var(--muted)' } }, ok ? d : '資料不能出機構 → 直接排除')))),
         nt(A.out === 1 ? '第一題答「不可以」，雲端 API 就先排除，不管它多強。想先用本地模型遮掉個資、再送雲端，也要先經機構同意：遮掉姓名後，內容仍可能認得出是誰。' : A.zh === 1 ? '還沒測過就先別決定。拿自己的題目，每個模型都跑一次，再由人打分數（作業任務一就是做這件事）。' : A.lock === 1 ? '只能用某一家的功能，日後漲價或下架就很難換。' : '四個問題裡，沒有一題是「誰排行榜最高」。模型和價格變動很快，請以官方文件為準。', A.out === 1 ? 'bad' : A.zh === 1 || A.lock === 1 ? 'warn' : '')); }
@@ -181,7 +204,7 @@
     $('#w-hlog').append(out); draw();
   })();
   (function () {
-    const T = [['任務一　建立你自己的模型評測基準（40%）', '期末專題領域 10 題 → 一個雲端（免費額度）＋一個本地（Ollama）各問一次 → 逐題 ✔／△／✘ → 統計分布、200 字比較', '第 11 節'], ['任務二　幻覺觀察（30%）', '3 個知識庫外的問題 → 觀察會說不知道還是會編 → 每題問 5 次看是否一致 → 150 字', '第 10 節'], ['任務三　Ollama 本地部署（30%）', '安裝 Ollama 並下載至少一個模型 → 截圖 ollama list 與一次成功的對話 → 100 字：本地與雲端的差異', '第 12 節']];
+    const T = [['任務一　建立你自己的模型評測基準（40%）', '期末專題領域 10 題 → 一個雲端（免費額度）＋一個本地（Ollama）各問一次 → 逐題 ✔／△／✘ → 統計分布、200 字比較', '第 07 節'], ['任務二　幻覺觀察（30%）', '3 個知識庫外的問題 → 觀察會說不知道還是會編 → 每題問 5 次看是否一致 → 150 字', '第 06 節'], ['任務三　Ollama 本地部署（30%）', '安裝 Ollama 並下載至少一個模型 → 截圖 ollama list 與一次成功的對話 → 100 字：本地與雲端的差異', '第 08 節']];
     const st = Store.get('m7:tasks', {}); const out = h('div');
     function draw() { out.innerHTML = ''; T.forEach(([t, d, p], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m7:tasks', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '8px 4px', borderBottom: '1px solid var(--line)', cursor: 'pointer' } }, c, h('div', { style: { flex: 1 } }, h('b', { style: { textDecoration: st[i] ? 'line-through' : 'none' } }, t), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d)), h('span', { class: 'tag gray', style: { alignSelf: 'flex-start' } }, p))); });
       out.append(h('p', { class: 'ai' }, `已完成 ${T.filter((_, i) => st[i]).length} / 3。繳交：PDF 一份（截圖與表格），檔名 M7_學號_姓名.pdf；W13 上課前。不得使用任何真實病歷或個案資料，違者本次作業不計分。`)); }

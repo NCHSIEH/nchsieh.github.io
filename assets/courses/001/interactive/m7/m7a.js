@@ -96,7 +96,7 @@
     const L = [1000, 4000, 8000, 32000, 128000, 200000, 1000000]; let li = 3; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const n = L[li], b = h('div');
       lc(b, [{ pts: L.map((v, i) => [i, Math.log10(v)]), color: C.accent, w: 2, dots: true }, { pts: L.map((v, i) => [i, Math.log10(v * v)]), color: C.bad, w: 2.4, dots: true }], { w: 460, h: 230, xmin: 0, xmax: L.length - 1, ymin: 2, ymax: 12.5, xt: L.map((_, i) => i), xfmt: i => L[i] >= 1e6 ? '1M' : (L[i] / 1000) + 'k', yfmt: t => '10^' + Math.round(t), xl: '上下文長度（tokens）', legend: [['長度 n', C.accent], ['兩兩配對 n²', C.bad]], legW: 100, marks: [{ x: li, color: C.amber }] });
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi(['長度', n.toLocaleString() + ' tokens'], ['要算的配對數', n * n >= 1e9 ? (n * n / 1e9).toFixed(1) + ' 十億' : (n * n / 1e6).toFixed(1) + ' 百萬'], ['相對於 1k 的計算量', '×' + ((n / 1000) ** 2).toLocaleString(), 'bad']), nt('長度變 2 倍，要算的配對變 4 倍，所以長文比較慢、比較耗記憶體。帳單則是照 token 數算：長度 2 倍，費用約 2 倍。放得下也不代表用得好，中間的重點容易被忽略（第 15 節）。')))); }
+      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi(['長度', n.toLocaleString() + ' tokens'], ['要算的配對數', n * n >= 1e9 ? (n * n / 1e9).toFixed(1) + ' 十億' : (n * n / 1e6).toFixed(1) + ' 百萬'], ['相對於 1k 的計算量', '×' + ((n / 1000) ** 2).toLocaleString(), 'bad']), nt('長度變 2 倍，要算的配對變 4 倍，所以長文比較慢、比較耗記憶體。帳單則是照 token 數算：長度 2 倍，費用約 2 倍。放得下也不代表用得好，中間的重點容易被忽略（第 10 節）。')))); }
     ctl.append(row(slider('上下文長度', 0, L.length - 1, 1, () => li, v => li = v, draw, v => L[v].toLocaleString())));
     $('#w-quad').append(ctl, out); draw();
   })();
