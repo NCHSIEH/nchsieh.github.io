@@ -48,7 +48,7 @@
       const list = h('div', null, ST.slice(0, step + 1).map(([n, d], i) => h('div', { style: { display: 'flex', gap: '12px', padding: '8px 0', borderBottom: '1px solid var(--line)', alignItems: 'flex-start' } }, h('div', { style: { width: '96px', flex: 'none' } }, h('b', null, n), h('div', { style: { fontSize: '12px', color: 'var(--muted)' } }, d)), h('div', { style: { flex: 1 } }, view[i]))));
       const negLost = step >= 3 && negInStop;
       out.append(row(h('button', { class: 'btn sm', disabled: step === 0, onclick: () => { step--; draw(); } }, '← 上一步'), h('button', { class: 'btn primary sm', disabled: step === 5, onclick: () => { step++; draw(); } }, '下一步 →'), check('停用詞表裡含否定詞（很多現成詞表都是）', () => negInStop, v => negInStop = v, draw)), list,
-        step >= 3 ? nt(negLost ? '「否認」被當成停用詞刪掉，向量裡只剩「發燒」，意思就相反了。用別人的停用詞表之前，先把否定詞移出來。' : step === 5 ? '「否認」留下來了，但詞袋只記次數，看不出「否認」是在說「發燒」。補救的方法在第 07 節：N-gram 和否定標記。' : '「否認」留下來了。年齡、天數、日期改存成欄位，不混在詞裡。', negLost ? 'bad' : 'warn') : ''); }
+        step >= 3 ? nt(negLost ? '「否認」被當成停用詞刪掉，向量裡只剩「發燒」，意思就相反了。用別人的停用詞表之前，先把否定詞移出來。' : step === 5 ? '「否認」留下來了，但詞袋只記次數，看不出「否認」是在說「發燒」。補救的方法在第 04 節：N-gram 和否定標記。' : '「否認」留下來了。年齡、天數、日期改存成欄位，不混在詞裡。', negLost ? 'bad' : 'warn') : ''); }
     ctl.append(row(lbl('前處理技巧：轉小寫、去標點、斷詞、去停用詞、詞形還原（中文不需要）、詞性標註——每一個都有「什麼時候不要做」。')));
     $('#w-pipe').append(ctl, out); draw();
   })();
@@ -70,6 +70,33 @@
 
   // ================= P04 DTM =================
   const DOCS = ['病人 主訴 胸痛 三 天', '病人 主訴 頭痛 兩 天', '病人 否認 胸痛 但 有 頭痛', '護理 指導 衛教 出院 用藥'];
+  // Use the same corpus and normalized weights as the full TF-IDF exercise.
+  (function previewWords(){
+    const demo = document.querySelector('.cover .demo');
+    if(!demo) return;
+    const docs = DOCS.map(d=>d.split(' ')), result = tfidf(docs);
+    const buttons = docs[0].map(word=>{
+      const button = document.createElement('button');
+      button.textContent=word;
+      button.onclick=()=>select(word);
+      demo.querySelector('.words').append(button);
+      return button;
+    });
+    function select(word){
+      const j=result.V.indexOf(word), weight=result.M[0][j];
+      buttons.forEach(b=>b.setAttribute('aria-pressed',b.textContent===word));
+      demo.querySelector('output').textContent='TF-IDF　'+weight.toFixed(3);
+      demo.querySelector('.doc-grid').replaceChildren(...docs.map((doc,i)=>{
+        const cell=document.createElement('span'), found=doc.includes(word);
+        cell.classList.toggle('hit',found);
+        cell.textContent='D'+(i+1)+(found?' ✓':' –');
+        return cell;
+      }));
+      demo.querySelector('.meter i').style.width=(weight*100)+'%';
+      demo.querySelector('small').textContent='「'+word+'」出現在 '+result.df[j]+' / 4 篇，權重 '+weight.toFixed(3);
+    }
+    select('病人');
+  })();
   (function () {
     const D = DOCS.slice(); const out = h('div'), eds = h('div', { class: 'grid2' });
     D.forEach((d, i) => { const t = h('input', { type: 'text', value: d, style: { width: '100%', padding: '5px 8px', fontFamily: 'var(--mono)' } }); t.oninput = () => { D[i] = t.value; draw(); }; eds.append(h('label', { style: { fontSize: '13px' } }, `D${i + 1}　`, t)); });
@@ -174,6 +201,6 @@
       out.append(h('div', { class: 'grid2' }, h('div', null, cm, kpi(['準確率', (acc * 100).toFixed(1) + '%'], ['Precision', (pr * 100).toFixed(1) + '%'], ['Recall', (rc * 100).toFixed(1) + '%', rc < .7 ? 'bad' : 'good'], ['F1', (f1 * 100).toFixed(1) + '%'])), h('div', null, ttl('邏輯斯迴歸係數前十名（講義數值）'), cap(cf, 340))),
         nt(all ? '全部猜「否」：準確率 92%，但 Recall = 0——80 筆用藥相關事件一筆都沒抓到。所以準確率高，不代表模型好（M2-2）。' : `準確率 ${(acc * 100).toFixed(1)}% ，但漏掉 ${FN} 筆、誤報 ${FP} 筆。把門檻往左拉，Recall 會上升，Precision 會下降。哪一種錯比較嚴重，要和臨床單位先談好。右邊的詞都和用藥有關，方向合理；還要確認預測當時就有這些詞。`, all ? 'bad' : rc < .7 ? 'warn' : '')); }
     ctl.append(row(slider('判定門檻（分數）', -1, 2.5, .05, () => t, v => t = v, draw, v => (+v).toFixed(2)), check('基準線：全部猜「否」', () => all, v => all = v, draw)));
-    $('#w-cm').append(ctl, out, h('div', { class: 'concept' }, h('div', null, h('b', null, '一定要有的五樣'), '混淆矩陣；Precision／Recall／F1 並說明優先哪一個；類別分布；模型看重的前十個詞；各 3–5 筆假陽性與假陰性原文'), h('div', null, h('b', null, '加上這些更好'), '與基準線比較（全猜多數類、關鍵字規則）；不同子群的表現；標註一致性 Kappa（第 11 節）；什麼時候會錯；上線後誰監測'))); draw();
+    $('#w-cm').append(ctl, out, h('div', { class: 'concept' }, h('div', null, h('b', null, '一定要有的五樣'), '混淆矩陣；Precision／Recall／F1 並說明優先哪一個；類別分布；模型看重的前十個詞；各 3–5 筆假陽性與假陰性原文'), h('div', null, h('b', null, '加上這些更好'), '與基準線比較（全猜多數類、關鍵字規則）；不同子群的表現；標註一致性 Kappa（第 05 節）；什麼時候會錯；上線後誰監測'))); draw();
   })();
 })();

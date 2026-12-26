@@ -116,7 +116,7 @@
     const steps = ['開 M6_01，看 Text 物件怎麼建立', '執行 M6_08，看每一步怎麼處理文字', '逐一開關 Tokenize、Filter Stopwords、Stem，看詞表變化', '執行 M6_09，確認資料表 3,089 筆，看缺失值怎麼處理', '找出詞表在哪一步建立。正式評估要在每折訓練資料內建', '看混淆矩陣：好評差評各幾筆？Recall 各是多少？', '用 Alexa.csv 跑 verify_M6.py，和講義第 57 頁對照'];
     const st = Store.get('m6:labs', {}); const out = h('div');
     function draw() { out.innerHTML = ''; steps.forEach((s, i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m6:labs', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '8px', padding: '4px 0', fontSize: '14px', cursor: 'pointer' } }, c, h('span', { style: { textDecoration: c.checked ? 'line-through' : 'none' } }, `${i + 1}. ${s}`))); });
-      out.append(h('div', { class: 'mono', style: { fontSize: '12px', color: 'var(--muted)' } }, '範例 ▸ ML (AI Studio) ▸ M6. NLP 與文字探勘/ M6_01_建立文字物件_example.rmp、Alexa.csv、M6_08_文字物件處理_JobPosts.rmp、M6_09_情緒分析_Amazonalexa.rmp；另有 M6_15_郵件分類_maildemo.rmp（和第 09 節的手算比較）、M6_03_文件相似與分群_JobPosts.rmp（對應文件相似度）'), nt('預期：比較詞表大小與差評指標，觀察不同處理的影響；類別若不平衡，準確率會虛高。')); }
+      out.append(h('div', { class: 'mono', style: { fontSize: '12px', color: 'var(--muted)' } }, '範例 ▸ ML (AI Studio) ▸ M6. NLP 與文字探勘/ M6_01_建立文字物件_example.rmp、Alexa.csv、M6_08_文字物件處理_JobPosts.rmp、M6_09_情緒分析_Amazonalexa.rmp；另有 M6_15_郵件分類_maildemo.rmp（和第 05 節的手算比較）、M6_03_文件相似與分群_JobPosts.rmp（對應文件相似度）'), nt('預期：比較詞表大小與差評指標，觀察不同處理的影響；類別若不平衡，準確率會虛高。')); }
     $('#w-labs').append(out); draw();
   })();
   (function () {
@@ -140,7 +140,7 @@
     $('#w-t2').append(h('div', { class: 'grid2' }, h('label', { style: { fontSize: '13px' } }, '句子（一行一句，虛構）', ts), h('label', { style: { fontSize: '13px' } }, '自訂詞典（一行一詞）', td)), out); draw();
   })();
   (function () {
-    const T = [['任務一　前處理的影響實驗（40%）', 'Alexa.csv 和 verify_M6.py。用相同五折切分比較四組前處理，記錄準確率、差評 Recall 與 F1，寫 200 字分析。', '第 02、05 節'], ['任務二　中文斷詞與自訂詞典（35%）', '自寫 10 句含醫護術語的虛構句子 → jieba 預設斷詞 → 自訂詞典至少 15 個詞重新斷詞 → 前後對照表＋150 字', '第 03 節'], ['任務三　主題模型探索（25%）', '公開中文評論或問卷開放題（≥ 300 筆）→ NMF（Python）或 AI Studio LDA，主題數 3、5、8 → 人工命名並說明依據 → 150 字', '第 13 節']];
+    const T = [['任務一　前處理的影響實驗（40%）', 'Alexa.csv 和 verify_M6.py。用相同五折切分比較四組前處理，記錄準確率、差評 Recall 與 F1，寫 200 字分析。', '第 02、04 節'], ['任務二　中文斷詞與自訂詞典（35%）', '自寫 10 句含醫護術語的虛構句子 → jieba 預設斷詞 → 自訂詞典至少 15 個詞重新斷詞 → 前後對照表＋150 字', '第 03 節'], ['任務三　主題模型探索（25%）', '公開中文評論或問卷開放題（≥ 300 筆）→ NMF（Python）或 AI Studio LDA，主題數 3、5、8 → 人工命名並說明依據 → 150 字', '第 06 節']];
     const st = Store.get('m6:tasks', {}); const out = h('div');
     function draw() { out.innerHTML = ''; T.forEach(([t, d, p], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m6:tasks', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '8px 4px', borderBottom: '1px solid var(--line)', cursor: 'pointer' } }, c, h('div', { style: { flex: 1 } }, h('b', { style: { textDecoration: st[i] ? 'line-through' : 'none' } }, t), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d)), h('span', { class: 'tag gray', style: { alignSelf: 'flex-start' } }, p))); });
       out.append(h('p', { class: 'ai' }, `已完成 ${T.filter((_, i) => st[i]).length} / 3。繳交：PDF 一份（流程截圖與結果表），檔名 M6_學號_姓名.pdf；W12 上課前。★ 一律使用公開資料集或虛構資料。`)); }
