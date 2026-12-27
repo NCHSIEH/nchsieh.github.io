@@ -18,6 +18,44 @@
     let vi = 0, lv = '', id = '一般戶', mobile = false, res = null, test = null, showCode = false; const ctl = h('div'), out = h('div');
     const calc = (ver, L, I) => { if (!L) return ver.val ? { msg: '請先選擇 CMS 等級' } : { amount: NaN, copay: NaN }; const n = +L; if (ver.l8 && !(n < 8)) return { msg: '查無資料' }; const r = ver.low && I === '第 1 類' ? .16 : RATE[I]; return { amount: TABLE[n], copay: Math.round(TABLE[n] * r), rate: r }; };
     const money = (ver, x) => Number.isNaN(x) ? 'NaN' : ver.fmt ? x.toLocaleString('en-US') : String(x);
+    function runTests(ver) {
+      const test = []; [2, 3, 4, 5, 6, 7, 8].forEach(L => IDS.forEach(I => { const g = calc(ver, String(L), I), [expA,expC] = [[10020, 1603], [10020, 501], [10020, 0], [15460, 2474], [15460, 773], [15460, 0], [18580, 2973], [18580, 929], [18580, 0], [24100, 3856], [24100, 1205], [24100, 0], [28070, 4491], [28070, 1404], [28070, 0], [32090, 5134], [32090, 1605], [32090, 0], [36180, 5789], [36180, 1809], [36180, 0]][(L-2)*3+IDS.indexOf(I)]; test.push({ L, I, ok: !g.msg && g.amount === expA && g.copay === expC, got: g.msg || `${money(ver, g.amount)}／${money(ver, g.copay)}`, exp: `${expA.toLocaleString()}／${expC.toLocaleString()}` }); }));
+      return test;
+    }
+    const preview = document.querySelector('.versions');
+    if (preview) {
+      const buttons = [...preview.querySelectorAll('button')];
+      function showTests(index) {
+        const version = [0,3,4][index];
+        const results = runTests(V[version]);
+        document.querySelector(".test-link").onclick = () => {
+          vi = version;
+          res = null;
+          test = results;
+          build();
+          draw();
+        };
+        const count = results.filter(t=>t.ok).length;
+        buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+        document.querySelector('#passed').textContent = count + ' / 21 通過';
+        const matrix = document.querySelector('#matrix');
+        matrix.replaceChildren(h('strong',null,'等級'),...[2,3,4,5,6,7,8].map(level=>h('span',null,String(level))));
+        for (const identity of IDS) {
+          matrix.append(h('strong',null,identity));
+          for (const t of results.filter(t=>t.I===identity)) {
+            const label = identity+' 第 '+t.L+' 級'+(t.ok?'通過':'未通過');
+            matrix.append(h('i',{class:t.ok?'':'miss',title:label,'aria-label':label},t.ok?'✓':'×'));
+          }
+        }
+        document.querySelector('.diagnosis').textContent = [
+          '第 1 類自付額算錯，第 8 級三種身分都查不到資料。',
+          '自付額已修正，但程式只接受小於 8 的等級。第 8 級仍有三組未通過。',
+          '程式已納入第 8 級，21 組金額都符合講義。接著試試沒選等級就按試算。'
+        ][index];
+      }
+      buttons.forEach((button,index)=>button.onclick=()=>showTests(index));
+      showTests(0);
+    }
     function build() { ctl.innerHTML = ''; ctl.append(row(lbl('版本：'), ...V.map((v, i) => h('button', { class: 'btn sm' + (i === vi ? ' on' : ''), onclick: () => { vi = i; res = null; test = null; build(); draw(); } }, v.n)), check('手機尺寸', () => mobile, x => mobile = x, draw), check('看 AI 寫的關鍵程式碼', () => showCode, x => showCode = x, draw)), V[vi].d ? nt(V[vi].d) : ''); }
     function draw() {
       out.innerHTML = ''; const ver = V[vi];
@@ -31,7 +69,7 @@
         else box2.append(h('div', { style: { background: '#eef3f2', padding: '6px 10px', borderRadius: '6px' } }, '每月額度上限 ', h('b', null, money(ver, r.amount) + ' 元')), h('div', { style: { background: '#eef3f2', padding: '6px 10px', borderRadius: '6px' } }, '自付額 ', h('b', null, money(ver, r.copay) + ' 元'), Number.isNaN(r.copay) ? '' : `（${Math.round(r.rate * 100)}%）`));
         app.append(box2); if (ver.svc && !r.msg && !Number.isNaN(r.amount)) app.append(h('div', { style: { marginTop: '8px', fontSize: '14px' } }, '服務類別示例（資格另核）：', SVC.map(x => tok(x)))); }
       app.append(h('div', { style: { marginTop: '10px', fontSize: '12px', color: 'var(--muted)' } }, '課堂練習採四捨五入。給付辦法附表五規定無條件捨去，21 格中有 5 格會少 1 元，請勿以此核定費用。'));
-      const testBtn = h('button', { class: 'btn' }, '▶ 跑 21 種組合（對照講義額度表）'); testBtn.onclick = () => { test = []; [2, 3, 4, 5, 6, 7, 8].forEach(L => IDS.forEach(I => { const g = calc(ver, String(L), I), [expA,expC] = [[10020, 1603], [10020, 501], [10020, 0], [15460, 2474], [15460, 773], [15460, 0], [18580, 2973], [18580, 929], [18580, 0], [24100, 3856], [24100, 1205], [24100, 0], [28070, 4491], [28070, 1404], [28070, 0], [32090, 5134], [32090, 1605], [32090, 0], [36180, 5789], [36180, 1809], [36180, 0]][(L-2)*3+IDS.indexOf(I)]; test.push({ L, I, ok: !g.msg && g.amount === expA && g.copay === expC, got: g.msg || `${money(ver, g.amount)}／${money(ver, g.copay)}`, exp: `${expA.toLocaleString()}／${expC.toLocaleString()}` }); })); draw(); };
+      const testBtn = h('button', { class: 'btn' }, '▶ 跑 21 種組合（對照講義額度表）'); testBtn.onclick = () => { test = runTests(ver); draw(); };
       out.append(app, row(testBtn, lbl('邊界值、每一種組合、手機畫面、什麼都不選就按、免責聲明——五個一定要自己試的情境。')));
       if (test) { const bad = test.filter(t => !t.ok);
         out.append(h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, h('th', null, '等級'), IDS.map(I => h('th', null, I))), [2, 3, 4, 5, 6, 7, 8].map(L => h('tr', null, h('td', { style: { fontWeight: 600 } }, `第 ${L} 級`), IDS.map(I => { const t = test.find(x => x.L === L && x.I === I); return h('td', { class: t.ok ? 'ok' : 'miss', style: { fontSize: '12.5px', textAlign: 'left', fontWeight: 400 } }, t.ok ? '✓ ' + t.got : `✗ ${t.got}（應為 ${t.exp}）`); }))))),
