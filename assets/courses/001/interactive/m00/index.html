@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>00 課程地圖 · 互動學習</title>
+<title>00 課程介紹 · 互動學習</title>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
 .cm-out{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 16px}
@@ -31,56 +31,104 @@
 .cm-ck{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.cm-ck input{width:22px;height:22px;margin:3px 0 0}.cm-ck p{margin:2px 0 0;font-size:14.5px;color:var(--muted)}.cm-ck label{cursor:pointer}
 @media(max-width:640px){.cm-weeks{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.cm-wk b{font-size:12.5px;white-space:normal;word-break:keep-all;text-align:center;line-height:1.25}.cm-nodes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cm-as{grid-template-columns:8px minmax(0,1fr) 44px 74px}.cm-as>i{grid-row:1/3;height:100%}.cm-as .d{grid-column:2/5;grid-row:2;font-size:13.5px}}
-</style><link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/portal.css"></head>
+</style><link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/portal.css"><style>
+nav.side .n{min-width:43px;white-space:nowrap}
+.cover h1 span{display:block;font-size:.72em;color:#98e6df;margin-top:5px}
+.cover .intro{flex:1}
+.cover .week{width:42%;min-width:300px}
+.weeks button{padding:0;background:#365f96;color:white;border:1px solid transparent;border-radius:5px;font:600 14px var(--mono);aspect-ratio:1;cursor:pointer}
+.weeks button.B{background:#964926}.weeks button.C{background:#12696d}.weeks button.X{background:#596883}
+.weeks button.active{background:#94eee3;color:#14274a;outline:2px solid white}
+.weeks button:focus-visible,.weeks button:hover{border-color:white;outline:2px solid #ffcf75}
+.week a{display:block;text-align:center;font-size:14px;color:#a7f2e6;margin-top:8px}
+.cm-files{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cm-files a{font-size:14px;font-weight:700;flex:1 1 180px;border:1px solid #ccdaeb;border-radius:10px;padding:11px;background:white;text-align:center;text-decoration:none}
+.cm-files a:hover{border-color:#2c67b5}
+.cm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cm-tabs button{border:1px solid #b9cadf;padding:9px 14px;border-radius:8px;font-weight:700;color:#223e66;background:white;cursor:pointer}
+.cm-tabs button[aria-pressed=true]{background:var(--chapter);color:white;border-color:var(--chapter)}
+.cm-answer{background:#f1f5fb;padding:16px 18px;border-radius:9px;line-height:1.85}
+.cm-answer b{color:var(--chapter);font-size:18px;display:block}
+.cm-answer p{margin:5px 0}
+.cm-answer a{font-weight:700}
+@media(max-width:950px){.cover{flex-direction:column;align-items:stretch}.cover .week{width:100%;min-width:0}}
+@media(max-width:520px){.cover .actions a{padding:8px;font-size:13px}.cover .week{padding:12px}.weeks button{font-size:12px}.ph .num{font-size:14px}.cm-tabs button{font-size:14px;padding:8px 10px}.cm-files{gap:5px}.cm-files a{padding:8px}}
+</style></head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
-  <span class="meta">/ 00 課程地圖</span>
+  <span class="meta">/ 00 課程介紹</span>
   <span class="sp"></span>
-  <span class="meta" id="ptxt">完成 0 / 4</span><div class="pbar"><i id="pbar"></i></div>
+  <span class="meta" id="ptxt">完成 0 / 10</span><div class="pbar"><i id="pbar"></i></div>
 </div></div>
 
 <div class="layout">
-<nav class="side" id="side"><div class="mh">00 · 4 個段落</div></nav>
+<nav class="side" id="side"></nav>
 <main>
   <header class="mhero" id="overview"><div class="cover"><div class="intro">
     <div class="code">COURSE MAP · 2027 SPRING</div>
-    <h1>00　課程地圖</h1>
-    <p>選一週，查看上課主題與作業期限。<br>再從單元因果圖找出需要先學的內容。</p>
-<div class="actions"><a href="#p01">查週次　↓</a><a href="#p03">試算成績</a><a href="#p04">第一週檢核</a></div></div>
-<div class="demo week"><div><label for="week">學期進度</label><output for="week"></output></div>
-<div class="weeks" aria-hidden="true"></div><input id="week" type="range" min="1" max="18" value="1"><small aria-live="polite"></small></div>
-</div><small>日期暫定，依學校校曆調整。</small>
+    <h1>資料科學<span>00　課程介紹</span></h1>
+    <p>選一個照護問題，用三種方法各解一次。<br>從預測需求、比較模型，到做出能查證來源的 AI 助理。</p>
+<div class="actions"><a href="#p01">查週次</a><a href="#p03">試算成績</a><a href="#p04">第一週檢核</a></div></div>
+<div class="demo week"><div><label for="week">18 週課程地圖</label><output for="week"></output></div>
+<div class="weeks" role="group" aria-label="選擇週次"></div><input id="week" type="range" min="1" max="18" value="1"><small aria-live="polite"></small><a href="#p01">查看本週任務與繳交項目 →</a></div>
+</div><div class="cm-files"><a href="../../00._課程介紹/00._課程介紹.pdf" target="_blank" rel="noopener">課程介紹 · 39 頁 ↗</a><a href="../../00._課程因果導引圖/00._課程因果導引圖.pdf" target="_blank" rel="noopener">因果導引圖 · 11 頁 ↗</a><a href="../../00._課程整體設計圖（A1_海報）/00._課程整體設計圖（A1_海報）.pdf" target="_blank" rel="noopener">整體設計圖 · A1 ↗</a></div><small>日期暫定，依學校校曆調整。</small>
   </header>
 
-  <section class="part" data-part-number="00.1" style="--chapter:#2c67b5" id="p01" data-t="週次時間軸">
-    <div class="ph"><span class="num">00.1</span><div><h2>18 週要上什麼、交什麼</h2><div class="en">SCHEDULE</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應《課程介紹》第 20–22 頁</p>
+  <section class="part" data-part-number="00.1" style="--chapter:#2c67b5" data-group="課程架構與選題" id="purpose" data-t="課程定位">
+<div class="ph"><span class="num">00.1</span><div><h2>課程定位</h2></div></div><p class="ai">《課程介紹》第 3–5 頁</p><div class="wd"><div class="wh"><h3>廠商說模型的準確率有 95%，你會先問什麼？</h3></div><div id="w-purpose"></div></div>
+</section>
+<section class="part" data-part-number="00.2" style="--chapter:#0e7a84" id="phases" data-t="三階段課程架構">
+<div class="ph"><span class="num">00.2</span><div><h2>三階段課程架構</h2></div></div><p class="ai">《課程介紹》第 6–8 頁</p><div class="wd"><div class="wh"><h3>選一個階段，看看課堂要練什麼，以及何時繳交成果。</h3></div><div id="w-phases"></div></div>
+</section>
+<section class="part" data-part-number="00.3" style="--chapter:#6b49a8" id="p02" data-t="單元因果圖">
+
+    <div class="ph"><span class="num">00.3</span><div><h2>每個單元為什麼排在這裡</h2><div class="en">WHY THIS ORDER</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">《課程介紹》第 9–14 頁　·　《課程因果導引圖》第 3–7 頁</p>
+    <p class="one">13 份正課講義分成 14 個教學單元。M9 分兩次上課，第 10 週談偏誤與公平性，第 16 週談解釋與責任。</p>
+    <div class="wd"><div class="wh"><h3>點一個單元，看它前後接誰</h3><span class="tag amber">互動</span></div><p class="hint">從「要先會」回頭複習，從「會用在」知道以後哪裡會用到。關係依各單元講義第 3 頁整理。</p><div id="w-graph"></div></div>
+
+</section>
+<section class="part" data-part-number="00.4" style="--chapter:#2c7a4b" id="project" data-t="一個問題，三種解法">
+<div class="ph"><span class="num">00.4</span><div><h2>一個問題，三種解法</h2></div></div><p class="ai">《課程介紹》第 15–18 頁</p><div class="wd"><div class="wh"><h3>哪些長照新個案在三個月內會需要更多服務？</h3></div><div id="w-project"></div></div>
+</section>
+<section class="part" data-part-number="00.5" style="--chapter:#94680c" data-group="進度、工具與評量" id="p01" data-t="十八週進度">
+
+    <div class="ph"><span class="num">00.5</span><div><h2>18 週要上什麼、交什麼</h2><div class="en">SCHEDULE</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">《課程介紹》第 19–22 頁</p>
     <p class="one">18 週分成三個階段，最後一週是彈性週。點任一週，看上哪個單元、要發布或繳交什麼。</p>
     <div class="wd"><div class="wh"><h3>點一週，看那週的安排</h3><span class="tag amber">互動</span></div><p class="hint">日期以週四推估，屬於暫定。實際上課日以學校行事曆為準。</p><div id="w-weeks"></div></div>
-  </section>
-  <section class="part" data-part-number="00.2" style="--chapter:#0e7a84" id="p02" data-t="單元因果圖">
-    <div class="ph"><span class="num">00.2</span><div><h2>每個單元為什麼排在這裡</h2><div class="en">WHY THIS ORDER</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應《課程因果導引圖》第 4–7 頁</p>
-    <p class="one">前面單元學到的能力，會用在後面的單元。M1 資料工程被用到最多次。</p>
-    <div class="wd"><div class="wh"><h3>點一個單元，看它前後接誰</h3><span class="tag amber">互動</span></div><p class="hint">從「要先會」回頭複習，從「會用在」知道以後哪裡會用到。關係依各單元講義第 3 頁整理。</p><div id="w-graph"></div></div>
-  </section>
-  <section class="part" data-part-number="00.3" style="--chapter:#6b49a8" id="p03" data-t="評量總覽與試算">
-    <div class="ph"><span class="num">00.3</span><div><h2>六項評量，合計 100%</h2><div class="en">ASSESSMENT</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應《課程介紹》第 26–27 頁</p>
+
+</section>
+<section class="part" data-part-number="00.6" style="--chapter:#bf541d" id="tools" data-t="六項工具分工">
+<div class="ph"><span class="num">00.6</span><div><h2>六項工具分工</h2></div></div><p class="ai">《課程介紹》第 23–24 頁</p><div class="wd"><div class="wh"><h3>選擇工具，確認用途與準備時間。</h3></div><div id="w-tools"></div></div>
+</section>
+<section class="part" data-part-number="00.7" style="--chapter:#94680c" id="p03" data-t="評量與成績試算">
+
+    <div class="ph"><span class="num">00.7</span><div><h2>六項評量，合計 100%</h2><div class="en">ASSESSMENT</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">《課程介紹》第 25–28 頁</p>
     <p class="one">沒有期末考。Task 1 和期末專題合計占 60%，兩項都用你的主線題目。</p>
     <div class="wd"><div class="wh"><h3>填入分數，試算目前總分</h3><span class="tag amber">互動</span></div><p class="hint">每項填 0–100 分。分數只存在這個瀏覽器，不會上傳；正式成績以老師公告為準。</p><div id="w-score"></div></div>
-  </section>
-  <section class="part" data-part-number="00.4" style="--chapter:#af511a" id="p04" data-t="第一週檢核清單">
-    <div class="ph"><span class="num">00.4</span><div><h2>第一週要準備的五件事</h2><div class="en">FIRST WEEK</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應《課程介紹》第 36 頁</p>
+  <div class="wd"><div class="wh"><h3>單份作業怎麼評分？</h3></div><div id="w-rubric"></div></div>
+</section>
+<section class="part" data-part-number="00.8" style="--chapter:#2c67b5" data-group="資源與課前準備" id="materials" data-t="教材與資源">
+<div class="ph"><span class="num">00.8</span><div><h2>教材與資源</h2></div></div><p class="ai">《課程介紹》第 29–30 頁</p><div class="wd"><div class="wh"><h3>準備上課、找範例或動手做專題，你現在需要哪一種教材？</h3></div><div id="w-materials"></div></div><div class="cm-files"><a href="../../00._課程介紹/00._課程介紹.pdf" target="_blank" rel="noopener">課程介紹 · 39 頁 ↗</a><a href="../../00._課程因果導引圖/00._課程因果導引圖.pdf" target="_blank" rel="noopener">因果導引圖 · 11 頁 ↗</a><a href="../../00._課程整體設計圖（A1_海報）/00._課程整體設計圖（A1_海報）.pdf" target="_blank" rel="noopener">整體設計圖 · A1 ↗</a></div>
+</section>
+<section class="part" data-part-number="00.9" style="--chapter:#bc3838" id="ethics" data-t="學術誠信與資料規範">
+<div class="ph"><span class="num">00.9</span><div><h2>學術誠信與資料規範</h2></div></div><p class="ai">《課程介紹》第 31–32 頁</p><div class="wd"><div class="wh"><h3>專題發表前，遇到這些情境該怎麼處理？</h3></div><div id="w-ethics"></div></div>
+</section>
+<section class="part" data-part-number="00.10" style="--chapter:#2c7a4b" id="p04" data-t="第一週準備與學習建議">
+
+    <div class="ph"><span class="num">00.10</span><div><h2>第一週準備與後續檢核</h2><div class="en">FIRST WEEK</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">《課程介紹》第 33–39 頁</p>
     <p class="one">不必一次裝好所有東西。先顧好筆電、AI Studio 和題目，帳號最後再辦。</p>
     <div class="wd"><div class="wh"><h3>做完一項勾一項</h3><span class="tag amber">可勾選</span></div><p class="hint">勾選紀錄只存在這個瀏覽器。</p><div id="w-first"></div></div>
-  </section>
+  <div class="wd"><div class="wh"><h3 id="compare-link">模型越大，預測就越準嗎？</h3></div><div id="w-compare"></div></div>
+</section>
 </main>
 </div>
 <script src="../assets/common.js?v=m0rev2"></script>
-<script src="m00.js?v=week18v1"></script>
+<script src="m00.js?v=course00rev3"></script>
 <script src="../assets/course-nav.js"></script>
 </body>
 </html>

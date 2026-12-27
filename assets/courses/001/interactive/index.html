@@ -57,7 +57,14 @@
 @media(max-width:420px){.topbar .brand{white-space:normal;font-size:14px}.topbar .meta,.topbar .sp{display:none}.wrap{padding-inline:12px}.hero>*{min-width:0}.mods{grid-template-columns:minmax(0,1fr)}#downloads{padding:12px}#downloads small{font-size:11px}}
 @media(max-width:370px){#downloads .dl-row{grid-template-columns:1fr}#downloads a{flex-direction:row;padding:9px 12px}.hero h1{font-size:26px}}
 </style>
-<style>#downloads .flow-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}#downloads .flow-tools b{grid-column:1/-1}#downloads .flow-tools a{gap:8px;flex-wrap:wrap}@media(max-width:760px){#downloads .flow-tools{grid-template-columns:1fr}}</style><link rel="stylesheet" href="assets/course.css"><link rel="stylesheet" href="assets/portal.css"></head>
+<style>#downloads .flow-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}#downloads .flow-tools b{grid-column:1/-1}#downloads .flow-tools a{gap:8px;flex-wrap:wrap}@media(max-width:760px){#downloads .flow-tools{grid-template-columns:1fr}}</style><link rel="stylesheet" href="assets/course.css"><link rel="stylesheet" href="assets/portal.css"><style>
+.portal .map-grid a{display:flex;align-items:center;gap:9px;padding:10px;font-size:14px}
+.portal .map-grid b{margin:0;white-space:nowrap;font-size:13px}
+.portal .map-grid{gap:7px;grid-template-columns:1fr 1fr}
+@media(min-width:961px){.portal{grid-template-columns:1fr 1.22fr}}
+@media(max-width:960px){.portal{grid-template-columns:1fr}}
+@media(max-width:540px){.portal .map-grid a{display:grid;padding:8px;gap:3px;font-size:13px}}
+</style></head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="./"><span class="dot">DS</span>資料科學 2027 Spring · 互動學習站</a>
@@ -69,8 +76,8 @@
  <h1>資料科學<span>互動學習站</span></h1>
  <p>從整理門診資料到建立預測模型，跟著講義動手做。<br>先選一個單元，或從第 1 週開始。</p>
  <div class="actions"><a href="m0/">開始 M0　→</a><a href="#courses">課程單元</a><a href="#downloads">教材與範例下載 ↓</a></div></div>
- <nav aria-label="課程地圖"><a class="map-title" href="m00/">00　課程地圖 <span>查看 18 週 →</span></a>
- <div class="map-grid"><a href="m00/#p01"><b>00.1</b>週次時間軸</a><a href="m00/#p02"><b>00.2</b>單元因果圖</a><a href="m00/#p03"><b>00.3</b>評量總覽與試算</a><a href="m00/#p04"><b>00.4</b>第一週檢核清單</a></div></nav>
+ <nav aria-label="課程地圖"><a class="map-title" href="m00/">00　課程介紹 <span>進入課程地圖 →</span></a>
+ <div class="map-grid"><a href="m00/#purpose"><b>00.1</b>課程定位</a><a href="m00/#phases"><b>00.2</b>三階段課程架構</a><a href="m00/#p02"><b>00.3</b>單元因果圖</a><a href="m00/#project"><b>00.4</b>一個問題，三種解法</a><a href="m00/#p01"><b>00.5</b>十八週進度</a><a href="m00/#tools"><b>00.6</b>六項工具分工</a><a href="m00/#p03"><b>00.7</b>評量與成績試算</a><a href="m00/#materials"><b>00.8</b>教材與資源</a><a href="m00/#ethics"><b>00.9</b>學術誠信與資料規範</a><a href="m00/#p04"><b>00.10</b>第一週準備與學習建議</a></div></nav>
 </header>
 
 <main class="wrap">
@@ -85,7 +92,7 @@
 <h2 id="dl-title">教材與範例下載中心</h2>
 <div class="flow-tools"><b>AI Studio 專案檔（RMP）</b><a id="all-rmp" href="downloads/AI-Studio-118-RMP.zip" download>118 個流程與資料 <small>49.3 MiB ↓</small></a><a id="extra-rmp" href="downloads/AI-Studio-6.zip" download>補充 6 個與資料 <small>ZIP ↓</small></a></div><p>每個流程各有一個資料夾，內含 RMP、使用說明及所需外部資料。內建 Samples、擴充套件和預訓練權重由 AI Studio 環境提供。補充包內含 M5 英荷翻譯、M6 影評與郵件練習、Titanic 範例。M6 附示範資料，不含原始影評與郵件。</p><div class="flow-tools"><b>AI Studio 流程圖與算子說明</b><a id="flow-list" href="guides/index.html">查詢 118 個範例 <small>PNG・Word・PDF →</small></a><a id="flow-zip" href="guides/AI-Studio-118.zip" download>全部圖文下載 <small>ZIP · 54.5 MiB ↓</small></a></div>
 <p><a href="rmp.html" style="display:inline-block;font-weight:700;text-decoration:underline">查詢 118 個 AI Studio 流程、新舊檔名與所需資料 →</a><br>選擇章節下載講義。各單元的 AI Studio 包已含流程所需練習資料。「實作資料」可供單獨取用。請先解壓縮並閱讀資料夾中的 README。</p>
-<div class="dl-row"><b><span>00</span>課程介紹</b><a href="../00._課程介紹/00._課程介紹.pdf" download="00. 課程介紹.pdf" aria-label="下載 00 講義 PDF 1.4 MB">講義 PDF<small>1.4 MB ↓</small></a><a href="../00._課程因果導引圖/00._課程因果導引圖.pdf" download="00. 課程因果導引圖.pdf" aria-label="下載 00 因果導引圖 PDF 859 KB">因果導引圖<small>859 KB ↓</small></a><a href="../00._課程整體設計圖（A1_海報）/00._課程整體設計圖（A1_海報）.pdf" download="00. 課程整體設計圖（A1 海報）.pdf" aria-label="下載 00 A1 海報 PDF 472 KB">A1 海報<small>472 KB ↓</small></a></div>
+<div class="dl-row"><b><span>00</span>課程介紹</b><a href="../00._課程介紹/00._課程介紹.pdf" download="00. 課程介紹.pdf" aria-label="下載 00 講義 PDF 1.6 MB">講義 PDF<small>1.6 MB ↓</small></a><a href="../00._課程因果導引圖/00._課程因果導引圖.pdf" download="00. 課程因果導引圖.pdf" aria-label="下載 00 因果導引圖 PDF 911 KB">因果導引圖<small>911 KB ↓</small></a><a href="../00._課程整體設計圖（A1_海報）/00._課程整體設計圖（A1_海報）.pdf" download="00. 課程整體設計圖（A1 海報）.pdf" aria-label="下載 00 A1 海報 PDF 475 KB">A1 海報<small>475 KB ↓</small></a></div>
 <div class="dl-row"><b><span>M0</span>導論與工具鏈</b><a href="../M0._資料科學導論與工具鏈建置/M0._資料科學導論與工具鏈建置.pdf" download="M0. 資料科學導論與工具鏈建置.pdf" aria-label="下載 M0 講義 PDF 4.4 MB">講義 PDF<small>4.4 MB ↓</small></a><a href="m0/M0_AI_Studio.zip" download="M0_AI_Studio.zip" aria-label="下載 M0 流程與資料">AI Studio<small>ZIP · 45 KiB ↓</small></a><a href="downloads/M0_Data.zip" download="M0_Data.zip" aria-label="下載 M0 實作資料 ZIP · 9 KB">實作資料<small>ZIP · 9 KB ↓</small></a></div>
 <div class="dl-row"><b><span>M1</span>資料工程</b><a href="../M1._資料工程_-_從原始資料到可建模/M1._資料工程_-_從原始資料到可建模.pdf" download="M1. 資料工程 - 從原始資料到可建模.pdf" aria-label="下載 M1 講義 PDF 5.1 MB">講義 PDF<small>5.1 MB ↓</small></a><a href="m1/M1_AI_Studio.zip" download="M1_AI_Studio.zip" aria-label="下載 M1 流程與資料">AI Studio<small>ZIP · 495 KiB ↓</small></a><a href="downloads/M1_Data.zip" download="M1_Data.zip" aria-label="下載 M1 實作資料 ZIP · 199 KB">實作資料<small>ZIP · 199 KB ↓</small></a></div>
 <div class="dl-row"><b><span>M2-1</span>迴歸分析</b><a href="../M2-1._迴歸_-_預測連續數值/M2-1._迴歸_-_預測連續數值.pdf" download="M2-1. 迴歸 - 預測連續數值.pdf" aria-label="下載 M2-1 講義 PDF 4.8 MB">講義 PDF<small>4.8 MB ↓</small></a><a href="m2-1/M2-1_AI_Studio.zip" download="M2-1_AI_Studio.zip" aria-label="下載 M2-1 流程與資料">AI Studio<small>ZIP · 71 KiB ↓</small></a><a href="downloads/M2-1_Data.zip" download="M2-1_Data.zip" aria-label="下載 M2-1 實作資料 ZIP · 54 KB">實作資料<small>ZIP · 54 KB ↓</small></a></div>
@@ -113,8 +120,8 @@
    subs：子單元（例如 M3.1、M3.2），同樣以 url / status 控制。
    ============================================================ */
 const MODULES = [
-  { code:'00', title:'課程地圖：18 週怎麼走', en:'Course Map', tag:'基礎', desc:'查每週上什麼、交什麼；點單元看它要先會什麼、後面會用在哪裡；試算加權總分；第一週檢核清單。', tools:'週次時間軸 · 單元因果圖 · 成績試算 · 檢核清單', status:'live', url:'m00/', pdf:null, key:'m00',
-    subs:[{code:'00.1',title:'週次時間軸',url:'m00/#p01'},{code:'00.2',title:'單元因果圖',url:'m00/#p02'},{code:'00.3',title:'評量總覽與試算',url:'m00/#p03'},{code:'00.4',title:'第一週檢核清單',url:'m00/#p04'}] },
+  { code:'00', title:'課程介紹與學習地圖', en:'Course Map', tag:'基礎', desc:'查每週上什麼、交什麼；點單元看它要先會什麼、後面會用在哪裡；試算加權總分；第一週檢核清單。', tools:'週次時間軸 · 單元因果圖 · 成績試算 · 檢核清單', status:'live', url:'m00/', pdf:null, key:'m00',
+    subs:[{code:'00.1',title:'課程定位',url:'m00/#purpose'},{code:'00.2',title:'三階段課程架構',url:'m00/#phases'},{code:'00.3',title:'單元因果圖',url:'m00/#p02'},{code:'00.4',title:'一個問題，三種解法',url:'m00/#project'},{code:'00.5',title:'十八週進度',url:'m00/#p01'},{code:'00.6',title:'六項工具分工',url:'m00/#tools'},{code:'00.7',title:'評量與成績試算',url:'m00/#p03'},{code:'00.8',title:'教材與資源',url:'m00/#materials'},{code:'00.9',title:'學術誠信與資料規範',url:'m00/#ethics'},{code:'00.10',title:'第一週準備與學習建議',url:'m00/#p04'}] },
   { code:'M0', title:'資料科學導論與工具鏈建置', en:'Intro & Toolchain', tag:'基礎', desc:'資料科學是什麼、技術怎麼演進、現在什麼重要、健康照護怎麼用；裝好工具、跑完第一個模型、寫下你的問題陳述。', tools:'AI Studio · Ollama · MPG 線性迴歸', status:'live', url:'m0/', pdf:null, key:'m0',
     subs:[{code:'M0.1',title:'資料科學與 AI／ML 概念',url:'m0/#p01'},{code:'M0.2',title:'工作流程與工具鏈',url:'m0/#p07'},{code:'M0.3',title:'第一個模型：MPG',url:'m0/#p09'},{code:'作業',title:'專案界定與貫穿主線',url:'m0/#p10'},{code:'延伸',title:'技術演進、2026–2027 地圖與應用',url:'m0/#p03'}] },
   { code:'M1', title:'資料工程：從原始資料到可建模', en:'Data Engineering', tag:'基礎', desc:'資料品質、匯入、Join、遺失值、離群值、縮放、特徵工程與資料洩漏——13 節互動工具＋門診模擬資料實驗室。', tools:'AI Studio Module 1–10 · 醫療版模擬資料', status:'live', url:'m1/', pdf:null, key:'m1',
