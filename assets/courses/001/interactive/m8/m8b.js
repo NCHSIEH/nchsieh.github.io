@@ -27,6 +27,36 @@
   // ================= P11 =================
   (function () {
     const CASES = { A: '模擬評估已確認第 4 級。個案如廁與沐浴需要協助，家屬想核對教學表。', B: '老人家最近比較沒力氣。', C: '請問我可以申請國民年金嗎？' };
+    // Preview the three fixed teaching cases from slide 60 using the lab's data.
+    (function previewCases(){
+      const panel=document.querySelector('.cover .demo');
+      if(!panel) return;
+      const scenarios=[
+        ['A','已確認',['檢索規定','擷取等級','程式查表'],'第 4 級教學值為 '+TABLE[4].toLocaleString('en-US')+' 元，金額取自程式碼節點。'],
+        ['B','資料不足',['讀取描述','缺少等級','補問資料'],'請補充已確認的評估等級。資料不足時不推測金額。'],
+        ['C','超出範圍',['檢索規定','查無依據','轉介查詢'],'知識庫未收錄國民年金規定，請洽主管機關。']
+      ];
+      const buttons=scenarios.map(([id,title])=>{
+        const button=document.createElement('button');
+        button.textContent=title;
+        button.onclick=()=>show(id);
+        panel.querySelector('.cases').append(button);
+        return button;
+      });
+      function show(id){
+        const [,title,steps,reply]=scenarios.find(r=>r[0]===id);
+        buttons.forEach((button,i)=>button.setAttribute('aria-pressed',scenarios[i][0]===id));
+        panel.querySelector('output').textContent='個案 '+id;
+        panel.querySelector('.sample').textContent=CASES[id];
+        panel.querySelector('.route').replaceChildren(...steps.flatMap((step,i)=>{
+          const label=document.createElement('span');
+          label.textContent=step;
+          return i?['→',label]:[label];
+        }));
+        panel.querySelector('small').textContent=reply;
+      }
+      show('A');
+    })();
     const ADL = [['偏癱', '肢體功能'], ['如廁', '如廁'], ['沐浴', '沐浴'], ['臥床', '移位'], ['進食', '進食'], ['輪椅', '行走'], ['失智', '認知'], ['走路', '行走'], ['穿衣', '穿脫衣物']];
     const RED = ['跌倒', '昏倒', '意識', '胸痛', '呼吸困難', '褥瘡'];
     const P = { txt: CASES.A, code: true, bind: true, tpl: true, run: 0 }; const ctl = h('div'), out = h('div'), hist = [];
