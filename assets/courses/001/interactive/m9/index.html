@@ -5,7 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M9 醫療 AI 的倫理、偏誤與可解釋性 · 互動學習</title>
 <link rel="stylesheet" href="../assets/style.css">
-</head>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+nav.side a{padding-block:4px}
+nav.side a{grid-template-columns:30px 1fr 16px}
+nav.side .n{white-space:nowrap;min-width:28px}
+.cover h1 span{display:block;color:#99e9e3}
+.cover .demo{width:46%;min-width:304px;padding:18px}
+.demo .fair-options{margin:14px 0;gap:6px}
+.fair-options button{flex:1;background:transparent;border:1px solid #91b1d6;border-radius:7px;color:white;font:inherit;cursor:pointer;padding:8px 0}
+.fair-options button[aria-pressed=true]{background:#ffce78;border-color:#ffce78;color:#14274a}
+.fair-options button:focus-visible{outline:3px solid white;outline-offset:2px}
+.demo .comparison{display:grid;grid-template-columns:4em 1fr;gap:7px 10px;font-size:14px}
+.comparison b{grid-row:span 2;align-self:center}
+.comparison span{display:grid;grid-template-columns:2em 1fr 3em;align-items:center;gap:6px;font-variant-numeric:tabular-nums;text-align:right}
+.comparison i{height:9px;background:#ffffff24;border-radius:6px}
+.comparison i:before{display:block;content:"";width:var(--value);height:100%;background:#88c1ff;border-radius:6px}
+.comparison span:nth-of-type(even) i:before{background:#69e0c9}
+.demo .effect{display:block;color:#fff1d5;border-top:1px solid #ffffff38;margin-top:14px;padding-top:12px;font-weight:500;line-height:1.6}
+.mhero>small{display:block;margin:12px 0;font-size:14px}
+@media(max-width:960px){.cover{flex-direction:column;align-items:stretch}.cover .demo{width:100%;min-width:0}}
+</style></head>
 <body>
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><span class="dot">DS</span>互動學習站</a>
@@ -15,31 +35,42 @@
 </div></div>
 
 <div class="layout">
-<nav class="side" id="side"><div class="mh">M9 · 20 個段落</div></nav>
+<nav class="side" id="side"></nav>
 <main>
-  <header class="mhero">
-    <div class="code">MODULE 9 · 第 10 週與第 16 週 · 貫穿全課程</div>
-    <h1>醫療 AI 的倫理、偏誤與可解釋性</h1>
-    <p class="lead">前八個模組教你「做得出來」。這個模組換三個問題：這樣做對嗎？對誰不公平？出錯時誰負責？這一頁的圖都可以自己調、自己看數字，最後附發表前檢核清單與模型卡產生器。</p>
-    <div class="chips"><span class="tag">W10 講前半（偏誤與公平性）・W16 講後半（責任與檢核）</span><span class="tag amber">四條紅線屬「不符即扣分」</span><span class="tag gray">模擬資料皆為虛構；法規為 2026 年 11 月查核概況，非法律意見</span></div>
+  <header class="mhero" id="overview">
+  <div class="cover">
+    <div class="intro">
+      <div class="code">MODULE 9　／　第 10 週與第 16 週</div>
+      <h1>醫療 AI 的倫理、<span>偏誤與可解釋性</span></h1>
+      <p>兩群病人各有 1,000 人，A 群有 200 人會再入院，B 群有 100 人。若兩群都選出 200 人接受照護，誰比較容易被漏掉？</p>
+      <div class="actions"><a href="#p01">開始學習 →</a><a href="#p08">公平性實驗</a><a href="#p19">發表前檢核</a></div>
+    </div>
+    <div class="demo">
+      <div>再入院模型 <small>講義第 22 頁・模擬資料</small></div>
+      <div class="fair-options" role="group" aria-label="比較公平性標準"><button aria-pressed="true">選出率相同</button><button aria-pressed="false">精確率相同</button></div>
+      <div class="comparison"></div><div class="effect" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="resources"><details><summary>學習目標與進度指引</summary>
+  <div class="chips"><span class="tag">W10 講前半（偏誤與公平性）・W16 講後半（責任與檢核）</span><span class="tag amber">四條紅線屬「不符即扣分」</span><span class="tag gray">模擬資料皆為虛構；法規為 2026 年 11 月查核概況，非法律意見</span></div>
       <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
-        <li>說出偏誤進入系統的六個環節，並說明刪掉敏感欄位為什麼不夠　<a href="#p05">第 05 節</a>、<a href="#p06">第 06 節</a>、<a href="#p07">第 07 節</a></li>
-        <li>依場景選一種公平性定義，並說明三種定義為何不能同時滿足　<a href="#p08">第 08 節</a></li>
-        <li>做子群體稽核，用 SHAP、Grad-CAM 檢查模型，並誠實說明限制　<a href="#p09">第 09 節</a>、<a href="#p12">第 12 節</a>、<a href="#p13">第 13 節</a>、<a href="#p14">第 14 節</a></li>
-        <li>判斷 AI 介入層級與自動化偏誤，並寫出模型卡　<a href="#p15">第 15 節</a>、<a href="#p16">第 16 節</a>、<a href="#p18">第 17 節</a></li>
-        <li>對照四類法規與衛福部指引，用發表前檢核清單逐項確認　<a href="#p17">第 18 節</a>、<a href="#p19">第 19 節</a></li>
+        <li>說出偏誤進入系統的六個環節，並說明刪掉敏感欄位為什麼不夠　<a href="#p05">01・偏誤進入的六個環節</a>、<a href="#p06">01・偏誤的四種類型</a>、<a href="#p07">01・代理變數</a></li>
+        <li>依場景選一種公平性定義，並說明三種定義為何不能同時滿足　<a href="#p08">02・公平性與不可能定理</a></li>
+        <li>做子群體稽核，用 SHAP、Grad-CAM 檢查模型，並誠實說明限制　<a href="#p09">02・子群體稽核</a>、<a href="#p12">03・SHAP 怎麼用</a>、<a href="#p13">03・Grad-CAM</a>、<a href="#p14">03・對不同對象說明</a></li>
+        <li>判斷 AI 介入層級與自動化偏誤，並寫出模型卡　<a href="#p15">04・AI 介入的四個層級</a>、<a href="#p16">04・自動化偏誤</a>、<a href="#p18">04・模型卡產生器</a></li>
+        <li>對照四類法規與衛福部指引，用發表前檢核清單逐項確認　<a href="#p17">05・生成式 AI 與法規</a>、<a href="#p19">06・討論情境與檢核清單</a></li>
       </ol>
       <div style="font-size:13px;color:var(--muted)">需要先會：M5 的捷徑學習與 CNN 概念、M2-2 的混淆矩陣與召回率／精確率。</div></div>
-    <!--lab-box-->
+    </details><details><summary>演算法實驗室 · 3 個實驗</summary>
     <div class="note labbox"><b>演算法實驗室：這個單元有 3 個實驗可以一步一步跑</b>（按「下一步」看每個中間數字，可改資料、匯出 CSV 到 AI Studio 對答案）<span class="sec">核心：<a href="../lab/exp.html?id=I1">I1 SHAP 與排列重要度</a></span><span class="sec adv">進階：<a href="../lab/exp.html?id=S8">S8 可解釋性與上線監控</a>、<a href="../lab/exp.html?id=I2">I2 LIME、PDP 與反事實解釋</a></span><span class="sec"><a href="../lab/">→ 看全部 86 個實驗</a></span></div>
-    <!--/lab-box-->
+    </details></div><small><a href="../../M9._醫療_AI_的倫理、偏誤與可解釋性/M9._醫療_AI_的倫理、偏誤與可解釋性.pdf" download>下載 M9 講義 PDF（66 頁）</a>　<a href="M9_AI_Studio.zip" download>下載 AI Studio 流程與資料</a></small>
   </header>
 
-  <section class="part" id="p01" data-t="定位與三種失敗">
-    <div class="ph"><span class="num">01</span><div><h2>這個模組的定位與三種真實的失敗</h2><div class="en">ALL METRICS PASSED</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 3–5 頁</p>
-    <p class="one">三個模型的評估指標看起來都不錯，出事的原因卻都不是「不夠準」。能不能用，要看學到什麼、對誰準、拿來做什麼。</p>
+  <section class="part" data-part-number="導讀" style="--chapter:#4a5b75" data-group="第 10 週・案例與公平性" id="p01" data-t="定位與三種失敗">
+    <div class="ph"><span class="num">導讀</span><div><h2>這個模組的定位與三種真實的失敗</h2><div class="en">ALL METRICS PASSED</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 01–02　·　M9 講義第 3–5 頁</p>
+    <p class="ask">三個模型的評估指標看起來都不錯，出事的原因卻都不是「不夠準」。能不能用，要看學到什麼、對誰準、拿來做什麼。</p>
     <div class="concept">
       <div><b>① 沒有標準答案</b>要選先保障誰、願意承擔哪一種錯，並說得出理由</div>
       <div><b>② 選題那天就開始</b>偏誤在決定「標籤是什麼」時就進來了</div>
@@ -48,58 +79,58 @@
     <div class="wd"><div class="wh"><h3>這是哪一種失敗？</h3><span class="tag amber">練習</span></div><div id="w-fail3"></div></div>
     <div class="wd"><div class="wh"><h3>這個模組跟其他八個不一樣</h3><span class="tag amber">互動</span></div><div id="w-diff"></div></div>
   </section>
-  <section class="part" id="p02" data-t="案例一：標籤偏誤">
-    <div class="ph"><span class="num">02</span><div><h2>案例一：用「醫療花費」當作「醫療需求」</h2><div class="en">LABEL BIAS · OBERMEYER ET AL., 2019</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 6–7 頁</p>
+  <section class="part" data-part-number="導讀" style="--chapter:#4a5b75" id="p02" data-t="案例一：標籤偏誤">
+    <div class="ph"><span class="num">導讀</span><div><h2>案例一：用「醫療花費」當作「醫療需求」</h2><div class="en">LABEL BIAS · OBERMEYER ET AL., 2019</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 03　·　M9 講義第 6–7 頁</p>
     <p class="one">花費低，不代表比較健康。演算法沒有用「種族」欄位，偏誤是從標籤進來的。只看「花費預測得準不準」，看不出這個問題。</p>
     <div class="wd"><div class="wh"><h3>標籤偏誤模擬：同樣的病，B 群花得比較少</h3><span class="tag amber">核心互動</span></div><p class="hint">「講義資料」是第 7 頁的 2,000 筆模擬資料；「自己調」可以改變 B 群看病方不方便。兩種都取分數前 10%（200 人）進入額外照護計畫。</p><div id="w-label"></div></div>
     <div class="wd"><div class="wh"><h3>回饋迴圈：用有偏的結果重新訓練，下一版更偏</h3><span class="tag blue">講義第 6、13 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換兩種做法，看 B 群拿到的照護名額在五次重新訓練後怎麼變。</p><div id="w-feedback"></div></div>
   </section>
-  <section class="part" id="p03" data-t="案例二：捷徑學習">
-    <div class="ph"><span class="num">03</span><div><h2>案例二：模型學到「錯的東西」</h2><div class="en">SHORTCUT LEARNING · ZECH ET AL., 2018</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 8 頁</p>
+  <section class="part" data-part-number="導讀" style="--chapter:#4a5b75" id="p03" data-t="案例二：捷徑學習">
+    <div class="ph"><span class="num">導讀</span><div><h2>案例二：模型學到「錯的東西」</h2><div class="en">SHORTCUT LEARNING · ZECH ET AL., 2018</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 03　·　M9 講義第 8 頁</p>
     <p class="one">模型會找最省力的線索。Zech 等人（2018）的肺炎模型，院內測試 AUC 0.931，換一家醫院降到 0.815；另外的實驗顯示，模型幾乎都能認出片子來自哪家醫院。表格資料也會發生，例如用「已開立會診單」預測「重症」。</p>
     <div class="wd"><div class="wh"><h3>內部測試 vs 外部驗證</h3><span class="tag amber">核心互動</span></div><p class="hint">教學模擬，不是論文數字。模型乙只看角落的標記，看它在院內和外院各得幾分。</p><div id="w-shortcut"></div></div>
   </section>
-  <section class="part" id="p04" data-t="案例三：準確但不該用">
-    <div class="ph"><span class="num">04</span><div><h2>案例三：準確，但不該這樣用</h2><div class="en">ACCURATE BUT MISUSED</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 9–11 頁</p>
+  <section class="part" data-part-number="導讀" style="--chapter:#4a5b75" id="p04" data-t="案例三：準確但不該用">
+    <div class="ph"><span class="num">導讀</span><div><h2>案例三：準確，但不該這樣用</h2><div class="en">ACCURATE BUT MISUSED</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 03　·　M9 講義第 9–11 頁</p>
     <p class="one">模型只回答「會不會再入院」。「資源該給誰」是另一個問題，要由人決定並說明理由。技術檢查攔不住這種錯，要靠有人問出來。</p>
     <div class="wd"><div class="wh"><h3>出院準備資源只夠 4 位：誰拿到？</h3><span class="tag amber">互動</span></div><div id="w-alloc"></div></div>
     <div class="wd"><div class="wh"><h3>Watson 的建議和醫療團隊有多一致？</h3><span class="tag blue">Kim 等人，2019</span></div><p class="hint">將備選方案納入，看看一致率如何變化。對應講義 M9 第 11 頁。</p><div id="w-watson"></div></div>
   </section>
-  <section class="part" id="p05" data-t="偏誤進入的六個環節">
-    <div class="ph"><span class="num">05</span><div><h2>偏誤進入系統的六個環節</h2><div class="en">AND IT ACCUMULATES</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 13 頁</p>
+  <section class="part" data-part-number="01" style="--chapter:#2c67b5" id="p05" data-t="偏誤進入的六個環節">
+    <div class="ph"><span class="num">01</span><div><h2>偏誤進入系統的六個環節</h2><div class="en">AND IT ACCUMULATES</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 04　·　M9 講義第 13 頁</p>
     <p class="one">每一環看起來都合理，差距也只多一點，但會一環一環疊上去。</p>
     <div class="wd"><div class="wh"><h3>點一個環節</h3><span class="tag amber">互動</span></div><div id="w-six"></div></div>
     <div class="wd"><div class="wh"><h3>偏誤一環疊一環：走完六個環節，差距有多大？</h3><span class="tag blue">講義第 13 頁</span><span class="tag amber">動畫</span></div><p class="hint">示意數字，和講義第 13 頁的圖相同。</p><div id="w-biaspipe"></div></div>
   </section>
-  <section class="part" id="p06" data-t="偏誤的四種類型">
-    <div class="ph"><span class="num">06</span><div><h2>偏誤的四種類型：各自要用不同方法檢查</h2><div class="en">SELECTION · MEASUREMENT · LABEL · DEPLOYMENT</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 14–17 頁</p>
+  <section class="part" data-part-number="01" style="--chapter:#2c67b5" id="p06" data-t="偏誤的四種類型">
+    <div class="ph"><span class="num">01</span><div><h2>偏誤的四種類型：各自要用不同方法檢查</h2><div class="en">SELECTION · MEASUREMENT · LABEL · DEPLOYMENT</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 05　·　M9 講義第 14–17 頁</p>
     <p class="one">四種偏誤發生在不同地方，所以要用不同方法檢查。標籤偏誤最難發現：模型把標籤當成正確答案，答案偏了，分數仍然會很好看。</p>
     <div class="wd"><div class="wh"><h3>這是哪一種偏誤？</h3><span class="tag amber">練習</span></div><div id="w-btype"></div></div>
     <div class="wd"><div class="wh"><h3>具體檢查動作</h3></div><div id="w-bcheck"></div></div>
   <div class="wd"><div class="wh"><h3>真實案例：脈搏血氧計的膚色偏誤</h3><span class="tag blue">NEJM 2020・約 4.8 萬組配對</span></div><p class="hint">血氧計顯示 92–96%（看起來正常）時，實際動脈血氧低於 88% 的比例。切換兩個世代，再設定每群各有多少病人落在這個讀數範圍，看各漏掉幾位隱性低血氧的人。對應講義 M9 第 16 頁。</p><div id="w-spo2"></div></div>
   </section>
-  <section class="part" id="p07" data-t="代理變數">
-    <div class="ph"><span class="num">07</span><div><h2>代理變數：沒用敏感欄位，也會產生偏誤</h2><div class="en">FAIRNESS THROUGH UNAWARENESS IS A FALLACY</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 18–19 頁</p>
+  <section class="part" data-part-number="01" style="--chapter:#2c67b5" id="p07" data-t="代理變數">
+    <div class="ph"><span class="num">01</span><div><h2>代理變數：沒用敏感欄位，也會產生偏誤</h2><div class="en">FAIRNESS THROUGH UNAWARENESS IS A FALLACY</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 06　·　M9 講義第 18–19 頁</p>
     <p class="one">把敏感欄位刪掉，其他欄位仍然帶著那個資訊。檢查方法：反過來，用其他欄位去預測敏感欄位。猜得越準，代理越強。</p>
     <div class="wd"><div class="wh"><h3>用其他欄位預測「非都會區」</h3><span class="tag amber">核心互動</span></div><p class="hint">用講義的 2,000 筆模擬資料（非都會區占 30%）。勾選要用的欄位，看能猜多準。平衡準確率：0.5＝亂猜，1＝全對；用單純貝氏，在同一批資料上計算。</p><div id="w-proxy"></div></div>
   </section>
-  <section class="part" id="p08" data-t="公平性與不可能定理">
-    <div class="ph"><span class="num">08</span><div><h2>公平性的三種定義，與不可能定理</h2><div class="en">DEMOGRAPHIC PARITY · EQUAL OPPORTUNITY · PREDICTIVE PARITY</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 21–24 頁</p>
+  <section class="part" data-part-number="02" style="--chapter:#6b49a8" id="p08" data-t="公平性與不可能定理">
+    <div class="ph"><span class="num">02</span><div><h2>公平性的三種定義，與不可能定理</h2><div class="en">DEMOGRAPHIC PARITY · EQUAL OPPORTUNITY · PREDICTIVE PARITY</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 07–08　·　M9 講義第 21–24 頁</p>
     <p class="one">三種公平的差別，在於拿哪一群人當分母。選出率 × 精確率＝盛行率 × 召回率，所以盛行率不同時，任兩項可以湊到一樣，三項一起就不行（召回率大於 0 時）。</p>
     <div class="wd"><div class="wh"><h3>再入院風險模型：A 群盛行率 20%、B 群 10%，各 1,000 人</h3><span class="tag amber">核心互動</span></div><p class="hint">① ② 是講義第 22 頁的兩種做法。③ 是第三種，B 群的數字由示意曲線推算。也可以自己拉人數。</p><div id="w-fair"></div></div>
     <div class="wd"><div class="wh"><h3>真實資料：COMPAS 再犯風險分數的公平性爭議</h3><span class="tag blue">COMPAS 5,278 人（ProPublica 2016）</span></div><p class="hint">美國法院使用的再犯風險工具。ProPublica 公開的佛州資料（依其篩選條件，非裔與白人被告）。移動門檻，看兩種公平定義各說了什麼。</p><div id="w-compas"></div></div>
     <div class="wd"><div class="wh"><h3>這個場景該優先哪一種？</h3><span class="tag amber">練習</span></div><div id="w-fairpick"></div></div>
   </section>
-  <section class="part" id="p09" data-t="子群體稽核">
-    <div class="ph"><span class="num">09</span><div><h2>子群體稽核：拆開看，才知道對誰不準</h2><div class="en">SUBGROUP AUDIT</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 25–26、52–53 頁</p>
+  <section class="part" data-part-number="02" style="--chapter:#6b49a8" id="p09" data-t="子群體稽核">
+    <div class="ph"><span class="num">02</span><div><h2>子群體稽核：拆開看，才知道對誰不準</h2><div class="en">SUBGROUP AUDIT</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 09　·　M9 講義第 25–26、52–53 頁</p>
     <p class="one">第 25–26 頁用 5,000 筆示意數字練習讀表。下方 12,000 筆模擬展示 24 組的抽樣變異，與第 53 頁的資料分開計算。</p>
 <div class="wd"><div class="wh"><h3>第 53 頁｜調整門檻後，多找出多少人？</h3><span class="tag">2,000 筆模擬資料</span></div>
 <p>五折驗證中，每筆只採用未見過該筆資料的模型分數。36 個交叉分組由年齡、性別、城鄉及保險組成。下表單看非都會區 600 人，其中 240 人為陽性。</p>
@@ -112,81 +143,82 @@
     <div class="wd"><div class="wh"><h3>子群體人數太少：數字會亂跳</h3><span class="tag blue">講義第 26 頁</span><span class="tag amber">動畫</span></div><p class="hint">三群真實召回率都是 0.62，只差在人數。按「重新抽樣」看看。</p><div id="w-smalln"></div></div>
     <div class="wd"><div class="wh"><h3>放大到 24 個子群體：最差的那組是真的差嗎？</h3><span class="tag blue">12,000 位病人 × 24 個子群體</span></div><p class="hint">性別 × 年齡層 × 地區。比較「模型對每群都一樣好」與「對某一群真的較差」兩種情境下，點估計和信賴區間各告訴你什麼。</p><div id="w-subaudit"></div></div>
   </section>
-  <section class="part" id="p10" data-t="公平性的處理手段">
-    <div class="ph"><span class="num">10</span><div><h2>公平性的處理手段：技術三時機＋三個更有效的作法</h2><div class="en">PRE · IN · POST-PROCESSING · AND PROCESS</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 27–29 頁</p>
+  <section class="part" data-part-number="02" style="--chapter:#6b49a8" id="p10" data-t="公平性的處理手段">
+    <div class="ph"><span class="num">02</span><div><h2>公平性的處理手段：技術三時機＋三個更有效的作法</h2><div class="en">PRE · IN · POST-PROCESSING · AND PROCESS</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 10　·　M9 講義第 27–29 頁</p>
     <p class="one">技術可以改資料、改訓練、改門檻，但只能處理一部分。先加強人工覆核、寫明範圍來保護病人，同時回去補資料。</p>
     <div class="wd"><div class="wh"><h3>這個做法屬於哪一類？</h3><span class="tag amber">練習</span></div><div id="w-fix"></div></div>
     <div class="wd"><div class="wh"><h3>技術手段之外，三個更有效的作法</h3><span class="tag amber">互動</span></div><div id="w-beyond"></div></div>
   </section>
-  <section class="part" id="p11" data-t="可解釋性四個層次">
-    <div class="ph"><span class="num">11</span><div><h2>可解釋性的四個層次</h2><div class="en">INTRINSIC · GLOBAL · LOCAL · BLACK BOX</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 31 頁</p>
+  <section class="part" data-part-number="03" style="--chapter:#2c7a4b" data-group="第 16 週・解釋與責任" id="p11" data-t="可解釋性四個層次">
+    <div class="ph"><span class="num">03</span><div><h2>可解釋性的四個層次</h2><div class="en">INTRINSIC · GLOBAL · LOCAL · BLACK BOX</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 11　·　M9 講義第 31 頁</p>
     <p class="one">SHAP 把分數分配給各特徵；LIME 在這一筆附近，用簡單模型去近似。兩種都是事後的說明。如果「一定要說得清楚」是必要條件，先考慮本身就看得懂的模型。</p>
     <div class="wd"><div class="wh"><h3>這個模型／工具屬於哪一層？</h3><span class="tag amber">練習</span></div><div id="w-xlevel"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=I1">I1 SHAP 與排列重要度</a>、<a href="../lab/exp.html?id=S8">S8 可解釋性與上線監控</a>、<a href="../lab/exp.html?id=I2">I2 LIME、PDP 與反事實解釋</a></p>
     <!--/lab-sec-->
   </section>
-  <section class="part" id="p12" data-t="SHAP 怎麼用">
-    <div class="ph"><span class="num">12</span><div><h2>SHAP：怎麼用、以及不能怎麼用</h2><div class="en">CONTRIBUTION, NOT CAUSATION</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 32、52–53 頁</p>
+  <section class="part" data-part-number="03" style="--chapter:#2c7a4b" id="p12" data-t="SHAP 怎麼用">
+    <div class="ph"><span class="num">03</span><div><h2>SHAP：怎麼用、以及不能怎麼用</h2><div class="en">CONTRIBUTION, NOT CAUSATION</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 12　·　M9 講義第 32、52–53 頁</p>
     <p class="one">SHAP 說明「模型為什麼給這個分數」，不說明「怎麼做會讓病人變好」。所以不能說「讓他不獨居，風險就會降低」。</p>
     <div class="wd"><div class="wh"><h3>瀑布圖：這一位病人為什麼被判高風險</h3><span class="tag amber">核心互動</span></div><p class="hint">取消勾選某個因素＝假設這筆資料沒有該因素時的示意貢獻（真實 SHAP 值會隨其他特徵與參照資料集改變）。</p><div id="w-shap"></div></div>
     <div class="wd"><div class="wh"><h3>SHAP 怎麼算：6 種加入順序走一遍再平均</h3><span class="tag blue">講義第 53、58 頁</span><span class="tag amber">動畫</span></div><p class="hint">同一位病人（講義第 53 頁 C01），三個特徵依不同順序加入。</p><div id="w-shapley"></div></div>
     <div class="wd"><div class="wh"><h3>重要性不是因果：代理特徵與相關特徵</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">與 M4、M5 同一份資料（多加一個「前一年急診次數」）。我們知道資料是怎麼產生的，所以能檢查模型給的重要性對不對。勾選或取消欄位，即時重訓並計算置換重要性。</p><div id="w-perm"></div></div>
   </section>
-  <section class="part" id="p13" data-t="Grad-CAM">
-    <div class="ph"><span class="num">13</span><div><h2>Grad-CAM：檢查模型「在看哪裡」</h2><div class="en">WHERE IS THE MODEL LOOKING?</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 33 頁</p>
+  <section class="part" data-part-number="03" style="--chapter:#2c7a4b" id="p13" data-t="Grad-CAM">
+    <div class="ph"><span class="num">03</span><div><h2>Grad-CAM：檢查模型「在看哪裡」</h2><div class="en">WHERE IS THE MODEL LOOKING?</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 12　·　M9 講義第 33 頁</p>
     <p class="one">Grad-CAM 把模型比較看重的位置畫成熱區。兩個模型的院內分數可能一樣，看的地方卻不同。做法：隨機抽 20 張判「陽性」的影像，請臨床專家逐張看熱區。</p>
     <div class="wd"><div class="wh"><h3>抽樣檢查：它在看肺野，還是在看標記？</h3><span class="tag amber">核心互動</span></div><p class="hint">示意圖，非真實影像。點每張圖判斷熱區落在哪裡。</p><div id="w-cam"></div></div>
   </section>
-  <section class="part" id="p14" data-t="對不同對象說明">
-    <div class="ph"><span class="num">14</span><div><h2>不同對象要不同的解釋</h2><div class="en">CLINICIANS · PATIENTS · MANAGERS · AUDITORS · IRB</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 34–35 頁</p>
+  <section class="part" data-part-number="03" style="--chapter:#2c7a4b" id="p14" data-t="對不同對象說明">
+    <div class="ph"><span class="num">03</span><div><h2>不同對象要不同的解釋</h2><div class="en">CLINICIANS · PATIENTS · MANAGERS · AUDITORS · IRB</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 13　·　M9 講義第 34–35 頁</p>
     <p class="one">說明限制時，講清楚「依據什麼、對誰不準、接下來怎麼辦」。專題發表時，評審會同時站在管理者和稽核的立場。</p>
     <div class="wd"><div class="wh"><h3>選對象，看該怎麼說</h3><span class="tag amber">互動</span></div><div id="w-aud"></div></div>
   </section>
-  <section class="part" id="p15" data-t="AI 介入的四個層級">
-    <div class="ph"><span class="num">15</span><div><h2>責任邊界：AI 介入程度的四個層級</h2><div class="en">WHO MAKES THE FINAL DECISION?</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 37 頁</p>
+  <section class="part" data-part-number="04" style="--chapter:#bc3838" id="p15" data-t="AI 介入的四個層級">
+    <div class="ph"><span class="num">04</span><div><h2>責任邊界：AI 介入程度的四個層級</h2><div class="en">WHO MAKES THE FINAL DECISION?</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 14　·　M9 講義第 37 頁</p>
     <p class="one">看「最後由誰決定」，就知道是哪一級。出錯時由誰負責還有爭議，所以決定權要留在專業人員手上。課程專題停在 ① 資訊提供或 ② 輔助判斷。</p>
     <div class="wd"><div class="wh"><h3>拉動層級</h3><span class="tag amber">互動</span></div><div id="w-level"></div></div>
   </section>
-  <section class="part" id="p16" data-t="自動化偏誤">
-    <div class="ph"><span class="num">16</span><div><h2>自動化偏誤：設計上最該小心的一件事</h2><div class="en">AUTOMATION BIAS</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 38 頁</p>
+  <section class="part" data-part-number="04" style="--chapter:#bc3838" id="p16" data-t="自動化偏誤">
+    <div class="ph"><span class="num">04</span><div><h2>自動化偏誤：設計上最該小心的一件事</h2><div class="en">AUTOMATION BIAS</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 15　·　M9 講義第 38 頁</p>
     <p class="one">人很容易照著系統做，越忙越累越明顯。介面可以讓它變嚴重，也可以減輕。採納率高達 99% 時，先懷疑是不是沒有人在看。</p>
     <div class="wd"><div class="wh"><h3>介面設計模擬器</h3><span class="tag amber">核心互動</span></div><p class="hint">切換介面元素，看「AI 其實錯了的時候，有多少人還是照做」（數字為示意模型，方向依講義）。</p><div id="w-auto"></div></div>
   </section>
-  <section class="part" id="p18" data-t="模型卡產生器">
-    <div class="ph"><span class="num">17</span><div><h2>模型卡：交付模型時該附的說明文件</h2><div class="en">MODEL CARD · MITCHELL ET AL., 2019</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 39–41 頁</p>
+  <section class="part" data-part-number="04" style="--chapter:#bc3838" id="p18" data-t="模型卡產生器">
+    <div class="ph"><span class="num">04</span><div><h2>模型卡：交付模型時該附的說明文件</h2><div class="en">MODEL CARD · MITCHELL ET AL., 2019</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 16　·　M9 講義第 39–41 頁</p>
     <p class="one">模型卡像藥品仿單：能做什麼、不能做什麼、對誰不準，約兩頁 A4。第 ③ 項「不適用範圍」最重要，也最常漏。別忘了寫出「還沒做的事」。</p>
     <div class="wd"><div class="wh"><h3>模型卡產生器（自動存在這台電腦的瀏覽器）</h3><span class="tag amber">可直接使用</span></div><div id="w-card"></div></div>
   </section>
-  <section class="part" id="p17" data-t="生成式 AI 與法規">
-    <div class="ph"><span class="num">18</span><div><h2>生成式 AI 的六個新問題與四類法規</h2><div class="en">GENAI ETHICS & REGULATION</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 43–46 頁</p>
+  <section class="part" data-part-number="05" style="--chapter:#bf541d" id="p17" data-t="生成式 AI 與法規">
+    <div class="ph"><span class="num">05</span><div><h2>生成式 AI 的六個新問題與四類法規</h2><div class="en">GENAI ETHICS & REGULATION</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 17–19　·　M9 講義第 43–47 頁</p>
     <p class="one">六個問題的處方在 M7、M8 都教過，重點是有沒有真的做。專題只用公開或虛構資料，多數規定就不會碰到，但仍要寫明資料來源與 AI 介入層級。</p>
     <div class="wd"><div class="wh"><h3>問題 → 處方</h3><span class="tag amber">練習</span></div><div id="w-genai"></div></div>
     <div class="wd"><div class="wh"><h3>四類法規要求</h3><span class="tag amber">互動</span></div><div id="w-law"></div></div>
     <div class="wd"><div class="wh"><h3>衛福部生成式 AI 指引：這個情境碰到哪幾類風險？</h3><span class="tag amber">情境判斷</span><span class="tag gray">虛構情境</span></div><p class="hint">選一個情境，勾出你認為最直接碰到的風險類別，再選一項最該做的揭露或把關。指引屬參考性質，這裡是教學用判斷，沒有唯一答案。對應講義 M9 第 45 頁。</p><div id="w-moh"></div></div>
     <div class="wd"><div class="wh"><h3>迷思還是事實？</h3><span class="tag amber">練習</span></div><div id="w-myth"></div></div>
+    <div class="wd"><div class="wh"><h3>倫理與可解釋性如何貫穿前八個模組</h3><span class="tag amber">互動</span></div><div id="w-thread"></div></div>
   </section>
-  <section class="part" id="p19" data-t="討論情境與檢核清單">
-    <div class="ph"><span class="num">19</span><div><h2>五個討論情境與發表前自我檢核清單</h2><div class="en">W10 AND W16</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 47、49–56 頁</p>
+  <section class="part" data-part-number="06" style="--chapter:#0e7a84" data-group="專題檢核與課後複習" id="p19" data-t="討論情境與檢核清單">
+    <div class="ph"><span class="num">06</span><div><h2>五個討論情境與發表前自我檢核清單</h2><div class="en">W10 AND W16</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">大綱 20–21　·　M9 講義第 49–56 頁</p>
     <p class="one">情境沒有標準答案，但要說得出理由。檢核清單的一到四大項，有任何一項沒打勾，發表時請主動說明原因。</p>
     <div class="wd"><div class="wh"><h3>五個討論情境</h3></div><div id="w-disc"></div></div>
     <div class="wd"><div class="wh"><h3>發表前自我檢核清單</h3><span class="tag amber">可勾選進度</span></div><div id="w-check"></div></div>
-    <div class="wd"><div class="wh"><h3>倫理與可解釋性如何貫穿前八個模組</h3><span class="tag amber">互動</span></div><div id="w-thread"></div></div>
+
     <div class="wd"><div class="wh"><h3>這門課想留給你的三件事</h3></div><div id="w-three"></div></div>
   </section>
-  <section class="part" id="p20" data-t="術語、測驗與回顧">
-    <div class="ph"><span class="num">20</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M9：第 57–66 頁</p>
+  <section class="part" data-part-number="回顧" style="--chapter:#4a5b75" id="p20" data-t="術語、測驗與回顧">
+    <div class="ph"><span class="num">回顧</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
+    <p class="ai" style="margin:-2px 0 8px">M9 講義第 54–66 頁</p>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（12 題）</h3></div><div id="w-final"></div></div>
     <div class="wd"><div class="wh"><h3>本模組重點回顧與這門課想留給你的三件事</h3></div><div id="w-review"></div></div>
@@ -195,11 +227,30 @@
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/case.js"></script>
-<script src="m9a.js?v=662572b13d"></script>
-<script src="m9b.js?v=c8631e6248"></script>
+<script src="m9a.js?v=m9rev1"></script>
+<script src="m9b.js?v=m9rev1"></script>
 <script src="m9c.js?v=c6b8401026"></script>
 <script src="m9case.js?v=9a9d4232f4"></script>
 <script src="m9e.js?v=33937ef7b3"></script>
 <script src="m9h.js?v=4dec71f51d"></script>
+<script src="../assets/course-nav.js"></script>
+<script>
+(()=>{
+  const buttons=document.querySelectorAll('.fair-options button');
+  function compare(index){
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+    const selected=index?80:200, found=index?60:90;
+    const metrics=[['選出率',20,selected/10],['召回率',75,found],['精確率',75,100*found/selected]];
+    document.querySelector('.comparison').innerHTML=metrics.map(([label,a,b])=>
+      '<b>'+label+'</b>'+[a,b].map((v,i)=>'<span>'+('AB'[i])+' 群<i style="--value:'+v+'%"></i>'+v+'%</span>').join('')
+    ).join('');
+    document.querySelector('.effect').textContent=index?
+      'B 群選出 80 人，找出 60 人。兩群精確率都是 75%，但 B 群漏掉 40%，高於 A 群的 25%。':
+      '兩群各選出 200 人。A 群漏掉 50 人（25%），B 群漏掉 10 人（10%）。';
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>compare(i));
+  compare(0);
+})();
+</script>
 </body>
 </html>
