@@ -35,7 +35,7 @@
 
   LAB.register({
     id: 'S0', group: 'S', title: 'AI 任務選型總覽',
-    module: { name: '課程總覽地圖', url: '../m1/' },
+    module: { name: 'M0 課程總覽地圖', url: '../m0/#p07' },
     goal: '拿到一份醫療資料時第一步該做什麼？依「資料型態」與「有無標準答案標籤 y」一路分流，快速鎖定對應的 S1–S9 流程管線與 A–J 群 76 個演算法。',
     data: {
       name: 'task_router',

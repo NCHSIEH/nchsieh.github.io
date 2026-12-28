@@ -40,14 +40,17 @@
   // ================= P07 時間分配 =================
   (function () {
     const Y = [['2020', 45, 34], ['2022', 37.8, 26.4]]; const box = $('#w-time');
-    Y.forEach(([y, a, b]) => box.append(h('div', { style: { display: 'grid', gridTemplateColumns: '50px 1fr', gap: '10px', alignItems: 'center', margin: '6px 0' } }, h('b', null, y), h('div', { style: { display: 'flex', height: '28px', borderRadius: '6px', overflow: 'hidden', fontSize: '12.5px', color: '#fff' } }, h('div', { style: { width: a + '%', background: C.amber, display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `資料準備 ${a}%`), h('div', { style: { width: b + '%', background: C.accent, display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `模型相關 ${b}%`), h('div', { style: { flex: 1, background: '#c9cfd6', color: '#1c2430', display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `其他 ${fmt(100 - a - b, 1)}%`)))));
-    box.append(h('p', { class: 'ai' }, 'Anaconda State of Data Science 2020／2022 調查，資料工作者自述的時間分配。資料準備（載入＋清理）是單一最大宗——所以本課把 W2–W3 兩整週給資料工程（M1）。'));
+    Y.forEach(([y, a, b]) => box.append(h('div', { style: { display: 'grid', gridTemplateColumns: '50px 1fr', gap: '10px', alignItems: 'center', margin: '6px 0' } }, h('b', null, y), h('div', { style: { display: 'flex', height: '28px', borderRadius: '6px', overflow: 'hidden', fontSize: '12.5px', color: '#fff' } }, h('div', { style: { width: a + '%', background: C.amber, display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `資料準備 ${a}%`), h('div', { style: { width: b + '%', background: C.accent, display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `模型相關 ${b}%`), h('div', { style: { flex: 1, background: '#c9cfd6', color: '#1c2430', display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `溝通與其他 ${fmt(100 - a - b, 1)}%`)))));
+    box.append(h('div', { class: 'kpi', style: { margin: '10px 0 6px' } },
+      h('div', null, h('div', { class: 'k' }, '第 7 屆報告（2025/1）'), h('div', { class: 'v good' }, '67%'), h('div', { class: 'k' }, '已用 AI 輔助清理、繪圖與分析')),
+      h('div', null, h('div', { class: 'k' }, '第 8 屆公開摘要'), h('div', { class: 'v bad' }, '78%'), h('div', { class: 'k' }, '組織缺乏策略性 AI 部署規劃'))));
+    box.append(h('p', { class: 'ai' }, 'Anaconda State of Data Science 2020／2022 調查與第 7、8 屆報告（講義第 30 頁）。AI 省下的是查語法與寫轉換程式的時間，哪種 0 是缺值、哪一欄會洩漏仍要由你決定；第 8 屆量測的是組織規劃狀態，與時間分配為不同題目，不可連成單一趨勢線。'));
   })();
 
   // ================= P08 工具 =================
   (function () {
-    const T = [['AI Studio（RapidMiner）', '主軸工具', 'W1–W11 為主，M7–M10 也有少量', '視覺化流程、不需程式基礎；附 118 個流程檔。原名 Altair AI Studio，Altair 併入 Siemens 後正式名稱為 RapidMiner AI Studio。', 'must'], ['Ollama', '輔助', 'W12 起', '本地端執行 LLM，資料不出你的機器（勿選 -cloud 雲端模型）。處理健康資料時是必要條件。', 'try'], ['Dify', 'Phase C 專屬', 'W13–W15、期末', '把模型變成可部署、可分享的應用；支援多家模型供應商。', 'later'], ['Anaconda／Jupyter', '延伸自學', '選讀', 'Python 延伸自學的配套教材；不列入評量。', 'opt'], ['n8n', '延伸自學', '補充教材', '把 Dify 應用接進排程與批次自動化。Dify 管知識與對話，n8n 管流程與整合。', 'opt']];
-    const TAG = { must: ['今天必裝', 'good'], try: ['今天可試裝', 'amber'], later: ['W13 前準備', 'blue'], opt: ['選讀', 'gray'] };
+    const T = [['AI Studio（RapidMiner）', '主軸工具', 'W1–W11 為主，M7–M10 也有少量', '視覺化流程、不需程式基礎；附 118 個流程檔。原名 Altair AI Studio，2026/6 Siemens 更名為 RapidMiner AI Studio。', 'must'], ['Ollama', '輔助（本地模型）', 'W12 起', '本機執行 Gemma 4、Qwen、MedGemma 2 等開源模型，資料不出機器（勿選 -cloud 雲端模型）。處理健康資料時是必要條件。', 'try'], ['Dify', 'Phase C 應用平台', 'W13–W15 實作、W16/W18 期末專題', '把模型與知識庫變成可分享的應用（RAG、Agent）；支援多家模型供應商與本地 Ollama。', 'later'], ['Hugging Face', '模型與資料來源', 'W12', '查找與下載開源預訓練模型與公開資料集；使用前先讀模型卡（Model Card）確認授權與限制。', 'later'], ['Anaconda／Jupyter', '延伸自學', '選讀', 'Python 延伸自學的配套教材；不列入評量。', 'opt'], ['n8n', '延伸自學', 'W13 起選讀', '把 Dify 應用接進排程與批次自動化。Dify 管知識與對話，n8n 管流程與整合。', 'opt']];
+    const TAG = { must: ['今天必裝', 'good'], try: ['W12 前備妥', 'amber'], later: ['Phase C 使用', 'blue'], opt: ['選讀', 'gray'] };
     const g = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(300px,100%),1fr))', gap: '10px' } });
     T.forEach(([n, r, w, d, k]) => g.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 12px', background: '#fff' } }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, n), h('span', { class: 'tag ' + TAG[k][1] }, TAG[k][0])), h('div', { style: { fontSize: '12.5px', color: 'var(--accent)', margin: '2px 0' } }, `${r}　·　${w}`), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d))));
     $('#w-tools').append(g);
@@ -144,13 +147,40 @@
       const b2 = h('button', { class: 'btn sm' }, '重新打亂'); b2.onclick = () => { order = shuffle(); checked = false; draw(); };
       const b3 = h('button', { class: 'btn sm' }, '顯示正確順序'); b3.onclick = () => { order = R.slice(); checked = true; draw(); };
       out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, b1, b2, b3, h('span', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, '可直接拖曳項目或按 ↑ ↓ 調整')), list, checked ? h('div', { class: 'note ' + (all ? '' : 'warn'), style: { fontSize: '14px' } }, all ? '✓ 正確！這條流程刻意省略了工作流程的第 1（界定問題）、4（探索分析）、6（溝通部署）步——整學期就是把這三步逐一補回來。' : '還不對。提示：要先告訴 AI Studio 哪一欄是答案，才能切分與訓練；Apply Model 需要先有模型。') : '',
-        h('p', { class: 'ai' }, '檔案：範例/ML (AI Studio)/M0. 導論與工具鏈/ 的 (empty).rmp 為課堂填空版、無後綴者為完成版；資料 MPG dataset.rmhdf5table。')); }
+        h('p', { class: 'ai' }, '檔案：範例/ML (AI Studio)/M0. 導論與工具鏈/ 的 M0_02_空白練習_MPG.rmp 為課堂填空版、M0_01_車重迴歸_MPG.rmp 為基礎完成版、M0_04_迴歸十折驗證_MPGdataset.rmp 為十折驗證進階版；資料 MPG dataset.rmhdf5table。')); }
     $('#w-proc').append(out); draw();
   })();
 
   // ================= P10 技術選擇 =================
   (function () {
-    const TREE = { q: '訓練模型時，有使用目標變數 y 嗎？', o: [['有', { q: '那一欄是數值還是類別？', o: [['數值（住院天數、費用）', { r: ['監督式　迴歸', 'M2-1', '有明確的數值答案可以學'] }], ['類別（是否再入院、風險等級）', { r: ['監督式　分類', 'M2-2', '有明確的類別答案可以學'] }]] }], ['沒有', { q: '你想做的是？', o: [['把對象分成幾個群體', { r: ['非監督式　分群', 'M3', '沒有預先定義的群體'] }], ['找出資料中的異常', { r: ['非監督式　異常偵測', 'M4', '異常的定義本身不明確'] }], ['理解文字內容在說什麼', { r: ['NLP 文字探勘', 'M6', '輸入是非結構化文字'] }], ['把知識與規則組成決策支援', { r: ['生成式 AI ＋ RAG', 'M7、M8', '需要語言理解與知識檢索'] }], ['一張交叉分析表就能回答', { r: ['其實不需要模型', '—', '統計描述或流程改善就夠了'] }]] }]] };
+    const TREE = {
+      q: '① 一張交叉分析表或一條簡單提醒規則就能回答嗎？',
+      o: [
+        ['能', { r: ['其實不需要模型', '—', '統計描述、樞紐分析表或流程改善就夠了，不要硬做成模型'] }],
+        ['不能', {
+          q: '② 資料裡有沒有一欄想預測的「標準答案 y」？',
+          o: [
+            ['有（監督式學習）', {
+              q: '③ 答案 y 是連續數值還是類別？（再看輸入型態）',
+              o: [
+                ['連續數值（住院天數、醫療費用）', { r: ['監督式　迴歸', 'M2-1（表格）／M5（深度）', '有明確的數值答案可以從歷史資料學習'] }],
+                ['類別：結構化表格（是否再入院、風險等級）', { r: ['監督式　分類', 'M2-2、M4', '有明確的類別答案，表格資料優先用邏輯斯迴歸與樹模型'] }],
+                ['類別：自由文字或醫學影像（情緒分類、X 光判讀）', { r: ['文字分類／影像分類', 'M6（NLP）、M5（CNN）', '有類別標籤 y，但需先將非結構化文字或影像轉成特徵表徵'] }]
+              ]
+            }],
+            ['沒有（探索結構或知識應用）', {
+              q: '③ 你想做的是？',
+              o: [
+                ['把對象分成幾個相似群體', { r: ['非監督式　分群', 'M3', '沒有預先定義的群體標籤'] }],
+                ['找出資料中的罕見異常個案', { r: ['非監督式　異常偵測', 'M4', '異常很少見，也很難預先完整標註'] }],
+                ['探索大量文字的主題或關鍵詞', { r: ['非監督式　NLP 主題探勘', 'M6', '輸入為無標籤自由文字，找出常見主題與詞彙關聯'] }],
+                ['結合法規文件與工具做成決策支援助理', { r: ['生成式 AI ＋ RAG ／ Agent', 'M7、M8', '需要語言理解、可溯源的知識檢索與人在迴路覆核'] }]
+              ]
+            }]
+          ]
+        }]
+      ]
+    };
     let path = []; const out = h('div');
     function draw() { out.innerHTML = ''; let node = TREE; const crumbs = [];
       path.forEach(i => { crumbs.push(node.o[i][0]); node = node.o[i][1]; });
@@ -217,7 +247,7 @@
   U.quiz('#q06', { q: '要預測住院天數，下列哪個最合適？', opts: ['GPT 類大型語言模型', '擴散模型', '迴歸或決策樹', '規則式聊天機器人'], a: 2, ex: '生成式 AI 不是「最進階所以最好」，它只是擅長不同的事。' });
 
   // ================= P12 =================
-  U.flashcards('#w-cards', [['資料科學', 'Data Science', '用資料回答「接下來會怎樣、該怎麼做」'], ['資料探勘', 'Data Mining', '從大量資料中找出先前未知的模式'], ['知識發現', 'KDD', '資料 → 知識的完整流程（Fayyad 等人，1996）'], ['商業智慧', 'Business Intelligence, BI', '回答「過去發生了什麼」的報表與儀表板'], ['描述性分析', 'Descriptive Analytics', '發生了什麼事'], ['預測性分析', 'Predictive Analytics', '接下來會發生什麼'], ['指示性分析', 'Prescriptive Analytics', '我們該怎麼做'], ['監督式學習', 'Supervised Learning', '資料有標準答案，學輸入到答案的對應'], ['非監督式學習', 'Unsupervised Learning', '不使用目標 y，探索資料本身的結構'], ['強化學習', 'Reinforcement Learning', '從互動與回饋中學策略（本課程不含）'], ['標籤', 'Label / Target / y', '你想預測的那一欄'], ['特徵', 'Feature / Input / x', '餵給模型的欄位'], ['人工智慧', 'AI', '讓機器展現智慧行為的所有方法'], ['機器學習', 'Machine Learning', '從資料自動學規律，不寫死規則'], ['深度學習', 'Deep Learning', '以多層神經網路自動學特徵表示'], ['生成式 AI', 'Generative AI', '能產生新內容的深度學習模型'], ['自然語言處理', 'NLP', '讓電腦處理人類語言'], ['電腦視覺', 'Computer Vision', '讓電腦「看懂」影像'], ['基礎模型', 'Foundation Model', '大規模預訓練、可適應多種任務的通用模型'], ['檢索增強生成', 'RAG', '先檢索文件再生成，可標註來源'], ['提示詞工程', 'Prompt Engineering', '以指令設計引導模型行為'], ['專案界定', 'Scoping', '動手前先定義問題、使用者與資料需求'], ['最小可行產品', 'MVP', '先做出最小可用版本再擴充'], ['混淆因子', 'Confounder', '同時影響兩個變數，造成假性相關的第三者'], ['推理模型', 'Reasoning Model', '先產生思考步驟再作答'], ['模型上下文協定', 'MCP', '讓 AI 以統一方式連接外部工具與資料的開放標準'], ['資料洩漏', 'Data Leakage', '測試資料的資訊混進訓練過程，使評估過度樂觀']]);
+  U.flashcards('#w-cards', [['資料科學', 'Data Science', '結合統計、工具與領域知識，用資料做預測與決策'], ['資料探勘', 'Data Mining', '從大量資料中自動找出先前未知的規律（KDD 其中一步）'], ['知識發現', 'Knowledge Discovery in Databases, KDD', '選取 → 前處理 → 轉換 → 探勘 → 評估的完整流程'], ['跨產業標準流程', 'CRISP-DM', '業務理解 → 資料理解 → 準備 → 建模 → 評估 → 部署的循環'], ['商業智慧', 'Business Intelligence, BI', '回答「過去發生什麼事」的報表、KPI 與儀表板'], ['描述性分析', 'Descriptive Analytics', 'Gartner 第 1 階：看清過去發生了什麼事'], ['診斷性分析', 'Diagnostic Analytics', 'Gartner 第 2 階：追查過去為什麼會發生這件事'], ['預測性分析', 'Predictive Analytics', 'Gartner 第 3 階：推估接下來會發生什麼（分數或類別）'], ['指示性分析', 'Prescriptive Analytics', 'Gartner 第 4 階：結合門檻、規則或 Agent 建議該怎麼做'], ['混淆因子', 'Confounder', '同時影響處置與結果、造成假性相關的第三變數'], ['辛普森悖論', "Simpson's Paradox", '整體趨勢與依混淆因子分層後的趨勢完全相反的現象'], ['特徵', 'Feature / Input (X)', '餵給模型用來做判斷的輸入欄位（如年齡、eGFR）'], ['標籤／目標變數', 'Label / Target (y)', '監督式學習中你想預測的那一欄標準答案'], ['監督式學習', 'Supervised Learning', '資料含標準答案 y，學習 X → y 對應（含迴歸與分類）'], ['非監督式學習', 'Unsupervised Learning', '訓練時不使用目標 y，從特徵探索結構或降維'], ['自監督學習', 'Self-Supervised Learning', '遮住部分資料讓模型自己猜，基礎模型預訓練的核心機制'], ['人工智慧', 'Artificial Intelligence, AI', '讓機器展現智慧行為的所有方法（含寫死規則與搜尋）'], ['機器學習', 'Machine Learning, ML', '不寫死規則，由演算法從歷史資料自動學出規律'], ['深度學習', 'Deep Learning, DL', '以多層神經網路自動學習表徵（如 CNN、Transformer）'], ['生成式 AI', 'Generative AI, GenAI', '可產生文字、影像或語音等新內容的 AI 系統'], ['自然語言處理', 'Natural Language Processing, NLP', '讓電腦剖析、理解與生成人類語言的技術分支'], ['基礎模型', 'Foundation Model', '大規模預訓練、可透過提示或微調適應多任務的通用模型'], ['小型語言模型', 'Small Language Model, SLM', '參數精簡（如 4B–12B）、可院內本機部署的專用模型'], ['檢索增強生成', 'Retrieval-Augmented Generation, RAG', '先檢索文件，再依內容生成回答，仍需核對引文'], ['模型上下文協定', 'Model Context Protocol, MCP', '讓 AI Agent 以統一標準連接外部資料庫與工具的介面'], ['資料洩漏', 'Data Leakage', '訓練時使用預測當下不可得的資訊，使評估失真'], ['外部驗證', 'External Validation', '用不同醫院、不同時期的獨立資料檢驗模型真實泛化力'], ['專案界定', 'Project Scoping', '動手前先釐清使用者、痛點、可行解法、資料需求與成功定義'], ['最小可行產品', 'Minimum Viable Product, MVP', '先用現成核心欄位跑通第一版換取回饋，避免過度複雜化'], ['人在迴路', 'Human-in-the-Loop, HITL', '高風險決策保留專業人員審核、修改與最終簽章權限']]);
   U.finalQuiz('#w-final', [
     ['會寫程式又懂領域、卻缺統計，落在文氏圖的哪一區？', ['機器學習', '傳統研究', '危險區', '資料科學'], 2, '做得出東西，卻可能誤讀結果。', 'p01'],
     ['「依預測結果建議下週護理人力配置」屬於哪種分析？', ['描述性', '診斷性', '預測性', '指示性'], 3, '指示性回答「我們該怎麼做」。', 'p01'],
@@ -225,7 +255,7 @@
     ['1990 年代 KDD 的核心主張是？', ['人提出假設、電腦驗證', '電腦從資料中找出假設', '以神經網路取代統計', '把資料存進資料倉儲'], 1, '這是從統計推論走向資料探勘的轉折。', 'p03'],
     ['推動 AI 演進的三個力量不包含？', ['資料變多', '算力變便宜', '演算法突破', '法規放寬'], 3, '三個推力：資料、算力、演算法。', 'p03'],
     ['多數 AI 專案失敗最常卡在哪裡？', ['演算法不夠新', '拿不到可用資料、做出來沒人用', '模型參數太少', 'GPU 不夠'], 1, '技術只佔漏斗中間三層，而那正是最容易的部分。', 'p04'],
-    ['用藥項目數與住院天數 r=0.87，最合理的解讀是？', ['減少用藥可縮短住院', '兩者可能都被疾病嚴重度推高', '住院越久導致用藥越多', 'r 太高代表資料錯誤'], 1, '相關不等於因果——混淆因子。', 'p05'],
+    ['用藥項目數與住院天數 r=0.88，最合理的解讀是？', ['減少用藥可縮短住院', '兩者可能都被疾病嚴重度推高', '住院越久導致用藥越多', 'r 太高代表資料錯誤'], 1, '相關不等於因果——混淆因子。', 'p05'],
     ['要預測住院天數，下列哪個最合適？', ['GPT 類 LLM', '擴散模型', '迴歸或決策樹', 'A* 搜尋'], 2, '生成式 AI 擅長的是不同的事。', 'p06'],
     ['補值的正確順序是？', ['先用全部資料算平均補值，再切分', '先切分，只用訓練集算平均，同一數字補測試集', '訓練集與測試集各自算平均補', '直接刪掉所有缺值'], 1, '否則測試集的資訊會滲入訓練。', 'p07'],
     ['專案範圍表中最容易漏掉、卻最關鍵的是？', ['演算法名稱', '成功定義', '軟體版本', '資料筆數'], 1, '不是「模型很準」，而是「達到什麼程度才算有用」。', 'p10'],

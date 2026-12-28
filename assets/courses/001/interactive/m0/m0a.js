@@ -116,10 +116,10 @@
 
   // ================= P02 演算法地圖 =================
   (function () {
-    const M = [['監督式　迴歸', '有標籤，預測連續數值', ['線性迴歸', '迴歸樹', '隨機森林', '神經網路'], 'M2-1'], ['監督式　分類', '有標籤，預測類別', ['決策樹', 'k-NN', 'Logistic', 'Naive Bayes'], 'M2-2'], ['非監督式　分群', '無標籤，找出群體結構', ['K-Means', '階層式', 'DBSCAN', 'X-Means'], 'M3'], ['非監督式　降維', '無標籤，壓縮維度', ['PCA', 'SVD', 't-SNE', '自編碼器'], 'M3']];
+    const M = [['監督式　迴歸', '有標籤，預測連續數值', ['線性迴歸', '迴歸樹', '隨機森林', '神經網路'], 'M2-1'], ['監督式　分類', '有標籤，預測類別', ['決策樹', 'k-NN', 'Logistic', 'Naive Bayes'], 'M2-2'], ['非監督式　分群', '無標籤，找出群體結構', ['K-Means', '階層式', 'DBSCAN', 'X-Means'], 'M3'], ['非監督式　降維', '無標籤，壓縮維度', ['PCA', 'SVD', 't-SNE', '自編碼器'], 'M3・M5']];
     const g = h('div', { class: 'grid2' });
     M.forEach(([t, d, a, mo]) => g.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 12px', background: '#fff' } }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, t), h('span', { class: 'tag' }, mo)), h('div', { style: { fontSize: '13px', color: 'var(--muted)', margin: '2px 0 6px' } }, d), h('div', { class: 'row', style: { gap: '6px' } }, a.map(x => h('span', { class: 'tag gray' }, x))))));
-    $('#w-algmap').append(g, h('p', { class: 'ai' }, 'M4 加上集成方法，M5 進入深度學習。【原講義 ML 3.1】p13'));
+    $('#w-algmap').append(g, h('p', { class: 'ai' }, '決策樹、隨機森林與神經網路皆可同時用於迴歸與分類；之後 M4 教集成與異常偵測，M5 進入深度學習。（對應講義 M0 第 18 頁）'));
   })();
   sorter('#w-supq', [
     ['估計元旦當天會有多少人上門就診', '監督式', '有明確的數值答案可以從歷史資料學（迴歸）'],

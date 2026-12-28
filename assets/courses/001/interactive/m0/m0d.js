@@ -29,34 +29,47 @@
     src: '圖：課程自製（情境示意，非真實個案）。MCP 資料：Anthropic 2024/11 提出、2025/12 移交 Linux 基金會 Agentic AI Foundation。講義 M0 第 67 頁。'
   });
 
-  /* ② 講義第 69–70 頁：對數尺度，語言模型參數量 */
+  /* ② 講義第 69–70 頁：對數尺度，語言模型參數量與大小分流 */
   (function logscale() {
     const box = $('#w-logscale'); if (!box) return;
-    const D = [['GPT-1（2018）', 0.117], ['GPT-2（2019）', 1.5], ['GPT-3（2020）', 175], ['PaLM（2022）', 540], ['開源 MoE 前沿（2026，總參數）', 1600]];
+    const D = [
+      ['BERT-Base（2018）', 0.11, null, 'cloud'],
+      ['GPT-2（2019）', 1.5, null, 'cloud'],
+      ['GPT-3（2020）', 175, null, 'cloud'],
+      ['Llama 3 稠密（2024）', 70, null, 'cloud'],
+      ['DeepSeek-R1 MoE（2025）', 671, 37, 'moe'],
+      ['DeepSeek-V4 MoE（2026）', 1600, 49, 'moe'],
+      ['MedGemma 2 本地醫療（2026）', 26, 4, 'local']
+    ];
     let view = 'lin'; const out = h('div');
     function draw() {
       out.innerHTML = '';
       out.append(h('div', { class: 'row' }, seg([['lin', '一般刻度（線性）'], ['log', '對數刻度（每格 10 倍）']], () => view, v => view = v, draw)));
-      const d = h('div'); out.append(sub('參數量（單位：十億 B）；注意背景垂直格線的間距'), d);
-      const W = 660, lw = 215, rpad = 64, rowH = 30, top = 8, bot = 26, H = top + D.length * rowH + bot;
+      const d = h('div'); out.append(sub('參數量（單位：十億 B）；MoE 模型深色段為「每次實際啟用參數」，淺色為總參數'), d);
+      const W = 680, lw = 215, rpad = 112, rowH = 28, top = 8, bot = 26, H = top + D.length * rowH + bot;
       const sv = U.svgBox(d, W, H);
-      const x = view === 'lin' ? U.scale(0, 1650, lw, W - rpad) : U.scale(-1.2, 3.3, lw, W - rpad);
-      const grid = view === 'lin' ? [[0, '0'], [400, '400B'], [800, '800B'], [1200, '1,200B'], [1600, '1,600B']] : [[-1, '0.1B'], [0, '1B'], [1, '10B'], [2, '100B'], [3, '1,000B']];
+      const x = view === 'lin' ? U.scale(0, 1650, lw, W - rpad) : U.scale(-1.3, 3.3, lw, W - rpad);
+      const grid = view === 'lin' ? [[0, '0'], [400, '400B'], [800, '800B'], [1200, '1,200B'], [1600, '1,600B']] : [[-1, '0.1B'], [0, '1B'], [1, '10B'], [2, '100B'], [3, '1,000B (1兆)']];
       grid.forEach(([v, lbl]) => {
         const X = x(v);
         U.s('line', { x1: X, x2: X, y1: top, y2: H - bot, class: 'grid', 'stroke-dasharray': view === 'log' ? '3 3' : null }, sv);
         U.s('text', { x: X, y: H - 8, 'text-anchor': 'middle', text: lbl, style: 'font-size:11px;font-family:var(--mono)' }, sv);
       });
-      D.forEach(([l, v], i) => {
+      D.forEach(([l, v, act, kind], i) => {
         const Y = top + i * rowH, xVal = view === 'lin' ? x(v) : x(Math.log10(v)), barW = Math.max(2, xVal - lw);
-        const col = i === D.length - 1 ? (C.amber || '#b7791f') : C.accent;
+        const col = kind === 'local' ? C.good : kind === 'moe' ? (C.amber || '#b7791f') : C.accent;
         U.s('text', { x: lw - 8, y: Y + rowH / 2 + 4, 'text-anchor': 'end', text: l, style: 'font-size:12px;fill:#1c2430' }, sv);
-        U.s('rect', { x: lw, y: Y + 5, width: barW, height: rowH - 10, rx: 3, fill: col }, sv);
-        U.s('text', { x: lw + barW + 6, y: Y + rowH / 2 + 4, text: v.toLocaleString('en-US') + ' B', style: 'font-size:11.5px;font-family:var(--mono);fill:#1c2430;font-weight:600' }, sv);
+        U.s('rect', { x: lw, y: Y + 5, width: barW, height: rowH - 10, rx: 3, fill: col, 'fill-opacity': act ? .35 : 1 }, sv);
+        if (act) {
+          const xAct = view === 'lin' ? x(act) : x(Math.log10(act)), actW = Math.max(2, xAct - lw);
+          U.s('rect', { x: lw, y: Y + 5, width: actW, height: rowH - 10, rx: 3, fill: col }, sv);
+        }
+        const txt = act ? `${v.toLocaleString('en-US')}B (啟用 ${act}B)` : `${v.toLocaleString('en-US')} B`;
+        U.s('text', { x: lw + barW + 6, y: Y + rowH / 2 + 4, text: txt, style: 'font-size:11px;font-family:var(--mono);fill:#1c2430;font-weight:600' }, sv);
       });
       U.s('line', { x1: lw, x2: W - rpad, y1: H - bot, y2: H - bot, class: 'axis' }, sv);
-      out.append(note(view === 'lin' ? '一般刻度下，2018–2020 年的模型幾乎縮成一條細線——不是它們不重要，是量級差了超過一萬倍。' : '對數刻度下，每一條虛線格線代表「放大 10 倍」（0.1B → 1B → 10B → 100B → 1,000B），五個模型才排得進同一張圖。代價是：視覺上差不多長，實際可能差 10 倍。'));
-      out.append(h('p', { class: 'ai' }, '資料：代表性量級，非完整統計。GPT-1 約 1.17 億、GPT-2 15 億、GPT-3 1,750 億、PaLM 5,400 億參數（各模型論文）；2026 年開源 MoE 前沿模型以講義所引 DeepSeek-V4-Pro 總參數 1.6 兆為例（每次只啟用約 49B；2026/4 預覽版；講義查核 2026/11）。講義 M0 第 69–70 頁。'));
+      out.append(note(view === 'lin' ? '一般刻度下，0.11B 到 1,600B 相差超過 1.4 萬倍，小模型幾乎縮成一條細線看不見——切到「對數刻度」才能同時看清雲端巨模型與院內本地小模型的雙軌分流。' : '對數刻度下，每格放大 10 倍，看得出兩條路線：往大走的 MoE 靠稀疏啟用把單次推論壓回 ~49B 成本；往小走的醫療專用模型（如 MedGemma 2 26B 每次啟用 4B、另有 E4B 離線版）在一張顯卡或筆電就能跑，病歷不必送出院外。'));
+      out.append(h('p', { class: 'ai' }, '資料：各模型技術報告與 NVIDIA Model Card（DeepSeek-V4-Pro [27]、Google MedGemma 2 [17]）；代表性量級示意。對應講義 M0 第 69–70 頁。'));
     }
     box.append(out); draw();
   })();
@@ -95,15 +108,15 @@
   }
   if (window.CaseLinks) {
     CaseLinks('w-fail', [
-      ['Obermeyer et al., Science 2019（全文 PDF）', 'https://www.ftc.gov/system/files/documents/public_events/1548288/privacycon-2020-ziad_obermeyer.pdf'],
-      ['Zech et al., PLOS Med 2018（arXiv 全文）', 'https://arxiv.org/pdf/1807.00431v2.pdf'],
-      ['Wong et al., JAMA Intern Med 2021', 'https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2781307']
+      ['Obermeyer et al., Science 2019（DOI）', 'https://doi.org/10.1126/science.aax2342'],
+      ['Zech et al., PLOS Med 2018（DOI）', 'https://doi.org/10.1371/journal.pmed.1002683'],
+      ['Wong et al., JAMA Intern Med 2021（DOI）', 'https://doi.org/10.1001/jamainternmed.2021.2626']
     ], '講義 M0 第 91 頁。');
     CaseLinks('w-law', [
       ['衛福部：醫療機構應用生成式人工智慧指引（2026/5/29）', 'https://www.mohw.gov.tw/cp-18-86695-1.html']
     ], '衛部醫字第 1151663164 號函。講義 M0 第 76 頁。');
     CaseLinks('w-clinic', [
-      ['U.S. FDA：AI-Enabled Medical Devices List（官方清單）', 'https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices'],
+      ['U.S. FDA：List of Artificial Intelligence-Enabled Medical Devices（官方清單）', 'https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices'],
       ['衛福部：三大 AI 中心啟動記者會（2024/10/7）', 'https://www.mohw.gov.tw/cp-16-80155-1.html'],
       ['衛福部：臨床 AI 取證驗證中心聯合啟動大會（2025/7/24）', 'https://www.mohw.gov.tw/cp-16-83193-1.html'],
       ['臺灣智慧醫療三大中心官網', 'https://aicenter.mohw.gov.tw/']

@@ -115,7 +115,10 @@
     ['④ 真實欄位預告 W2–W3 資料工程', '原始 398 筆中馬力有 6 筆缺值、車名 name 為純文字識別碼應排除、產地 origin 為類別需轉虛擬變數——完成版 .rmp 已把完整前處理與 10 折 CV 接好。']
   ]);
   if (window.CaseLinks) {
-    CaseLinks('w-leakbig', [['特徵選擇與驗證偏誤（Ambroise 與 McLachlan）','https://pmc.ncbi.nlm.nih.gov/articles/PMC124442/']]);
+    CaseLinks('w-leakbig', [
+      ['Hastie et al. (2009)：The Elements of Statistical Learning §7.10.2', 'https://doi.org/10.1007/978-0-387-84858-7'],
+      ['Ambroise & McLachlan (2002)：特徵選擇與驗證偏誤（PNAS）', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC124442/']
+    ], '對應講義 M0 第 28、101 頁參考文獻 [29]。');
     CaseLinks('w-simpson', [
       ['Julious 與 Mullee（1994）分層分析', 'https://doi.org/10.1136/bmj.309.6967.1480'],
       ['Charig et al., BMJ 1986：腎結石開放手術 vs 經皮取石辛普森悖論原始論文（原始研究索引）', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1339981/']
