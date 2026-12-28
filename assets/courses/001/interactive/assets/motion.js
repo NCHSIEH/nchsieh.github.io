@@ -74,7 +74,7 @@
     const go = i => { o.set(Math.max(0, Math.min(o.count() - 1, i))); sync(); };
     const stop = () => { clearTimeout(timer); timer = 0; sync(); };
     const tick = () => { timer = setTimeout(() => { if (!el.isConnected) return stop(); if (o.get() >= o.count() - 1) return stop(); go(o.get() + 1); if (o.get() >= o.count() - 1) stop(); else tick(); }, o.ms(o.get()) / speed); };
-    const play = () => { if (o.get() >= o.count() - 1) go(0); tick(); sync(); };
+    const play = () => { clearTimeout(timer); if (o.get() >= o.count() - 1) go(0); tick(); sync(); };
     const bPlay = mk('▶ 播放', '播放', () => timer ? stop() : play(), 'primary mv-play');
     const bPrev = mk('← 上一步', '上一步', () => { stop(); go(o.get() - 1); }), bNext = mk('下一步 →', '下一步', () => { stop(); go(o.get() + 1); });
     const bar = h('input', { type: 'range', min: 0, max: 1, step: 1, value: 0, class: 'mv-bar', 'aria-label': '播放進度' }), cnt = h('span', { class: 'mv-cnt' });
@@ -90,7 +90,9 @@
     if (RM || !('IntersectionObserver' in G)) return;
     let first = true;
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && first) { first = false; p.play(); } else if (!e.isIntersecting && !first) p.stop(); }), { threshold: .45 }).observe(el);
-    el.addEventListener('pointerdown', () => { first = false; }, { capture: true, once: true });
+    // 使用者已經動過這個互動框（標題除外），就不再自動播放
+    const root = el.closest('.wd') || el, used = e => { if (!(e.target.closest && e.target.closest('.wh'))) first = false; };
+    ['pointerdown', 'keydown', 'input'].forEach(t => root.addEventListener(t, used, true));
   }
 
   // ---------- 每節一個主要互動，其餘收成延伸練習 ----------
@@ -110,12 +112,12 @@
       all.onclick = () => { const v = !rest.every(x => x.classList.contains('open')); rest.forEach(x => open(x, v)); paint(); };
       rest[0].before(hd);
       rest.forEach(x => {
-        x.classList.add('fold'); const t = x.querySelector('.wh'); t.tabIndex = 0; t.setAttribute('role', 'button'); open(x, false);
+        x.classList.add('fold'); x._paint = () => paint(); const t = x.querySelector('.wh'); t.tabIndex = 0; t.setAttribute('role', 'button'); open(x, false);
         const f = () => { open(x, !x.classList.contains('open')); paint(); };
         t.addEventListener('click', f); t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
       });
     });
-    const byHash = () => { const e = document.getElementById(decodeURIComponent(location.hash.slice(1))), w = e && e.closest('.wd.fold'); if (w) open(w, true); };
+    const byHash = () => { const e = document.getElementById(decodeURIComponent(location.hash.slice(1))), w = e && e.closest('.wd.fold'); if (w) { open(w, true); if (w._paint) w._paint(); } };
     byHash(); addEventListener('hashchange', byHash);
     addEventListener('beforeprint', () => $$('.wd.fold').forEach(w => open(w, true)));
   }

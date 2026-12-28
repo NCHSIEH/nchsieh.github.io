@@ -9,9 +9,9 @@
   const nt = (t, cls = '') => h('div', { class: 'note ' + cls, style: { fontSize: '14px' } }, t);
   const ttl = t => h('b', { style: { fontSize: '13.5px' } }, t);
   const kpi = (...a) => h('div', { class: 'kpi' }, ...a.map(([k, v, c]) => h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v))));
-  const tok = (t, o = {}) => h('span', { title: o.title || '', style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#eef3f2', border: '1px solid ' + (o.bd || 'transparent'), fontWeight: o.b ? 700 : 400, color: o.c || 'inherit' } }, t);
+  const tok = (t, o = {}) => h('span', { title: o.title || '', style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#edf2f9', border: '1px solid ' + (o.bd || 'transparent'), fontWeight: o.b ? 700 : 400, color: o.c || 'inherit' } }, t);
   const tbl = (head, rows, o = {}) => h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, head.map(c => h('th', null, c))), rows.map(r => h('tr', null, r.map((v, j) => v instanceof Node ? h('td', null, v) : h('td', { class: typeof v === 'number' ? 'num' : '', style: { fontWeight: j || o.plain ? 400 : 600 } }, v))))));
-  const pre = t => h('pre', { style: { whiteSpace: 'pre-wrap', background: '#f6f5f1', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '13px', lineHeight: '1.55', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
+  const pre = t => h('pre', { style: { whiteSpace: 'pre-wrap', background: '#f3f7fd', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '13px', lineHeight: '1.55', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
   const box = (title, body, o = {}) => h('div', { style: { border: '1px solid ' + (o.bd || 'var(--line)'), background: o.bg || '#fff', borderRadius: '10px', padding: '10px 12px', fontSize: '14px', ...(o.st || {}) } }, title ? h('div', { style: { fontWeight: 700, marginBottom: '4px', color: o.tc || 'inherit' } }, title) : '', body);
   const fmt = n => Math.round(n).toLocaleString('en-US');
   const M8 = window.M8 = { cap, row, lbl, nt, ttl, kpi, tok, tbl, pre, box, fmt };
@@ -46,12 +46,12 @@
     let m = 'chatflow'; const ctl = h('div'), out = h('div');
     ctl.append(row(seg(KEYS.map(k => [k, MODES[k].n]), () => m, v => m = v, draw)));
     function draw() {
-      out.innerHTML = ''; const M = MODES[m], n = M.nodes.length, W = 720, H = M.loop ? 190 : 150, bw = Math.min(150, (W - 30 - (n - 1) * 26) / n), sv = svgBox(out, W, H);
+      out.innerHTML = ''; const M = MODES[m], n = M.nodes.length, W = 720, H = M.loop ? 190 : 150, bw = Math.min(150, (W - 30 - (n - 1) * (n > 5 ? 13 : 26)) / n), sv = svgBox(out, W, H);
       const gap = (W - 20 - n * bw) / (n - 1 || 1);
       M.nodes.forEach(([a, b], i) => { const x = 10 + i * (bw + gap), y = 40, hot = (m === 'agent' && i === 1) || (m === 'chatflow' && i === 4);
-        s('rect', { x, y, width: bw, height: 62, rx: 9, fill: hot ? 'var(--accent-soft)' : '#fff', stroke: hot ? 'var(--accent)' : '#b9b4a8', 'stroke-width': hot ? 2 : 1.2 }, sv);
+        s('rect', { x, y, width: bw, height: 62, rx: 9, fill: hot ? 'var(--accent-soft)' : '#fff', stroke: hot ? 'var(--accent)' : '#a9b6c8', 'stroke-width': hot ? 2 : 1.2 }, sv);
         s('text', { x: x + bw / 2, y: y + 26, 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 13.5, text: a }, sv);
-        s('text', { x: x + bw / 2, y: y + 46, 'text-anchor': 'middle', 'font-size': 11.5, style: 'fill:#6b675e', text: b }, sv);
+        s('text', { x: x + bw / 2, y: y + 46, 'text-anchor': 'middle', style: `font-size:${n > 5 ? 11 : 12.5}px;fill:#4a5b75`, text: b }, sv);
         if (i < n - 1) { const x1 = x + bw + 3, x2 = x + bw + gap - 4; s('line', { x1, x2, y1: y + 31, y2: y + 31, stroke: '#888', 'stroke-width': 1.6 }, sv); s('path', { d: `M${x2} ${y + 31} l-7 -4 v8 z`, fill: '#888' }, sv); } });
       s('text', { x: 10, y: 22, 'font-size': 13, style: 'fill:var(--accent)', 'font-weight': 700, text: `${M.n}｜${M.who}` }, sv);
       if (M.loop) { const x1 = 10 + 2 * (bw + gap) + bw / 2, x0 = 10 + (bw + gap) + bw / 2; s('path', { d: `M${x1} 104 C ${x1} 160, ${x0} 160, ${x0} 104`, fill: 'none', stroke: 'var(--bad)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, sv); s('path', { d: `M${x0} 104 l-4 8 h8 z`, fill: 'var(--bad)' }, sv); s('text', { x: (x0 + x1) / 2, y: 176, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:var(--bad)', text: '觀察結果 → 資訊不夠 → 再想一輪（最大迭代次數＝煞車）' }, sv); }
@@ -85,9 +85,9 @@
         let need = 2 + Math.floor(R() * 4), it = Math.min(need, maxIt), seq = [];
         for (let i = 0; i < it; i++) seq.push(TOOLS[Math.floor(R() * TOOLS.length)]);
         const tk = 900 + it * (1100 + Math.floor(R() * 500)); agTok.push(tk); const cut = need > maxIt;
-        ag.append(h('div', { style: { padding: '6px 0', borderBottom: '1px dashed var(--line)' } }, lbl(`第 ${k + 1} 次　`), seq.map((q, i) => tok(`${i + 1}. ${q[0]}`, { title: q[1], bg: '#fdf1e2' })), cut ? tok('達上限・未完成', { bg: 'var(--bad-soft)', c: 'var(--bad)' }) : tok('Final Answer', { bg: 'var(--good-soft)' }), lbl(` ${it} 輪・約 ${fmt(tk)} tokens`)));
+        ag.append(h('div', { style: { padding: '6px 0', borderBottom: '1px dashed var(--line)' } }, lbl(`第 ${k + 1} 次　`), seq.map((q, i) => tok(`${i + 1}. ${q[0]}`, { title: q[1], bg: '#fdf0e7' })), cut ? tok('達上限・未完成', { bg: 'var(--bad-soft)', c: 'var(--bad)' }) : tok('Final Answer', { bg: 'var(--good-soft)' }), lbl(` ${it} 輪・約 ${fmt(tk)} tokens`)));
       }
-      out.append(h('div', { class: 'grid2' }, box('Workflow（路徑固定）', wf), box('Agent（LLM 自己決定）', ag, { bg: '#fffaf3' })),
+      out.append(h('div', { class: 'grid2' }, box('Workflow（路徑固定）', wf), box('Agent（LLM 自己決定）', ag, { bg: '#f3f7fd' })),
         kpi(['Workflow 三次 Token', '2,750 × 3（一樣）', 'good'], ['Agent 三次 Token', agTok.map(fmt).join(' / '), 'bad'], ['Agent 最多／最少', (Math.max(...agTok) / Math.min(...agTok)).toFixed(1) + ' 倍']),
         nt(maxIt <= 2 ? '最大迭代次數設得太小：資訊還不夠就被迫收手，回答不完整——這也要有提示訊息告訴使用者。' : 'Workflow 的 Tracing 每次都一樣，任何一次出錯都能逐次比對；Agent 同樣的問題，這次查 2 輪、下次可能查 5 輪，費用無法事先估算。', maxIt <= 2 ? 'warn' : ''));
     }
@@ -101,11 +101,11 @@
     function build() { ctl.append(row(slider('Top-K（召回段數）', 1, 10, 1, () => P.k, v => P.k = v, draw), slider('System Prompt tokens', 100, 1500, 20, () => P.sp, v => P.sp = v, draw, fmt)), row(slider('保留對話歷史（輪）', 0, 15, 1, () => P.hist, v => P.hist = v, draw), slider('每天呼叫次數', 20, 2000, 20, () => P.calls, v => P.calls = v, draw, fmt), h('button', { class: 'btn sm', onclick: () => { Object.assign(P, { k: 5, sp: 380, hist: 5, calls: 200 }); ctl.innerHTML = ''; build(); draw(); } }, '回到講義預設'))); }
     const total = (k, sp = P.sp, hi = P.hist) => sp + hi * hr + k * per + Q + A;
     function draw() {
-      out.innerHTML = ''; const parts = [['System Prompt', P.sp, '#7a6fb0'], ['對話歷史', P.hist * hr, '#a7a39a'], ['召回的知識庫段落', P.k * per, '#2a7f78'], ['使用者問題', Q, '#d29a3a'], ['模型回答', A, '#c0392b']], T = total(P.k);
+      out.innerHTML = ''; const parts = [['System Prompt', P.sp, '#7a6fb0'], ['對話歷史', P.hist * hr, '#93a3b8'], ['召回的知識庫段落', P.k * per, '#0e7a84'], ['使用者問題', Q, '#d29a3a'], ['模型回答', A, '#bc3838']], T = total(P.k);
       const W = 720, sv = svgBox(h('div'), W, 74); let x = 0;
       parts.forEach(([n, v, c]) => { const w = v / T * W; if (w <= 0) return; s('rect', { x, y: 8, width: w, height: 34, fill: c }, sv); if (w > 52) s('text', { x: x + w / 2, y: 30, 'text-anchor': 'middle', style: 'fill:#fff', 'font-size': 12, 'font-weight': 700, text: Math.round(v / T * 100) + '%' }, sv); x += w; });
-      let lx = 0; parts.forEach(([n, v, c]) => { s('rect', { x: lx, y: 54, width: 10, height: 10, fill: c }, sv); s('text', { x: lx + 14, y: 63, 'font-size': 11.5, text: `${n} ${fmt(v)}` }, sv); lx += 146; });
-      const chart = h('div'); lc(chart, [{ pts: Array.from({ length: 10 }, (_, i) => [i + 1, total(i + 1)]), color: '#2a7f78', w: 2.5, dots: true }], { w: 420, h: 220, xmin: 1, xmax: 10, ymin: 0, ymax: Math.max(5000, total(10) * 1.1), xl: 'Top-K', yl: '單次 tokens', yfmt: fmt, marks: [{ x: P.k, label: `K=${P.k}：${fmt(T)}`, color: 'var(--accent)' }], ml: 54 });
+      const LX = [0, 146, 274, 470, 602]; parts.forEach(([n, v, c], li) => { const lx = LX[li]; s('rect', { x: lx, y: 54, width: 10, height: 10, fill: c }, sv); s('text', { x: lx + 14, y: 63, 'font-size': 11.5, text: `${n} ${fmt(v)}` }, sv); });
+      const chart = h('div'); lc(chart, [{ pts: Array.from({ length: 10 }, (_, i) => [i + 1, total(i + 1)]), color: '#0e7a84', w: 2.5, dots: true }], { w: 420, h: 220, xmin: 1, xmax: 10, ymin: 0, ymax: Math.max(5000, total(10) * 1.1), xl: 'Top-K', yl: '單次 tokens', yfmt: fmt, marks: [{ x: P.k, label: `K=${P.k}：${fmt(T)}`, color: 'var(--accent)' }], ml: 74 });
       const ret = P.k * per / T, mon = T * P.calls * 30;
       out.append(sv.parentNode, h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(chart, 440),
         h('div', null, kpi(['單次合計', fmt(T) + ' tokens'], ['召回段落佔比', Math.round(ret * 100) + '%', ret > .6 ? 'bad' : ''], ['Top-K 3 → 10', (total(10) / total(3)).toFixed(2) + ' 倍']), h('div', { style: { height: '8px' } }), kpi(['每月 tokens（×30 天）', (mon / 1e6).toFixed(1) + ' M']),
@@ -153,85 +153,10 @@
   ], ['強', '中', '弱', '很弱'], '需要「保證」的東西不能只靠 Prompt。');
 
   // ================= P07 =================
-  (function () {
-    const DOC = '第三章 給付基準。一、照顧及專業服務依長照需要等級（CMS）核定每月給付額度。CMS 第 2 級每月給付額度為 10,020 元。CMS 第 3 級每月給付額度為 15,460 元。CMS 第 4 級每月給付額度為 18,580 元，自付額依身分別分為一般戶 16%、第 2 類 5%、第 1 類 0%。CMS 第 5 級每月給付額度為 24,100 元。CMS 第 6 級每月給付額度為 28,070 元。CMS 第 7 級每月給付額度為 32,090 元。CMS 第 8 級每月給付額度為 36,180 元。二、交通接送、輔具及居家無障礙環境改善、喘息服務另有額度，不與上述額度合併計算。三、申請流程：向各縣市照管中心申請，由照管專員到宅評估後核定。';
-    const P = { size: 20, ov: 0, sep: false }; const ctl = h('div'), out = h('div');
-    function build() { ctl.innerHTML = ''; ctl.append(row(lbl('講義三種切法：'), ...[[20, '200 字'], [60, '600 字'], [150, '1500 字']].map(([v, t]) => h('button', { class: 'btn sm' + (P.size === v ? ' on' : ''), onclick: () => { P.size = v; build(); draw(); } }, t)), slider('切塊大小（縮 1:10）', 12, 160, 2, () => P.size, v => P.size = v, draw, v => v * 10 + ' 字')), row(slider('重疊 Overlap', 0, 30, 1, () => P.ov, v => P.ov = v, draw, v => v + '%'), check('依句號「。」分隔再合併（分隔符切塊）', () => P.sep, v => P.sep = v, draw))); }
-    function chunks() {
-      const size = P.size, ov = Math.round(size * P.ov / 100), C = [];
-      if (P.sep) { const sent = DOC.split(/(?<=。)/); let cur = '', st = 0, pos = 0; sent.forEach(x => { if (cur && cur.length + x.length > size) { C.push([st, cur]); const keep = ov ? cur.slice(-ov) : ''; st = pos - keep.length; cur = keep; } cur += x; pos += x.length; }); if (cur) C.push([st, cur]); return C; }
-      for (let i = 0; i < DOC.length; i += Math.max(1, size - ov)) { C.push([i, DOC.slice(i, i + size)]); if (i + size >= DOC.length) break; } return C;
-    }
-    const TERMS = [['第 4 級', 3], ['CMS', 1], ['每月', 1], ['給付額度', 1]];
-    function draw() {
-      out.innerHTML = ''; const C = chunks();
-      const sc = C.map(([, t]) => { let r = 0; TERMS.forEach(([w, k]) => { if (t.includes(w)) r += k; }); return r / (1 + t.length / 90); });
-      const best = sc.indexOf(Math.max(...sc)), bt = C[best][1], full = bt.includes('第 4 級') && bt.includes('18,580'), split = !C.some(([, t]) => t.includes('第 4 級每月給付額度為 18,580'));
-      const list = h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px', margin: '8px 0' } });
-      C.forEach(([st, t], i) => { const has4 = t.includes('第 4 級'), hasA = t.includes('18,580');
-        const html = t.replace(/(CMS 第 4 級|第 4 級)/g, '<mark style="background:#ffe08a">$1</mark>').replace(/18,580/g, '<mark style="background:#bfe3d2">18,580</mark>');
-        list.append(h('div', { style: { flex: `1 1 ${Math.min(100, 12 + t.length * 1.4)}%`, minWidth: '120px', border: '1.5px solid ' + (i === best ? 'var(--accent)' : '#d8d4ca'), background: i === best ? 'var(--accent-soft)' : '#fff', borderRadius: '8px', padding: '6px 8px', fontSize: '12.5px', lineHeight: 1.5 } }, h('div', { class: 'mono', style: { fontSize: '11px', color: 'var(--muted)' } }, `#${i + 1}・${t.length * 10} 字・相關 ${sc[i].toFixed(2)}${i === best ? '・★ 召回第 1' : ''}${has4 && !hasA ? '・缺金額' : ''}${hasA && !has4 ? '・缺等級' : ''}`), h('div', { html }))); });
-      const noise = 1 - 25 / bt.length;
-      out.append(kpi(['切出段數', C.length], ['召回第 1 段', full ? '等級＋金額都在' : '不完整', full ? 'good' : 'bad'], ['召回段的雜訊', Math.max(0, Math.round(noise * 100)) + '%', noise > .7 ? 'bad' : ''], ['召回段 tokens（約）', fmt(bt.length * 10 * 1.1)]), list,
-        nt(!full ? (split ? '「CMS 第 4 級每月給付」與「額度 18,580 元」被切開了：問「第 4 級給付多少」只召回上半，下半段沒有「第 4 級」，比對不到。試著加大重疊或改用分隔符切塊。' : '金額所在的那段沒有排到第 1：句子被切在中間，含「第 4 級」的那段反而沒有金額。') : noise > .7 ? '答案有召回，但整段幾乎都是無關內容：Prompt 被雜訊塞滿、成本高，多段候選長得都很像，召回精準度下降。' : '等級和金額在同一塊，雜訊也少。條列式規定可以從 600 字、重疊 15%（90 字）開始，再用召回測試確認。', !full ? 'bad' : noise > .7 ? 'warn' : ''));
-    }
-    build(); $('#w-chunk').append(ctl, out); draw();
-  })();
 
   // ================= P08 =================
-  (function () {
-    const SIM = [.82, .78, .74, .71, .69, .66, .63, .61, .58, .55, .52, .49, .46, .44, .41, .38, .35, .31, .27, .22];
-    const LAB = ['CMS 量表：第 4 級評估項目', '第 3 級每月給付額度', '第 5 級每月給付額度', '給付額度總說明', '自負額比例總表', '第 4 級個案服務範例', '喘息服務額度', '照管中心申請流程', '★ 第 4 級每月給付額度 18,580 元', '交通接送額度', '輔具及無障礙額度', '★ 第 4 級自負額（一般戶 16%）', '長照 2.0 舊制說明', '中低收入戶資格', '居家護理說明', '失智症照護說明', '專業服務項目', '住宿式機構補助', '家庭照顧者支持', '其他縣市補助'];
-    const RR = [.41, .52, .48, .66, .55, .45, .2, .25, .93, .18, .22, .84, .3, .28, .15, .12, .35, .14, .1, .16];
-    const EXACT = [0, 5, 8, 11];
-    const SETS = { a: { sim: SIM, lab: LAB, rr: RR, ex: EXACT }, b: { sim: [.82, .76, .71, .66, .58, .52, .47, .41, .36, .30], lab: ['CMS 量表：第 4 級評估項目', '★ 第 4 級每月給付額度 18,580 元', '給付額度總說明', '★ 第 4 級自負額（一般戶 16%）', '第 5 級每月給付額度', '喘息服務額度', '照管中心申請流程', '交通接送額度', '輔具及無障礙額度', '住宿式機構補助'], rr: [.45, .93, .66, .84, .48, .2, .25, .18, .22, .14], ex: [0, 1, 3] } };
-    let ds = 'a';
-    const P = { k: 5, th: .5, rr: false, hy: false }; const ctl = h('div'), out = h('div');
-    function build() { ctl.innerHTML = ''; ctl.append(row(seg([['a', '講義第 41 頁：20 段'], ['b', '講義第 42 頁：10 段']], () => ds, v => { ds = v; Object.assign(P, { k: v === 'b' ? 3 : 5, th: .5, rr: false, hy: false }); build(); }, draw)), row(slider('Top-K', 1, 20, 1, () => P.k, v => P.k = v, draw), slider('相似度閾值', 0, .9, .05, () => P.th, v => P.th = +v.toFixed(2), draw, v => (+v).toFixed(2))), row(check('Rerank（先召回 20，重排後取前 K）', () => P.rr, v => P.rr = v, draw), check('混合檢索（全文比對「第 4 級」加分）', () => P.hy, v => P.hy = v, draw), h('button', { class: 'btn sm', onclick: () => { Object.assign(P, { k: 5, th: .3, rr: true, hy: false }); build(); draw(); } }, '套用：閾值 .3＋Rerank＋取 5'), h('button', { class: 'btn sm', onclick: () => { Object.assign(P, { k: 5, th: .5, rr: false, hy: false }); build(); draw(); } }, '重設'))); }
-    function draw() {
-      out.innerHTML = ''; const { sim: SIM, lab: LAB, rr: RR, ex: EXACT } = SETS[ds], N = SIM.length; const sim = SIM.map((v, i) => +(Math.min(.99, v + (P.hy && EXACT.includes(i) ? .2 : 0))).toFixed(2));
-      const pass = sim.map((v, i) => i).filter(i => sim[i] >= P.th);
-      const order = P.rr ? pass.slice(0, 20).sort((a, b) => RR[b] - RR[a]) : pass.slice().sort((a, b) => sim[b] - sim[a]);
-      const inP = new Set(order.slice(0, P.k));
-      const W = 720, H = 268, m = { l: 40, r: 10, t: 14, b: 74 }, sv = svgBox(h('div'), W, H), bw = (W - m.l - m.r) / N, y = v => H - m.b - v * (H - m.t - m.b);
-      [0, .2, .4, .6, .8, 1].forEach(t => { s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); s('text', { x: m.l - 5, y: y(t) + 4, 'text-anchor': 'end', 'font-size': 11, text: t.toFixed(1) }, sv); });
-      sim.forEach((v, i) => { const x = m.l + i * bw, c = inP.has(i) ? 'var(--accent)' : v >= P.th ? '#e0a34a' : '#cfcac0'; s('rect', { x: x + 3, y: y(v), width: bw - 6, height: y(0) - y(v), fill: c, rx: 2 }, sv); s('text', { x: x + bw / 2, y: H - m.b + 14, 'text-anchor': 'middle', 'font-size': 11, text: i + 1 }, sv); if (LAB[i][0] === '★') s('text', { x: x + bw / 2, y: y(v) - 4, 'text-anchor': 'middle', 'font-size': 14, style: 'fill:#c0392b', text: '★' }, sv); if (P.rr && inP.has(i)) s('text', { x: x + bw / 2, y: H - m.b + 28, 'text-anchor': 'middle', 'font-size': 10.5, style: 'fill:var(--accent)', text: '#' + (order.indexOf(i) + 1) }, sv); });
-      s('line', { x1: m.l, x2: W - m.r, y1: y(P.th), y2: y(P.th), stroke: 'var(--bad)', 'stroke-dasharray': '5 4', 'stroke-width': 1.5 }, sv); s('text', { x: W - m.r, y: y(P.th) - 5, 'text-anchor': 'end', 'font-size': 11.5, style: 'fill:var(--bad)', text: `閾值 ${P.th.toFixed(2)}` }, sv);
-      [['進 Prompt', 'var(--accent)'], ['過閾值、被 Top-K 擋掉', '#e0a34a'], ['低於閾值不召回', '#cfcac0']].forEach(([t, c], j) => { s('rect', { x: m.l + j * 200, y: H - 16, width: 11, height: 11, fill: c }, sv); s('text', { x: m.l + j * 200 + 16, y: H - 6, 'font-size': 12, text: t }, sv); });
-      s('text', { x: m.l, y: H - m.b + 40, 'font-size': 11, style: 'fill:#6b675e', text: P.rr ? '依向量相似度排名（下方 #n＝Rerank 後的名次）' : '依向量相似度由高到低排名' }, sv);
-      const got = [...inP].filter(i => LAB[i][0] === '★').length, noise = inP.size - got;
-      out.append(sv.parentNode, kpi(['進 Prompt 段數', inP.size], ['含答案的段落 ★', `${got} / 2`, got === 2 ? 'good' : got ? '' : 'bad'], ['雜訊段落', noise, noise > 5 ? 'bad' : ''], ['context tokens（約）', fmt(inP.size * 290)]),
-        h('div', { style: { margin: '6px 0' } }, order.slice(0, P.k).map(i => tok(`${i + 1}. ${LAB[i]}`, { bg: LAB[i][0] === '★' ? 'var(--good-soft)' : '#eef3f2' }))),
-        nt(inP.size === 0 ? '閾值設太高：一段都沒召回，系統只能回「查無資料」。' : got === 0 ? (pass.some(i => LAB[i][0] === '★') ? (ds === 'a' && P.k === 5 && P.th === .5 && !P.rr && !P.hy ? '兩段答案都被擋在外面：一段在第 9 名（輸在名次），一段在第 12 名、0.49 分（輸在分數）。按「套用：閾值 .3＋Rerank＋取 5」，看它們變成第 1、第 2 名。' : '含答案的段落過了閾值，但名次在 Top-K 之外。不要急著把 Top-K 開到 20；先看切塊，再考慮 Rerank 或混合檢索。') : '正確段落連閾值都沒過：閾值太高，或檢索模式抓不到精確詞彙。') : noise > 6 ? 'Top-K 開太大：無關段落太多，答案反而變差，費用也變高。' : got === 2 ? '兩段答案都進了提示詞，雜訊也不多。要進提示詞，必須同時過閾值、又排進前 K 名。' : (ds === 'b' && P.k === 3 ? 'Top-K = 3 拿到 #1–#3，含答案的 #4 被切掉。改成 5，兩段答案都在（講義第 42 頁）。' : '只拿到一段答案，再調調看。'), got === 2 && noise <= 6 ? '' : 'warn'));
-    }
-    build(); $('#w-topk').append(ctl, out); draw();
-  })();
 
   // ================= P09 =================
-  (function () {
-    let mode = 'agentic', maxIt = 3; const ctl = h('div'), out = h('div');
-    ctl.append(row(seg([['plain', '一般 RAG（一次性）'], ['agentic', 'Agentic RAG（可迭代）']], () => mode, v => mode = v, draw), slider('最大迭代次數', 1, 5, 1, () => maxIt, v => maxIt = v, draw)));
-    const R = [
-      { q: '跌倒 長照服務項目', hits: [['居家無障礙環境改善（扶手、防滑）', .71], ['輔具補助（助行器、便盆椅）', .66]], ev: '有服務項目了，但缺「怎麼申請」——不夠。' },
-      { q: '長照 申請流程 照管中心', hits: [['照管中心申請流程與到宅評估', .74]], ev: '服務項目＋申請管道都有了——夠了。' },
-    ];
-    function draw() {
-      out.innerHTML = ''; const steps = h('div');
-      if (mode === 'plain') {
-        steps.append(box('檢索一次', h('div', null, '查詢：「我媽最近常跌倒，長照可以幫什麼？」（口語原句）', h('br'), '召回：最高分 0.38（< 閾值 0.5）→ 0 段'), { bd: 'var(--bad)' }), box('生成答案', '查無相關資料，建議洽詢當地照管中心。', { bg: 'var(--bad-soft)', st: { marginTop: '6px' } }));
-        out.append(steps, kpi(['檢索輪數', 1], ['Token（約）', '1,200'], ['來源數', 0, 'bad']), nt('查一次沒找到，就只能回答「查無相關資料」。好處是費用算得出來。', 'warn'));
-        return;
-      }
-      let used = 0, done = false; const srcs = [];
-      steps.append(box('① 分析意圖', '使用者要知道：跌倒相關的長照服務有哪些？要怎麼申請？', { bg: '#fffaf3' }));
-      for (let i = 0; i < maxIt && !done; i++) { const r = R[i]; used++; r.hits.forEach(x => srcs.push(x[0]));
-        steps.append(box(`第 ${i + 1} 輪`, h('div', null, h('div', null, '② 改寫查詢：', h('b', null, r.q)), h('div', null, '③ 檢索：', r.hits.map(([t, v]) => tok(`${t} ${v.toFixed(2)}`))), h('div', null, '④ 評估證據：', r.ev)), { st: { marginTop: '6px' } }));
-        if (i === 1) done = true; }
-      steps.append(box('生成答案', done ? '可申請居家無障礙環境改善與輔具補助；請向所在縣市照管中心申請，照管專員會到宅評估後核定。【資料來源】' + srcs.join('、') : '目前查到可申請的服務項目（無障礙改善、輔具），但尚未查到申請管道。⚠ 已達最大迭代次數，資訊可能不完整，建議洽詢當地照管中心。', { bg: done ? 'var(--good-soft)' : 'var(--amber-soft)', st: { marginTop: '6px' } }));
-      out.append(steps, kpi(['檢索輪數', used], ['Token（約）', fmt(800 + used * 1900)], ['來源數', srcs.length, done ? 'good' : '']), nt(done ? (maxIt > 2 ? `上限設 ${maxIt}，這次 2 輪就收手；下一次同樣的問題可能查 4 輪，所以費用無法事先估算。` : '剛好 2 輪就夠。') : '迭代上限太小：證據還不夠就被迫收手——要告知使用者限制。', done ? '' : 'warn'));
-    }
-    $('#w-agentic').append(ctl, out); draw();
-  })();
 
   // ================= P10 =================
   U.sorter('#w-fail', [

@@ -63,7 +63,7 @@
       const cols = [C.blue, C.amber, C.accent, C.accent, C.ink];
       steps.forEach((t, i) => { const x = 10 + i * 162, hi = i === 1; R(sv, x, 40, 148, 46, { f: hi ? cols[i] : '#fff', st: cols[i], sw: hi ? 2.5 : 1.5, rx: 10 }); T(sv, x + 74, 68, t, { a: 'middle', fs: 13, w: 700, c: hi ? '#fff' : cols[i] }); if (i < 4) T(sv, x + 155, 68, '→', { a: 'middle', fs: 16, c: C.gray }); });
       T(sv, 10, 24, '算分數交給模型，找資料和寫說明交給 LLM', { fs: 12.5, w: 700, c: 'var(--muted)' });
-      R(sv, 172, 104, 300, 50, { f: '#fdf1e2', st: C.amber, dash: '5 4', rx: 10 }); T(sv, 322, 126, '第 2 步怎麼接：' + PATH[pi].node, { a: 'middle', fs: 12.5, w: 700, c: C.amber }); T(sv, 322, 144, pi === 0 ? '模型就住在 Dify 裡' : pi === 1 ? '模型住在外部伺服器' : '模型事先算好，Dify 只讀結果', { a: 'middle', fs: 11.5, c: 'var(--muted)' });
+      R(sv, 172, 104, 300, 50, { f: '#fdf0e7', st: C.amber, dash: '5 4', rx: 10 }); T(sv, 322, 126, '第 2 步怎麼接：' + PATH[pi].node, { a: 'middle', fs: 12.5, w: 700, c: C.amber }); T(sv, 322, 144, pi === 0 ? '模型就住在 Dify 裡' : pi === 1 ? '模型住在外部伺服器' : '模型事先算好，Dify 只讀結果', { a: 'middle', fs: 11.5, c: 'var(--muted)' });
       s('line', { x1: 246, y1: 86, x2: 246, y2: 104, stroke: C.amber, 'stroke-width': 2, 'stroke-dasharray': '4 3' }, sv);
       const p = PATH[pi];
       out.append(card(h('b', null, p.n), h('div', { style: { fontSize: '14.5px', marginTop: '4px' } }, h('b', null, '做法：'), p.how), h('div', { style: { fontSize: '14.5px', color: C.good } }, h('b', null, '優勢：'), p.pro), h('div', { style: { fontSize: '14.5px', color: C.bad } }, h('b', null, '取捨：'), p.con), h('div', { style: { fontSize: '14.5px', color: 'var(--accent-ink)' } }, h('b', null, '適合：'), p.fit)));

@@ -25,7 +25,7 @@
     const V = D.map(vec);
     return q => { const qv = vec(bg(q)); return V.map(v => { let s0 = 0; for (const k in qv) if (v[k]) s0 += qv[k] * v[k]; return s0; }); };
   }
-  const markAns = (text, ans) => { const i = ans ? text.indexOf(ans) : -1; if (i < 0) return [span(text)]; return [span(text.slice(0, i)), span(ans, { background: '#fde7c8', fontWeight: 700, borderRadius: '2px' }), span(text.slice(i + ans.length))]; };
+  const markAns = (text, ans) => { const i = ans ? text.indexOf(ans) : -1; if (i < 0) return [span(text)]; return [span(text.slice(0, i)), span(ans, { background: '#fdebdc', fontWeight: 700, borderRadius: '2px' }), span(text.slice(i + ans.length))]; };
 
   /* ====================================================================
      ① 第 05 節：切塊大小實驗——40 題、8 種切法
@@ -54,13 +54,13 @@
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
       const lcb = h('div'); lcb.append(sub('8 種切法：橫軸＝每題送進模型的字數、縱軸＝Top-3 命中率（實心＝無重疊、空心＝25% 重疊）'));
       const pts = Object.values(RES);
-      U.scatter(lcb, pts.map(p => ({ x: p.ctx, y: p.hit * 100, c: p.size === size && p.ov === ov ? C.bad : C.accent, r: p.size === size && p.ov === ov ? 8 : 6, op: p.ov ? .25 : .85, stroke: p.ov ? C.accent : null, title: `${p.size} 字・重疊 ${p.ov * 100}%：命中 ${Math.round(p.hit * 100)}%、送 ${Math.round(p.ctx)} 字`, onclick: () => { size = p.size; ov = p.ov; draw(); } })), { w: 440, h: 270, xmin: 0, xmax: 1600, ymin: 50, ymax: 100, xlabel: '每題送進模型的字數', ylabel: 'Top-3 命中率 %', over: [(sv, x, y) => pts.filter(p => !p.ov).forEach(p => U.s('text', { x: x(p.ctx) + 9, y: y(p.hit * 100) + 4, text: p.size + ' 字', style: 'font-size:11px;fill:#5d6774' }, sv))] });
+      U.scatter(lcb, pts.map(p => ({ x: p.ctx, y: p.hit * 100, c: p.size === size && p.ov === ov ? C.bad : C.accent, r: p.size === size && p.ov === ov ? 8 : 6, op: p.ov ? .25 : .85, stroke: p.ov ? C.accent : null, title: `${p.size} 字・重疊 ${p.ov * 100}%：命中 ${Math.round(p.hit * 100)}%、送 ${Math.round(p.ctx)} 字`, onclick: () => { size = p.size; ov = p.ov; draw(); } })), { w: 440, h: 270, xmin: 0, xmax: 1600, ymin: 50, ymax: 100, xlabel: '每題送進模型的字數', ylabel: 'Top-3 命中率 %', over: [(sv, x, y) => pts.filter(p => !p.ov).forEach(p => U.s('text', { x: x(p.ctx) + 9, y: y(p.hit * 100) + 4, text: p.size + ' 字', style: 'font-size:11px;fill:#4a5b75' }, sv))] });
       const dt = h('div');
       const q = Q[qi], P = M.per[qi];
       dt.append(sub('選一題，看它被切在哪裡、檢索拿回哪幾塊'), h('select', { style: { width: '100%', padding: '5px', fontSize: '14px', marginBottom: '8px' }, onchange: e => { qi = +e.target.value; draw(); } }, ...Q.map((z, i) => { const o = h('option', { value: i }, `${i + 1}. ${z[0]}`); if (i === qi) o.selected = true; return o; })));
       // 文件條：每一塊一格，綠＝拿回來且含答案、藍＝拿回來不含答案、黃框＝含答案
       const strip = h('div', { style: { display: 'flex', gap: '1px', marginBottom: '8px', flexWrap: 'wrap' } });
-      M.ch.forEach((_, i) => strip.append(h('i', { title: `第 ${i + 1} 塊`, style: { display: 'block', width: Math.max(4, Math.min(30, 420 / M.ch.length)) + 'px', height: '18px', borderRadius: '2px', background: P.top.includes(i) ? (P.cont[i] ? C.good : C.blue) : '#e5e1d8', outline: P.cont[i] ? '2px solid #e0a54b' : 'none', outlineOffset: '-2px' } })));
+      M.ch.forEach((_, i) => strip.append(h('i', { title: `第 ${i + 1} 塊`, style: { display: 'block', width: Math.max(4, Math.min(30, 420 / M.ch.length)) + 'px', height: '18px', borderRadius: '2px', background: P.top.includes(i) ? (P.cont[i] ? C.good : C.blue) : '#dce5f1', outline: P.cont[i] ? '2px solid #e0a54b' : 'none', outlineOffset: '-2px' } })));
       dt.append(strip, h('div', { style: { fontSize: '11.5px', color: 'var(--muted)', marginBottom: '6px' } }, '每一格是一塊；綠＝拿回且含完整答案、藍＝拿回但沒有答案、橘框＝含完整答案的塊'));
       P.top.forEach((i, r) => dt.append(h('div', { style: { fontSize: '13px', padding: '4px 0', borderTop: '1px dashed var(--line)' } }, span(`Top ${r + 1}・第 ${i + 1} 塊　`, { color: P.cont[i] ? C.good : 'var(--muted)', fontWeight: 600, fontSize: '12px' }), ...markAns(M.ch[i][1], P.cont[i] ? q[2] : null))));
       if (P.cut) dt.append(h('div', { style: { fontSize: '13px', color: C.bad, marginTop: '4px' } }, `答案「${q[2]}」剛好被切在兩塊的交界，沒有任何一塊含有完整答案。`));
@@ -93,7 +93,7 @@
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
       const left = h('div'); left.append(sub('40 題逐題結果（點格子看細節）：深綠＝第 1 名就對、淺綠＝在 Top-K 內、紅＝沒找到、灰＝空結果'));
       const grid = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(8,1fr)', gap: '4px' } });
-      E.forEach((e, i) => { const bgc = !e.ret.length ? '#d6d2c9' : e.rk === 1 ? C.good : e.rk ? '#9fcfb2' : C.bad; const b = h('div', { title: e.q[0], style: { height: '34px', borderRadius: '5px', background: bgc, color: e.rk === 1 || (!e.rk && e.ret.length) ? '#fff' : 'var(--ink)', fontFamily: 'var(--mono)', fontSize: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', outline: i === sel ? '2px solid #1c2430' : 'none' } }, i + 1); b.onclick = () => { sel = i; draw(); }; grid.append(b); });
+      E.forEach((e, i) => { const bgc = !e.ret.length ? '#cfd9e6' : e.rk === 1 ? C.good : e.rk ? '#9fcfb2' : C.bad; const b = h('div', { title: e.q[0], style: { height: '34px', borderRadius: '5px', background: bgc, color: e.rk === 1 || (!e.rk && e.ret.length) ? '#fff' : 'var(--ink)', fontFamily: 'var(--mono)', fontSize: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', outline: i === sel ? '2px solid #14274a' : 'none' } }, i + 1); b.onclick = () => { sel = i; draw(); }; grid.append(b); });
       left.append(grid);
       // 分數分布：正確段落 vs 其他段落
       const hb = h('div', { style: { marginTop: '12px' } }); left.append(sub('正確段落 vs 其他段落的相似度分布（虛線＝閾值）'), hb);
@@ -156,7 +156,7 @@
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
       const sc = h('div'); sc.append(sub('600 則通報的 AI 風險分數（每一點一則；紅＝真的急件、橘＝需追蹤、灰＝一般；虛線＝門檻）'));
       const r2 = U.rng(4);
-      U.scatter(sc, res.map(r => ({ x: r.d + 1 + (r2() - .5) * .7, y: r.sc, c: r.cls === 'urgent' ? C.bad : r.cls === 'follow' ? C.amber : C.gray, r: r.cls === 'urgent' ? 5 : 2.6, op: r.cls === 'urgent' ? .95 : .45, stroke: r.cls === 'urgent' && r.route === 'batch' ? '#1c2430' : null, title: `第 ${r.d + 1} 天・${NAME[r.cls]}・分數 ${r.sc.toFixed(2)}：${r.txt}` })), { w: 460, h: 280, xmin: 0, xmax: 31, ymin: 0, ymax: 1, xlabel: '日期（第幾天）', ylabel: 'AI 風險分數', under: [(sv, x, y) => U.s('line', { x1: x(0), x2: x(31), y1: y(th), y2: y(th), stroke: C.bad, 'stroke-dasharray': '5 4', 'stroke-width': 1.4 }, sv)] });
+      U.scatter(sc, res.map(r => ({ x: r.d + 1 + (r2() - .5) * .7, y: r.sc, c: r.cls === 'urgent' ? C.bad : r.cls === 'follow' ? C.amber : C.gray, r: r.cls === 'urgent' ? 5 : 2.6, op: r.cls === 'urgent' ? .95 : .45, stroke: r.cls === 'urgent' && r.route === 'batch' ? '#14274a' : null, title: `第 ${r.d + 1} 天・${NAME[r.cls]}・分數 ${r.sc.toFixed(2)}：${r.txt}` })), { w: 460, h: 280, xmin: 0, xmax: 31, ymin: 0, ymax: 1, xlabel: '日期（第幾天）', ylabel: 'AI 風險分數', under: [(sv, x, y) => U.s('line', { x1: x(0), x2: x(31), y1: y(th), y2: y(th), stroke: C.bad, 'stroke-dasharray': '5 4', 'stroke-width': 1.4 }, sv)] });
       sc.append(h('div', { style: { fontSize: '12px', color: 'var(--muted)' } }, '黑框紅點＝急件卻拖到週末才被看到'));
       const ls = h('div'); ls.append(sub('拖到週末才被看到的急件原文'));
       if (!late.length) ls.append(h('div', { style: { fontSize: '14px', color: C.good } }, '沒有。所有急件都在當天被看到。'));

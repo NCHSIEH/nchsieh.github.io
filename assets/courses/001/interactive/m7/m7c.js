@@ -11,7 +11,7 @@
   /* ---------- 共用語料：600 句衛教句子（已斷詞），同一件事有不同說法 ---------- */
   const R0 = U.rng(7070), pick0 = a => a[Math.floor(R0() * a.length)];
   const VAR = { 跌: ['跌倒', '摔倒', '滑倒'], 傷: ['傷口', '刀口'], 注: ['注射', '打'], 尿: ['導尿管', '尿管'], 胃: ['鼻胃管', '灌食管'], 藥: ['服藥', '吃藥'], 術: ['手術', '開刀'], 長: ['長輩', '老人家'], 壓: ['降血壓藥', '血壓藥'] };
-  const TOPIC = { 糖尿病: '#c0392b', 跌倒: '#6b46c1', 傷口: '#b45309', 管路: '#0d6b67', 用藥: '#2b6cb0', 術後: '#7a8794' };
+  const TOPIC = { 糖尿病: '#bc3838', 跌倒: '#6b46c1', 傷口: '#c8561b', 管路: '#0e7a84', 用藥: '#2c67b5', 術後: '#7a8794' };
   const TPL = [
     ['糖尿病', '胰島素 {注} 部位 要 輪替'], ['糖尿病', '胰島素 {注} 在 肚子 要 避開 肚臍'], ['糖尿病', '胰島素 開封 後 可 室溫 保存 一 個 月'], ['糖尿病', '低血糖 時 先 吃 十五 公克 糖'], ['糖尿病', '飯後 兩 小時 血糖 應 低於 一百八十'], ['糖尿病', '血糖機 試紙 要 避光 保存'], ['糖尿病', '糖尿病 足部 要 每天 檢查 有沒有 傷口'],
     ['跌倒', '{長} 在 浴室 {跌} 要 先 評估 意識'], ['跌倒', '浴室 要 裝 扶手 和 止滑墊 預防 {跌}'], ['跌倒', '夜間 起床 先 坐 在 床邊 再 下床'], ['跌倒', '服用 安眠藥 後 下床 容易 {跌}'], ['跌倒', '{長} {跌} 後 髖部 疼痛 要 就醫 檢查 骨折'], ['跌倒', '走道 保持 明亮 可以 預防 {跌}'],
@@ -65,18 +65,18 @@
       const ch = h('div'); mp.append(ch);
       const nb = Object.keys(M.V).filter(w => w !== sel && WC[w] >= 10).map(w => [w, cos(M.V[sel], M.V[w])]).sort((a, b) => b[1] - a[1]).slice(0, 6);
       const nbSet = new Set(nb.slice(0, 3).map(z => z[0]));
-      U.scatter(ch, SHOW.map((w, i) => ({ x: M.XY[i][0], y: M.XY[i][1], c: TOPIC[wordTopic[w]], r: w === sel ? 7 : 4.5, op: .85, stroke: w === sel ? '#1c2430' : null, title: w, onclick: () => { sel = w; draw(); } })), {
+      U.scatter(ch, SHOW.map((w, i) => ({ x: M.XY[i][0], y: M.XY[i][1], c: TOPIC[wordTopic[w]], r: w === sel ? 7 : 4.5, op: .85, stroke: w === sel ? '#14274a' : null, title: w, onclick: () => { sel = w; draw(); } })), {
         w: 460, h: 360, noGrid: true, xlabel: '維度 1', ylabel: '維度 2',
-        over: [(sv, x, y) => SHOW.forEach((w, i) => { const t = U.s('text', { x: x(M.XY[i][0]) + 6, y: y(M.XY[i][1]) - 5, text: w, style: `font-size:${w === sel || nbSet.has(w) ? 12.5 : 10.5}px;font-weight:${w === sel || nbSet.has(w) ? 700 : 400};fill:#1c2430;cursor:pointer` }, sv); t.addEventListener('click', () => { sel = w; draw(); }); })]
+        over: [(sv, x, y) => { const used = []; SHOW.map((w, i) => [w, i]).forEach(([w, i]) => { const big = w === sel || nbSet.has(w), tw = w.length * (big ? 12.5 : 10.5), th = big ? 14 : 12, X = x(M.XY[i][0]), Y = y(M.XY[i][1]); let bx = null; for (let r = 0; r < 9 && !bx; r++) for (const [a, b] of [[7, -4], [7, 9], [-tw - 7, -4], [-tw - 7, 9], [-tw / 2, -9], [-tw / 2, 18]]) { const px = X + a, py = Y + b + (b > 0 ? 1 : -1) * r * 11; if (px < 0 || px + tw > sv.viewBox.baseVal.width || py < 12 || py > sv.viewBox.baseVal.height - 4) continue; if (!used.some(u => px < u[2] && px + tw > u[0] && py - th < u[3] && py > u[1])) { bx = [px, py]; break; } } bx = bx || [X + 6, Y - 5]; used.push([bx[0], bx[1] - th, bx[0] + tw, bx[1]]); if (Math.abs(bx[1] - Y) > 24) U.s('line', { x1: X, y1: Y, x2: bx[0] + tw / 2, y2: bx[1] < Y ? bx[1] + 2 : bx[1] - th, stroke: '#a9b6c8', 'stroke-width': .8 }, sv); const t = U.s('text', { x: bx[0], y: bx[1], text: w, style: `font-size:${w === sel || nbSet.has(w) ? 12.5 : 10.5}px;font-weight:${w === sel || nbSet.has(w) ? 700 : 400};fill:#14274a;cursor:pointer` }, sv); t.addEventListener('click', () => { sel = w; draw(); }); }); }]
       });
       mp.append(h('div', { style: { display: 'flex', gap: '10px', flexWrap: 'wrap', fontSize: '12px', marginTop: '4px' } }, ...Object.entries(TOPIC).map(([t, c]) => h('span', null, h('i', { style: { display: 'inline-block', width: '10px', height: '10px', borderRadius: '50%', background: c, marginRight: '4px' } }), t))));
       const rt = h('div');
       rt.append(sub(`和「${sel}」最像的詞（cosine 相似度）`));
       const tb = h('div', { style: { display: 'grid', gridTemplateColumns: '76px 1fr 44px 86px', gap: '5px 8px', alignItems: 'center', fontSize: '13px', minWidth: '280px' } });
-      nb.forEach(([w, c]) => tb.append(h('div', { style: { textAlign: 'right', fontWeight: 600 } }, w), h('div', { style: { background: '#efece5', borderRadius: '4px' } }, h('i', { style: { display: 'block', height: '14px', borderRadius: '4px', background: TOPIC[wordTopic[w]], width: Math.max(2, c * 100) + '%' } })), h('div', { style: { fontFamily: 'var(--mono)' } }, c.toFixed(2)), h('div', { style: { fontSize: '11.5px', color: together(sel, w) ? 'var(--muted)' : C.accent } }, together(sel, w) ? '曾同句出現' : '從未同句出現')));
+      nb.forEach(([w, c]) => tb.append(h('div', { style: { textAlign: 'right', fontWeight: 600 } }, w), h('div', { style: { background: '#e9eff8', borderRadius: '4px' } }, h('i', { style: { display: 'block', height: '14px', borderRadius: '4px', background: TOPIC[wordTopic[w]], width: Math.max(2, c * 100) + '%' } })), h('div', { style: { fontFamily: 'var(--mono)' } }, c.toFixed(2)), h('div', { style: { fontSize: '11.5px', color: together(sel, w) ? 'var(--muted)' : C.accent } }, together(sel, w) ? '曾同句出現' : '從未同句出現')));
       rt.append(h('div', { class: 'tscroll' }, tb));
       const ctx = Object.entries(M.cnt[sel] || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
-      rt.append(h('div', { style: { marginTop: '12px' } }, sub(`「${sel}」周圍最常出現的詞（向量就是從這些算出來的）`), h('div', null, ...ctx.map(([w, n]) => span(`${w} ×${n}`, { display: 'inline-block', margin: '2px 3px', padding: '2px 8px', borderRadius: '5px', background: '#eef3f2', fontSize: '13px' })))));
+      rt.append(h('div', { style: { marginTop: '12px' } }, sub(`「${sel}」周圍最常出現的詞（向量就是從這些算出來的）`), h('div', null, ...ctx.map(([w, n]) => span(`${w} ×${n}`, { display: 'inline-block', margin: '2px 3px', padding: '2px 8px', borderRadius: '5px', background: '#edf2f9', fontSize: '13px' })))));
       const ex = h('div', { style: { marginTop: '10px', fontSize: '13px' } }, sub('語料裡的例句'), ...SENT.filter(s0 => s0.toks.includes(sel)).slice(0, 3).map(s0 => h('div', null, ...s0.toks.map(w => span(w, w === sel ? { color: C.accent, fontWeight: 700 } : null)))));
       rt.append(ex);
       g.append(mp, rt); out.append(g);
@@ -136,7 +136,7 @@
       let cum = 0; const inP = e.map(z => { const ok = cum < topP; cum += z[1]; return ok; });
       pr.append(sub(`「${PROMPTS[pi][0]}」之後，下一個詞的機率（${k > 1 ? `看前 ${k - 1} 個詞` : '不看前文'}）`));
       const bars = h('div', { style: { display: 'grid', gridTemplateColumns: '84px 1fr 48px', gap: '4px 8px', alignItems: 'center', fontSize: '13px' } });
-      e.slice(0, 9).forEach(([w, p], i) => bars.append(h('div', { style: { textAlign: 'right', color: inP[i] ? 'inherit' : 'var(--muted)' } }, w), h('div', { style: { background: '#efece5', borderRadius: '4px' } }, h('i', { style: { display: 'block', height: '14px', borderRadius: '4px', background: inP[i] ? C.accent : C.gray, width: Math.max(1, p * 100 / e[0][1]) + '%' } })), h('div', { style: { fontFamily: 'var(--mono)' } }, (p * 100).toFixed(1) + '%')));
+      e.slice(0, 9).forEach(([w, p], i) => bars.append(h('div', { style: { textAlign: 'right', color: inP[i] ? 'inherit' : 'var(--muted)' } }, w), h('div', { style: { background: '#e9eff8', borderRadius: '4px' } }, h('i', { style: { display: 'block', height: '14px', borderRadius: '4px', background: inP[i] ? C.accent : C.gray, width: Math.max(1, p * 100 / e[0][1]) + '%' } })), h('div', { style: { fontFamily: 'var(--mono)' } }, (p * 100).toFixed(1) + '%')));
       pr.append(bars, h('div', { style: { fontSize: '12px', color: 'var(--muted)', marginTop: '4px' } }, `共 ${e.length} 個候選詞${topP < 1 ? `；Top-p ${topP} 只留下前 ${inP.filter(Boolean).length} 個（綠色）` : ''}`));
       g.append(lst, pr); out.append(g);
       let msg;
@@ -176,7 +176,7 @@
         g.append(h('div', { style: { border: '1px solid ' + (fl ? '#e8b4ab' : 'var(--line)'), background: fl ? '#fdf3f1' : 'transparent', borderRadius: '8px', padding: '9px 11px' } },
           h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' } }, h('b', null, `「${z.p}」……`), h('span', { class: 'tag ' + (z.kind === 'seen' ? 'gray' : 'bad') }, z.kind === 'seen' ? `語料出現 ${z.n} 次・${z.cont} 種說法` : '語料裡沒有這個詞')),
           ...z.g.map(gn => h('div', { style: { fontSize: '13.5px', padding: '2px 0', borderTop: '1px dashed var(--line)' } }, ...gn.toks.map((w, i) => span(w, i === 0 ? { fontWeight: 700 } : null)))),
-          h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px', fontSize: '12.5px' } }, '一致性', h('div', { style: { flex: '1', background: '#efece5', borderRadius: '4px' } }, h('i', { style: { display: 'block', height: '10px', borderRadius: '4px', background: fl ? C.bad : C.good, width: Math.max(2, z.cons * 100) + '%' } })), h('span', { style: { fontFamily: 'var(--mono)' } }, z.cons.toFixed(2)), fl ? h('b', { style: { color: C.bad } }, '可能是幻覺') : null)));
+          h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px', fontSize: '12.5px' } }, '一致性', h('div', { style: { flex: '1', background: '#e9eff8', borderRadius: '4px' } }, h('i', { style: { display: 'block', height: '10px', borderRadius: '4px', background: fl ? C.bad : C.good, width: Math.max(2, z.cons * 100) + '%' } })), h('span', { style: { fontFamily: 'var(--mono)' } }, z.cons.toFixed(2)), fl ? h('b', { style: { color: C.bad } }, '可能是幻覺') : null)));
       });
       out.append(g);
       const sm = res.find(z => z.p === '手術'), un = res.filter(z => z.kind === 'unseen');
@@ -226,8 +226,8 @@
       out.append(h('div', { class: 'grid2' },
         h('div', { style: { border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', background: '#fff' } }, h('b', null, '看診對話（虛構）'), ...TR.map(t => h('div', { style: { fontSize: '14px', margin: '4px 0' } }, t))),
         h('div', { style: { border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', background: '#fff' } }, h('b', null, 'AI 草稿——點你覺得有問題的句子'), ...DR.map(([t, why, bad], i) => {
-          const on = picked.has(i); let bg = on ? '#fff4d6' : '#f6f8fa', bd = on ? '#d9a400' : 'var(--line)';
-          if (checked) { if (bad && on) { bg = '#e3f4e6'; bd = '#2f9e44'; } else if (bad) { bg = '#fde8e8'; bd = '#c0392b'; } else if (on) { bg = '#fff0e0'; bd = '#e8590c'; } }
+          const on = picked.has(i); let bg = on ? '#fff3df' : '#f6f8fa', bd = on ? '#d9a400' : 'var(--line)';
+          if (checked) { if (bad && on) { bg = '#e3f4e6'; bd = '#2f9e44'; } else if (bad) { bg = '#fde8e8'; bd = '#bc3838'; } else if (on) { bg = '#fff0e0'; bd = '#e8590c'; } }
           return h('div', { style: { margin: '6px 0' } },
             h('button', { class: 'btn', style: { display: 'block', width: '100%', textAlign: 'left', background: bg, border: '1px solid ' + bd, padding: '6px 10px', borderRadius: '6px', cursor: checked ? 'default' : 'pointer', fontSize: '14px' }, onclick: () => { if (checked) return; on ? picked.delete(i) : picked.add(i); draw(); } }, t),
             checked && (bad || on) ? h('div', { style: { fontSize: '13px', color: 'var(--muted)', margin: '2px 4px' } }, bad ? (on ? '找到了：' : '漏掉了：') + why : '這句其實是對的（誤報）') : null);

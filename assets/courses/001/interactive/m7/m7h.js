@@ -5,7 +5,7 @@
   'use strict';
   const { h, s, $, svgBox } = U;
   const C = U.C;
-  const COL = (window.M7 && window.M7.COL) || ['#0d6b67', '#b45309', '#2b6cb0', '#7c3aed', '#c0392b', '#2f7d4f'];
+  const COL = (window.M7 && window.M7.COL) || ['#0e7a84', '#c8561b', '#2c67b5', '#6b49a8', '#bc3838', '#2c7a4b'];
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
@@ -69,7 +69,7 @@
       rowG.innerHTML = '';
       seg.forEach(({ t, c }, r) => { const y = 40 + r * 46; T(rowG, 24, y + 24, '×' + c, { fs: 12.5, w: 700, c: 'var(--muted)', mono: true });
         let x = 70; t.forEach((tok, i) => { const hit = hiA && ((tok === hiA && t[i + 1] === hiB) || (tok === hiB && t[i - 1] === hiA)); const wd = tok.length * 20 + 18;
-          R(rowG, x, y, wd, 34, { f: hit ? '#fdf1e2' : tok.length > 1 ? C.soft : '#fff', st: hit ? C.amber : tok.length > 1 ? C.accent : C.line, sw: hit ? 2 : 1.2, rx: 6 }); T(rowG, x + wd / 2, y + 23, tok, { a: 'middle', fs: 16, w: 700 }); x += wd + 6; }); });
+          R(rowG, x, y, wd, 34, { f: hit ? '#fdf0e7' : tok.length > 1 ? C.soft : '#fff', st: hit ? C.amber : tok.length > 1 ? C.accent : C.line, sw: hit ? 2 : 1.2, rx: 6 }); T(rowG, x + wd / 2, y + 23, tok, { a: 'middle', fs: 16, w: 700 }); x += wd + 6; }); });
     }
     function drawPairs(ps) { pairG.innerHTML = ''; const mx = ps.length ? ps[0][1] : 1; ps.forEach(([k, n], i) => { const y = 40 + i * 46, [a, b] = k.split('|'); T(pairG, 470, y + 23, `${a} ＋ ${b}`, { fs: 14, w: 700 }); R(pairG, 590, y + 6, n / mx * 200, 22, { f: i === 0 ? C.amber : '#c9ced4', st: 'none', rx: 4 }); T(pairG, 590 + n / mx * 200 + 8, y + 23, n, { fs: 13, w: 700, mono: true, c: i === 0 ? C.amber : 'var(--muted)' }); }); }
     function play() {
@@ -97,14 +97,14 @@
     const QS = [['病人的血糖偏高', [.8, .6, .1, 0], 'ok'], ['長照機構的停車費多少？', [0, 0, .3, .9], 'trap'], ['火星的天氣如何？', [0, .05, 0, .05], 'none']];
     const THR = .5, cos = (a, b) => { const d = a.reduce((s0, v, i) => s0 + v * b[i], 0), na = Math.hypot(...a), nb = Math.hypot(...b); return na && nb ? d / na / nb : 0; };
     const W = 860, H = 440, sv = svgBox(wrap(), W, H), sq = seq();
-    const qBox = R(sv, 20, 20, 250, 70, { f: '#fbfaf6', st: C.blue, sw: 1.5 }); T(sv, 30, 40, '使用者問題', { fs: 11.5, c: 'var(--muted)' });
+    const qBox = R(sv, 20, 20, 250, 70, { f: '#f7faff', st: C.blue, sw: 1.5 }); T(sv, 30, 40, '使用者問題', { fs: 11.5, c: 'var(--muted)' });
     const qT = T(sv, 30, 64, '', { fs: 14, w: 700 }), qV = T(sv, 30, 82, '', { fs: 11, mono: true, c: C.blue });
     T(sv, 300, 40, '知識庫段落', { fs: 11.5, c: 'var(--muted)' });
     const kb = KB.map(([id, t], i) => { const y = 50 + i * 54; const r0 = R(sv, 300, y, 250, 44, { f: '#fff' }); T(sv, 310, y + 18, `段落 ${id}`, { fs: 11, c: 'var(--muted)' }); T(sv, 310, y + 36, t, { fs: 13, w: 700 });
       const bar = R(sv, 570, y + 12, 0, 20, { f: '#c9ced4', st: 'none', rx: 4 }); const v = T(sv, 576, y + 27, '', { fs: 12.5, w: 700, mono: true }); return { r0, bar, v, y }; });
     const thrX = 570 + THR * 220; L(sv, thrX, 44, thrX, 212, { c: C.bad, w: 1.8, dash: '5 4' }); T(sv, thrX + 4, 40, `門檻 ${THR.toFixed(2)}`, { fs: 11.5, w: 700, c: C.bad });
     T(sv, 570, 40, '餘弦相似度', { fs: 11.5, c: 'var(--muted)' });
-    const pr = s('g', { opacity: 0 }, sv); R(pr, 20, 232, 530, 124, { f: '#f4f1ea', st: 'none' }); T(pr, 32, 252, '送進 LLM 的提示詞', { fs: 12, w: 700 });
+    const pr = s('g', { opacity: 0 }, sv); R(pr, 20, 232, 530, 124, { f: '#eef3fa', st: 'none' }); T(pr, 32, 252, '送進 LLM 的提示詞', { fs: 12, w: 700 });
     T(pr, 32, 274, '〔系統〕只根據下方段落回答；找不到答案就說「資料不足」。', { fs: 12 });
     const prC = T(pr, 32, 298, '', { fs: 12, c: C.accent, w: 600 }), prC2 = T(pr, 32, 320, '', { fs: 12, c: C.amber, w: 600 }), prQ = T(pr, 32, 342, '', { fs: 12 });
     const ans = s('g', { opacity: 0 }, sv); const ansR = R(ans, 20, 368, 820, 60, { f: C.soft, st: C.accent, sw: 1.5 }); const ansT = T(ans, 34, 392, '', { fs: 13.5, w: 700 }), ansS = T(ans, 34, 416, '', { fs: 12 });
@@ -122,7 +122,7 @@
         next => { side.textContent = '④ 組成提示詞'; prC.textContent = pass.some(Boolean) ? `〔段落 ${KB[best][0]}〕${KB[best][3]}` : '〔沒有取回任何段落〕'; const oth = KB.filter((_, i) => pass[i] && i !== best); prC2.textContent = oth.length ? `〔段落 ${oth.map(k => k[0]).join('、')}〕也過了門檻，一起放進來（不一定有用）` : ''; prQ.textContent = `〔問題〕${q}`; return tween(500, p => pr.setAttribute('opacity', p), next); }, 400,
         next => {
           if (kind === 'ok') { ansT.textContent = `回答：一般目標為飯前 80–130 mg/dL；偏高請記錄並告知醫護。〔出處：段落 ${KB[best][0]}〕`; ansS.textContent = '段落裡真的有答案，回答附上出處，讀者可以回頭核對'; ansR.setAttribute('fill', C.soft); ansR.setAttribute('stroke', C.accent); side3.textContent = ''; }
-          else if (kind === 'trap') { ansT.textContent = '回答：資料不足——知識庫裡沒有停車費的資訊。'; ansS.textContent = `段落 B 相似度 ${sc[1].toFixed(2)} 過了門檻，但內容只講給付額度：「像」不等於「有答案」`; ansR.setAttribute('fill', '#fdf1e2'); ansR.setAttribute('stroke', C.amber); side3.textContent = '過門檻後仍要核對內容'; }
+          else if (kind === 'trap') { ansT.textContent = '回答：資料不足——知識庫裡沒有停車費的資訊。'; ansS.textContent = `段落 B 相似度 ${sc[1].toFixed(2)} 過了門檻，但內容只講給付額度：「像」不等於「有答案」`; ansR.setAttribute('fill', '#fdf0e7'); ansR.setAttribute('stroke', C.amber); side3.textContent = '過門檻後仍要核對內容'; }
           else { ansT.textContent = '回答：資料不足——這個問題不在知識庫範圍內。'; ansS.textContent = '沒有段落過門檻；系統提示要求拒答，而不是讓模型自己編'; ansR.setAttribute('fill', '#fdecea'); ansR.setAttribute('stroke', C.bad); side3.textContent = ''; }
           side.textContent = '⑤ LLM 回答或拒答'; return tween(500, p => ans.setAttribute('opacity', p), next); }
       ]);
@@ -144,8 +144,8 @@
     const W = 860, H = 340, sv = svgBox(wrap(), W, H), sq = seq();
     const S = 220, X0 = 40, Y0 = 50, sc = S / M;
     R(sv, X0, Y0, S, S, { f: '#e5e7eb', st: '#8a929c', sw: 1.5, rx: 2 });
-    T(sv, X0 + S / 2, Y0 + S / 2 - 6, 'W₀', { a: 'middle', fs: 24, w: 700, c: '#5d6774' }); T(sv, X0 + S / 2, Y0 + S / 2 + 18, '4,096 × 4,096', { a: 'middle', fs: 12, mono: true, c: '#5d6774' });
-    T(sv, X0 + S / 2, Y0 + S / 2 + 40, '凍結，不更新', { a: 'middle', fs: 12, w: 700, c: '#5d6774' });
+    T(sv, X0 + S / 2, Y0 + S / 2 - 6, 'W₀', { a: 'middle', fs: 24, w: 700, c: '#4a5b75' }); T(sv, X0 + S / 2, Y0 + S / 2 + 18, '4,096 × 4,096', { a: 'middle', fs: 12, mono: true, c: '#4a5b75' });
+    T(sv, X0 + S / 2, Y0 + S / 2 + 40, '凍結，不更新', { a: 'middle', fs: 12, w: 700, c: '#4a5b75' });
     T(sv, X0 + S + 22, Y0 + S / 2 + 8, '＋', { a: 'middle', fs: 26, w: 700 });
     const BX = X0 + S + 46;
     const bR = R(sv, BX, Y0, 4, S, { f: C.amber, st: 'none', rx: 1 }), bT = T(sv, BX, Y0 - 8, 'B', { fs: 14, w: 700, c: C.amber });
@@ -155,7 +155,7 @@
     const glow = s('g', null, sv);
     const RX = 640;
     const pT = T(sv, RX, 70, '', { fs: 13, w: 700 }), p1 = T(sv, RX, 98, '', { fs: 22, w: 700, mono: true, c: C.accent }), p2 = T(sv, RX, 124, '', { fs: 12.5 });
-    const barBg = R(sv, RX, 140, 200, 16, { f: '#f4f1ea', st: 'none', rx: 3 }), bar = R(sv, RX, 140, 0, 16, { f: C.accent, st: 'none', rx: 3 });
+    const barBg = R(sv, RX, 140, 200, 16, { f: '#eef3fa', st: 'none', rx: 3 }), bar = R(sv, RX, 140, 0, 16, { f: C.accent, st: 'none', rx: 3 });
     T(sv, RX, 176, '全矩陣 16,777,216 個權重', { fs: 11.5, c: 'var(--muted)' });
     const st = T(sv, X0, 322, '', { fs: 12.5 });
     let r = 8;
@@ -193,7 +193,7 @@
     };
     const W = 860, H = 370, sv = svgBox(wrap(), W, H), sq = seq();
     const ctxT = T(sv, 24, 30, '', { fs: 12.5, c: 'var(--muted)' });
-    R(sv, 20, 44, 820, 54, { f: '#fbfaf6', st: C.line });
+    R(sv, 20, 44, 820, 54, { f: '#f7faff', st: C.line });
     const outG = s('g', null, sv);
     const barG = s('g', null, sv); T(sv, 24, 132, '下一個 token 的機率（Temperature = 0：每次都挑最高的）', { fs: 12.5, w: 700 });
     const st1 = T(sv, 24, 330, '', { fs: 13.5, w: 700 }), st2 = T(sv, 24, 354, '', { fs: 12.5 });

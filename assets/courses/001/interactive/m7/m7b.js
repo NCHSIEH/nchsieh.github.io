@@ -8,43 +8,9 @@
   const bars = (items, o = {}) => h('div', null, items.map(([n, p, hi, dim]) => h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', margin: '4px 0', opacity: dim ? .35 : 1 } }, h('div', { style: { width: o.lw || '56px', fontWeight: 600, fontSize: '14px' } }, n), h('div', { style: { flex: 1, height: '16px', background: 'var(--line)', borderRadius: '8px', overflow: 'hidden' } }, h('div', { style: { width: p * 100 + '%', height: '100%', background: hi ? C.bad : C.accent } })), h('span', { class: 'mono', style: { width: '48px' } }, p.toFixed(2)))));
   const softT = (z, T) => { if (T <= 0.001) { const m = Math.max(...z); return z.map((v,i) => i === z.indexOf(m) ? 1 : 0); } const e = z.map(v => Math.exp((v-Math.max(...z)) / T)), s = S.sum(e); return e.map(v => v / s); };
   const samp = (p, r) => { let u = r(), c = 0; for (let i = 0; i < p.length; i++) { c += p[i]; if (u <= c) return i; } return p.length - 1; };
+  Object.assign(window.M7, { softT, samp });
 
   // ================= P09 Temperature =================
-  (function () {
-    const W = ['穩定', '良好', '改善', '惡化', '波動', '起伏'], Z = [2.0, 1.5, 1.4, .8, .6, .5]; let T = .7, P = 1, seed = 1; const ctl = h('div'), out = h('div');
-    // The preview uses the same scores and temperature function as the full lab.
-    (function previewTemperature(){
-      const panel=document.querySelector('.cover .demo');
-      if(!panel) return;
-      const range=panel.querySelector('input'), chart=panel.querySelector('svg');
-      function update(){
-        const temp=Number(range.value), probs=softT(Z,temp);
-        panel.querySelector('output').textContent=temp.toFixed(1);
-        const percent=p=>(100*p).toFixed(1)+'%';
-        chart.setAttribute('aria-label',W.map((w,i)=>w+' '+percent(probs[i])).join('，'));
-        chart.innerHTML=W.map((w,i)=>{
-          const y=24*i+3;
-          return `<g transform="translate(0,${y})">
-            <text x="0" y="14">${w}</text>
-            <rect x="43" y="2" width="191" height="14" rx="4" fill="#ffffff17"/>
-            <rect x="43" y="2" width="${191*probs[i]}" height="14" rx="4" fill="${i===0?'#86e8da':'#91bdf8'}"/>
-            <text x="299" y="14" text-anchor="end">${percent(probs[i])}</text></g>`;
-        }).join('');
-        panel.querySelector('small').textContent='「穩定」被選中的機率為 '+percent(probs[0]);
-      }
-      range.addEventListener('input',update);
-      update();
-    })();
-    function draw() { out.innerHTML = ''; const p = softT(Z, T), ord = p.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]); let c = 0; const nuc = new Set(); ord.forEach(([v, i]) => { if (c < P - 1e-9) { nuc.add(i); c += v; } }); const pn = p.map((v, i) => nuc.has(i) ? v : 0), sn = S.sum(pn), pf = pn.map(v => v / sn);
-      const r = rng(seed * 97 + Math.round(T * 100)), draws = Array.from({ length: 20 }, () => W[samp(pf, r)]), uniq = new Set(draws).size;
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, ttl(`Temperature ${T.toFixed(1)}、Top-p ${P.toFixed(2)} 之下的機率`), bars(W.map((w, i) => [w, p[i], i === 0, !nuc.has(i)]))), h('div', null, ttl('「這位病人的病情 ___」抽樣 20 次'), h('div', { style: { margin: '6px 0' } }, draws.map(d => tok(d, { bg: d === '穩定' ? '#d7ece9' : d === '惡化' ? '#fbe3df' : undefined }))), kpi(['出現幾種不同的詞', String(uniq), uniq > 3 ? 'bad' : 'good'], ['候選池（Top-p 內）', nuc.size + ' 個']))),
-        nt(T <= .3 ? '低溫：幾乎都選「穩定」，但仍可能抽到別的詞，也可能每次都錯在同一個地方。' : T < 1 ? '中溫：多半選「穩定」，偶爾換詞。' : `高溫：各個詞的機率變接近，連「惡化」也常被抽到。同一位病人，可能寫成相反的意思，不適合查資料的問答。${P < 1 ? 'Top-p 把機率低的候選（灰色）排除，不會被抽到。' : '試著調低 Top-p。'}`, T >= 1 ? 'bad' : ''),
-        h('div', { class: 'note warn', style: { fontSize: '14px' } }, h('b', null, '要記得：'), '溫度只影響怎麼挑詞，不會讓答案變正確。設成 0，只是每次都選機率最高的那個；如果那個是錯的，就每次都錯。要減少編造，得給它資料（RAG），再由人核對。')); }
-    ctl.append(row(slider('Temperature', 0, 2, .1, () => T, v => T = +v.toFixed(1), draw, v => (+v).toFixed(1)), slider('Top-p', .1, 1, .05, () => P, v => P = +v.toFixed(2), draw, v => (+v).toFixed(2)), h('button', { class: 'btn sm', onclick: () => { seed++; draw(); } }, '再抽 20 次')));
-    const setTP = (t, p) => { T = t; P = p; const inp = ctl.querySelectorAll('input[type=range]'); [t, p].forEach((v, i) => { if (inp[i]) { inp[i].value = v; inp[i].dispatchEvent(new Event('input')); } }); draw(); };
-    ctl.append(row(lbl('講義第 36–37 頁'), ...[[.3, 1, '溫度 0.3'], [.7, 1, '溫度 0.7'], [1.4, 1, '溫度 1.4'], [.7, .8, '溫度 0.7＋Top-p 0.8']].map(([t, p, n]) => h('button', { class: 'btn sm', onclick: () => setTP(t, p) }, n))));
-    $('#w-temp').append(ctl, out, tbl(['參數', '它做什麼', '先這樣設', '設錯會怎樣'], [['Temperature', '調整機率集中或分散', '查資料的問答先用 0–0.3', '太高：用詞和格式不穩定'], ['Top-p', '只留機率高的詞，加起來到 p 為止', '先固定溫度，再改它', '太高：冷門的詞也會被抽到'], ['Max Tokens', '超過就停', '估計字數，多留 20%', '太小：句子被切斷'], ['Frequency Penalty', '用過的詞會扣分', '先設 0', '太高：術語被迫換詞'], ['Seed', '讓抽樣盡量可以重現', '測試時固定一個數字', '不固定：不知道差別是不是抽樣造成的']]), h('p', { class: 'ai' }, '候選詞的分數為示意，和講義第 36 頁相同。課堂練習：溫度 0.3、0.7、1.4，同一題各問幾次，比較答案。')); draw();
-  })();
 
   // ================= P10 幻覺 =================
   (function () {
@@ -52,7 +18,7 @@
     let rag = false, T = 1, seed = 1; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const C0 = rag ? RAG : BASE, z = C0.map(c => Math.log(c[1])), p = softT(z, T), r = rng(seed * 31 + (rag ? 7 : 0)), d = Array.from({ length: 10 }, () => C0[samp(p, r)][0]), fab = d.filter(x => /^\d+$/.test(x) && (!rag || x !== '182')).length;
       out.append(h('div', { style: { padding: '10px', background: '#fff', border: '1px solid var(--line)', borderRadius: '8px', fontSize: '15px', marginBottom: '8px' } }, rag ? h('div', { style: { fontSize: '13px', color: C.accent, marginBottom: '4px' } }, '〔知識庫召回〕檢驗報告：飯前血糖 182 mg/dL') : '', '病人的血糖值為 ', h('b', { style: { borderBottom: '2px dashed ' + C.bad } }, '＿＿＿')),
-        h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, ttl('下一個 token 的候選機率（示意）'), bars(C0.map(([w], i) => [w, p[i], /^\d+$/.test(w) && w !== '182']))), h('div', null, ttl('同一個問題問 10 次'), h('div', null, d.map(x => tok(x, { bg: /^\d+$/.test(x) && (!rag || x !== '182') ? '#fbe3df' : x === '182' ? '#d7ece9' : undefined, b: /^\d+$/.test(x) }))), kpi(['編造出來的數值', `${fab} / 10`, fab ? 'bad' : 'good']))),
+        h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, ttl('下一個 token 的候選機率（示意）'), bars(C0.map(([w], i) => [w, p[i], /^\d+$/.test(w) && w !== '182']))), h('div', null, ttl('同一個問題問 10 次'), h('div', null, d.map(x => tok(x, { bg: /^\d+$/.test(x) && (!rag || x !== '182') ? '#fbe3df' : x === '182' ? '#d7ecec' : undefined, b: /^\d+$/.test(x) }))), kpi(['編造出來的數值', `${fab} / 10`, fab ? 'bad' : 'good']))),
         nt(rag ? '給了檢驗報告，「182」的機率最高（0.86），模型照著寫就好。仍有 0.14 寫成別的，重要數字還是要核對。如果知識庫沒有這份報告，就會回到沒給資料的情況，所以要規定它回答「目前沒有檢驗紀錄」。' : '沒有人量過這位病人的血糖，但「128」機率最高，就可能寫 128。編造數字的機率是 0.31＋0.11＝0.42。三個原因：① 沒學過的內容，它常不說「不知道」；② 每個字都用抽的，前面錯後面就跟著錯；③ 沒有查核對不對這一步。', rag ? '' : 'bad')); }
     ctl.append(row(check('加上 RAG：把檢驗報告放進上下文', () => rag, v => rag = v, draw), slider('Temperature', .1, 1.5, .1, () => T, v => T = +v.toFixed(1), draw, v => (+v).toFixed(1)), h('button', { class: 'btn sm', onclick: () => { seed++; draw(); } }, '再問 10 次')));
     $('#w-hall').append(ctl, out); draw();
@@ -84,7 +50,7 @@
   })();
   (function () {
     const CMD = [['① 安裝', '到 https://ollama.com 下載對應作業系統的安裝檔（Windows／macOS／Linux）'], ['② 下載並執行模型', 'ollama run gemma3:1b       # 最小，約 0.8 GB；8 GB 記憶體可用\nollama run qwen3.5:4b      # 中文好、也能看圖，約 3.3 GB\nollama run gemma4:12b      # 能力較好、較慢，約 8 GB；建議 16 GB 以上'], ['③ 直接對話', '>>> 請用三點向 70 歲長者說明高血壓飲食'], ['④ 用 API 呼叫（Dify 本地部署時就是接這個）', 'curl http://localhost:11434/api/generate -d \'{\n  "model": "qwen3.5:4b",\n  "prompt": "請用三點向 70 歲長者說明高血壓飲食",\n  "stream": false\n}\''], ['⑤ 常用指令', 'ollama list   # 看已下載的模型\nollama ps     # 看目前載入記憶體的模型\nollama rm gemma3:1b   # 刪除不用的模型']];
-    $('#w-ollama').append(...CMD.map(([t, c]) => { const pre = h('pre', { class: 'mono', style: { background: '#1c2430', color: '#e8eef0', padding: '10px 12px', borderRadius: '8px', fontSize: '13px', overflowX: 'auto', margin: '4px 0 10px', whiteSpace: 'pre' } }, c); const b = h('button', { class: 'btn sm', onclick: async () => { try { await navigator.clipboard.writeText(c); b.textContent = '已複製'; } catch (e) { b.textContent='請手動複製下方指令'; } } }, '複製'); return h('div', null, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, t), b), pre); }), nt('型號和檔案大小為 2026 年 12 月查 ollama.com 的結果，更新很快，以官網為準。名稱有 cloud 的（例如 gemma4:31b-cloud）是在雲端執行，資料會離開電腦。TAIDE 不在 Ollama 官方清單，要到 Hugging Face 登入、同意授權條款後再下載。小模型擅長改寫和抽取；憑記憶回答、步驟很多的任務容易出錯。'));
+    $('#w-ollama').append(...CMD.map(([t, c]) => { const pre = h('pre', { class: 'mono', style: { background: '#14274a', color: '#e8eef0', padding: '10px 12px', borderRadius: '8px', fontSize: '13px', overflowX: 'auto', margin: '4px 0 10px', whiteSpace: 'pre' } }, c); const b = h('button', { class: 'btn sm', onclick: async () => { try { await navigator.clipboard.writeText(c); b.textContent = '已複製'; } catch (e) { b.textContent='請手動複製下方指令'; } } }, '複製'); return h('div', null, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, t), b), pre); }), nt('型號和檔案大小為 2026 年 12 月查 ollama.com 的結果，更新很快，以官網為準。名稱有 cloud 的（例如 gemma4:31b-cloud）是在雲端執行，資料會離開電腦。TAIDE 不在 Ollama 官方清單，要到 Hugging Face 登入、同意授權條款後再下載。小模型擅長改寫和抽取；憑記憶回答、步驟很多的任務容易出錯。'));
   })();
 
   // ================= P13 =================
@@ -165,10 +131,10 @@
   (function () {
     const P = { win: 5000, sys: 450, k: 5, chunk: 300, turns: 3, tool: 450, q: 30, outR: 1000, rerank: false, key: 'sys', pos: 10 }; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const k = P.rerank ? 5 : P.k, ret = k * P.chunk, avail = P.win - P.sys - ret - P.tool - P.q - P.outR, keep = Math.max(0, Math.min(P.turns, Math.floor(avail / 200))), drop = P.turns - keep, hist = keep * 200, used = P.sys + ret + hist + P.tool + P.q, free = Math.max(0, P.win - used - P.outR), over = P.sys + ret + P.tool + P.q + P.outR > P.win;
-      const parts = [['System Prompt', P.sys, C.accent], [`召回段落 ${k}×${P.chunk}`, ret, C.amber], [`對話歷史 ${keep} 輪`, hist, C.blue], ['工具結果', P.tool, '#7c3aed'], ['提問', P.q, C.ink], ['預留輸出', P.outR, '#c9c4b8'], ['剩餘', free, '#eeebe4']];
-      const bar = h('div', { style: { display: 'flex', height: '34px', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--line)' } }, parts.map(([n, v, c]) => h('div', { title: `${n} ${v}`, style: { width: Math.max(0, v) / P.win * 100 + '%', background: c, color: ['#c9c4b8', '#eeebe4'].includes(c) ? 'var(--ink)' : '#fff', fontSize: '11px', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', whiteSpace: 'nowrap' } }, v / P.win > .09 ? n : '')));
+      const parts = [['System Prompt', P.sys, C.accent], [`召回段落 ${k}×${P.chunk}`, ret, C.amber], [`對話歷史 ${keep} 輪`, hist, C.blue], ['工具結果', P.tool, '#6b49a8'], ['提問', P.q, C.ink], ['預留輸出', P.outR, '#a9b6c8'], ['剩餘', free, '#e9eff8']];
+      const bar = h('div', { style: { display: 'flex', height: '34px', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--line)' } }, parts.map(([n, v, c]) => h('div', { title: `${n} ${v}`, style: { width: Math.max(0, v) / P.win * 100 + '%', background: c, color: ['#a9b6c8', '#e9eff8'].includes(c) ? 'var(--ink)' : '#fff', fontSize: '11px', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', whiteSpace: 'nowrap' } }, v / P.win > .09 ? n : '')));
       const lost = drop > 0 && P.key === 'hist';
-      const cv = h('div'), G = [[1, 75.8], [5, 57.2], [10, 53.8], [15, 55.4], [20, 63.2]], f = x => { const i = Math.max(0, G.findIndex(g => g[0] >= x) - 1), [a, b] = [G[i], G[i + 1]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); }; lc(cv, [{ pts: G, color: C.accent, w: 2.4, dots: true }, { pts: [[1, 56.1], [20, 56.1]], color: C.amber, w: 1.6 }], { w: 360, h: 200, xmin: 1, xmax: 20, ymin: 48, ymax: 80, xt: [1, 5, 10, 15, 20], xfmt: t => String(t), yfmt: t => Math.round(t) + '%', xl: '答案放在第幾段（共 20 段）', yl: '答對比例', legend: [['有給 20 段資料', C.accent], ['完全不給資料 56.1%', C.amber]], legW: 150, over: [(sv, x, y) => U.s('circle', { cx: x(P.pos), cy: y(f(P.pos)), r: 7, fill: C.bad }, sv)] });
+      const cv = h('div'), G = [[1, 75.8], [5, 57.2], [10, 53.8], [15, 55.4], [20, 63.2]], f = x => { const i = Math.max(0, G.findIndex(g => g[0] >= x) - 1), [a, b] = [G[i], G[i + 1]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); }; lc(cv, [{ pts: G, color: C.accent, w: 2.4, dots: true }, { pts: [[1, 56.1], [20, 56.1]], color: C.amber, w: 1.6 }], { w: 360, h: 200, xmin: 1, xmax: 20, ymin: 48, ymax: 80, xt: [1, 5, 10, 15, 20], xfmt: t => String(t), yfmt: t => Math.round(t) + '%', xl: '答案放在第幾段（共 20 段）', ml: 58, yl: '答對比例', legend: [['有給 20 段資料', C.accent], ['完全不給資料 56.1%', C.amber]], legW: 150, over: [(sv, x, y) => U.s('circle', { cx: x(P.pos), cy: y(f(P.pos)), r: 7, fill: C.bad }, sv)] });
       out.append(bar, h('div', { style: { fontSize: '12px', color: 'var(--muted)', margin: '4px 0' } }, parts.slice(0, 6).map(([n, v, c]) => h('span', { style: { marginRight: '10px' } }, h('span', { style: { color: c } }, '■ '), `${n} ${v.toLocaleString()}`))),
         kpi(['上下文長度', P.win.toLocaleString()], ['已使用（含預留輸出）', (used + P.outR).toLocaleString(), over ? 'bad' : ''], ['被截掉的早期對話', drop + ' 輪', drop ? 'bad' : 'good']),
         nt(over ? '固定要放的內容（系統提示、召回段落、工具結果、預留輸出）已經超過上限。請降低 Top-K，或開啟 Rerank。' : lost ? `對話歷史塞不下，最早的 ${drop} 輪被截掉。「過敏史」就在第 1 輪，模型現在不知道了。過敏、禁忌要另外存成變數，每次都放進系統提示。` : drop ? `最早的 ${drop} 輪對話被截掉（通常最早的先丟）。較好的做法：最近 N 輪＋一段摘要壓縮更早的內容。` : P.rerank ? '開啟 Rerank：先找 20 段，重新排序，只留最相關的 5 段。比放 20 段省 token，通常也比直接取 5 段更切題。' : `預設是講義第 68 頁的 5,000 tokens；「預留輸出」加「剩餘」就是講義的「剩下的空間 1,970」。Top-K 從 5 調到 10，段落加倍，答案不一定變好。在 Dify 用 Tracing 可以看到每次實際送出多少 token。`, over || lost ? 'bad' : drop ? 'warn' : ''),

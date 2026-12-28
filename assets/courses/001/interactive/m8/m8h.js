@@ -5,7 +5,7 @@
   'use strict';
   const { h, s, $, svgBox } = U;
   const C = U.C;
-  const COL = (window.M8 && window.M8.COL) || ['#0d6b67', '#b45309', '#2b6cb0', '#7c3aed', '#c0392b', '#2f7d4f'];
+  const COL = (window.M8 && window.M8.COL) || ['#0e7a84', '#c8561b', '#2c67b5', '#6b49a8', '#bc3838', '#2c7a4b'];
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
@@ -64,8 +64,8 @@
     const K = 3, THR = .5;
     const W = 860, H = 500, sv = svgBox(wrap(), W, H), sq = seq();
     T(sv, 24, 22, '索引階段　事前做一次（文件變更才重做）', { fs: 12.5, w: 700, c: C.accent });
-    R(sv, 24, 36, 96, 120, { f: '#fbfaf6', st: '#8a929c', sw: 1.4 });
-    for (let i = 0; i < 6; i++) L(sv, 36, 60 + i * 14, 108, 60 + i * 14, { c: '#c9ced4', w: 3 });
+    R(sv, 24, 36, 96, 120, { f: '#f7faff', st: '#8294ad', sw: 1.4 });
+    for (let i = 0; i < 6; i++) L(sv, 36, 60 + i * 14, 108, 60 + i * 14, { c: '#c3cedd', w: 3 });
     T(sv, 72, 150, '給付基準 PDF', { a: 'middle', fs: 11, w: 700 });
     const stepT = [T(sv, 150, 40, '① 切塊', { fs: 12, w: 700, op: .25 }), T(sv, 400, 22, '② 嵌入：每段變成一個向量', { fs: 12, w: 700, op: .25 })];
     const chG = CH.map(([id, t], i) => { const g = s('g', { opacity: 0 }, sv), x = 150 + (i % 2) * 118, y = 50 + Math.floor(i / 2) * 27;
@@ -76,12 +76,12 @@
     const setDot = (d, x, y) => d.g.setAttribute('transform', `translate(${x},${y})`);
     L(sv, 20, 290, 840, 290, { c: C.line, w: 1 });
     T(sv, 24, 312, '查詢階段　每一次提問都跑一遍', { fs: 12.5, w: 700, c: C.blue });
-    const qG = s('g', { opacity: 0 }, sv); CI(qG, 0, 0, 8, { f: C.amber, st: '#fff', sw: 2 }); T(qG, 11, -8, '問題', { fs: 11, w: 700, c: C.amber });
+    const qG = s('g', { opacity: 0 }, sv); CI(qG, 0, 0, 8, { f: C.amber, st: '#fff', sw: 2 }); T(qG, -12, 4, '問題', { a: 'end', fs: 11, w: 700, c: C.amber });
     const qT = T(sv, 24, 336, '', { fs: 14, w: 700 }), stT = T(sv, 24, 358, '', { fs: 12, c: 'var(--muted)' });
     T(sv, 24, 382, `③ 召回：相似度排名（閾值 ${THR}、Top-K=${K}）`, { fs: 11.5, w: 700 });
-    const rk = CH.map((_, i) => { const g = s('g', { opacity: 0 }, sv); const lab = T(g, 24, 0, '', { fs: 10.5 }); const bar = R(g, 120, -9, 0, 11, { f: '#c9ced4', st: 'none', rx: 2 }); const v = T(g, 0, 0, '', { fs: 10.5, mono: true }); return { g, lab, bar, v }; });
+    const rk = CH.map((_, i) => { const g = s('g', { opacity: 0 }, sv); const lab = T(g, 24, 0, '', { fs: 10.5 }); const bar = R(g, 120, -9, 0, 11, { f: '#c3cedd', st: 'none', rx: 2 }); const v = T(g, 0, 0, '', { fs: 10.5, mono: true }); return { g, lab, bar, v }; });
     const thrL = L(sv, 120 + THR * 220, 388, 120 + THR * 220, 496, { c: C.bad, w: 1.6, dash: '4 3' });
-    const pr = s('g', { opacity: 0 }, sv); R(pr, 420, 300, 420, 104, { f: '#f4f1ea', st: 'none' }); T(pr, 432, 320, '④ 生成：送進 LLM 的提示詞', { fs: 12, w: 700 });
+    const pr = s('g', { opacity: 0 }, sv); R(pr, 420, 300, 420, 104, { f: '#eef3fa', st: 'none' }); T(pr, 432, 320, '④ 生成：送進 LLM 的提示詞', { fs: 12, w: 700 });
     T(pr, 432, 342, '〔系統〕只依下方段落回答；找不到就說查無相關資料。', { fs: 11.5 });
     const prC = T(pr, 432, 364, '', { fs: 11.5, c: C.accent, w: 600 }), prQ = T(pr, 432, 386, '', { fs: 11.5 });
     const ans = s('g', { opacity: 0 }, sv), ansR = R(ans, 420, 414, 420, 76, { f: C.soft, st: C.accent, sw: 1.5 });
@@ -103,11 +103,11 @@
       return [
         next => { stT.textContent = '問題也用同一個嵌入模型轉成向量，落在空間裡'; qG.setAttribute('opacity', 1); return tween(700, p => { const e = ease(p); qG.setAttribute('transform', `translate(${lerp(150, Q.x, e)},${lerp(330, Q.y, e)})`); }, next); }, 250,
         next => { stT.textContent = '跟每一段算相似度：越近越像';
-          const ls = CH.map((c, i) => L(lineG, Q.x, Q.y, Q.x, Q.y, { c: Q.sim[i] >= THR ? C.accent : '#c9ced4', w: 1 + Q.sim[i] * 2.5, dash: Q.sim[i] >= THR ? null : '3 3' }));
+          const ls = CH.map((c, i) => L(lineG, Q.x, Q.y, Q.x, Q.y, { c: Q.sim[i] >= THR ? C.accent : '#c3cedd', w: 1 + Q.sim[i] * 2.5, dash: Q.sim[i] >= THR ? null : '3 3' }));
           return tween(800, p => ls.forEach((l, i) => { l.setAttribute('x2', lerp(Q.x, CH[i][2], p)); l.setAttribute('y2', lerp(Q.y, CH[i][3], p)); }), next); }, 200,
         next => { order.forEach(([v, i], r) => { const g = rk[r], y = 402 + r * 12.5; g.g.setAttribute('transform', `translate(0,${y - 402 + 10})`); g.g.setAttribute('opacity', 1);
             g.lab.setAttribute('y', 394); g.lab.textContent = `${CH[i][0]} ${CH[i][1]}`.slice(0, 11); g.bar.setAttribute('y', 385); g.v.setAttribute('y', 394);
-            const ok = pass.includes(i); g.bar.setAttribute('fill', ok ? C.accent : v >= THR ? C.amber : '#c9ced4'); g.lab.style.fontWeight = ok ? 700 : 400; });
+            const ok = pass.includes(i); g.bar.setAttribute('fill', ok ? C.accent : v >= THR ? C.amber : '#c3cedd'); g.lab.style.fontWeight = ok ? 700 : 400; });
           return tween(700, p => order.forEach(([v], r) => { rk[r].bar.setAttribute('width', v * 220 * ease(p)); rk[r].v.setAttribute('x', 124 + v * 220 * ease(p)); rk[r].v.textContent = (v * ease(p)).toFixed(2); }), next); }, 250,
         next => { stT.textContent = pass.length ? `同時過閾值、又排進前 ${K} 的：${pass.map(i => CH[i][0]).join('、')}` : '沒有任何一段過閾值 0.5';
           pass.forEach(i => { dots[i].c.setAttribute('r', 9); dots[i].c.setAttribute('fill', C.amber); });
@@ -142,7 +142,7 @@
     const KTOP = 3, W = 860, H = 330, sv = svgBox(wrap(), W, H), sq = seq();
     const qT = T(sv, 24, 26, '', { fs: 14, w: 700 }), kT = T(sv, 24, 46, '', { fs: 12, c: 'var(--muted)' });
     const COLX = [24, 302, 580], CW = 256, HD = ['向量檢索（語意）', '全文檢索 BM25（字面）', '混合：RRF 融合排名'], SUB = ['餘弦相似度', 'BM25 分數；0 = 沒有相同的字', 'RRF 分數 ×1000'];
-    COLX.forEach((x, c) => { R(sv, x, 60, CW, 226, { f: c === 2 ? '#f2f8f7' : '#fbfaf6', st: c === 2 ? C.accent : C.line, sw: c === 2 ? 1.6 : 1 }); T(sv, x + 10, 80, HD[c], { fs: 12.5, w: 700, c: c === 2 ? C.accent : 'var(--ink)' }); T(sv, x + 10, 96, SUB[c], { fs: 10.5, c: 'var(--muted)' }); });
+    COLX.forEach((x, c) => { R(sv, x, 60, CW, 226, { f: c === 2 ? '#eef6f7' : '#f7faff', st: c === 2 ? C.accent : C.line, sw: c === 2 ? 1.6 : 1 }); T(sv, x + 10, 80, HD[c], { fs: 12.5, w: 700, c: c === 2 ? C.accent : 'var(--ink)' }); T(sv, x + 10, 96, SUB[c], { fs: 10.5, c: 'var(--muted)' }); });
     COLX.forEach(x => L(sv, x + 6, 106 + KTOP * 34 - 2, x + CW - 6, 106 + KTOP * 34 - 2, { c: C.bad, w: 1.2, dash: '4 3' })); T(sv, 836, 46, `紅虛線以上（前 ${KTOP} 名）才進 Prompt`, { a: 'end', fs: 11, c: C.bad, w: 700 });
     const cards = [0, 1, 2].map(() => [0, 1, 2, 3, 4].map(() => { const g = s('g', { opacity: 0 }, sv); const r = R(g, 0, 0, CW - 20, 28, { f: '#fff', rx: 5 }); const t = T(g, 8, 18, '', { fs: 11.5 }); const v = T(g, CW - 28, 18, '', { a: 'end', fs: 11, mono: true, w: 700 }); return { g, r, t, v }; }));
     const foot = T(sv, 24, 310, '', { fs: 12.5, w: 700 }), foot2 = T(sv, 24, 326, '', { fs: 11.5, c: 'var(--muted)' });
@@ -158,7 +158,7 @@
       const steps = [];
       lists.forEach((lst, c) => {
         steps.push(next => { lst.forEach((i, r) => { const cd = cards[c][r], star = D[i][3]; cd.t.textContent = (star ? '★ ' : '') + D[i][0]; cd.v.textContent = vals[c](i);
-            cd.r.setAttribute('fill', r < KTOP ? (star ? '#fdf1e2' : C.soft) : '#fff'); cd.r.setAttribute('stroke', star ? C.amber : r < KTOP ? C.accent : C.line); cd.r.setAttribute('stroke-width', star ? 2 : 1); cd.t.style.fontWeight = star ? 700 : 400; });
+            cd.r.setAttribute('fill', r < KTOP ? (star ? '#fdf0e7' : C.soft) : '#fff'); cd.r.setAttribute('stroke', star ? C.amber : r < KTOP ? C.accent : C.line); cd.r.setAttribute('stroke-width', star ? 2 : 1); cd.t.style.fontWeight = star ? 700 : 400; });
           for (let r = lst.length; r < 5; r++) { const cd = cards[c][r]; cd.t.textContent = '（沒有相同的字，不會被找到）'; cd.v.textContent = ''; cd.r.setAttribute('fill', '#f3f4f6'); cd.r.setAttribute('stroke', C.line); cd.r.setAttribute('stroke-width', 1); cd.t.style.fontWeight = 400; }
           return tween(700, p => cards[c].forEach((cd, r) => { const e = ease(Math.max(0, Math.min(1, p * 2 - r * .2))); cd.g.setAttribute('opacity', e); cd.g.setAttribute('transform', `translate(${COLX[c] + 10},${106 + r * 34 + (1 - e) * 14})`); }), next); }, 450);
       });
@@ -188,14 +188,14 @@
     const W = 860, H = 396, sv = svgBox(wrap(), W, H), sq = seq();
     const X0 = 70, Y0 = 40, CW = 470, CH = 270, YMAX = 60000, sx = i => X0 + (i - .5) * CW / NMAX, sy = v => Y0 + CH - v / YMAX * CH;
     [0, 20000, 40000, 60000].forEach(v => { L(sv, X0, sy(v), X0 + CW, sy(v), { c: '#eef0f2', w: 1 }); T(sv, X0 - 6, sy(v) + 4, v ? (v / 1000) + 'k' : '0', { a: 'end', fs: 10.5, mono: true, c: 'var(--muted)' }); });
-    L(sv, X0, Y0 + CH, X0 + CW, Y0 + CH, { c: '#8a929c', w: 1.2 });
+    L(sv, X0, Y0 + CH, X0 + CW, Y0 + CH, { c: '#8294ad', w: 1.2 });
     for (let i = 1; i <= NMAX; i++) T(sv, sx(i), Y0 + CH + 16, i, { a: 'middle', fs: 10.5, mono: true, c: 'var(--muted)' });
     T(sv, X0 + CW / 2, Y0 + CH + 34, '迭代輪數', { a: 'middle', fs: 11, c: 'var(--muted)' }); T(sv, X0, 24, '累積 Token', { fs: 11.5, w: 700 });
     L(sv, X0, sy(WF), X0 + CW, sy(WF), { c: C.blue, w: 1.6, dash: '6 4' }); T(sv, X0 + CW - 4, sy(WF) - 6, `Workflow 一次約 ${WF.toLocaleString()}`, { a: 'end', fs: 10.5, c: C.blue, w: 700 });
     const capL = L(sv, 0, Y0, 0, Y0 + CH, { c: C.bad, w: 2, dash: '5 4', op: 0 }), capT = T(sv, 0, Y0 + 12, '上限 5 輪', { fs: 11, w: 700, c: C.bad, op: 0 });
     const bars = Array.from({ length: NMAX }, (_, i) => R(sv, sx(i + 1) - 13, Y0 + CH, 26, 0, { f: C.amber, st: 'none', rx: 2 }));
     const cumP = P(sv, '', { c: C.bad, w: 2.2 });
-    R(sv, 570, 40, 270, 270, { f: '#fbfaf6', st: C.line }); T(sv, 582, 60, 'Tracing（Agent 每一輪）', { fs: 12, w: 700 });
+    R(sv, 570, 40, 270, 270, { f: '#f7faff', st: C.line }); T(sv, 582, 60, 'Tracing（Agent 每一輪）', { fs: 12, w: 700 });
     const logs = Array.from({ length: 9 }, (_, i) => T(sv, 582, 84 + i * 22, '', { fs: 11 }));
     const big = T(sv, 24, 368, '', { fs: 14, w: 700 }), sub = T(sv, 24, 388, '', { fs: 11.5, c: 'var(--muted)' });
     let capOn = true;
@@ -233,8 +233,8 @@
   (function () {
     const box = $('#w-n8ndify'); if (!box) return;
     const W = 860, H = 390, sv = svgBox(wrap(), W, H), sq = seq();
-    R(sv, 16, 26, 828, 128, { f: '#fbf7f0', st: '#e8d9c3' }); T(sv, 28, 46, 'n8n　負責「串接與觸發」', { fs: 12.5, w: 700, c: C.amber });
-    R(sv, 250, 218, 360, 120, { f: '#f2f8f7', st: '#bfdcd8' }); T(sv, 262, 238, 'Dify　負責「AI 推理」　POST /v1/workflows/run', { fs: 12.5, w: 700, c: C.accent });
+    R(sv, 16, 26, 828, 128, { f: '#fdf6f0', st: '#f0d3c0' }); T(sv, 28, 46, 'n8n　負責「串接與觸發」', { fs: 12.5, w: 700, c: C.amber });
+    R(sv, 250, 218, 360, 120, { f: '#eef6f7', st: '#bfdcd8' }); T(sv, 262, 328, 'Dify　負責「AI 推理」　POST /v1/workflows/run', { fs: 12.5, w: 700, c: C.accent });
     const N = {}, mk = (k, x, y, t1, t2, col) => { const g = s('g', null, sv); const r = R(g, x, y, 112, 52, { f: '#fff', st: col, sw: 1.4 }); T(g, x + 56, y + 22, t1, { a: 'middle', fs: 12, w: 700 }); const t = T(g, x + 56, y + 40, t2, { a: 'middle', fs: 10.5, c: 'var(--muted)' }); N[k] = { r, t, x, y, cx: x + 56, cy: y + 26, col }; };
     mk('trig', 28, 70, 'Trigger', '每日 08:00', C.amber); mk('get', 162, 70, '取得資料', '試算表 3 筆個案', C.amber); mk('http', 296, 70, 'HTTP 節點', '呼叫 Dify', C.amber);
     mk('wb', 430, 70, '寫回系統', '更新個案紀錄', C.amber); mk('if', 564, 70, 'IF 警訊？', '紅旗關鍵字', C.amber); mk('note', 698, 70, '通知', 'Slack／Mail', C.amber);
@@ -248,7 +248,7 @@
     const js = T(sv, 622, 268, '', { fs: 11, mono: true, c: C.accent, w: 700 }), js2 = T(sv, 622, 286, '', { fs: 11, mono: true, c: C.accent }), js3 = T(sv, 622, 304, '', { fs: 11, mono: true, c: C.accent });
     const pk = CI(sv, -20, -20, 7, { f: C.blue, st: '#fff', sw: 2 });
     const st1 = T(sv, 24, 362, '', { fs: 13, w: 700 }), st2 = T(sv, 24, 382, '', { fs: 11.5, c: 'var(--muted)' });
-    const lit = (k, on, col) => { const n = N[k]; n.r.setAttribute('fill', on ? (col || (n.col === C.amber ? '#fdf1e2' : C.soft)) : '#fff'); n.r.setAttribute('stroke-width', on ? 2.4 : 1.4); };
+    const lit = (k, on, col) => { const n = N[k]; n.r.setAttribute('fill', on ? (col || (n.col === C.amber ? '#fdf0e7' : C.soft)) : '#fff'); n.r.setAttribute('stroke-width', on ? 2.4 : 1.4); };
     const mv = (pts, dur) => next => tween(dur, p => { const e = ease(p), segs = pts.length - 1, f = Math.min(segs - 1e-9, e * segs), i = Math.floor(f), t = f - i;
       pk.setAttribute('cx', lerp(pts[i][0], pts[i + 1][0], t)); pk.setAttribute('cy', lerp(pts[i][1], pts[i + 1][1], t)); }, next);
     const at = k => [N[k].cx, N[k].cy];
@@ -268,7 +268,7 @@
         next => { lit('llm', true); return mv([at('llm'), at('code')], 600)(next); },
         next => { lit('code', true); js.textContent = '{ "level": 4,'; js2.textContent = '  "amount": 18580,'; js3.textContent = '  "sources": ["段1"] }'; return mv([at('code'), [554, 200], [486, 200], at('wb')], 900)(next); },
         next => { lit('wb', true); st1.textContent = '④ 拿回 JSON：寫回個案紀錄，再判斷要不要通知'; st2.textContent = '金額是程式算的，JSON 欄位固定，下游節點才接得穩'; return mv([at('wb'), at('if')], 600)(next); },
-        next => { lit('if', true); return mv([at('if'), at('note')], 600)(next); },
+        next => { lit('if', true); return mv([at('if'), [N.note.x, N.note.cy]], 600)(next); },
         next => { lit('note', true); N.note.t.textContent = '無警訊 → 寄摘要'; st1.textContent = fail ? '⑤ 完成：中途失敗兩次，流程自己重試接回來' : '⑤ 完成：6 個 n8n 節點負責接線，AI 推理只占 Dify 那一格'; return tween(400, () => {}, next); });
       sq.run(steps);
     }

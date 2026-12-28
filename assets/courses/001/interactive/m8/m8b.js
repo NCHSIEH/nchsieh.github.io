@@ -90,17 +90,10 @@
       const ans = h('div', null, red.length ? h('div', { style: { color: 'var(--bad)', fontWeight: 700 } }, `⚠ 偵測到警訊（${red.join('、')}）：請立即通知護理師／個管師。`) : '', h('div', null, llm.replace(/，每月約可補助 [\d,]+ 元/, P.tpl && P.code ? '' : '$&')), amount && (P.tpl && P.code || !P.bind || !P.code || !P.tpl) && lv ? h('div', { style: { marginTop: '4px' } }, h('b', null, '【每月給付上限】'), `${fmt(amount)} 元`, lbl(`　← 來源：${from}`)) : '', h('div', { style: { fontSize: '12.5px', color: 'var(--muted)', marginTop: '4px' } }, '本回覆僅供參考，實際給付以照管專員評估結果為準。'));
       return { nodes, ans, amount, lv };
     }
-    function go(n) { for (let i = 0; i < n; i++) { P.run++; hist.push(sim(P.txt, P.run * 131 + 7)); } draw(); }
-    function draw() {
-      out.innerHTML = ''; if (!hist.length) { out.append(nt('按「執行」開始。')); return; }
-      const last = hist[hist.length - 1], C = { ok: ['var(--good-soft)', 'var(--good)', '✓'], warn: ['var(--amber-soft)', 'var(--amber)', '!'], bad: ['var(--bad-soft)', 'var(--bad)', '✗'] };
-      const tr = h('div', { style: { display: 'grid', gap: '4px' } }, last.nodes.map(([n, d, st], i) => h('div', { style: { display: 'flex', gap: '8px', alignItems: 'flex-start', background: C[st][0], borderLeft: '4px solid ' + C[st][1], borderRadius: '6px', padding: '5px 8px', fontSize: '13.5px' } }, h('b', { style: { minWidth: '92px', color: C[st][1] } }, `${C[st][2]} ${i + 1}. ${n}`), h('span', { style: { wordBreak: 'break-all' } }, d))));
-      const amts = hist.slice(-5).map(r => r.amount).filter(v => v != null), kinds = new Set(amts).size;
-      out.append(h('div', { class: 'grid2' }, h('div', null, ttl('Tracing（最近一次）'), tr), h('div', null, ttl('使用者看到的回覆'), box('', last.ans, { st: { marginTop: '4px' } }))),
-        hist.length > 1 ? h('div', { style: { marginTop: '8px' } }, lbl('最近 5 次的給付金額：'), hist.slice(-5).map(r => tok(r.amount != null ? fmt(r.amount) : '—', { b: true, bg: kinds > 1 ? 'var(--bad-soft)' : 'var(--good-soft)' }))) : '',
-        nt(!P.bind ? '上下文沒綁，LLM 收到空白，就自己編一段。答案很流暢，但完全沒有來源。看起來像幻覺，其實是接線問題。' : kinds > 1 ? `5 次金額有 ${kinds} 種答案：金額是 LLM 寫的：程式碼節點沒接上，或模板沒引用它的 amount。每一個看起來都像正確答案。` : last.amount ? `讀出${last.lv ? `第 ${last.lv} 級` : '等級'}後，由程式碼節點查表。同樣的等級，每次都是同樣的金額。表格是不是最新，仍要拿公告核對。${hist.length < 5 ? '試試「重複執行 5 次」。' : ''}` : last.nodes[1][2] === 'warn' ? '個案 C：知識庫沒有這個主題，回答「查無相關資料」，沒有回答國民年金。✓' : '沒有寫明等級：列出還缺哪些資訊，不給等級，也不給金額。✓', !P.bind || kinds > 1 ? 'bad' : ''));
-    }
-    $('#w-flow').append(ctl, out); go(1);
+    function run(n) { for (let i = 0; i < n; i++) { P.run++; hist.push(sim(P.txt, P.run * 131 + 7)); } }
+    function go(n) { run(n); M8.flowDraw(n); }
+    function draw() { M8.flowDraw(0); }
+    M8.flow = { P, hist, ctl }; run(1);
   })();
   $('#w-steps').append(tbl(['設定欄位', '本例填入的值', '為什麼'], [['知識庫', 'KB1_CMS 評估標準、KB3_給付額度', '兩份文件性質不同，分開放才不會互相干擾'], ['檢索模式', '多路召回（同時查兩個知識庫）', '兩邊都查，再一起排序'], ['Top K', '5', '太少會漏資料；太多會有雜訊，費用也高'], ['Score 閾值', '0.5', '低於這個分數的段落不用'], ['Rerank 模型', '開啟（bge-reranker-v2-m3）', '先找 20 段，再仔細挑 5 段'], ['查詢變數', '{{#start.case_desc#}}', '把開始節點收到的文字，拿來當查詢內容']]),
     nt('常見錯誤：想保險一點，把 Top K 設成 20。結果無關段落太多，答案反而變差。', 'warn'), ttl('Step 3 System Prompt（可直接複製）'), pre(SP), nt('交給下一步：在 LLM 節點開啟結構化輸出，加一個欄位 cms_level，內容只放「第 4 級」。程式碼節點綁 structured_output 底下的這一欄，不要綁整段文字（講義第 52 頁）。'),
@@ -161,28 +154,6 @@
   })();
 
   // ================= P14 =================
-  (function () {
-    const P = { max: 5, desc: true, fail: false, fb: true, seed: 1 }; const ctl = h('div'), out = h('div');
-    ctl.append(row(slider('最大迭代次數', 1, 8, 1, () => P.max, v => P.max = v, draw), h('button', { class: 'btn sm', onclick: () => { P.seed++; draw(); } }, '再跑一次')),
-      row(check('工具描述寫清楚', () => P.desc, v => P.desc = v, draw), check('Tavily 回傳 503', () => P.fail, v => P.fail = v, draw), check('工具節點有失敗分支', () => P.fb, v => P.fb = v, draw)));
-    function draw() {
-      out.innerHTML = ''; const R = rng(P.seed * 53), need = 2 + Math.floor(R() * 3), rounds = [], src = []; let stopped = false, silent = false, note = '';
-      if (!P.desc) { rounds.push(['我知道肌少症是什麼，直接回答即可。', '（沒有調用任何工具）', '—']); }
-      else {
-        const PLAN = [['先弄清楚定義', 'Wikipedia', '「肌少症」條目', '定義：與年齡相關的肌肉量與肌力流失'], ['缺台灣本地盛行率', 'Tavily 搜尋', '肌少症 台灣 盛行率', '國健署調查報告摘要'], ['缺診斷常用指標', '知識庫', '衛教手冊・肌少症篩檢', '握力、步行速度、小腿圍'], ['缺運動建議', '知識庫', '衛教手冊・阻力運動', '漸進式阻力運動建議']];
-        for (let i = 0; i < Math.min(need, P.max); i++) { const [th, tool, arg, obs] = PLAN[i];
-          if (tool === 'Tavily 搜尋' && P.fail) { if (P.fb) { rounds.push([th, `${tool}（${arg}）`, '503 Service Unavailable → 失敗分支：改查內建知識庫', 'warn']); src.push('內建知識庫（非即時）'); note = '⚠ 網路搜尋暫時無法使用，以下盛行率來自內建知識庫，非即時資訊。'; } else { rounds.push([th, `${tool}（${arg}）`, '503 → 沒有失敗分支：流程靜默中斷／用記憶補', 'bad']); silent = true; break; } }
-          else { rounds.push([th, `${tool}（${arg}）`, obs]); src.push(tool === 'Wikipedia' ? 'Wikipedia' : tool === '知識庫' ? '衛教手冊' : '國健署調查報告'); } }
-        stopped = need > P.max && !silent;
-      }
-      const list = h('div', { style: { display: 'grid', gap: '6px' } }, rounds.map(([t, c, o, st], i) => h('div', { style: { border: '1px solid ' + (st === 'bad' ? 'var(--bad)' : st === 'warn' ? 'var(--amber)' : 'var(--line)'), borderRadius: '10px', padding: '8px 10px', fontSize: '13.5px', background: st === 'bad' ? 'var(--bad-soft)' : st === 'warn' ? 'var(--amber-soft)' : '#fff' } }, h('b', { class: 'mono' }, `第 ${i + 1} 輪　`), h('span', null, h('b', null, '① Thought：'), t), h('br'), h('span', null, h('b', null, '② Call Tool：'), c), h('br'), h('span', null, h('b', null, '③ Observation：'), o))));
-      const fin = !P.desc ? '肌少症是老化導致肌肉流失的疾病，建議多運動、多吃蛋白質。（無來源——全部來自模型內建知識）' : silent ? '（流程中斷，或給出沒有依據的盛行率數字）' : stopped ? '⚠ 已達最大迭代次數，資訊不完整：' + src.join('、') + '。建議洽詢專業人員。' : `${note}肌少症為與年齡相關的肌肉量與肌力流失；篩檢常用握力、步行速度與小腿圍。【資料來源】${src.join('、')}`;
-      out.append(list, box('④ 夠了 → Final Answer', fin, { bg: !P.desc || silent ? 'var(--bad-soft)' : stopped ? 'var(--amber-soft)' : 'var(--good-soft)', st: { marginTop: '6px' } }),
-        kpi(['迭代輪數', rounds.length], ['Token（約）', fmt(600 + rounds.length * 1300)], ['來源數', P.desc ? src.length : 0, !P.desc || silent ? 'bad' : '']),
-        nt(!P.desc ? '工具描述被刪掉或寫得模糊：Agent 可能完全不用工具，直接憑記憶回答。' : silent ? '遇到 429／503 卻沒有失敗分支，流程會默默中斷，或給出錯誤答案。這是「邏輯穩定性」20% 的檢查點。' : stopped ? `這次需要 ${need} 輪，但上限只有 ${P.max}——任務未完成時要明確告知使用者。` : `這次跑了 ${rounds.length} 輪；按「再跑一次」，同樣的問題可能是 2 輪也可能是 4 輪。看 Tracing 時每一輪都要讀：它想了什麼、調了哪個工具、拿回什麼。`, !P.desc || silent ? 'bad' : stopped || P.fail ? 'warn' : ''));
-    }
-    $('#w-loop').append(ctl, out); draw();
-  })();
   (function () {
     let t = 'node'; const ctl = h('div'), out = h('div');
     const T = {
@@ -296,7 +267,7 @@
     ['一次 RAG 對話中，哪個部分會隨 Top-K 線性放大？', ['System Prompt', '對話歷史', '召回的知識庫段落', '模型回答'], 2, '講義例子中召回段落佔 53%；Top-K 3 → 10 單次 Token 幾乎翻倍。', 'p04'],
     ['System Prompt 只寫「不要編造」為什麼效果有限？', ['模型看不懂中文', '否定式指令效力弱，要給明確替代動作', 'Dify 會忽略限制段', '必須寫成英文'], 1, '要寫「查無資料時回答『查無相關資料，建議洽詢…』」這類替代動作。', 'p05'],
     ['下列哪一項 Prompt 的約束力最弱、必須交給工具？', ['輸出格式', '語氣角色', '數值計算', '拒絕範圍'], 2, 'LLM 是在猜下一個字，不是在算。一律用程式查表或計算。', 'p06'],
-    ['切塊 200 字時，「CMS 第 4 級每月給付」與「額度 18,580 元」被切開，最直接的處方是？', ['把 Top-K 開到 20', '改用分隔符切塊或加大重疊', '換更大的模型', '把 Temperature 調低'], 1, '問題在切塊，不在生成。', 'p07'],
+    ['切塊 200 字時，「第 4 級」與「18,580 元」被切到不同段，最直接的處方是？', ['把 Top-K 開到 20', '改用分隔符切塊或加大重疊', '換更大的模型', '把 Temperature 調低'], 1, '問題在切塊，不在生成。', 'p07'],
     ['召回測試中，正確段落排在第 9 名（Top-K=5）。先調哪裡？', ['把 Top-K 改 20', '先看切塊，再考慮 Rerank 或閾值', '改 System Prompt', '換嵌入模型以外的 LLM'], 1, 'Top-K 開太大會讓雜訊淹沒正確段落。', 'p08'],
     ['Top-K 與相似度閾值的關係是？', ['「或」：滿足其一就進 Prompt', '「且」：必須同時過閾值、又排進前 K', '只看 Top-K', '只看閾值'], 1, '兩個參數一起決定哪些段落進 Prompt。', 'p08'],
     ['答案流暢、完全沒引用知識庫、沒有任何來源。最可能是？', ['模型太強', 'LLM 的上下文變數沒綁定，context 是空的', '閾值太低', '切塊太大'], 1, '看起來像幻覺，其實是接線問題。', 'p10'],
