@@ -1,0 +1,146 @@
+/* M5 逐步動畫（2026-12-28）：w-fwd、w-gd、w-opt、w-conv、w-pool
+   數值、權重與計算和原版相同，只改呈現方式。 */
+(function () {
+  'use strict';
+  const { h, s, $, S, C, seg, slider, check, scale, svgBox } = U, { tween, lerp, player, autoplay } = Motion;
+  const { row, lbl, nt, sig } = window.M5, GO = '#e08a2c', INK = '#14274a';
+  const wide = (el, px) => { const b = h('div', { style: { overflowX: 'auto' } }, el); el.querySelector('svg').style.minWidth = px + 'px'; return b; };
+  const kpi = (k, v, c) => { const e = h('div', { class: 'v ' + (c || '') }, v), t = h('div', { class: 'k' }, k); return { box: h('div', null, t, e), k: t, v: e, set(x, y) { e.textContent = x; e.className = 'v ' + (y || ''); } }; };
+  const T = (g, x, y, t, o = {}) => s('text', { x, y, text: t, 'text-anchor': o.a || 'start', opacity: o.op ?? null, style: `font-size:${o.f || 14}px;font-weight:${o.w || 400};fill:${o.c || INK}${o.m ? ';font-family:var(--mono)' : ''}${o.halo ? ';paint-order:stroke;stroke:#fff;stroke-width:4px' : ''}` }, g);
+  const M = t => h('span', { class: 'm' }, t), D = (...a) => h('div', null, ...a);
+  document.head.append(h('style', null, '.m5-calc{min-height:118px}@media(max-width:760px){.m5-calc{min-height:172px}}.m5-gd{min-height:106px}.m5-pl{min-height:66px}@media(max-width:760px){.m5-gd{min-height:131px}.m5-pl{min-height:105px}}.m5-row td{transition:background .2s}.m5-eq{font-family:var(--mono);font-size:13px}'));
+
+  // ================= 02 前向傳播 =================
+  (function () {
+    const P = { x: [.8, 1.2, .5], w1: [.5, -.3, .8], b1: .1, w2: [.2, .6, -.4], b2: -.2, v: [1.2, -.7], c: .3, y: 1 };
+    const W = 860, H = 300, box = h('div'), sv = svgBox(box, W, H), IN = [[150, 60], [150, 150], [150, 240]], HD = [[430, 95], [430, 205]], OU = [670, 150], LO = [805, 150], nm = ['年齡（標準化）', '住院天數', '共病數'];
+    const gL = s('g', null, sv), gW = s('g', null, sv), gN = s('g', null, sv), gD = s('g', null, sv), E = [];
+    [0, 1].forEach(j => { [0, 1, 2].forEach(i => E.push({ from: IN[i], to: HD[j], grp: j, i, w: () => (j ? P.w2 : P.w1)[i], tp: [.24, .5, .24][i] + (j ? .06 : -.02) })); });
+    [0, 1].forEach(j => E.push({ from: HD[j], to: OU, grp: 2, i: j, w: () => P.v[j], tp: .45 })); E.push({ from: OU, to: LO, grp: 3, w: () => 1, plain: true });
+    E.forEach(e => { e.l = s('line', { x1: e.from[0], y1: e.from[1], x2: e.to[0], y2: e.to[1] }, gL); if (!e.plain) e.t = T(gW, lerp(e.from[0], e.to[0], e.tp), lerp(e.from[1], e.to[1], e.tp) - 5, '', { a: 'middle', f: 14, w: 700, halo: 1 }); e.d = s('circle', { r: 7, fill: GO, stroke: '#fff', 'stroke-width': 1.5, opacity: 0 }, gD); });
+    const inT = IN.map((a, i) => { s('circle', { cx: a[0], cy: a[1], r: 24, fill: '#fff', stroke: INK, 'stroke-width': 2 }, gN); T(gN, a[0] - 32, a[1] + 5, nm[i], { a: 'end' }); return T(gN, a[0], a[1] + 5, '', { a: 'middle', w: 700, f: 15 }); });
+    const node = (p, r, f, st, lab, dy) => { const c = s('circle', { cx: p[0], cy: p[1], r, fill: f, stroke: st, 'stroke-width': 2.4 }, gN); T(gN, p[0], p[1] + dy, lab, { a: 'middle' }); return { c, t: T(gN, p[0], p[1] + 5, '', { a: 'middle', w: 700, f: 16 }), st, f }; };
+    const N = [node(HD[0], 29, C.soft, C.accent, 'h1（ReLU）', -38), node(HD[1], 29, C.soft, C.accent, 'h2（ReLU）', 50), node(OU, 34, '#fbe9e7', C.bad, '再入院機率（Sigmoid）', 58)];
+    s('rect', { x: LO[0] - 42, y: LO[1] - 24, width: 84, height: 48, rx: 10, fill: '#fff', stroke: C.bad, 'stroke-width': 2 }, gN); T(gN, LO[0], LO[1] - 34, '損失', { a: 'middle' }); const loT = T(gN, LO[0], LO[1] + 6, '', { a: 'middle', w: 700, f: 16 });
+    const rows = [0, 1, 2, 3].map(() => { const a = h('td', { style: { fontWeight: 600, whiteSpace: 'nowrap' } }), b = h('td', { class: 'mono', style: { fontSize: '13px', width: '70%' } }), c = h('td', { class: 'mono hl', style: { whiteSpace: 'nowrap', fontWeight: 700, minWidth: '132px' } }); return { tr: h('tr', { class: 'm5-row' }, a, b, c), a, b, c }; });
+    const calc = h('div', { class: 'mv-calc m5-calc' }), msg = h('div'), ctl = h('div'); let fi = 4, an = null;
+    function show(d) {
+      if (an) an.stop();
+      const z1 = P.w1.reduce((q, w, i) => q + w * P.x[i], P.b1), z2 = P.w2.reduce((q, w, i) => q + w * P.x[i], P.b2), h1 = Math.max(0, z1), h2 = Math.max(0, z2), zo = P.v[0] * h1 + P.v[1] * h2 + P.c, p = sig(zo), L = -(P.y ? Math.log(p) : Math.log(1 - p)), f = v => v < 0 ? '(' + v + ')' : v;
+      const sum = (w, b) => `${w.map((q, i) => `${f(q)}×${P.x[i]}`).join(' + ')} + ${f(b)}`;
+      const R = [['h1 的加權和', `z = ${sum(P.w1, P.b1)} = ${z1.toFixed(3)}`, `ReLU → ${h1.toFixed(3)}`], ['h2 的加權和', `z = ${sum(P.w2, P.b2)} = ${z2.toFixed(3)}`, `ReLU → ${h2.toFixed(3)}`], ['輸出層', `z = ${f(P.v[0])}×${h1.toFixed(3)} + ${f(P.v[1])}×${h2.toFixed(3)} + ${P.c} = ${zo.toFixed(3)}`, `Sigmoid → ${p.toFixed(3)}`], [`損失（真實 y = ${P.y}）`, `交叉熵 = −ln(${P.y ? p.toFixed(3) : (1 - p).toFixed(3)})`, `= ${L.toFixed(3)}`]];
+      R.forEach((r, i) => { const on = i < fi; rows[i].a.textContent = r[0]; rows[i].b.textContent = on ? r[1] : '…'; rows[i].c.textContent = on ? r[2] : '…'; rows[i].tr.className = 'm5-row' + (i === fi - 1 && d ? ' now' : ''); });
+      inT.forEach((t, i) => t.textContent = P.x[i]);
+      const val = [h1.toFixed(2), h2.toFixed(2), (p * 100).toFixed(1) + '%', L.toFixed(3)];
+      E.forEach(e => { const w = e.w(), on = d && e.grp === fi - 1; e.l.setAttribute('stroke', e.plain ? '#93a3b8' : w >= 0 ? C.accent : C.bad); e.l.setAttribute('stroke-width', e.plain ? 2 : 1 + Math.abs(w) * 4); e.l.setAttribute('opacity', on || !d ? .85 : .28); if (e.t) { e.t.textContent = w; e.t.setAttribute('opacity', on || !d ? 1 : .45); } e.d.setAttribute('opacity', 0); });
+      an = tween(d && fi ? 950 : 0, q => { const go = Math.min(1, q / .7), dn = q >= .7; E.forEach(e => { if (e.grp !== fi - 1 || !d) return; e.d.setAttribute('cx', lerp(e.from[0], e.to[0], go)); e.d.setAttribute('cy', lerp(e.from[1], e.to[1], go)); e.d.setAttribute('opacity', q < 1 && fi ? (dn ? 0 : 1) : 0); });
+        N.forEach((n, i) => { const on = i < fi - 1 || i === fi - 1 && (dn || q >= 1); n.t.textContent = on ? val[i] : '？'; n.c.setAttribute('fill', on ? n.f : '#fff'); n.c.setAttribute('stroke', d && i === fi - 1 && on ? GO : n.st); }); loT.textContent = fi > 3 && (dn || q >= 1) ? val[3] : '？'; });
+      calc.innerHTML = ''; const re = (z, v) => z < 0 ? `${z.toFixed(3)} 是負的，ReLU 變成 0` : `${z.toFixed(3)} 是正的，ReLU 原樣通過 → ${v.toFixed(3)}`;
+      calc.append(...[[D(h('b', null, '三個輸入')), D('每條線上的數字是權重：藍綠線是正的，紅線是負的，越粗影響越大。'), D('按「播放」看數字怎麼往右算。')],
+        [D(h('b', null, '① 第一個隱藏神經元 h1')), D(M(`輸入 × 權重，加起來再加偏差：${sum(P.w1, P.b1)} = ${z1.toFixed(3)}`)), D(re(z1, h1))], [D(h('b', null, '② 第二個隱藏神經元 h2')), D(M(`${sum(P.w2, P.b2)} = ${z2.toFixed(3)}`)), D(re(z2, h2))],
+        [D(h('b', null, '③ 輸出層：把 h1、h2 再加權一次')), D(M(`${f(P.v[0])}×${h1.toFixed(3)} + ${f(P.v[1])}×${h2.toFixed(3)} + ${P.c} = ${zo.toFixed(3)}`)), D(`Sigmoid 壓成 0 到 1 → ${p.toFixed(3)}，也就是 ${(p * 100).toFixed(1)}%`)], [D(h('b', null, '④ 和真實答案比，算損失')), D(M(`−ln(${P.y ? p.toFixed(3) : (1 - p).toFixed(3)}) = ${L.toFixed(3)}`)), D('預測越接近答案，損失越小。下一節看怎麼用它調整權重。')]][fi]);
+      msg.innerHTML = ''; msg.append(nt(z1 < 0 || z2 < 0 ? '有一個隱藏神經元的加權和是負的，ReLU 把它變成 0——它這一次「沒有發言」。ReLU 負區梯度為 0，若一直這樣，這個神經元就「死掉」了。' : `訓練就是在調這些線上的數字，讓損失（${L.toFixed(3)}）越來越小。真實答案是「${P.y ? '會' : '不會'}」再入院：模型說 ${(p * 100).toFixed(1)}%，${P.y ? (p > .5 ? '方向對了' : '方向錯了，損失會很大') : (p < .5 ? '方向對了' : '方向錯了，損失會很大')}。`, z1 < 0 || z2 < 0 ? 'warn' : ''));
+    }
+    const p = player({ count: () => 5, get: () => fi, set: i => { fi = i; show(true); }, ms: i => i ? 2600 : 1500 }), upd = () => { p.stop(); fi = 4; show(false); p.sync(); };
+    function build() { ctl.innerHTML = ''; ctl.append(row(slider('年齡', -2, 2, .1, () => P.x[0], v => P.x[0] = +v.toFixed(1), upd), slider('住院天數', -2, 2, .1, () => P.x[1], v => P.x[1] = +v.toFixed(1), upd), slider('共病數', -2, 2, .1, () => P.x[2], v => P.x[2] = +v.toFixed(1), upd)), row(slider('h1←住院天數的權重', -1, 1, .1, () => P.w1[1], v => P.w1[1] = +v.toFixed(1), upd), lbl('真實答案'), seg([[1, '會再入院'], [0, '不會']], () => P.y, v => P.y = v, upd), h('button', { class: 'btn sm', onclick: () => { Object.assign(P, { x: [.8, 1.2, .5], w1: [.5, -.3, .8], y: 1 }); build(); upd(); } }, '↺ 講義數值'))); }
+    build(); show(false); const st = wide(box, 640);
+    $('#w-fwd').append(ctl, p.el, st, calc, h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, rows.map(r => r.tr))), msg); autoplay(st, p);
+  })();
+
+  // ================= 02 學習率 =================
+  (function () {
+    const Lf = w => .5 * (w - 1) ** 2 + .4, dL = w => w - 1, cl = (v, a, b) => Math.max(a, Math.min(b, v)); let lr = .3, st = 25, fi = 0, R, an = null, cw = -2.6;
+    const W = 500, H = 340, box = h('div'), sv = svgBox(box, W, H), x = scale(-3, 3, 34, W - 10), y = scale(0, 8, H - 42, 12);
+    [0, 2, 4, 6, 8].forEach(t => { s('line', { x1: x(-3), x2: x(3), y1: y(t), y2: y(t), class: 'grid' }, sv); T(sv, 28, y(t) + 4, t, { a: 'end', f: 12.5, c: '#4a5b75' }); }); [-3, -2, -1, 0, 1, 2, 3].forEach(t => T(sv, x(t), y(0) + 17, t, { a: 'middle', f: 12.5, c: '#4a5b75' })); T(sv, x(3), y(0) + 34, '權重值 w', { a: 'end', f: 12.5, c: '#4a5b75' }); T(sv, x(-3) + 8, 24, '損失', { f: 12.5, c: '#4a5b75' });
+    const cp = s('clipPath', { id: 'm5gdclip' }, s('defs', null, sv)); s('rect', { x: x(-3), y: 4, width: x(3) - x(-3), height: y(0) - 4 }, cp); const g = s('g', { 'clip-path': 'url(#m5gdclip)' }, sv);
+    s('polyline', { points: Array.from({ length: 161 }, (_, i) => -3 + i * .05).filter(v => v <= 3).map(v => `${x(v)},${y(Lf(v))}`).join(' '), fill: 'none', stroke: '#93a3b8', 'stroke-width': 3 }, g); T(sv, x(1), y(.4) + 19, '谷底', { a: 'middle', f: 13, w: 700, halo: 1 });
+    const trail = s('polyline', { fill: 'none', stroke: C.bad, 'stroke-width': 1.4, opacity: .6 }, g), gp = s('g', null, g), tan = s('line', { stroke: GO, 'stroke-width': 3, 'stroke-linecap': 'round' }, g), ball = s('circle', { r: 10, fill: C.bad, stroke: '#fff', 'stroke-width': 2.4 }, sv);
+    const mb = h('div'), mv = svgBox(mb, 460, 128), mx = scale(0, 60, 36, 448), my = scale(0, 8, 104, 12); [0, 4, 8].forEach(t => { s('line', { x1: 36, x2: 448, y1: my(t), y2: my(t), class: 'grid' }, mv); T(mv, 30, my(t) + 4, t, { a: 'end', f: 12.5, c: '#4a5b75' }); }); T(mv, 448, 124, '走了幾步', { a: 'end', f: 12.5, c: '#4a5b75' }); T(mv, 44, 22, '損失', { f: 12.5, c: '#4a5b75' });
+    const ml = s('polyline', { fill: 'none', stroke: C.bad, 'stroke-width': 2.4 }, mv), md = s('circle', { r: 5, fill: C.bad }, mv);
+    const calc = h('div', { class: 'mv-calc m5-gd' }), k1 = kpi('最後的 w（谷底在 1）'), k2 = kpi('最後的損失'), msg = h('div');
+    function run() { let w = -2.6; const path = [[w, Lf(w)]]; let div = false; for (let i = 0; i < st; i++) { w -= lr * dL(w); if (Math.abs(w) > 30) { div = true; break; } path.push([w, Lf(w)]); } R = { path, div }; }
+    function show(d) { if (an) an.stop(); const { path, div } = R, n = path.length - 1, end = fi >= n, e = path[fi], fin = path[n], good = !div && Math.abs(fin[0] - 1) < .05, w0 = cw; cw = cl(e[0], -3, 3);
+      gp.innerHTML = ''; path.slice(0, fi).forEach(q => s('circle', { cx: x(cl(q[0], -3, 3)), cy: y(Math.min(8, q[1])), r: 4, fill: C.bad, opacity: .55 }, gp)); trail.setAttribute('points', path.slice(0, fi + 1).map(q => `${x(cl(q[0], -3, 3))},${y(Math.min(8, q[1]))}`).join(' ')); ml.setAttribute('points', path.slice(0, fi + 1).map((q, i) => `${mx(i)},${my(Math.min(8, q[1]))}`).join(' ')); md.setAttribute('cx', mx(fi)); md.setAttribute('cy', my(Math.min(8, e[1])));
+      an = tween(d ? 260 : 0, p => { const w = lerp(w0, cw, p); ball.setAttribute('cx', x(w)); ball.setAttribute('cy', y(Math.min(8, Lf(w)))); const m = dL(w), dx = .55 / Math.sqrt(1 + m * m * .25); tan.setAttribute('x1', x(w - dx)); tan.setAttribute('y1', y(Lf(w) - m * dx)); tan.setAttribute('x2', x(w + dx)); tan.setAttribute('y2', y(Lf(w) + m * dx)); });
+      calc.innerHTML = ''; const f = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(3); calc.append(D(h('b', null, fi ? `第 ${fi} 步` : '起點'), fi ? '　新的 w ＝ 舊的 w − 學習率 × 坡度' : '　橘線是腳下的坡度，越陡就越長一步。'), D(M(fi ? `${f(path[fi - 1][0])} − ${lr} × (${f(dL(path[fi - 1][0]))}) = ${f(e[0])}` : `w = ${f(e[0])}，損失 ${e[1].toFixed(3)}`)), D(end && div ? '越跳越遠，停不下來：發散。' : Math.abs(e[0]) > 3 ? '已經超出圖的範圍，球先停在圖邊。' : ''));
+      k1.k.textContent = end ? '最後的 w（谷底在 1）' : '現在的 w（谷底在 1）'; k2.k.textContent = end ? '最後的損失' : '現在的損失'; k1.set(end && div ? '發散' : e[0].toFixed(3), end ? div ? 'bad' : good ? 'good' : '' : ''); k2.set(end && div ? 'NaN' : e[1].toFixed(3), end ? good ? 'good' : 'bad' : '');
+      const t = div ? `學習率 ${lr} 太大：每一步都跨過谷底而且越跳越遠——發散（實務上 Loss 會變成 NaN）。` : lr <= .05 ? `學習率 ${lr} 太小：${st} 步後還在半山腰，訓練不完。` : lr > 1 ? `學習率 ${lr}：每一步都跨過谷底、在兩側來回彈跳${good ? '，最後才勉強收斂' : ''}。Loss 上下亂跳時，第一個該懷疑的就是學習率。` : `學習率 ${lr}：每一步都往谷底走，穩定收斂。`;
+      msg.innerHTML = ''; msg.append(nt(t, good && lr <= 1 ? '' : 'warn')); }
+    run(); fi = R.path.length - 1; show(false);
+    const p = player({ count: () => R.path.length, get: () => fi, set: i => { fi = i; show(true); }, ms: i => i < 4 ? 900 : 380 }), upd = () => { p.stop(); run(); fi = R.path.length - 1; show(false); p.sync(); };
+    $('#w-gd').append(row(lbl('學習率'), seg([[.02, '0.02'], [.3, '0.3'], [1.5, '1.5'], [1.9, '1.9'], [2.1, '2.1']], () => lr, v => lr = v, () => { upd(); p.play(); }), slider('走幾步', 1, 60, 1, () => st, v => st = v, upd)), p.el, h('div', { class: 'grid2 stage' }, box, h('div', null, calc, h('div', { class: 'kpi' }, k1.box, k2.box), mb, msg)));
+  })();
+
+  // ================= 02 三種優化器 =================
+  (function () {
+    const g = (a, b) => [.1 * a, 4 * b]; let lr = .2, n = 40, fi = 40, R, an = null; const KS = ['sgd', 'mom', 'adam'], BN = { sgd: 'SGD', mom: 'Momentum', adam: 'Adam' }, CL = { sgd: C.bad, mom: GO, adam: C.good };
+    const run = kind => { let x = -9, y = 1.6, vx = 0, vy = 0, mx = 0, my = 0, sx = 0, sy = 0; const P = [[x, y]]; for (let t = 1; t <= n; t++) { const [gx, gy] = g(x, y);
+      if (kind === 'sgd') { x -= lr * gx; y -= lr * gy; } else if (kind === 'mom') { vx = .9 * vx + gx; vy = .9 * vy + gy; x -= lr * vx; y -= lr * vy; } else { const a = lr * 2.5; mx = .9 * mx + .1 * gx; my = .9 * my + .1 * gy; sx = .999 * sx + .001 * gx * gx; sy = .999 * sy + .001 * gy * gy; x -= a * (mx / (1 - .9 ** t)) / (Math.sqrt(sx / (1 - .999 ** t)) + 1e-8); y -= a * (my / (1 - .9 ** t)) / (Math.sqrt(sy / (1 - .999 ** t)) + 1e-8); }
+      if (!Number.isFinite(x) || Math.abs(y) > 50) break; P.push([x, y]); } return P; };
+    const W = 860, H = 340, box = h('div'), sv = svgBox(box, W, H), x = scale(-10, 2, 24, W - 14), y = scale(-2.2, 2.2, H - 34, 12);
+    s('rect', { x: x(-10), y: y(2.2), width: x(2) - x(-10), height: y(-2.2) - y(2.2), rx: 10, fill: '#f7faff', stroke: '#dce3ed' }, sv); const cp = s('clipPath', { id: 'm5optclip' }, s('defs', null, sv)); s('rect', { x: x(-10), y: y(2.2), width: x(2) - x(-10), height: y(-2.2) - y(2.2) }, cp); const gg = s('g', { 'clip-path': 'url(#m5optclip)' }, sv);
+    [8, 5, 3, 1.5, .5].forEach((lv, i) => s('ellipse', { cx: x(0), cy: y(0), rx: x(Math.sqrt(lv / .05)) - x(0), ry: y(0) - y(Math.sqrt(lv / 2)), fill: C.blue, 'fill-opacity': .045, stroke: '#c3d3e8' }, gg));
+    s('circle', { cx: x(0), cy: y(0), r: 6, fill: INK }, gg); T(sv, x(0) + 12, y(0) + 22, '谷底', { w: 700, f: 13, halo: 1 }); T(sv, x(-9) - 6, y(1.6) - 14, '起點', { w: 700, f: 13, halo: 1 }); T(sv, x(2), H - 12, '權重 1（平緩方向）→', { a: 'end', f: 13, c: '#4a5b75' }); T(sv, x(-10) + 10, H - 44, '↑ 權重 2（陡峭方向）', { f: 13, c: '#4a5b75' });
+    const pc = q => [x(Math.max(-10, Math.min(2, q[0]))), y(Math.max(-2.2, Math.min(2.2, q[1])))];
+    const O = {}; KS.forEach(k => { O[k] = { l: s('polyline', { fill: 'none', stroke: CL[k], 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, gg), p: [0, 0] }; }); KS.forEach(k => { O[k].b = s('circle', { r: 9, fill: CL[k], stroke: '#fff', 'stroke-width': 2.2 }, sv); });
+    const leg = h('div', { class: 'legend', style: { margin: '4px 0 8px' } }, KS.map(k => h('span', null, h('i', { style: { background: CL[k] } }), BN[k]))), K = { sgd: kpi('SGD 離谷底'), mom: kpi('Momentum'), adam: kpi('Adam') }, msg = h('div');
+    const at = (P, i) => P[Math.min(i, P.length - 1)], dist = (k, i) => { const p = at(R[k], i); return Math.hypot(p[0], p[1]); };
+    function show(d) { if (an) an.stop(); const end = fi === n, best = KS.reduce((m, k) => dist(k, fi) < dist(m, fi) ? k : m, 'sgd');
+      const f0 = KS.map(k => O[k].p.slice()); an = tween(d ? 150 : 0, p => KS.forEach((k, j) => { const q = pc(at(R[k], fi)); O[k].p = [lerp(f0[j][0], q[0], p), lerp(f0[j][1], q[1], p)]; O[k].b.setAttribute('cx', O[k].p[0]); O[k].b.setAttribute('cy', O[k].p[1]); O[k].l.setAttribute('points', R[k].slice(0, Math.max(1, fi)).map(v => pc(v).join()).join(' ') + ' ' + O[k].p.join()); }));
+      K.sgd.set(dist('sgd', fi).toFixed(2), best === 'sgd' ? 'good' : dist('sgd', fi) > 1 ? 'bad' : ''); K.mom.set(dist('mom', fi).toFixed(2), best === 'mom' ? 'good' : ''); K.adam.set(dist('adam', fi).toFixed(2), best === 'adam' ? 'good' : ''); if (d && !end) return;
+      const bf = KS.reduce((m, k) => dist(k, n) < dist(m, n) ? k : m, 'sgd'); msg.innerHTML = ''; msg.append(nt(lr >= .5 ? 'SGD 的學習率太大，在陡峭方向來回震盪甚至發散——但在平緩方向又走得很慢。單一學習率顧不了兩個方向。' : 'SGD（紅）在平緩方向走得很慢；Momentum（橘）累積慣性加速，但會衝過頭；Adam（綠）每個參數各自調步伐，兩個方向一起前進，適合先試（實務常從 0.001 開始）。這張圖裡 Adam 的學習率是上方設定的 2.5 倍（0.2 時用 0.5），和講義第 16 頁相同。這組設定下最接近谷底的是 ' + BN[bf] + '：哪個優化器最好會隨學習率與步數改變，實務仍要試。H2O 用的是同家族的 ADADELTA。', lr >= .5 ? 'warn' : '')); }
+    const calc = () => { R = { sgd: run('sgd'), mom: run('mom'), adam: run('adam') }; fi = n; }; calc(); show(false);
+    const p = player({ count: () => n + 1, get: () => fi, set: i => { fi = i; show(true); }, ms: () => 190 }), upd = () => { p.stop(); calc(); show(false); p.sync(); };
+    const st = wide(box, 620); $('#w-opt').append(row(lbl('學習率'), seg([[.1, '0.1'], [.2, '0.2'], [.45, '0.45'], [.52, '0.52']], () => lr, v => lr = v, () => { upd(); p.play(); }), slider('步數', 5, 120, 5, () => n, v => n = v, upd)), p.el, st, leg, h('div', { class: 'kpi' }, K.sgd.box, K.mom.box, K.adam.box), msg); autoplay(st, p);
+  })();
+
+  // ================= 05 卷積：3×3 的窗一格一格掃 =================
+  (function () {
+    const IMG = { v: () => Array.from({ length: 5 }, () => [10, 10, 10, 0, 0]), hz: () => [[10, 10, 10, 10, 10], [10, 10, 10, 10, 10], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], d: () => Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => j <= i ? 10 : 0)) };
+    const KER = { v: ['垂直邊緣', [[1, 0, -1], [1, 0, -1], [1, 0, -1]]], h: ['水平邊緣', [[1, 1, 1], [0, 0, 0], [-1, -1, -1]]], blur: ['模糊（平均）', [[1, 1, 1], [1, 1, 1], [1, 1, 1]].map(r => r.map(v => v / 9))], sharp: ['銳化', [[0, -1, 0], [-1, 5, -1], [0, -1, 0]]] };
+    let im = 'v', X = IMG.v(), k = 'v', pad = 0, st = 1, fi = 0, full = true, an = null, G;
+    const W = 860, H = 344, box = h('div'), sv = svgBox(box, W, H), IX = 20, IY = 40, SZ = 280, KX = 372, OX = 560, n2 = v => String(+v.toFixed(2));
+    const t1 = T(sv, IX, 24, '', { w: 700, f: 15 }), t2 = T(sv, KX, 24, '', { w: 700, f: 15 }), t3 = T(sv, OX, 24, '', { w: 700, f: 15 }); T(sv, KX, 200, '逐格相乘', { w: 700, f: 15 }); T(sv, 336, 118, '×', { a: 'middle', f: 26, w: 700 }); T(sv, 528, 276, '加總 →', { a: 'middle', f: 13, w: 700, c: C.bad });
+    const gI = s('g', null, sv), gK = s('g', null, sv), gPd = s('g', null, sv), gO = s('g', null, sv), win = s('rect', { fill: C.bad, 'fill-opacity': .1, stroke: C.bad, 'stroke-width': 4, rx: 3, style: 'pointer-events:none' }, sv), ow = s('rect', { fill: 'none', stroke: C.bad, 'stroke-width': 4, rx: 3, style: 'pointer-events:none' }, sv), fly = T(sv, 0, 0, '', { a: 'middle', w: 700, f: 18, c: C.bad, op: 0, halo: 1 });
+    const formula = h('div', { class: 'mv-calc', style: { minHeight: '92px' } }), fk = kpi('輸出尺寸公式'), msg = h('div');
+    const cell = (g, x, y, z, f, t, tc, o = {}) => { const c = s('rect', { x, y, width: z, height: z, fill: f, stroke: '#fff', 'stroke-width': 2, style: o.click ? 'cursor:pointer' : null }, g), e = T(g, x + z / 2, y + z / 2 + 5, t, { a: 'middle', f: o.f || 15, w: o.w || 600, c: tc, m: 1 }); e.style.pointerEvents = 'none'; if (o.click) c.addEventListener('click', o.click); return { c, e }; };
+    function build() { const K = KER[k][1], N = 5 + 2 * pad, P = Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => { const a = i - pad, b = j - pad; return a >= 0 && a < 5 && b >= 0 && b < 5 ? X[a][b] : 0; })), O = Math.floor((5 - 3 + 2 * pad) / st) + 1;
+      const Y = Array.from({ length: O }, (_, i) => Array.from({ length: O }, (_, j) => { let q = 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) q += P[i * st + a][j * st + b] * K[a][b]; return q; })), z = SZ / N, oz = Math.min(64, SZ / O), mx = Math.max(1, ...Y.flat().map(Math.abs));
+      G = { K, N, P, O, Y, z, oz }; if (fi >= O * O) fi = 0; [gI, gK, gO].forEach(g => g.innerHTML = '');
+      P.forEach((r, i) => r.forEach((v, j) => { const isPad = i < pad || j < pad || i >= 5 + pad || j >= 5 + pad; cell(gI, IX + j * z, IY + i * z, z, isPad ? '#eef3fa' : v ? '#dfe8f5' : '#3a4d6e', n2(v), isPad ? '#8497b3' : v ? INK : '#fff', { click: isPad ? null : () => { X[i - pad][j - pad] = X[i - pad][j - pad] ? 0 : 10; upd(); } }); }));
+      K.forEach((r, i) => r.forEach((v, j) => cell(gK, KX + j * 42, IY + i * 42, 42, v > 0 ? '#cfe8ea' : v < 0 ? '#f6d9d6' : '#eef3fa', n2(v), INK, { f: 14, w: 700 })));
+      G.o = Y.map((r, i) => r.map((v, j) => { const q = Math.abs(v) / mx, m = (a, b) => Math.round(lerp(a, b, q * .85)), col = v >= 0 ? `rgb(${m(238, 14)},${m(243, 122)},${m(250, 132)})` : `rgb(${m(238, 188)},${m(243, 56)},${m(250, 56)})`; const c = cell(gO, OX + j * oz, IY + i * oz, oz, col, String(+v.toFixed(1)), q > .5 ? '#fff' : INK, { w: 700, f: 16, click: () => { p.stop(); full = true; fi = i * O + j; show(true); p.sync(); } }); c.col = col; return c; }));
+      t1.textContent = `輸入 ${N}×${N}${pad ? '（含補零）' : ''}`; t2.textContent = `卷積核：${KER[k][0]}`; t3.textContent = `輸出特徵圖 ${O}×${O}`; fk.set(`(5 − 3 + 2×${pad}) / ${st} + 1 = ${O}`);
+      msg.innerHTML = ''; msg.append(nt(k === 'v' && Y.flat().some(v => v) ? '左右亮度相同的地方輸出 0，碰到亮暗交界就變大。點左上角那格（紅框）是 0，點中間那格是 30，和講義第 36 頁一樣。把影像換成「上亮下暗」，垂直邊緣核就沒有反應了。' : '補零 1 圈、步幅 1，大小不變；步幅 2，邊長約減半。真正的 CNN 不用手寫卷積核，數值是訓練學出來的。')); }
+    let wp = [IX, IY];
+    function show(d) { if (an) an.stop(); const { K, P, O, Y, z, oz } = G, si = Math.floor(fi / O), sj = fi % O, r0 = si * st, c0 = sj * st, to = [IX + c0 * z, IY + r0 * z], fr = wp.slice(), terms = []; gPd.innerHTML = ''; const pr = [];
+      for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { const v = P[r0 + a][c0 + b] * K[a][b]; terms.push(`${+P[r0 + a][c0 + b].toFixed(2)}×${+K[a][b].toFixed(2)}`); pr.push(cell(gPd, KX + b * 42, 212 + a * 42, 42, Math.abs(v) < 1e-9 ? '#eef3fa' : v > 0 ? '#cfe8ea' : '#f6d9d6', n2(v), INK, { f: 13.5, w: 700 })); }
+      win.setAttribute('width', 3 * z); win.setAttribute('height', 3 * z); const ox = OX + sj * oz, oy = IY + si * oz; ow.setAttribute('width', oz); ow.setAttribute('height', oz); ow.setAttribute('x', ox); ow.setAttribute('y', oy);
+      G.o.flat().forEach((c, i) => { const on = full || i <= fi; c.c.setAttribute('fill', on ? c.col : '#f4f7fc'); c.e.setAttribute('opacity', on ? 1 : 0); }); const me = G.o[si][sj]; fly.textContent = +Y[si][sj].toFixed(1);
+      an = tween(d ? 900 : 0, p => { const q = Math.min(1, p * 2.6), u = Math.max(0, Math.min(1, (p - .3) * 3)), w = Math.max(0, (p - .6) * 2.5); wp = [lerp(fr[0], to[0], q), lerp(fr[1], to[1], q)]; win.setAttribute('x', wp[0]); win.setAttribute('y', wp[1]); pr.forEach((c, i) => { const o = p >= 1 ? 1 : Math.max(0, Math.min(1, u * 9 - i)); c.c.setAttribute('opacity', o); c.e.setAttribute('opacity', o); }); fly.setAttribute('opacity', w > 0 && p < 1 ? 1 : 0); fly.setAttribute('x', lerp(500, ox + oz / 2, w)); fly.setAttribute('y', lerp(290, oy + oz / 2 + 6, w)); if (d) me.e.setAttribute('opacity', p >= 1 ? 1 : 0); });
+      formula.innerHTML = ''; formula.append(D(h('b', null, `第 (${si + 1}, ${sj + 1}) 格`), '　紅框的 9 個數字，各自乘上卷積核同位置的數字，再全部加起來'), D(M(`= ${terms.join(' + ')}`)), D(M(`= ${+Y[si][sj].toFixed(2)}`))); }
+    build(); const p = player({ count: () => G.O * G.O, get: () => fi, set: i => { full = false; fi = i; show(true); }, ms: () => 1500 }), upd = () => { p.stop(); full = true; build(); show(false); p.sync(); }; show(false); p.sync();
+    const sw = wide(box, 680); $('#w-conv').append(row(lbl('輸入影像'), seg([['v', '左亮右暗（講義）'], ['hz', '上亮下暗'], ['d', '對角']], () => im, v => { im = v; X = IMG[v](); }, upd), lbl('卷積核'), seg(Object.entries(KER).map(([a, v]) => [a, v[0]]), () => k, v => k = v, upd)), row(lbl('padding'), seg([[0, '0'], [1, '1（same）']], () => pad, v => pad = v, upd), lbl('stride'), seg([[1, '1'], [2, '2']], () => st, v => st = v, upd)), p.el, sw, formula, h('div', { class: 'kpi' }, fk.box), msg); autoplay(sw, p);
+  })();
+
+  // ================= 05 池化：每 2×2 留一個數字 =================
+  (function () {
+    const M0 = [[12, 20, 30, 0], [8, 12, 2, 0], [34, 70, 37, 4], [112, 100, 25, 12]], QC = ['#cfe8ea', '#fbdcc4', '#d6e4f7', '#e3d9f3']; let mode = 'max', shift = false, fi = 4, an = null, M4, wp = [40, 40];
+    const W = 820, H = 300, box = h('div'), sv = svgBox(box, W, H), Z = 62, IX = 40, IY = 40, OX = 540, OY = 72, OZ = 92, a1 = T(sv, IX, 24, '', { w: 700, f: 15 }), a2 = T(sv, 414, 146, '', { a: 'middle', w: 700, f: 15 }); T(sv, 414, 176, '→', { a: 'middle', f: 28, w: 700, c: C.bad }); T(sv, OX, 56, '輸出 2×2', { w: 700, f: 15 });
+    const I = [], O = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const q = (i >= 2 ? 2 : 0) + (j >= 2 ? 1 : 0), c = s('rect', { x: IX + j * Z, y: IY + i * Z, width: Z, height: Z, fill: QC[q], stroke: '#fff', 'stroke-width': 2.5 }, sv); I.push({ c, q, i, j, t: T(sv, IX + j * Z + Z / 2, IY + i * Z + Z / 2 + 6, '', { a: 'middle', f: 17, m: 1 }) }); }
+    for (let q = 0; q < 4; q++) { const X = OX + (q % 2) * OZ, Y = OY + (q >> 1) * OZ; O.push({ X, Y, c: s('rect', { x: X, y: Y, width: OZ, height: OZ, fill: QC[q], stroke: '#fff', 'stroke-width': 3 }, sv), t: T(sv, X + OZ / 2, Y + OZ / 2 + 8, '', { a: 'middle', f: 22, w: 700, m: 1 }) }); }
+    const win = s('rect', { x: 40, y: 40, width: 2 * Z, height: 2 * Z, fill: 'none', stroke: C.bad, 'stroke-width': 4, rx: 4, opacity: 0 }, sv), fly = T(sv, 0, 0, '', { a: 'middle', f: 20, w: 700, c: C.bad, halo: 1, op: 0 }), calc = h('div', { class: 'mv-calc m5-pl' }), msg = h('div');
+    function show(d) { if (an) an.stop(); M4 = shift ? M0.map(r => [0, ...r.slice(0, 3)]) : M0; const V = [[0, 0], [0, 2], [2, 0], [2, 2]].map(([a, b]) => [M4[a][b], M4[a][b + 1], M4[a + 1][b], M4[a + 1][b + 1]]), Q = V.map(v => mode === 'max' ? Math.max(...v) : S.mean(v)), one = d && fi >= 1, q = fi - 1;
+      a1.textContent = `特徵圖 4×4${shift ? '（整張右移一格）' : ''}`; a2.textContent = mode === 'max' ? '取每區塊最大值' : '取每區塊平均';
+      I.forEach(e => { const v = M4[e.i][e.j], mx = mode === 'max' && v === Math.max(...V[e.q]), on = !one || e.q === q; e.t.textContent = v; e.t.style.fontWeight = mx ? 800 : 400; e.t.style.textDecoration = mx ? 'underline' : 'none'; e.c.setAttribute('opacity', on ? 1 : .45); e.t.setAttribute('opacity', on ? 1 : .55); });
+      O.forEach((o, i) => { o.t.textContent = +Q[i].toFixed(1); o.t.setAttribute('opacity', i < fi - (one ? 1 : 0) ? 1 : 0); o.c.setAttribute('opacity', i < fi ? 1 : .35); });
+      const fr = wp.slice(), to = one ? [IX + (q % 2) * 2 * Z, IY + (q >> 1) * 2 * Z] : fr; win.setAttribute('opacity', one ? 1 : 0); if (one) { const src = mode === 'max' ? V[q].indexOf(Q[q]) : -1, sx = src < 0 ? to[0] + Z : to[0] + (src % 2) * Z + Z / 2, sy = src < 0 ? to[1] + Z + 6 : to[1] + (src >> 1) * Z + Z / 2 + 6, ob = O[q]; fly.textContent = +Q[q].toFixed(1);
+        an = tween(950, p => { const u = Math.min(1, p * 2.5), w = Math.max(0, (p - .45) / .55); wp = [lerp(fr[0], to[0], u), lerp(fr[1], to[1], u)]; win.setAttribute('x', wp[0]); win.setAttribute('y', wp[1]); fly.setAttribute('opacity', w > 0 && p < 1 ? 1 : 0); fly.setAttribute('x', lerp(sx, ob.X + OZ / 2, w)); fly.setAttribute('y', lerp(sy, ob.Y + OZ / 2 + 8, w)); ob.t.setAttribute('opacity', p >= 1 ? 1 : 0); }); } else fly.setAttribute('opacity', 0);
+      calc.innerHTML = ''; const POS = ['左上', '右上', '左下', '右下']; if (one) calc.append(D(h('b', null, `${POS[q]}區塊`)), D(M(mode === 'max' ? `max(${V[q].join(', ')}) = ${+Q[q].toFixed(1)}` : `(${V[q].join(' + ')}) ÷ 4 = ${+Q[q].toFixed(1)}`))); else calc.append(D(h('b', null, fi ? '16 個數字縮成 4 個' : '先把特徵圖切成四塊')), D('每塊 2×2，各留一個數字。按「播放」看怎麼留。'));
+      msg.innerHTML = ''; msg.append(nt(shift ? (mode === 'max' ? '整張右移一格後，最大池化有兩格不變（右上 30、左下 112），另外兩格變了（20→12、37→100）。所以只能說「比較耐得住小幅移動」，不是完全不變。' : '同樣右移一格，平均池化的四格全都變了（13、8、79、19.5 → 5、16、36.5、58）。') : '最大池化留下最強的反應，影像分類最常用；平均池化比較平滑，常放在網路最後面。池化沒有參數要學。醫學影像要小心：病灶的精確位置很重要時，池化太多次會把位置資訊丟掉。')); }
+    show(false); const p = player({ count: () => 5, get: () => fi, set: i => { fi = i; show(true); }, ms: i => i ? 1700 : 1100 }), upd = () => { p.stop(); fi = 4; show(false); p.sync(); };
+    const sw = wide(box, 640); $('#w-pool').append(row(seg([['max', '最大池化'], ['avg', '平均池化']], () => mode, v => mode = v, upd), check('把輸入右移一格（平移）', () => shift, v => shift = v, upd)), p.el, sw, calc, msg); autoplay(sw, p);
+  })();
+
+  Motion.init({ skip: ['p21', 'p22'] });
+})();

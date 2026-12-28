@@ -5,7 +5,7 @@
   'use strict';
   const { h, s, $, svgBox } = U;
   const C = U.C;
-  const COL = (window.M6 && window.M6.COL) || ['#0d6b67', '#b45309', '#2b6cb0', '#7c3aed', '#c0392b', '#2f7d4f'];
+  const COL = (window.M6 && window.M6.COL) || ['#0e7a84', '#c8561b', '#2c67b5', '#6b49a8', '#bc3838', '#2c7a4b'];
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
@@ -76,7 +76,7 @@
     function play() {
       const s0 = SENT[si], res = fmm(s0, useC);
       charG.innerHTML = ''; chipG.innerHTML = ''; winR.setAttribute('opacity', 0); tryT.textContent = ''; tryN.textContent = ''; sum.textContent = '';
-      [...s0].forEach((ch, k) => { R(charG, X0 + k * CW, 34, CW - 4, 38, { f: '#fbfaf6', st: C.line, rx: 4 }); T(charG, X0 + k * CW + (CW - 4) / 2, 60, ch, { a: 'middle', fs: 18, w: 600 }); });
+      [...s0].forEach((ch, k) => { R(charG, X0 + k * CW, 34, CW - 4, 38, { f: '#f7faff', st: C.line, rx: 4 }); T(charG, X0 + k * CW + (CW - 4) / 2, 60, ch, { a: 'middle', fs: 18, w: 600 }); });
       let cx = X0, cy = 168, nTry = 0; const steps = [300];
       res.forEach(tok => {
         tok.tries.forEach(([w, ok]) => steps.push(next => {
@@ -132,7 +132,7 @@
       chips.forEach(r => r.forEach(c => { c.r.setAttribute('fill', '#fff'); c.r.setAttribute('stroke', C.line); })); bars.forEach(b => { b.b.setAttribute('width', 0); b.v.textContent = ''; b.dT.textContent = ''; }); nl.textContent = '';
       const steps = [next => { st1.textContent = '① 數 df：每個詞出現在幾篇？'; st2.textContent = 'D1 的每個詞 tf 都是 1，差別全在 idf'; st3.textContent = ''; next(); }, 400];
       TERMS.forEach((t, k) => steps.push(next => {
-        chips.forEach(r => r.forEach(c => { const on = c.w === t; c.r.setAttribute('fill', on ? '#fdf1e2' : '#fff'); c.r.setAttribute('stroke', on ? C.amber : C.line); }));
+        chips.forEach(r => r.forEach(c => { const on = c.w === t; c.r.setAttribute('fill', on ? '#fdf0e7' : '#fff'); c.r.setAttribute('stroke', on ? C.amber : C.line); }));
         bars[k].dT.textContent = `df = ${df[k]}`; st3.textContent = `「${t}」出現在 ${df[k]} 篇 → idf = ln(5/${1 + df[k]}) + 1 = ${idf[k].toFixed(3)}`;
         return tween(500, p => setBar(k, idf[k] * ease(p), C.amber, (idf[k] * ease(p)).toFixed(3)), next);
       }, 450));
@@ -157,7 +157,7 @@
     const TOK = ['病人', '否認', '胸痛', '但', '有', '頭痛'];
     const W = 860, H = 300, sv = svgBox(wrap(), W, H), sq = seq();
     const tw = 96, X0 = 60;
-    TOK.forEach((t, i) => { R(sv, X0 + i * (tw + 10), 30, tw, 44, { f: '#fbfaf6', st: C.line, rx: 6 }); T(sv, X0 + i * (tw + 10) + tw / 2, 58, t, { a: 'middle', fs: 17, w: 700 }); });
+    TOK.forEach((t, i) => { R(sv, X0 + i * (tw + 10), 30, tw, 44, { f: '#f7faff', st: C.line, rx: 6 }); T(sv, X0 + i * (tw + 10) + tw / 2, 58, t, { a: 'middle', fs: 17, w: 700 }); });
     const win = R(sv, 0, 24, 0, 56, { f: 'none', st: C.amber, sw: 3, rx: 8, op: 0 });
     const lab = T(sv, X0, 108, '', { fs: 13.5, w: 700 }), chipG = s('g', null, sv);
     const st = T(sv, X0, 282, '', { fs: 12.5 });
@@ -170,7 +170,7 @@
         win.setAttribute('opacity', 1); win.setAttribute('x', X0 + i * (tw + 10) - 5); win.setAttribute('width', n * tw + (n - 1) * 10 + 10);
         const g = TOK.slice(i, i + n).join('_'), star = g.includes('否認_胸痛'), wd = g.length * 15 + 26;
         if (cx + wd > W - 30) { cx = X0; cy += 48; }
-        const cg = s('g', { opacity: 0 }, chipG); R(cg, cx, cy, wd, 36, { f: star ? '#fdf1e2' : C.soft, st: star ? C.amber : C.accent, sw: star ? 2 : 1.2, rx: 6 }); T(cg, cx + wd / 2, cy + 24, (star ? '★ ' : '') + g, { a: 'middle', fs: 14, w: 700 }); cx += wd + 10;
+        const cg = s('g', { opacity: 0 }, chipG); R(cg, cx, cy, wd, 36, { f: star ? '#fdf0e7' : C.soft, st: star ? C.amber : C.accent, sw: star ? 2 : 1.2, rx: 6 }); T(cg, cx + wd / 2, cy + 24, (star ? '★ ' : '') + g, { a: 'middle', fs: 14, w: 700 }); cx += wd + 10;
         return tween(n === 1 ? 300 : 450, p => cg.setAttribute('opacity', p), next);
       }, 250);
       steps.push(next => { win.setAttribute('opacity', 0);
@@ -196,16 +196,16 @@
     const OX = 230, OY = 200, Rr = 140;
     const ax = WD.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / WD.length; return [Math.cos(a), Math.sin(a)]; });
     const axG = s('g', null, sv);
-    ax.forEach(([c, s0]) => L(axG, OX, OY, OX + c * (Rr + 20), OY + s0 * (Rr + 20), { c: '#d7d2c7', w: 1.2, dash: '4 3' }));
-    const gridG = s('g', { opacity: 0 }, sv); L(gridG, OX - 170, OY, OX + 170, OY, { c: '#d7d2c7', w: 1 }); L(gridG, OX, OY - 170, OX, OY + 170, { c: '#d7d2c7', w: 1 });
+    ax.forEach(([c, s0]) => L(axG, OX, OY, OX + c * (Rr + 20), OY + s0 * (Rr + 20), { c: '#cdd8e8', w: 1.2, dash: '4 3' }));
+    const gridG = s('g', { opacity: 0 }, sv); L(gridG, OX - 170, OY, OX + 170, OY, { c: '#cdd8e8', w: 1 }); L(gridG, OX, OY - 170, OX, OY + 170, { c: '#cdd8e8', w: 1 });
     const linkG = s('g', null, sv);
-    const pts = WD.map((w, i) => ({ c: CI(sv, 0, 0, 9, { f: i < 2 ? C.accent : i === 2 ? C.blue : C.amber, st: '#fff', sw: 1.5 }), t: T(sv, 0, 0, w, { fs: 14, w: 700 }) }));
-    const place = t => WD.forEach((_, i) => { const a = [OX + ax[i][0] * Rr, OY + ax[i][1] * Rr], b = [OX + EMB[i][0] * 200, OY - EMB[i][1] * 200]; const x = lerp(a[0], b[0], t), y = lerp(a[1], b[1], t); pts[i].c.setAttribute('cx', x); pts[i].c.setAttribute('cy', y); pts[i].t.setAttribute('x', x + 12); pts[i].t.setAttribute('y', y - 8); });
+    const pts = WD.map((w, i) => ({ c: CI(sv, 0, 0, 9, { f: i < 2 ? C.accent : i === 2 ? C.blue : C.amber, st: '#fff', sw: 1.5 }), t: T(sv, 0, 0, w, { fs: 14, w: 700, a: i === 2 ? 'end' : 'start' }) }));
+    const place = t => WD.forEach((_, i) => { const a = [OX + ax[i][0] * Rr, OY + ax[i][1] * Rr], b = [OX + EMB[i][0] * 200, OY - EMB[i][1] * 200]; const x = lerp(a[0], b[0], t), y = lerp(a[1], b[1], t); pts[i].c.setAttribute('cx', x); pts[i].c.setAttribute('cy', y); pts[i].t.setAttribute('x', x + (i === 2 ? -12 : 12)); pts[i].t.setAttribute('y', y - 8); });
     const RX = 470, st1 = T(sv, RX, 44, '', { fs: 15, w: 700 }), st2 = T(sv, RX, 70, '', { fs: 12.5 }), st3 = T(sv, RX, 92, '', { fs: 12.5 });
     const cosG = s('g', null, sv); T(cosG, RX, 140, '「醫師」與「醫生」的餘弦相似度', { fs: 12.5, w: 700 });
     const cbar = R(cosG, RX, 152, 0, 22, { f: C.accent, st: 'none', rx: 4 }); R(cosG, RX, 152, 340, 22, { f: 'none', st: C.line, rx: 4 }); const cval = T(cosG, RX + 350, 168, '', { fs: 14, w: 700, mono: true });
     T(cosG, RX, 194, '0', { fs: 11, c: 'var(--muted)' }); T(cosG, RX + 340, 194, '1', { a: 'end', fs: 11, c: 'var(--muted)' });
-    const warn = s('g', { opacity: 0 }, sv); R(warn, RX, 230, 370, 96, { f: '#fdf1e2', st: C.amber });
+    const warn = s('g', { opacity: 0 }, sv); R(warn, RX, 230, 370, 96, { f: '#fdf0e7', st: C.amber });
     ['詞向量是從大量語料的共現統計學來的', '意思相近 → 常出現在相似的上下文 → 位置相近', '這是 M7 的主題；位置與數值這裡只是示意'].forEach((t, k) => T(warn, RX + 12, 254 + k * 24, t, { fs: 12.5, w: k ? 400 : 700, c: k ? 'var(--ink)' : C.amber }));
     const cosE = (() => { const [a, b] = [EMB[0], EMB[1]]; return (a[0] * b[0] + a[1] * b[1]) / Math.hypot(...a) / Math.hypot(...b); })();
     function play() {

@@ -3,13 +3,13 @@
   'use strict';
   const { h, $, S, C, rng, randn, seg, slider, check, lc } = U;
   U.initModule('m6');
-  const cap = (el, px) => { el.style.maxWidth = px + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
+  const cap = (el, px) => { el.style.maxWidth = Math.round(px * 1.2) + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
   const row = (...a) => h('div', { class: 'row', style: { marginBottom: '6px' } }, ...a);
   const lbl = t => h('span', { style: { fontSize: '14px', color: 'var(--muted)' } }, t);
   const nt = (t, cls = '') => h('div', { class: 'note ' + cls, style: { fontSize: '14px' } }, t);
   const ttl = t => h('b', { style: { fontSize: '13.5px' } }, t);
   const kpi = (...a) => h('div', { class: 'kpi' }, ...a.map(([k, v, c]) => h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v))));
-  const tok = (t, o = {}) => h('span', { style: { display: 'inline-block', margin: '2px', padding: '3px 8px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#eef3f2', color: o.c || 'var(--ink)', border: '1px solid ' + (o.bd || 'transparent'), textDecoration: o.del ? 'line-through' : 'none', fontWeight: o.b ? 700 : 400 } }, t);
+  const tok = (t, o = {}) => h('span', { style: { display: 'inline-block', margin: '2px', padding: '3px 8px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#edf2f9', color: o.c || 'var(--ink)', border: '1px solid ' + (o.bd || 'transparent'), textDecoration: o.del ? 'line-through' : 'none', fontWeight: o.b ? 700 : 400 } }, t);
   const tbl = (head, rows, o = {}) => h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, head.map(c => h('th', null, c))), rows.map(r => h('tr', null, r.map((v, j) => v instanceof Node ? h('td', null, v) : h('td', { class: typeof v === 'number' ? 'num' : '', style: { fontWeight: j || o.plain ? 400 : 600 } }, v))))));
 
   /* ---------- 文字工具 ---------- */
@@ -22,7 +22,7 @@
   function tfidf(docs, o = {}) { const N = docs.length, V = []; docs.forEach(d => d.forEach(t => { if (!V.includes(t)) V.push(t); })); const df = V.map(t => docs.filter(d => d.includes(t)).length), idf = df.map(x => Math.log((1 + N) / (1 + x)) + 1);
     const M = docs.map(d => { const v = V.map((t, j) => d.filter(x => x === t).length * idf[j]); const n = Math.sqrt(S.sum(v.map(x => x * x))) || 1; return v.map(x => x / n); }); return { V, df, idf, M }; }
   const cos = (a, b) => { let s = 0, x = 0, y = 0; for (let i = 0; i < a.length; i++) { s += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i]; } return x && y ? s / Math.sqrt(x * y) : 0; };
-  const M6 = window.M6 = { cap, row, lbl, nt, ttl, kpi, tok, tbl, BASE, MED, PUNC, segment, tfidf, cos };
+  const M6 = window.M6 = { cap, row, lbl, nt, ttl, kpi, tok, tbl, BASE, MED, PUNC, segment, tfidf, cos, DOCS: null };
 
   // ================= P01 規則式 =================
   (function () {
@@ -44,7 +44,7 @@
     let step = 0, negInStop = true; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const stop = new Set(['於', '的', '了', ...(negInStop ? ['否認', '無', '未', '不'] : [])]);
       const s2 = ST[2][2], s3 = s2.filter(t => !stop.has(t)), s4 = s3.filter(t => !/^\d|\//.test(t) && !['歲', '三天'].includes(t)), fields = ['年齡 78', '胸痛 3 天', '2027-03-05'];
-      const view = [h('div', { class: 'mono', style: { fontSize: '14px', background: '#fff', padding: '8px', border: '1px solid var(--line)', borderRadius: '8px' } }, '病人 78 歲，主訴「胸痛」三天，於 2027/3/5 就診。 <br> 否認發燒。'), h('div', { class: 'mono', style: { fontSize: '14px' } }, ST[1][2][0]), h('div', null, s2.map(t => tok(t))), h('div', null, s2.map(t => stop.has(t) ? tok(t, { del: true, bg: '#f3f1ec', c: 'var(--muted)' }) : tok(t, { bg: t === '否認' ? '#fbe3df' : undefined, b: t === '否認' }))), h('div', null, s4.map(t => tok(t, { bg: t === '否認' ? '#fbe3df' : undefined })), ' ＋ ', fields.map(f => tok(f, { bg: '#dde7f5' }))), h('div', { class: 'mono', style: { fontSize: '14px' } }, '{ ' + [...new Set(s4)].map(t => `${t}: 1`).join(', ') + ' }')];
+      const view = [h('div', { class: 'mono', style: { fontSize: '14px', background: '#fff', padding: '8px', border: '1px solid var(--line)', borderRadius: '8px' } }, '病人 78 歲，主訴「胸痛」三天，於 2027/3/5 就診。 <br> 否認發燒。'), h('div', { class: 'mono', style: { fontSize: '14px' } }, ST[1][2][0]), h('div', null, s2.map(t => tok(t))), h('div', null, s2.map(t => stop.has(t) ? tok(t, { del: true, bg: '#eceff4', c: 'var(--muted)' }) : tok(t, { bg: t === '否認' ? '#fbe3df' : undefined, b: t === '否認' }))), h('div', null, s4.map(t => tok(t, { bg: t === '否認' ? '#fbe3df' : undefined })), ' ＋ ', fields.map(f => tok(f, { bg: '#dde7f5' }))), h('div', { class: 'mono', style: { fontSize: '14px' } }, '{ ' + [...new Set(s4)].map(t => `${t}: 1`).join(', ') + ' }')];
       const list = h('div', null, ST.slice(0, step + 1).map(([n, d], i) => h('div', { style: { display: 'flex', gap: '12px', padding: '8px 0', borderBottom: '1px solid var(--line)', alignItems: 'flex-start' } }, h('div', { style: { width: '96px', flex: 'none' } }, h('b', null, n), h('div', { style: { fontSize: '12px', color: 'var(--muted)' } }, d)), h('div', { style: { flex: 1 } }, view[i]))));
       const negLost = step >= 3 && negInStop;
       out.append(row(h('button', { class: 'btn sm', disabled: step === 0, onclick: () => { step--; draw(); } }, '← 上一步'), h('button', { class: 'btn primary sm', disabled: step === 5, onclick: () => { step++; draw(); } }, '下一步 →'), check('停用詞表裡含否定詞（很多現成詞表都是）', () => negInStop, v => negInStop = v, draw)), list,
@@ -61,7 +61,7 @@
     function draw() { out.innerHTML = ''; const text = custom || SEN[si], dict = [...BASE, ...on], a = segment(text, BASE, dir), b = segment(text, dict, dir), f = segment(text, dict, 'fwd'), bw = segment(text, dict, 'bwd');
       const single = a.filter(t => [...t].length === 1 && !PUNC.has(t)).length;
       out.append(h('div', { style: { fontSize: '16px', fontWeight: 700, margin: '4px 0 8px' } }, text), h('div', { class: 'grid2' }, h('div', null, ttl('只用基本詞典'), h('div', null, a.map(t => tok(t, { bg: [...t].length === 1 && !PUNC.has(t) && !['的', '後', '有', '低', '已', '無', '天'].includes(t) ? '#fbe3df' : undefined }))), h('div', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, `${a.length} 個詞；紅底＝被切成單字的可疑片段`)),
-        h('div', null, ttl(`加入自訂詞典（${on.size} 個醫療術語）`), h('div', null, b.map(t => tok(t, { bg: MED.includes(t) ? '#d7ece9' : undefined, b: MED.includes(t) }))), h('div', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, `${b.length} 個詞；綠底＝自訂詞典命中`))),
+        h('div', null, ttl(`加入自訂詞典（${on.size} 個醫療術語）`), h('div', null, b.map(t => tok(t, { bg: MED.includes(t) ? '#d7ecec' : undefined, b: MED.includes(t) }))), h('div', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, `${b.length} 個詞；綠底＝自訂詞典命中`))),
         h('div', { style: { marginTop: '8px' } }, ttl('同一句、兩種切法（目前詞典）'), h('div', null, h('span', { style: { fontSize: '13px', width: '110px', display: 'inline-block' } }, '正向最大匹配：'), f.map(t => tok(t))), h('div', null, h('span', { style: { fontSize: '13px', width: '110px', display: 'inline-block' } }, '逆向最大匹配：'), bw.map(t => tok(t)))),
         nt(text === SEN[1] ? '經典歧義：正向切成「研究生｜命｜的｜起源」，逆向切成「研究｜生命｜的｜起源」。切錯語意全變——斷詞工具會用統計或模型來選比較合理的切法。' : single && !on.size ? '專有名詞被切碎了：「二尖瓣脫垂」變成「二｜尖｜瓣｜脫垂」。勾選上方的術語加入自訂詞典。' : on.size ? '加入自訂詞典後，術語保持完整。後面的 TF-IDF、主題模型都用這些詞來算，切錯了，後面都會受影響。' : '試試其他句子。', single && !on.size ? 'warn' : '')); }
     ctl.append(row(lbl('句子'), seg(SEN.map((s, i) => [i, `例 ${i + 1}`]), () => si, v => { si = v; custom = ''; inp.value = ''; }, draw)), row(inp), row(lbl('自訂詞典：'), ...MED.map(w => check(w, () => on.has(w), v => v ? on.add(w) : on.delete(w), draw)), h('button', { class: 'btn sm', onclick: () => { MED.forEach(w => on.add(w)); ctl.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = true); draw(); } }, '全選')));
@@ -69,7 +69,7 @@
   })();
 
   // ================= P04 DTM =================
-  const DOCS = ['病人 主訴 胸痛 三 天', '病人 主訴 頭痛 兩 天', '病人 否認 胸痛 但 有 頭痛', '護理 指導 衛教 出院 用藥'];
+  const DOCS = M6.DOCS = ['病人 主訴 胸痛 三 天', '病人 主訴 頭痛 兩 天', '病人 否認 胸痛 但 有 頭痛', '護理 指導 衛教 出院 用藥'];
   // Use the same corpus and normalized weights as the full TF-IDF exercise.
   (function previewWords(){
     const demo = document.querySelector('.cover .demo');
@@ -96,17 +96,6 @@
       demo.querySelector('small').textContent='「'+word+'」出現在 '+result.df[j]+' / 4 篇，權重 '+weight.toFixed(3);
     }
     select('病人');
-  })();
-  (function () {
-    const D = DOCS.slice(); const out = h('div'), eds = h('div', { class: 'grid2' });
-    D.forEach((d, i) => { const t = h('input', { type: 'text', value: d, style: { width: '100%', padding: '5px 8px', fontFamily: 'var(--mono)' } }); t.oninput = () => { D[i] = t.value; draw(); }; eds.append(h('label', { style: { fontSize: '13px' } }, `D${i + 1}　`, t)); });
-    function draw() { out.innerHTML = ''; const docs = D.map(d => d.trim().split(/\s+/).filter(Boolean)), V = []; docs.forEach(d => d.forEach(t => { if (!V.includes(t)) V.push(t); }));
-      const M = docs.map(d => V.map(t => d.filter(x => x === t).length)), zeros = M.flat().filter(v => !v).length, tot = M.flat().length;
-      const t = h('table', { class: 'dt' }, h('tr', null, h('th', null, '文件＼詞'), V.map(v => h('th', { style: { textAlign: 'center' } }, v))), M.map((r, i) => h('tr', null, h('td', { style: { fontWeight: 600 } }, 'D' + (i + 1)), r.map(v => h('td', { style: { textAlign: 'center', fontFamily: 'var(--mono)', background: v ? '#d7ece9' : '', color: v ? 'var(--ink)' : '#c4c0b6' } }, v)))));
-      const d1 = docs[0], rev = d1.slice().reverse(), same = V.every(v => d1.filter(x => x === v).length === rev.filter(x => x === v).length);
-      out.append(h('div', { class: 'tscroll', style: { marginTop: '8px' } }, t), kpi(['矩陣大小', `${docs.length} × ${V.length}`], ['0 的比例（稀疏度）', `${zeros} / ${tot} = ${Math.round(zeros / tot * 100)}%`]),
-        nt(h('span', null, `順序沒了：「${d1.join(' ')}」與「${rev.join(' ')}」${same ? '在矩陣裡是同一列' : ''}。講義第 21 頁用的就是這張 4 × 15 的表，60 格有 39 格是 0（65%）。真實資料有幾萬個詞，每篇只用到幾十個，0 常占 99% 以上。`))); }
-    $('#w-dtm').append(eds, out); draw();
   })();
 
   // ================= P05 TF-IDF =================
@@ -141,24 +130,11 @@
   (function () {
     const SS = ['病人 否認 胸痛', '病人 主訴 胸痛 三 天', '無 發燒 但 有 咳嗽']; let si = 0, n = 2; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const t = SS[si].split(' '), g = k => t.slice(0, t.length - k + 1).map((_, i) => t.slice(i, i + k).join(''));
-      out.append(h('div', null, ...[1, 2, 3].map(k => h('div', { style: { padding: '6px 0', opacity: k <= n ? 1 : .35 } }, h('b', { style: { width: '96px', display: 'inline-block' } }, ['Unigram', 'Bigram', 'Trigram'][k - 1]), g(k).map(x => tok(x, { bg: k === 2 && /否認|無/.test(x) ? '#d7ece9' : undefined, b: k === 2 && /否認|無/.test(x) }))))),
+      out.append(h('div', null, ...[1, 2, 3].map(k => h('div', { style: { padding: '6px 0', opacity: k <= n ? 1 : .35 } }, h('b', { style: { width: '96px', display: 'inline-block' } }, ['Unigram', 'Bigram', 'Trigram'][k - 1]), g(k).map(x => tok(x, { bg: k === 2 && /否認|無/.test(x) ? '#d7ecec' : undefined, b: k === 2 && /否認|無/.test(x) }))))),
         kpi(['特徵數（本句，用到 1 到 ' + n + '-gram）', String([1, 2, 3].filter(k => k <= n).reduce((s, k) => s + g(k).length, 0))], ['1 萬個詞的 bigram 可能組合', '1 億', 'bad']),
         nt(n === 1 ? '只有 unigram：「否認」與「胸痛」各自獨立。' : n === 2 ? 'Bigram 讓「否認胸痛」自成一個特徵。實務上用 unigram＋bigram（AI Studio：Generate n-Grams），至少出現在 3 篇才保留。' : 'Trigram 讓整句變成一個特徵：太細碎，換個主詞就對不上，容易過擬合。', n === 3 ? 'warn' : '')); }
     ctl.append(row(lbl('句子'), seg(SS.map((s, i) => [i, s.replace(/ /g, '｜')]), () => si, v => si = v, draw), lbl('最多到'), seg([[1, '1-gram'], [2, '2-gram'], [3, '3-gram']], () => n, v => n = v, draw)));
     $('#w-ngram').append(ctl, out); draw();
-  })();
-  (function () {
-    const SS = ['病人 否認 胸痛 ， 主訴 頭痛', '無 發燒 ， 但 有 咳嗽 及 喘', '未 見 傷口 紅腫 滲液 ， 疼痛 加劇', '排除 肺炎 可能 ， 持續 觀察 血氧', '病人 表示 頭暈 已 緩解'];
-    const CUE = new Set(['否認', '無', '未', '沒有', '不曾', '排除', '非']), STOP = new Set(['，', '。', '但', '然而', '不過']), SW = new Set(['無', '未', '不', '及', '的', '已', '有']);
-    let si = 0, win = 5, bnd = true, order = 'neg'; const ctl = h('div'), out = h('div');
-    function mark(T) { const o = []; let left = 0; T.forEach(t => { if (CUE.has(t)) { left = win; o.push([t, 'cue']); return; } if (STOP.has(t)) { if (bnd) left = 0; o.push([t, 'stop']); return; } if (left > 0) { o.push(['NEG_' + t, 'neg']); left--; } else o.push([t, '']); }); return o; }
-    function draw() { out.innerHTML = ''; let T = SS[si].split(' '), res;
-      if (order === 'stop') { T = T.filter(t => !SW.has(t)); res = mark(T); } else res = mark(T).filter(([t, k]) => !(k === '' && SW.has(t)));
-      const wrong = (si === 0 && res.some(([t]) => t === 'NEG_頭痛')) || (si === 2 && res.some(([t]) => t === 'NEG_疼痛')) || (si === 1 && res.some(([t]) => t === 'NEG_咳嗽'));
-      out.append(h('div', { style: { padding: '8px', background: '#fff', border: '1px solid var(--line)', borderRadius: '8px' } }, res.map(([t, k]) => tok(t, k === 'cue' ? { bg: C.amber, c: '#fff', b: true } : k === 'neg' ? { bg: '#fbe3df', c: C.bad, b: true } : k === 'stop' ? { bg: '#e9e6df', c: 'var(--muted)' } : {}))),
-        nt(order === 'stop' && !res.some(([, k]) => k === 'cue') ? '先去停用詞：否定詞「無」「未」被刪掉了，否定標記找不到起點。要先做否定標記，再去停用詞（或從停用詞表中把否定詞刪掉）。' : wrong ? '沒有邊界：逗號、「但」之後的詞也被標成否定。「否認胸痛，主訴頭痛」的頭痛是有的，卻被標成沒有。遇到標點和轉折詞就要停。' : si === 4 ? '「已緩解」是隱含否定，規則抓不到。中文的否定表達很多樣：「未見」「並無」「查無」「已改善」——建議從自己的語料統計，不要只抄現成清單。' : '現在「NEG_胸痛」與「胸痛」是兩個不同的特徵了。視窗建議 3–5 個詞，太長容易誤標。', order === 'stop' || wrong ? 'bad' : '')); }
-    ctl.append(row(lbl('句子'), seg(SS.map((s, i) => [i, s.replace(/ /g, '')]), () => si, v => si = v, draw)), row(slider('否定視窗（詞數）', 1, 8, 1, () => win, v => win = v, draw), check('遇到標點或轉折詞就關閉否定範圍', () => bnd, v => bnd = v, draw), lbl('順序'), seg([['neg', '✓ 先否定標記，再去停用詞'], ['stop', '✗ 先去停用詞']], () => order, v => order = v, draw)));
-    $('#w-neg').append(ctl, out); draw();
   })();
 
   // ================= P08 關鍵詞 =================
@@ -176,19 +152,6 @@
   })();
 
   // ================= P09 Naive Bayes =================
-  (function () {
-    const W = { 免費: { s: 3, h: 1, st: 1 }, 會議: { s: 0, h: 4, st: 0 }, 連結: { s: 3, h: 1, st: -1 } }; let ns = 4, nh = 6, lap = true; const ctl = h('div'), out = h('div');
-    function draw() { out.innerHTML = ''; const ps = ns / (ns + nh), ph = nh / (ns + nh), cp = (k, n) => lap ? (k + 1) / (n + 2) : k / n, used = Object.entries(W).filter(([, v]) => v.st >= 0);
-      let ss = ps, sh = ph; const L = [['先驗機率', `P(spam) = ${ns}/${ns + nh} = ${ps.toFixed(3)}`, `P(ham) = ${nh}/${ns + nh} = ${ph.toFixed(3)}`]];
-      used.forEach(([w, v]) => { const a = cp(v.s, ns), b = cp(v.h, nh); L.push([`「${w}」${v.st ? '出現' : '沒出現'}`, `P(${w}|spam) = ${lap ? `(${v.s}+1)/(${ns}+2)` : `${v.s}/${ns}`} = ${a.toFixed(3)}${v.st ? '' : `　→ 用 1 − ${a.toFixed(3)}`}`, `P(${w}|ham) = ${lap ? `(${v.h}+1)/(${nh}+2)` : `${v.h}/${nh}`} = ${b.toFixed(3)}${v.st ? '' : `　→ 用 1 − ${b.toFixed(3)}`}`]); ss *= v.st ? a : 1 - a; sh *= v.st ? b : 1 - b; });
-      const p = ss + sh ? ss / (ss + sh) : .5; L.push(['相乘', `spam 分數 = ${(ss + 1e-9).toFixed(4)}`, `ham 分數 = ${(sh + 1e-9).toFixed(4)}`]);
-      const zero = !lap && used.some(([, v]) => (v.st && v.s === 0) || (!v.st && v.s === ns));
-      out.append(M6.tbl(['步驟', '垃圾信 spam', '正常信 ham'], L), kpi(['P(spam | 這封信)', (p * 100).toFixed(1) + '%', p > .5 ? 'bad' : 'good'], ['判定', p > .5 ? '垃圾信' : '正常信']),
-        nt(zero ? '沒有 Laplace 平滑：「會議」在 spam 中出現 0 次，機率為 0，整個乘積歸零——一個沒看過的詞就讓結果變成 0。分子加 1、分母加 2 就避開了這個問題。' : `${used.map(([w, v]) => `${v.st ? '含' : '不含'}「${w}」`).join('、')} → ${(p * 100).toFixed(1)}% 是垃圾信。「天真」是指假設詞和詞互不影響。實際上不成立，分類卻常常夠用。`, zero ? 'warn' : '')); }
-    const wctl = Object.keys(W).map(w => h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '6px', marginRight: '10px' } }, h('b', null, w), seg([[1, '出現'], [0, '沒出現'], [-1, '不考慮']], () => W[w].st, v => W[w].st = v, draw)));
-    ctl.append(row(...wctl), row(slider('「免費」在 spam 中出現幾封', 0, 4, 1, () => W.免費.s, v => W.免費.s = v, draw), slider('「會議」在 spam 中出現幾封', 0, 4, 1, () => W.會議.s, v => W.會議.s = v, draw), check('Laplace 平滑', () => lap, v => lap = v, draw)));
-    $('#w-nb').append(ctl, out, M6.tbl(['標註數量', '先試', '為什麼'], [['0 筆標註', '規則＋零樣本分類，先標 200 筆', '由人修正、算 Kappa，再開始訓練'], ['幾百到 1 萬筆', 'Naive Bayes 或邏輯斯迴歸', '參數少、幾秒跑完，比較不會過擬合'], ['1 萬到 100 萬筆', '邏輯斯迴歸（加正則化）', '結果穩定，看得到每個詞的係數'], ['更多，或要看上下文', '微調 BERT 類模型（M7）', '要懂轉折、隱喻時才划算；只看字面用線性模型']])); draw();
-  })();
 
   // ================= P10 混淆矩陣 =================
   (function () {

@@ -5,7 +5,7 @@
   'use strict';
   const { h, s, $, svgBox } = U;
   const C = U.C;
-  const COL = (window.M5 && window.M5.COL) || ['#0d6b67', '#b45309', '#2b6cb0', '#7c3aed', '#c0392b', '#2f7d4f'];
+  const COL = (window.M5 && window.M5.COL) || ['#0e7a84', '#c8561b', '#2c67b5', '#6b49a8', '#bc3838', '#2c7a4b'];
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
@@ -68,9 +68,9 @@
     HID.forEach((hp, j) => IN.forEach((ip, i) => e1.push({ j, i, el: L(sv, ip[0] + 22, ip[1], hp[0] - 22, hp[1], { c: '#c9ced4', w: 1.6 }) })));
     HID.forEach((hp, j) => e2.push({ j, el: L(sv, hp[0] + 22, hp[1], OUT[0] - 24, OUT[1], { c: '#c9ced4', w: 1.6 }) }));
     const eL = L(sv, OUT[0] + 24, OUT[1], LOSS[0] - 40, LOSS[1], { c: '#c9ced4', w: 1.6 });
-    const node = (p, r, t, sub) => { const c = CI(sv, p[0], p[1], r, { f: '#fff', st: '#5d6774', sw: 1.6 }); const v = T(sv, p[0], p[1] + 5, '', { a: 'middle', fs: 13, w: 700, mono: true }); T(sv, p[0], p[1] - r - 8, t, { a: 'middle', fs: 11.5, c: 'var(--muted)' }); return { c, v }; };
+    const node = (p, r, t, sub) => { const c = CI(sv, p[0], p[1], r, { f: '#fff', st: '#4a5b75', sw: 1.6 }); const v = T(sv, p[0], p[1] + 5, '', { a: 'middle', fs: 13, w: 700, mono: true }); T(sv, p[0], p[1] - r - 8, t, { a: 'middle', fs: 11.5, c: 'var(--muted)' }); return { c, v }; };
     const nIn = IN.map((p, i) => node(p, 22, NM[i])), nH = HID.map((p, j) => node(p, 22, 'h' + (j + 1) + '（ReLU）')), nO = node(OUT, 24, '輸出（Sigmoid）');
-    R(sv, LOSS[0] - 40, LOSS[1] - 26, 92, 52, { f: '#fbfaf6', st: C.bad, sw: 1.5 }); T(sv, LOSS[0] + 6, LOSS[1] - 34, '損失 L（y = 1）', { a: 'middle', fs: 11.5, c: 'var(--muted)' });
+    R(sv, LOSS[0] - 40, LOSS[1] - 26, 92, 52, { f: '#f7faff', st: C.bad, sw: 1.5 }); T(sv, LOSS[0] + 6, LOSS[1] - 34, '損失 L（y = 1）', { a: 'middle', fs: 11.5, c: 'var(--muted)' });
     const lossT = T(sv, LOSS[0] + 6, LOSS[1] + 6, '', { a: 'middle', fs: 15, w: 700, mono: true, c: C.bad });
     const pulseG = s('g', null, sv);
     /* 右側：梯度表 */
@@ -82,7 +82,7 @@
     const multi = (arr, col, dur) => next => { arr.forEach(([a, b], k) => { const t = pulse(a[0], a[1], b[0], b[1], col, dur); }); return tween(dur, () => {}, next); };
     const gw = g => Math.min(5, 1.2 + Math.abs(g) * 7);
     function reset() {
-      pulseG.innerHTML = ''; nIn.forEach((n, i) => { n.v.textContent = X[i]; n.c.setAttribute('stroke', '#5d6774'); }); [...nH, nO].forEach(n => { n.v.textContent = ''; n.c.setAttribute('fill', '#fff'); n.c.setAttribute('stroke', '#5d6774'); });
+      pulseG.innerHTML = ''; nIn.forEach((n, i) => { n.v.textContent = X[i]; n.c.setAttribute('stroke', '#4a5b75'); }); [...nH, nO].forEach(n => { n.v.textContent = ''; n.c.setAttribute('fill', '#fff'); n.c.setAttribute('stroke', '#4a5b75'); });
       [...e1, ...e2].forEach(e => { e.el.setAttribute('stroke', '#c9ced4'); e.el.setAttribute('stroke-width', 1.6); }); eL.setAttribute('stroke', '#c9ced4'); lossT.textContent = '';
       rT.forEach((r, i) => { r[0].textContent = rowsW[i][1].toFixed(2); r[1].textContent = ''; r[2].textContent = ''; });
     }
@@ -125,13 +125,13 @@
     const cells = []; for (let i = 0; i < 100; i++) cells.push(R(sv, 24 + (i % 25) * 15, 34 + Math.floor(i / 25) * 15, 12, 12, { f: '#c9ced4', st: 'none', rx: 2 }));
     R(sv, 440, 40, 120, 64, { f: C.soft, st: C.accent, sw: 1.5 }); T(sv, 500, 66, '神經網路', { a: 'middle', fs: 13, w: 700, c: C.accent }); T(sv, 500, 88, '前向＋反向', { a: 'middle', fs: 11.5 });
     const kp = [['batch_size', 'bs'], ['Iteration（更新次數）', 'it'], ['Epoch', 'ep']], kv = {};
-    kp.forEach(([lb, k], i) => { const x = 590 + i * 90; R(sv, x, 34, 84, 70, { f: '#fbfaf6' }); T(sv, x + 8, 52, lb.split('（')[0], { fs: 11, c: 'var(--muted)' }); kv[k] = T(sv, x + 8, 86, '0', { fs: 22, w: 700, c: k === 'it' ? C.amber : C.ink }); });
+    kp.forEach(([lb, k], i) => { const x = 590 + i * 90; R(sv, x, 34, 84, 70, { f: '#f7faff' }); T(sv, x + 8, 52, lb.split('（')[0], { fs: 11, c: 'var(--muted)' }); kv[k] = T(sv, x + 8, 86, '0', { fs: 22, w: 700, c: k === 'it' ? C.amber : C.ink }); });
     /* 損失曲線 */
     const cx0 = 60, cx1 = 820, cy0 = 150, cy1 = 320; R(sv, cx0, cy0, cx1 - cx0, cy1 - cy0, { f: '#fff', rx: 0 });
     T(sv, cx0, cy0 - 8, '訓練損失（每更新一次記一點）', { fs: 12, w: 700 }); T(sv, cx1, cy1 + 18, 'Iteration →', { a: 'end', fs: 11.5, c: 'var(--muted)' });
     const lossG = s('g', null, sv), epG = s('g', null, sv);
     const st = T(sv, 24, 352, '', { fs: 12.5 });
-    const COLB = [C.accent, C.blue, C.amber, '#7c3aed', C.good, '#c0392b', '#0e7490', '#a16207', '#9333ea', '#15803d'];
+    const COLB = [C.accent, C.blue, C.amber, '#6b49a8', C.good, '#bc3838', '#0e7490', '#a16207', '#9333ea', '#15803d'];
     let BS = 100;
     function play() {
       lossG.innerHTML = ''; epG.innerHTML = ''; const nb = N / BS, per = BS / 10, total = nb * EP, r = U.rng(BS);
@@ -171,16 +171,16 @@
     const lx = [70, 230, 390, 540], pos = LAY.map((n, l) => Array.from({ length: n }, (_, i) => [lx[l], 190 + (i - (n - 1) / 2) * 50]));
     const edges = [];
     for (let l = 0; l < 3; l++) pos[l].forEach((a, i) => pos[l + 1].forEach((b, j) => edges.push({ l, i, j, el: L(sv, a[0] + 14, a[1], b[0] - 14, b[1], { c: '#b8c0c8', w: 1 }) })));
-    const nodes = pos.map((ps, l) => ps.map(p => ({ c: CI(sv, p[0], p[1], 14, { f: l === 0 ? '#eef2f5' : l === 3 ? C.soft : '#fff', st: '#5d6774', sw: 1.5 }), x: T(sv, p[0], p[1] + 5, '', { a: 'middle', fs: 15, w: 700, c: C.bad }) })));
+    const nodes = pos.map((ps, l) => ps.map(p => ({ c: CI(sv, p[0], p[1], 14, { f: l === 0 ? '#eef2f5' : l === 3 ? C.soft : '#fff', st: '#4a5b75', sw: 1.5 }), x: T(sv, p[0], p[1] + 5, '', { a: 'middle', fs: 15, w: 700, c: C.bad }) })));
     ['輸入', '隱藏層 1', '隱藏層 2', '輸出'].forEach((t, l) => T(sv, lx[l], 26, t, { a: 'middle', fs: 12, c: 'var(--muted)' }));
     const RX = 600;
     const st1 = T(sv, RX, 60, '', { fs: 14, w: 700 }), st2 = T(sv, RX, 86, '', { fs: 12.5 }), st3 = T(sv, RX, 108, '', { fs: 12.5 }), st4 = T(sv, RX, 130, '', { fs: 12, c: 'var(--muted)' });
     const hist = s('g', null, sv); T(sv, RX, 170, '每個神經元被關掉的次數', { fs: 12, w: 700 });
-    const cnt = []; for (let k = 0; k < 12; k++) { const x = RX + k * 20; R(hist, x, 180, 16, 120, { f: '#f4f1ea', st: 'none', rx: 2 }); cnt.push(R(hist, x, 300, 16, 0, { f: C.bad, st: 'none', rx: 2, op: .75 })); T(hist, x + 8, 316, (k < 6 ? 'a' : 'b') + (k % 6 + 1), { a: 'middle', fs: 9.5, c: 'var(--muted)' }); }
+    const cnt = []; for (let k = 0; k < 12; k++) { const x = RX + k * 20; R(hist, x, 180, 16, 120, { f: '#eef3fa', st: 'none', rx: 2 }); cnt.push(R(hist, x, 300, 16, 0, { f: C.bad, st: 'none', rx: 2, op: .75 })); T(hist, x + 8, 316, (k < 6 ? 'a' : 'b') + (k % 6 + 1), { a: 'middle', fs: 9.5, c: 'var(--muted)' }); }
     let P = .5;
     function setDrop(off) {
       edges.forEach(e => { const dead = (e.l === 0 && off[1][e.j]) || (e.l === 1 && (off[1][e.i] || off[2][e.j])) || (e.l === 2 && off[2][e.i]); e.el.setAttribute('opacity', dead ? .06 : 1); e.el.setAttribute('stroke', dead ? '#b8c0c8' : C.accent); });
-      [1, 2].forEach(l => nodes[l].forEach((n, i) => { n.c.setAttribute('fill', off[l][i] ? '#e5e7eb' : '#fff'); n.c.setAttribute('stroke', off[l][i] ? '#c9ced4' : '#5d6774'); n.x.textContent = off[l][i] ? '×' : ''; }));
+      [1, 2].forEach(l => nodes[l].forEach((n, i) => { n.c.setAttribute('fill', off[l][i] ? '#e5e7eb' : '#fff'); n.c.setAttribute('stroke', off[l][i] ? '#c9ced4' : '#4a5b75'); n.x.textContent = off[l][i] ? '×' : ''; }));
     }
     function play() {
       const r = U.rng(30 + Math.round(P * 10)), counts = new Array(12).fill(0), K = 8; cnt.forEach(c => { c.setAttribute('y', 300); c.setAttribute('height', 0); });

@@ -5,7 +5,7 @@
   'use strict';
   const { h, s, $, svgBox } = U;
   const C = U.C;
-  const COL = (window.M4 && window.M4.COL) || ['#0d6b67', '#b45309', '#2b6cb0', '#7c3aed', '#c0392b', '#2f7d4f'];
+  const COL = (window.M4 && window.M4.COL) || ['#0e7a84', '#c8561b', '#2c67b5', '#6b49a8', '#bc3838', '#2c7a4b'];
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
@@ -66,17 +66,17 @@
       const yy = TY + i * RH;
       rowBg.push(R(sv, 14, yy - 2, 430, RH - 4, { f: '#fff', st: C.line, rx: 4 }));
       T(sv, cx[0] + 12, yy + 17, i + 1, { a: 'middle', fs: 12 }); T(sv, cx[1] + 12, yy + 17, 'F' + (fold(i) + 1), { a: 'middle', fs: 12, c: 'var(--muted)' });
-      T(sv, cx[2] + 12, yy + 17, y, { a: 'middle', fs: 13, w: 700, c: y ? C.bad : '#5d6774' });
+      T(sv, cx[2] + 12, yy + 17, y, { a: 'middle', fs: 13, w: 700, c: y ? C.bad : '#4a5b75' });
       cells.push(MN.map((_, j) => T(sv, cx[3 + j] + cw / 2, yy + 17, '·', { a: 'middle', fs: 12.5, mono: true, c: '#c9ced4' })));
     });
     const RX = 470;
     const st1 = T(sv, RX, 40, '', { fs: 14, w: 700 }), st2 = T(sv, RX, 64, '', { fs: 12.5 }), st3 = T(sv, RX, 86, '', { fs: 12.5, c: 'var(--muted)' });
-    const fb = []; for (let k = 0; k < K; k++) { const x = RX + k * 74; fb.push([R(sv, x, 108, 66, 34, { f: '#f4f1ea', st: 'none' }), T(sv, x + 33, 130, 'F' + (k + 1), { a: 'middle', fs: 13, w: 700 })]); }
+    const fb = []; for (let k = 0; k < K; k++) { const x = RX + k * 74; fb.push([R(sv, x, 108, 66, 34, { f: '#eef3fa', st: 'none' }), T(sv, x + 33, 130, 'F' + (k + 1), { a: 'middle', fs: 13, w: 700 })]); }
     const lg = s('g', null, sv);
     R(lg, RX, 158, 14, 14, { f: C.soft, st: C.accent, rx: 3 }); T(lg, RX + 20, 170, '用這四摺訓練', { fs: 12 });
-    R(lg, RX + 130, 158, 14, 14, { f: '#fdf1e2', st: C.amber, rx: 3 }); T(lg, RX + 150, 170, '這一摺只拿來預測（模型沒看過）', { fs: 12 });
+    R(lg, RX + 130, 158, 14, 14, { f: '#fdf0e7', st: C.amber, rx: 3 }); T(lg, RX + 150, 170, '這一摺只拿來預測（模型沒看過）', { fs: 12 });
     const meta = s('g', { opacity: 0 }, sv);
-    R(meta, RX, 200, 370, 92, { f: '#fbfaf6', st: C.accent, sw: 1.5 });
+    R(meta, RX, 200, 370, 92, { f: '#f7faff', st: C.accent, sw: 1.5 });
     T(meta, RX + 14, 224, '第二層 Meta-Learner（邏輯斯迴歸）', { fs: 13.5, w: 700, c: C.accent });
     T(meta, RX + 14, 248, '輸入：四欄 out-of-fold 預測　目標：y', { fs: 12.5 });
     const mt = T(meta, RX + 14, 272, '', { fs: 12.5, w: 700 });
@@ -85,17 +85,17 @@
     T(bad, RX + 14, 330, '✘ 錯誤做法：用全部資料訓練、再預測同一批', { fs: 13, w: 700, c: C.bad });
     T(bad, RX + 14, 354, '樹在自己看過的資料上 10 題全對（1.00／0.00）', { fs: 12.5 });
     T(bad, RX + 14, 376, '第二層就只學到「相信樹」→ 驗證分數虛高、上線後變差', { fs: 12.5 });
-    const setRow = (i, mode) => { rowBg[i].setAttribute('fill', mode === 'test' ? '#fdf1e2' : mode === 'train' ? C.soft : '#fff'); rowBg[i].setAttribute('stroke', mode === 'test' ? C.amber : mode === 'train' ? C.accent : C.line); };
+    const setRow = (i, mode) => { rowBg[i].setAttribute('fill', mode === 'test' ? '#fdf0e7' : mode === 'train' ? C.soft : '#fff'); rowBg[i].setAttribute('stroke', mode === 'test' ? C.amber : mode === 'train' ? C.accent : C.line); };
     const showVals = (M, rows, col) => rows.forEach(i => cells[i].forEach((c, j) => { c.textContent = M[i][j].toFixed(2); c.setAttribute('style', `font-size:12.5px;font-family:var(--mono);fill:${col || 'var(--ink)'};font-weight:${col ? 700 : 400}`); }));
     let mode = 'oof';
-    function reset() { for (let i = 0; i < N; i++) { setRow(i, ''); cells[i].forEach(c => { c.textContent = '·'; c.setAttribute('style', 'font-size:12.5px;fill:#c9ced4'); }); } fb.forEach(([b]) => b.setAttribute('fill', '#f4f1ea')); meta.setAttribute('opacity', 0); bad.setAttribute('opacity', 0); }
+    function reset() { for (let i = 0; i < N; i++) { setRow(i, ''); cells[i].forEach(c => { c.textContent = '·'; c.setAttribute('style', 'font-size:12.5px;fill:#c9ced4'); }); } fb.forEach(([b]) => b.setAttribute('fill', '#eef3fa')); meta.setAttribute('opacity', 0); bad.setAttribute('opacity', 0); }
     function playOOF() {
       mode = 'oof'; reset();
       const steps = [next => { st1.textContent = '5 摺交叉驗證：每摺輪流當「考卷」'; st2.textContent = '每個樣本的預測值，都來自沒看過它的模型'; st3.textContent = '10 筆資料、每摺 2 筆'; next(); }, 500];
       for (let k = 0; k < K; k++) {
         steps.push(next => {
           st1.textContent = `第 ${k + 1} 摺：用其餘 4 摺訓練四個模型`; st2.textContent = `預測 F${k + 1} 的 2 筆，寫進表格`;
-          fb.forEach(([b], j) => b.setAttribute('fill', j === k ? '#fdf1e2' : C.soft));
+          fb.forEach(([b], j) => b.setAttribute('fill', j === k ? '#fdf0e7' : C.soft));
           for (let i = 0; i < N; i++) setRow(i, fold(i) === k ? 'test' : 'train');
           return tween(600, () => {}, next);
         }, next => { showVals(oof, [2 * k, 2 * k + 1]); return tween(450, () => {}, next); }, 450);
@@ -173,8 +173,8 @@
             if (!ct._el) { const [a, b, cc, d] = ct.box; ct._el = ct.f === 0 ? L(g.cutG, g.sx(ct.v), g.sy(d), g.sx(ct.v), g.sy(d), { c: g.col, w: 1.2, op: .85 }) : L(g.cutG, g.sx(a), g.sy(ct.v), g.sx(a), g.sy(ct.v), { c: g.col, w: 1.2, op: .85 });
               const lb = T(g.cutG, 0, 0, c + 1, { fs: 10, w: 700, c: g.col, op: .9 }); ct._lb = lb; }
             const [a, b, cc, d] = ct.box, e = ease(p);
-            if (ct.f === 0) { ct._el.setAttribute('y2', lerp(g.sy(d), g.sy(cc), e)); ct._lb.setAttribute('x', g.sx(ct.v) + 2); ct._lb.setAttribute('y', g.sy(d) + 11); }
-            else { ct._el.setAttribute('x2', lerp(g.sx(a), g.sx(b), e)); ct._lb.setAttribute('x', g.sx(a) + 2); ct._lb.setAttribute('y', g.sy(ct.v) - 3); }
+            if (ct.f === 0) { ct._el.setAttribute('y2', lerp(g.sy(d), g.sy(cc), e)); ct._lb.setAttribute('x', g.sx(ct.v) + 2); ct._lb.setAttribute('y', g.sy(cc) - 4); }
+            else { ct._el.setAttribute('x2', lerp(g.sx(a), g.sx(b), e)); ct._lb.setAttribute('x', c % 2 ? g.sx(b) - 9 : g.sx(a) + 2 + (c % 4) * 6); ct._lb.setAttribute('y', g.sy(ct.v) - 3); }
             const [na, nb2, nc, nd] = ct.nb;
             g.frame.setAttribute('x', lerp(g.sx(a), g.sx(na), e)); g.frame.setAttribute('width', lerp(g.sx(b) - g.sx(a), g.sx(nb2) - g.sx(na), e));
             g.frame.setAttribute('y', lerp(g.sy(d), g.sy(nd), e)); g.frame.setAttribute('height', lerp(g.sy(cc) - g.sy(d), g.sy(nc) - g.sy(nd), e));
@@ -278,9 +278,9 @@
     const RX = 700;
     const st1 = T(sv, RX, 160, '', { fs: 13, w: 700 }), st2 = T(sv, RX, 182, '', { fs: 12 }), st3 = T(sv, RX, 202, '', { fs: 12 });
     const rule = s('g', { opacity: 0 }, sv);
-    R(rule, RX - 6, 240, 160, 120, { f: '#fdf1e2', st: C.amber });
+    R(rule, RX - 6, 240, 160, 120, { f: '#fdf0e7', st: C.amber });
     ['ma_3 只用', '「昨天以前」3 天', '不可把今天 y', '算進去，否則', '就是偷看答案'].forEach((t, i) => T(rule, RX + 4, 262 + i * 20, t, { fs: 12, w: i < 2 ? 700 : 400, c: i < 2 ? C.amber : 'var(--ink)' }));
-    const hl = (i) => dcell.forEach((c, j) => { const isY = j === i, isL = j < i && j >= i - 3; c.setAttribute('fill', isY ? '#fdf1e2' : isL ? C.soft : '#fff'); c.setAttribute('stroke', isY ? C.amber : isL ? C.accent : C.line); c.setAttribute('stroke-width', isY || isL ? 1.8 : 1); });
+    const hl = (i) => dcell.forEach((c, j) => { const isY = j === i, isL = j < i && j >= i - 3; c.setAttribute('fill', isY ? '#fdf0e7' : isL ? C.soft : '#fff'); c.setAttribute('stroke', isY ? C.amber : isL ? C.accent : C.line); c.setAttribute('stroke-width', isY || isL ? 1.8 : 1); });
     function play() {
       rows.forEach(rw => { rw.g.setAttribute('opacity', 0); rw.strike.setAttribute('opacity', 0); rw.tag.textContent = ''; }); rule.setAttribute('opacity', 0); hl(-1);
       const steps = [400];

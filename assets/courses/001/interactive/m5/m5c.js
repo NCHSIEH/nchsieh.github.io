@@ -12,7 +12,7 @@
      ==================================================================== */
   (function emb() {
     const box = $('#w-embreal'); if (!box) return;
-    const SYS = [['心腦血管', '#c0392b', .4, -.2], ['呼吸', '#2b6cb0', 1.0, .3], ['腸胃外科', '#b45309', -.7, -.8], ['骨科', '#6b46c1', -1.0, 1.2], ['腫瘤', '#0d6b67', 1.3, 1.3], ['代謝腎臟', '#7a8794', .1, -1.1]];
+    const SYS = [['心腦血管', '#bc3838', .4, -.2], ['呼吸', '#2c67b5', 1.0, .3], ['腸胃外科', '#c8561b', -.7, -.8], ['骨科', '#6b46c1', -1.0, 1.2], ['腫瘤', '#0e7a84', 1.3, 1.3], ['代謝腎臟', '#7a8794', .1, -1.1]];
     const CODES = [['I21', '急性心肌梗塞', 0], ['I50', '心衰竭', 0], ['I48', '心房顫動', 0], ['I63', '腦梗塞', 0], ['J18', '肺炎', 1], ['J44', '慢性阻塞性肺病', 1], ['J96', '呼吸衰竭', 1], ['J69', '吸入性肺炎', 1], ['K35', '闌尾炎', 2], ['K80', '膽結石', 2], ['K92', '消化道出血', 2], ['K56', '腸阻塞', 2], ['S72', '股骨骨折', 3], ['S32', '腰椎骨折', 3], ['M17', '膝關節炎（置換）', 3], ['M48', '脊椎狹窄', 3], ['C34', '肺癌', 4], ['C18', '大腸癌', 4], ['C22', '肝癌', 4], ['C50', '乳癌', 4], ['E11', '第二型糖尿病', 5], ['E87', '電解質失衡', 5], ['N18', '慢性腎臟病', 5], ['N39', '泌尿道感染', 5]];
     const K = CODES.length, R = U.rng(5150), NP = 3000;
     const eff = CODES.map(c => [SYS[c[2]][2] + .15 * U.randn(R), SYS[c[2]][3] + .15 * U.randn(R)]);
@@ -56,9 +56,9 @@
       const xs = E.map(e => e[0]), ys = E.map(e => e[1]), pad = .25;
       const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
       const near = nn(sel).slice(0, 3);
-      U.scatter(chart, CODES.map((cd, c) => ({ x: E[c][0], y: E[c][1], c: SYS[cd[2]][1], r: 3 + Math.sqrt(n[c]) / 3.2, op: c === sel || near.includes(c) ? .95 : .7, stroke: c === sel ? '#1c2430' : null, title: `${cd[0]} ${cd[1]}（${n[c]} 例）`, onclick: () => { sel = c; draw(); } })), {
+      U.scatter(chart, CODES.map((cd, c) => ({ x: E[c][0], y: E[c][1], c: SYS[cd[2]][1], r: 3 + Math.sqrt(n[c]) / 3.2, op: c === sel || near.includes(c) ? .95 : .7, stroke: c === sel ? '#14274a' : null, title: `${cd[0]} ${cd[1]}（${n[c]} 例）`, onclick: () => { sel = c; draw(); } })), {
         w: 460, h: 360, xmin: x0, xmax: x1, ymin: y0, ymax: y1, noGrid: true, xlabel: '嵌入維度 1', ylabel: '嵌入維度 2',
-        over: [(sv, x, y) => { near.forEach(j => U.s('line', { x1: x(E[sel][0]), y1: y(E[sel][1]), x2: x(E[j][0]), y2: y(E[j][1]), stroke: '#1c2430', 'stroke-dasharray': '3 3', 'stroke-width': 1 }, sv)); CODES.forEach((cd, c) => U.s('text', { x: x(E[c][0]) + 7, y: y(E[c][1]) - 5, text: cd[0], style: `font-size:${c === sel ? 12.5 : 10.5}px;font-weight:${c === sel ? 700 : 400};fill:#1c2430` }, sv)); }]
+        over: [(sv, x, y) => { near.forEach(j => U.s('line', { x1: x(E[sel][0]), y1: y(E[sel][1]), x2: x(E[j][0]), y2: y(E[j][1]), stroke: '#14274a', 'stroke-dasharray': '3 3', 'stroke-width': 1 }, sv)); CODES.forEach((cd, c) => U.s('text', { x: x(E[c][0]) + 7, y: y(E[c][1]) - 5, text: cd[0], style: `font-size:${c === sel ? 12.5 : 10.5}px;font-weight:${c === sel ? 700 : 400};fill:#14274a` }, sv)); }]
       });
       left.append(h('div', { style: { display: 'flex', gap: '10px', flexWrap: 'wrap', fontSize: '12px', marginTop: '4px' } }, ...SYS.map(s0 => h('span', null, h('i', { style: { display: 'inline-block', width: '10px', height: '10px', borderRadius: '50%', background: s0[1], marginRight: '4px' } }), s0[0]))));
       const right = h('div');
@@ -70,7 +70,7 @@
       right.append(tb);
       const lcb = h('div'); right.append(sub('損失曲線'), lcb);
       const lv = losses.map(z => z[1]);
-      U.lc(lcb, [{ pts: losses, color: C.accent, w: 2.2 }], { w: 400, h: 170, xmin: 0, xmax: Math.max(300, step), ymin: Math.min(...lv) * .995, ymax: Math.max(...lv) * 1.005, xl: '訓練步數', yl: 'log loss' });
+      U.lc(lcb, [{ pts: losses, color: C.accent, w: 2.2 }], { w: 400, h: 170, xmin: 0, xmax: Math.max(300, step), ymin: Math.min(...lv) * .995, ymax: Math.max(...lv) * 1.005, xl: '訓練步數', yl: 'log loss', ml: 66 });
       g.append(left, right); out.append(g);
       let msg;
       if (!step) msg = '起點是隨機的：24 個點亂成一團，最近鄰是不是同系統，跟瞎猜差不多。按「開始訓練」，模型只看「這個碼的病人有沒有 30 天再入院、有沒有住超過 14 天」。';
@@ -160,7 +160,7 @@
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
       const lcb = h('div'); lcb.append(sub('損失曲線：灰＝訓練、綠＝驗證、虛線＝Logistic 的驗證損失'));
       const ys = hs.flatMap(z => [z.tr, z.va]).concat([L.va]);
-      U.lc(lcb, hs.length ? [{ pts: hs.map((z, i) => [i + 1, z.tr]), color: C.gray, w: 2 }, { pts: hs.map((z, i) => [i + 1, z.va]), color: C.accent, w: 2.4 }, { pts: [[1, L.va], [EPOCHS, L.va]], color: C.amber, w: 1.6, dash: '5 4' }] : [{ pts: [[1, L.va], [EPOCHS, L.va]], color: C.amber, w: 1.6, dash: '5 4' }],
+      U.lc(lcb, hs.length ? [{ pts: hs.map((z, i) => [i + 1, z.tr]), color: C.gray, w: 2 }, { pts: hs.map((z, i) => [i + 1, z.va]), color: C.good, w: 2.4 }, { pts: [[1, L.va], [EPOCHS, L.va]], color: C.amber, w: 1.6, dash: '5 4' }] : [{ pts: [[1, L.va], [EPOCHS, L.va]], color: C.amber, w: 1.6, dash: '5 4' }],
         { w: 460, h: 260, xmin: 1, xmax: EPOCHS, ymin: Math.max(0, Math.min(...ys) - .02), ymax: Math.min(.7, Math.max(...ys) + .02), xl: 'Epoch', yl: 'log loss', legend: [['訓練', C.gray], ['驗證', C.accent], ['Logistic', C.amber, '5 4']], marks: best && hs.length === EPOCHS ? [{ x: best.i + 1, color: C.bad, label: '早停點' }] : [] });
       const rt = h('div'); rt.append(sub('你跑過的實驗（最新在上）'));
       if (!log.length) rt.append(h('div', { style: { fontSize: '13px', color: 'var(--muted)', padding: '8px 0' } }, '還沒有紀錄。建議依序試：①1,400 筆＋32 個＋無 ②200 筆＋64 個＋無 ③200 筆＋64 個＋Dropout ④1,400 筆＋4 個。'));
@@ -212,7 +212,7 @@
     function pool(a, M) { const P = M >> 1, o = new Float32Array(P * P); for (let y = 0; y < P; y++) for (let x = 0; x < P; x++) o[y * P + x] = Math.max(a[2 * y * M + 2 * x], a[2 * y * M + 2 * x + 1], a[(2 * y + 1) * M + 2 * x], a[(2 * y + 1) * M + 2 * x + 1]); return o; }
     function paint(cv, a, M, ink) {
       const ctx = cv.getContext('2d'), sc = cv.width / M, mx = Math.max(1e-6, ...a);
-      for (let i = 0; i < M * M; i++) { const v = ink ? a[i] : a[i] / mx; const r0 = ink ? Math.round(250 - 222 * v) : Math.round(250 - 237 * v), g0 = ink ? Math.round(248 - 212 * v) : Math.round(248 - 141 * v), b0 = ink ? Math.round(244 - 196 * v) : Math.round(244 - 141 * v); ctx.fillStyle = `rgb(${r0},${g0},${b0})`; ctx.fillRect((i % M) * sc, Math.floor(i / M) * sc, Math.ceil(sc), Math.ceil(sc)); }
+      for (let i = 0; i < M * M; i++) { const v = ink ? a[i] : a[i] / mx; const r0 = ink ? Math.round(246 - 226 * v) : Math.round(246 - 232 * v), g0 = ink ? Math.round(249 - 210 * v) : Math.round(249 - 127 * v), b0 = ink ? Math.round(254 - 180 * v) : Math.round(254 - 122 * v); ctx.fillStyle = `rgb(${r0},${g0},${b0})`; ctx.fillRect((i % M) * sc, Math.floor(i / M) * sc, Math.ceil(sc), Math.ceil(sc)); }
     }
     const out = h('div');
     const canvas = h('canvas', { width: 224, height: 224, style: { width: '224px', height: '224px', border: '1px solid var(--line)', borderRadius: '6px', touchAction: 'none', cursor: 'crosshair', imageRendering: 'pixelated' } });
@@ -230,7 +230,7 @@
       const c1 = h('canvas', { width: 104, height: 104, style: { width: '72px', height: '72px', imageRendering: 'pixelated', borderRadius: '4px', flex: 'none' } });
       const c2 = h('canvas', { width: 104, height: 104, style: { width: '72px', height: '72px', imageRendering: 'pixelated', borderRadius: '4px', flex: 'none' } });
       const share = h('div', { style: { fontSize: '12px', fontFamily: 'var(--mono)', color: 'var(--muted)' } });
-      const kg = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3,16px)', gap: '1px', fontSize: '9px', fontFamily: 'var(--mono)', textAlign: 'center' } }, ...K.flat().map(v => h('span', { style: { background: v > 0 ? '#d5ebe8' : v < 0 ? '#f6dcd8' : '#f1efe9' } }, Number.isInteger(v) ? v : '⅑')));
+      const kg = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3,16px)', gap: '1px', fontSize: '9px', fontFamily: 'var(--mono)', textAlign: 'center' } }, ...K.flat().map(v => h('span', { style: { background: v > 0 ? '#d5ebe8' : v < 0 ? '#f6dcd8' : '#eef3fa' } }, Number.isInteger(v) ? v : '⅑')));
       const el = h('div', { style: { border: '1px solid var(--line)', borderRadius: '8px', padding: '8px' } }, h('div', { style: { fontSize: '12.5px', fontWeight: 600, marginBottom: '4px' } }, nm), h('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, kg, c1, c2), h('div', { style: { marginTop: '3px', fontSize: '11px', color: 'var(--muted)' } }, '核 → 卷積＋ReLU（26×26）→ 池化（13×13）'), share);
       maps.append(el); return { nm, K, c1, c2, share };
     });

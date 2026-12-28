@@ -5,7 +5,7 @@
   const C = U.C;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
-  const chip = (t, col, strike) => h('span', { style: { display: 'inline-block', padding: '2px 9px', margin: '3px 4px 3px 0', borderRadius: '999px', fontSize: '13.5px', fontWeight: 600, background: col === 'neg' ? '#e8f0fa' : col === 'pos' ? '#fdecea' : '#eef4f3', color: col === 'neg' ? C.blue : col === 'pos' ? C.bad : C.accent, border: '1px solid ' + (col === 'neg' ? C.blue : col === 'pos' ? C.bad : C.accent), textDecoration: strike ? 'line-through' : 'none' } }, t);
+  const chip = (t, col, strike) => h('span', { style: { display: 'inline-block', padding: '2px 9px', margin: '3px 4px 3px 0', borderRadius: '999px', fontSize: '13.5px', fontWeight: 600, background: col === 'neg' ? '#e8f0fa' : col === 'pos' ? '#fdecea' : '#edf2f9', color: col === 'neg' ? C.blue : col === 'pos' ? C.bad : C.accent, border: '1px solid ' + (col === 'neg' ? C.blue : col === 'pos' ? C.bad : C.accent), textDecoration: strike ? 'line-through' : 'none' } }, t);
 
   /* ========== P07 挽救語序的四階處方（講義第 28 頁） ========== */
   (function () {

@@ -3,8 +3,8 @@
   'use strict';
   const { h, $, S, fmt, C, rng, randn, seg, slider, check } = U;
   U.initModule('m4');
-  const cap = (el, px) => { el.style.maxWidth = px + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
-  const COL = ['#0d6b67', '#b45309', '#2b6cb0', '#7c3aed', '#c0392b', '#2f7d4f'];
+  const cap = (el, px) => { el.style.maxWidth = Math.round(px * 1.25) + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
+  const COL = ['#0e7a84', '#c8561b', '#2c67b5', '#6b49a8', '#bc3838', '#2c7a4b'];
   const row = (...a) => h('div', { class: 'row', style: { marginBottom: '6px' } }, ...a);
   const lbl = t => h('span', { style: { fontSize: '14px', color: 'var(--muted)' } }, t);
   const nt = (t, cls = '') => h('div', { class: 'note ' + cls, style: { fontSize: '14px' } }, t);
@@ -21,8 +21,8 @@
     (o.under || []).forEach(f => f(sv, x, y));
     series.forEach(s => { if (s.pts.length > 1 && !s.dotsOnly) U.s('polyline', { points: s.pts.map(p => `${x(p[0])},${cy(p[1])}`).join(' '), fill: 'none', stroke: s.color || C.accent, 'stroke-width': s.w || 2, 'stroke-dasharray': s.dash || null, opacity: s.op ?? 1 }, sv); if (s.dots) s.pts.forEach(p => U.s('circle', { cx: x(p[0]), cy: cy(p[1]), r: s.r || 3, fill: s.color || C.accent, 'fill-opacity': s.dop ?? .8 }, sv)); });
     (o.marks || []).forEach(mk => { U.s('line', { x1: x(mk.x), x2: x(mk.x), y1: m.t, y2: H - m.b, stroke: mk.color || C.ink, 'stroke-dasharray': '4 3', 'stroke-width': 1.4 }, sv); if (mk.label) U.s('text', { x: x(mk.x) + 4, y: m.t + 26 + (mk.dy || 0), text: mk.label, style: `font-size:11px;fill:${mk.color || C.ink}` }, sv); });
-    if (o.xl) U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: o.xl, style: 'font-size:12px;fill:#5d6774' }, sv);
-    if (o.yl) U.s('text', { x: 12, y: (m.t + H - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`, text: o.yl, style: 'font-size:12px;fill:#5d6774' }, sv);
+    if (o.xl) U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: o.xl, style: 'font-size:12px;fill:#4a5b75' }, sv);
+    if (o.yl) U.s('text', { x: 12, y: (m.t + H - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`, text: o.yl, style: 'font-size:12px;fill:#4a5b75' }, sv);
     if (o.legend) o.legend.forEach(([t, c, d], i) => { const lx = m.l + 8 + i * (o.legW || 92); U.s('line', { x1: lx, x2: lx + 16, y1: m.t + 4, y2: m.t + 4, stroke: c, 'stroke-width': 2.4, 'stroke-dasharray': d || null }, sv); U.s('text', { x: lx + 20, y: m.t + 8, text: t, style: 'font-size:11px' }, sv); });
     (o.over || []).forEach(f => f(sv, x, y)); return { sv, x, y };
   }
@@ -96,8 +96,8 @@
     const sim = (p, rho, M, N = 12000) => { if (rho <= 0) return binom(p, M); if (rho >= 1) return p; const key = [p.toFixed(2), rho.toFixed(1), M].join('|'); return cache[key] ?? (cache[key] = simRaw(p, rho, M, N)); };
     const simRaw = (p, rho, M, N) => { const r = rng(42), th = invNorm(p); let ok = 0; for (let k = 0; k < N; k++) { const z = randn(r); let c = 0; for (let m = 0; m < M; m++) if (Math.sqrt(rho) * z + Math.sqrt(1 - rho) * randn(r) < th) c++; if (c > M / 2) ok++; } return ok / N; };
     function draw() { out.innerHTML = ''; const Ms = [1, 3, 5, 7, 9, 15, 25], cur = sim(p, rho, M);
-      const ser = [0, .3, .7, 1].map((rr, i) => ({ pts: Ms.map(m => [m, sim(p, rr, m)]), color: ['#2f7d4f', '#2b6cb0', '#b45309', '#c0392b'][i], w: 2, dots: true }));
-      const b = h('div'); lc(b, ser, { w: 440, h: 250, xmin: 1, xmax: 25, ymin: .5, ymax: 1, xt: Ms, yfmt: t => Math.round(t * 100) + '%', xl: '成員數', legend: [['ρ = 0', '#2f7d4f'], ['ρ = 0.3', '#2b6cb0'], ['ρ = 0.7', '#b45309'], ['ρ = 1', '#c0392b']], legW: 70, over: [(sv, x, y) => U.s('circle', { cx: x(M), cy: y(cur), r: 7, fill: 'none', stroke: C.ink, 'stroke-width': 2.4 }, sv)] });
+      const ser = [0, .3, .7, 1].map((rr, i) => ({ pts: Ms.map(m => [m, sim(p, rr, m)]), color: ['#2c7a4b', '#2c67b5', '#c8561b', '#bc3838'][i], w: 2, dots: true }));
+      const b = h('div'); lc(b, ser, { w: 440, h: 250, xmin: 1, xmax: 25, ymin: .5, ymax: 1, xt: Ms, yfmt: t => Math.round(t * 100) + '%', xl: '成員數', legend: [['ρ = 0', '#2c7a4b'], ['ρ = 0.3', '#2c67b5'], ['ρ = 0.7', '#c8561b'], ['ρ = 1', '#bc3838']], legW: 70, over: [(sv, x, y) => U.s('circle', { cx: x(M), cy: y(cur), r: 7, fill: 'none', stroke: C.ink, 'stroke-width': 2.4 }, sv)] });
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 460), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '單一成員'), h('div', { class: 'v' }, Math.round(p * 100) + '%')), h('div', null, h('div', { class: 'k' }, `${M} 個成員多數決`), h('div', { class: 'v ' + (cur - p > .05 ? 'good' : '') }, (cur * 100).toFixed(1) + '%'))),
         nt(rho >= .9 ? '錯誤幾乎完全相關：加再多成員也一樣，等於同一個模型投了很多票。' : p < .5 ? '成員比亂猜還差：多數決反而更差。成員至少要「比隨機猜好一點」。' : `錯誤相關 ρ = ${rho}：成員越多越準，但相關越高，越快就不再進步。ρ 是模擬用的共同因素強度；ρ ＝ 0 和 1 用公式算，其餘是 12,000 次模擬，和講義第 12 頁會有小數差。`, rho >= .9 || p < .5 ? 'warn' : '')))); }
     ctl.append(row(slider('成員準確率 p', .45, .9, .05, () => p, v => p = v, draw, v => Math.round(v * 100) + '%'), slider('錯誤相關 ρ', 0, 1, .1, () => rho, v => rho = v, draw, v => (+v).toFixed(1)), slider('成員數', 1, 25, 2, () => M, v => M = v, draw)));
@@ -107,17 +107,6 @@
   // ================= P04 =================
   U.sorter('#w-tax', [['Bagging', '平行', '各自用不同的 bootstrap 樣本獨立訓練。'], ['隨機森林', '平行', 'Bagging＋每次分裂隨機抽特徵。'], ['Extra Trees', '平行', '連分裂點也隨機取。'], ['AdaBoost', '序列', '下一個要知道前一個分錯哪些樣本（調權重）。'], ['Gradient Boosting', '序列', '下一棵擬合前面的殘差。'], ['XGBoost／LightGBM／CatBoost', '序列', 'GBDT 的三大實作。'], ['硬投票／軟投票', '異質', '不同演算法各自預測再投票。'], ['Stacking', '異質', '第二層只用第一層的「預測值」。']], ['平行', '序列', '異質'], '平行主要降低變異；序列主要降低偏誤；異質要看成員怎麼搭配。');
   $('#w-tax').append(h('div', { class: 'tscroll', style: { marginTop: '10px' } }, h('table', { class: 'dt' }, h('tr', null, ['方法', '抽樣本', '抽特徵', '分裂點', '特點'].map(c => h('th', null, c))), [['Bagging', '有放回抽樣', '全部使用', '找最佳', '最基本；可搭配任何模型'], ['隨機森林', '有放回抽樣', '每次分裂隨機抽（常用 √p；AI Studio 預設 log₂p＋1）', '在抽到的特徵中找最佳', '多樣性更高；分類問題預設起點'], ['Extra Trees', '通常用全部資料', '每次分裂隨機抽', '隨機取，不找最佳', '更快、變異更低，偏誤略高']].map(r => h('tr', null, r.map((v, j) => h('td', { style: { fontWeight: j ? 400 : 600 } }, v)))))));
-  (function () {
-    const LEC = [4, 10, 9, 3, 6, 10, 8, 10, 2, 10]; let n = 10, seed = 1, lec = true; const ctl = h('div'), out = h('div');
-    function draw() { out.innerHTML = ''; const r = rng(seed * 13 + n), cnt = new Array(n).fill(0); if (lec) LEC.forEach(v => cnt[v - 1]++); else for (let i = 0; i < n; i++) cnt[Math.floor(r() * n)]++; const oob = cnt.filter(c => !c).length / n, th = (1 - 1 / n) ** n;
-      let avg = 0; const r2 = rng(99 + n); for (let k = 0; k < 200; k++) { const c = new Array(n).fill(0); for (let i = 0; i < n; i++) c[Math.floor(r2() * n)]++; avg += c.filter(v => !v).length / n; } avg /= 200;
-      const grid = h('div', { style: { display: 'grid', gridTemplateColumns: `repeat(${n <= 30 ? 10 : 20},1fr)`, gap: '3px', maxWidth: n <= 30 ? '420px' : '560px' } }, n <= 100 ? cnt.map((c, i) => h('div', { title: `第 ${i + 1} 筆：被抽中 ${c} 次`, style: { aspectRatio: '1', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: n <= 30 ? '12px' : '9px', fontFamily: 'var(--mono)', background: c ? `rgba(13,107,103,${.25 + Math.min(c, 4) * .18})` : '#fff', border: c ? '1px solid transparent' : '1.5px dashed var(--amber)', color: c > 1 ? '#fff' : 'var(--ink)' } }, c || '')) : []);
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, n <= 100 ? h('div', null, ttl(lec ? '講義範例：依序抽到 ' + LEC.map(v => '#' + v).join('、') : '這一次抽樣'), h('div', { style: { fontSize: '13px', color: 'var(--muted)', margin: '2px 0 6px' } }, '每格是一筆資料（由 #1 開始），數字是被抽中幾次；虛線框是沒被抽到的 OOB'), grid) : nt('n = 1000 時格子太多，只顯示統計結果。'),
-        h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '這次 OOB 比例'), h('div', { class: 'v' }, (oob * 100).toFixed(1) + '%')), h('div', null, h('div', { class: 'k' }, '200 次平均'), h('div', { class: 'v' }, (avg * 100).toFixed(1) + '%')), h('div', null, h('div', { class: 'k' }, '(1 − 1/n)ⁿ'), h('div', { class: 'v' }, (th * 100).toFixed(1) + '%'))),
-          nt(`n → ∞ 時 (1 − 1/n)ⁿ → 1/e ≈ 36.8%。每棵樹都有約三分之一的資料沒看過，可以拿來當驗證資料（OOB）。Python 設 oob_score=True；AI Studio 官方文件的輸出沒有列 OOB，請用 Cross Validation。`)))); }
-    ctl.append(row(lbl('資料筆數 n'), seg([[10, '10'], [30, '30'], [100, '100'], [1000, '1000']], () => n, v => { n = v; lec = false; }, draw), h('button', { class: 'btn primary sm', onclick: () => { lec = false; seed++; draw(); } }, '再抽一次'), h('button', { class: 'btn sm', onclick: () => { n = 10; lec = true; ctl.querySelectorAll('.seg button').forEach((b, j) => b.classList.toggle('on', j === 0)); draw(); } }, '↺ 講義範例')));
-    $('#w-boot').append(ctl, out); draw();
-  })();
   (function () {
     const gen = (r, N) => Array.from({ length: N }, () => { const x = [r() * 9, r() * 9], d = Math.hypot(x[0] - 4.5, x[1] - 4.5), sc = 2.6 - d + .35 * Math.sin(2.2 * x[0]); let y = sc > 0 ? 1 : 0; if (r() < .12) y = 1 - y; return { x, y }; });
     const R = rng(404), TE = gen(R, 700), TR = Array.from({ length: 10 }, () => gen(R, 110));
@@ -142,33 +131,6 @@
 
   // ================= P05 AdaBoost =================
   (function () {
-    let W = [[0, 1, 2], [3, 4, 5], [6, 7]], ed = 0; const ctl = h('div'), out = h('div');
-    const run = () => { let w = new Array(10).fill(.1); const hist = [{ w: w.slice() }];
-      for (let t = 0; t < 3; t++) { const wr = new Set(W[t]), eps = S.sum(W[t].map(i => w[i])); if (eps <= 0 || eps >= .5) { hist.push({ eps, bad: true, w: w.slice(), wr }); break; } const a = .5 * Math.log((1 - eps) / eps), before = w.slice();
-        w = w.map((v, i) => v * Math.exp(wr.has(i) ? a : -a)); const z = S.sum(w); w = w.map(v => v / z); hist.push({ eps, a, w: w.slice(), before, wr }); }
-      return hist; };
-    function draw() { out.innerHTML = ''; const H = run(), ok = H.every(x => !x.bad);
-      const maxW = Math.max(.3, ...H.flatMap(st => st.w));
-      const yHi = Math.ceil(maxW * 10) / 10, yTicks = [0, yHi / 3, yHi * 2 / 3, yHi];
-      const g = h('div', { class: 'g4-tabs', style: { gap: '8px' } });
-      H.forEach((st, k) => { const b = h('div'), sv = U.svgBox(b, 200, 150), y = U.scale(0, yHi, 120, 10), bw = 17; yTicks.forEach(t => { U.s('line', { x1: 22, x2: 198, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: 19, y: y(t) + 4, 'text-anchor': 'end', text: t.toFixed(1), style: 'font-size:9px' }, sv); });
-        st.w.forEach((v, i) => { const wrong = st.wr && st.wr.has(i); U.s('rect', { x: 25 + i * bw, y: y(v), width: bw - 3, height: y(0) - y(v), fill: wrong ? C.bad : C.accent, rx: 2 }, sv); U.s('text', { x: 25 + i * bw + (bw - 3) / 2, y: 134, 'text-anchor': 'middle', text: i + 1, style: 'font-size:9px' }, sv); });
-        g.append(h('div', null, h('b', { style: { fontSize: '13px' } }, k ? `第 ${k} 輪後` : '初始：每筆一樣重'), b, h('div', { class: 'mono', style: { fontSize: '12px', color: 'var(--muted)' } }, k ? (st.bad ? `ε = ${st.eps.toFixed(3)} → 停止` : `ε = ${st.eps.toFixed(3)}　α = ${st.a.toFixed(3)}`) : 'w = 1/10 = 0.100'))); });
-      const lines = [h('div', null, '【初始】每筆權重 w = 1/10 = 0.100')]; H.slice(1).forEach((st, k) => { const ws = [...st.wr].map(i => i + 1).join(', ');
-        if (st.bad) { lines.push(h('div', { style: { color: 'var(--bad)' } }, `【第 ${k + 1} 輪】分錯 {${ws}}，ε = ${st.eps.toFixed(4)}：${st.eps <= 0 ? '全對，α 無限大——一個分類器就完美，不需要 Boosting' : 'ε ≥ 0.5，比亂猜還差，AdaBoost 會丟棄這個分類器'}。`)); return; }
-        const i0 = [...st.wr][0], j0 = [...Array(10).keys()].find(i => !st.wr.has(i));
-        lines.push(h('div', null, `【第 ${k + 1} 輪】h${k + 1} 分錯 {${ws}}：ε = ${[...st.wr].map(i => st.before[i].toFixed(4)).join(' + ')} = ${st.eps.toFixed(4)}；α = 0.5 × ln(${(1 - st.eps).toFixed(4)} / ${st.eps.toFixed(4)}) = ${st.a.toFixed(4)}`), h('div', { style: { paddingLeft: '1.2em', color: 'var(--muted)' } }, `→ 分錯者 ${st.before[i0].toFixed(4)} → ${st.w[i0].toFixed(4)}（×${(st.w[i0] / st.before[i0]).toFixed(2)}）；分對者 ${st.before[j0].toFixed(4)} → ${st.w[j0].toFixed(4)}`)); });
-      const AL = H.slice(1).filter(x => !x.bad), score = [...Array(10).keys()].map(i => S.sum(AL.map(st => st.wr.has(i) ? -st.a : st.a))), fw = score.map((s, i) => s > 0 ? null : i + 1).filter(Boolean);
-      if (ok) lines.push(h('div', { style: { marginTop: '4px', fontWeight: 700 } }, `【最終】H(x) = sign( ${AL.map((st, k) => `${st.a.toFixed(4)}·h${k + 1}`).join(' + ')} )`));
-      const sel = h('div', { class: 'row', style: { gap: '4px' } }, lbl(`點樣本切換「第 ${ed + 1} 輪分錯」：`), [...Array(10).keys()].map(i => { const on = W[ed].includes(i); const b = h('button', { class: 'btn sm' + (on ? '' : ''), style: on ? { background: 'var(--bad)', color: '#fff', borderColor: 'var(--bad)' } : {} }, i + 1); b.onclick = () => { W[ed] = on ? W[ed].filter(x => x !== i) : [...W[ed], i].sort((a, b) => a - b); draw(); }; return b; }));
-      const exIdx = fw.length ? fw[0] - 1 : -1;
-      const exExpr = exIdx >= 0 ? AL.map(st => `${st.wr.has(exIdx) ? '−' : '+'}${st.a.toFixed(3)}`).join(' ') : '';
-      out.append(sel, g, h('div', { class: 'note', style: { fontFamily: 'var(--mono)', fontSize: '13px' } }, lines),
-        ok ? nt(fw.length ? `最終投票：樣本 ${fw.join('、')} 的加權票 ≤ 0，仍被 H(x) 判錯。例如樣本 ${exIdx + 1}：${exExpr} = ${score[exIdx].toFixed(3)}。三輪還不夠，實務上會繼續加分類器。錯誤率一輪比一輪低，只是這個例子剛好如此。` : '最終加權投票把十筆都判對了：每一筆被分錯的那一輪，都被其他輪的票數蓋過。', fw.length ? 'warn' : '') : ''); }
-    ctl.append(row(lbl('編輯'), seg([[0, '第 1 輪'], [1, '第 2 輪'], [2, '第 3 輪']], () => ed, v => ed = v, draw), h('button', { class: 'btn sm', onclick: () => { W = [[0, 1, 2], [3, 4, 5], [6, 7]]; draw(); } }, '↺ 講義例子')));
-    $('#w-ada').append(ctl, out); draw();
-  })();
-  (function () {
     const gen = (r, N) => Array.from({ length: N }, () => { const x = [r() * 9, r() * 9]; let y = (x[1] > 1.2 + .55 * x[0] + 1.2 * Math.sin(x[0])) ? 1 : 0; if (r() < .06) y = 1 - y; return { x, y }; });
     const R = rng(55), TR = gen(R, 120), TE = gen(R, 600), yy = TR.map(p => p.y ? 1 : -1);
     const stump = w => { let best = null; [0, 1].forEach(j => { const s = TR.map((p, i) => i).sort((a, b) => TR[a].x[j] - TR[b].x[j]); let wl = 0; const tot = S.sum(TR.map((p, i) => yy[i] * w[i]));
@@ -189,26 +151,6 @@
   })();
 
   // ================= P06 梯度提升 =================
-  (function () {
-    const f = x => Math.sin(x) * 1.2 + .25 * x, r = rng(606), mk = N => Array.from({ length: N }, () => { const x = r() * 10; return [x, f(x) + .45 * randn(r)]; });
-    const TR = mk(60), VA = mk(80), Ys = TR.map(p => p[1]), m0 = S.mean(Ys);
-    const rtree = (X, R, d) => { if (d === 0 || X.length < 4) return { v: S.mean(R) }; const id = X.map((_, i) => i).sort((a, b) => X[a] - X[b]); let best = null, sl = 0, sl2 = 0; const st = S.sum(R), st2 = S.sum(R.map(v => v * v)), n = R.length;
-      for (let k = 0; k < n - 1; k++) { const v = R[id[k]]; sl += v; sl2 += v * v; if (k < 1 || X[id[k]] === X[id[k + 1]]) continue; const nl = k + 1, nr = n - nl, sse = sl2 - sl * sl / nl + (st2 - sl2) - (st - sl) ** 2 / nr; if (!best || sse < best.sse) best = { sse, t: (X[id[k]] + X[id[k + 1]]) / 2 }; }
-      if (!best) return { v: S.mean(R) }; const L = [], RR = [], LX = [], RX = []; X.forEach((x, i) => x <= best.t ? (LX.push(x), L.push(R[i])) : (RX.push(x), RR.push(R[i]))); return { t: best.t, l: rtree(LX, L, d - 1), r: rtree(RX, RR, d - 1) }; };
-    const tp = (t, x) => { while (t.t != null) t = x <= t.t ? t.l : t.r; return t.v; };
-    const cache = {}, MAXN = 300; const fit = (lr, d) => { const key = lr + '|' + d; if (cache[key]) return cache[key]; const X = TR.map(p => p[0]); let F = TR.map(() => m0), Fv = VA.map(() => m0); const trees = [], tr = [], va = [];
-      for (let m = 1; m <= MAXN; m++) { const res = Ys.map((y, i) => y - F[i]), t = rtree(X, res, d); trees.push(t); F = F.map((v, i) => v + lr * tp(t, X[i])); Fv = Fv.map((v, i) => v + lr * tp(t, VA[i][0])); tr.push(S.mean(F.map((v, i) => (v - Ys[i]) ** 2))); va.push(S.mean(Fv.map((v, i) => (v - VA[i][1]) ** 2))); }
-      return cache[key] = { trees, tr, va, best: va.indexOf(Math.min(...va)) + 1 }; };
-    let lr = .1, d = 2, n = 20; const ctl = h('div'), out = h('div');
-    function draw() { out.innerHTML = ''; const R = fit(lr, d), G = Array.from({ length: 101 }, (_, i) => i / 10), pred = x => m0 + lr * S.sum(R.trees.slice(0, n).map(t => tp(t, x)));
-      const a = h('div'); lc(a, [{ pts: VA.map(p => [p[0], p[1]]), dots: true, dotsOnly: true, color: '#c9ced4', r: 2.5 }, { pts: TR.map(p => [p[0], p[1]]), dots: true, dotsOnly: true, color: C.blue, r: 3 }, { pts: G.map(x => [x, f(x)]), color: C.ink, w: 1.5, dash: '5 4' }, { pts: G.map(x => [x, pred(x)]), color: C.bad, w: 2.6 }], { w: 400, h: 260, xmin: 0, xmax: 10, ymin: -2, ymax: 4.5, xl: 'x', legend: [['訓練點', C.blue], ['真實關係', C.ink, '5 4'], [`${n} 棵的預測`, C.bad]], legW: 96 });
-      const b = h('div'), mx = Math.max(R.va[0], R.tr[0]) * 1.05; lc(b, [{ pts: R.tr.map((v, i) => [i + 1, v]), color: C.accent }, { pts: R.va.map((v, i) => [i + 1, v]), color: C.bad }], { w: 360, h: 260, xmin: 1, xmax: MAXN, ymin: 0, ymax: Math.min(mx, 2.5), xl: '棵數', yl: 'MSE', marks: [{ x: n, color: C.amber, label: '目前' }, { x: R.best, color: C.good, label: '早停點', dy: 14 }], legend: [['訓練誤差', C.accent], ['驗證誤差', C.bad]] });
-      const over = n > R.best * 1.6 && R.va[n - 1] > R.va[R.best - 1] * 1.08, under = n < R.best * .4;
-      const msg = under ? `只有 ${n} 棵、學習率 ${lr}：每棵只補一點點殘差，還沒走到——欠擬合。` : over ? `已經過了早停點（第 ${R.best} 棵）：訓練誤差還在降，驗證誤差卻回升——開始擬合雜訊。` : `接近早停點（第 ${R.best} 棵）。學習率 ${lr} 時最佳棵數約 ${R.best}；把學習率減半，需要的樹大約加倍（講義第 22 頁的曲線是示意，棵數和這裡不同）。`;
-      out.append(h('div', { class: 'grid2' }, h('div', null, ttl('預測曲線'), cap(a, 420)), h('div', null, ttl('誤差曲線（綠線＝驗證誤差最低點）'), cap(b, 380))), h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '訓練 MSE'), h('div', { class: 'v' }, R.tr[n - 1].toFixed(3))), h('div', null, h('div', { class: 'k' }, '驗證 MSE'), h('div', { class: 'v ' + (over ? 'bad' : '') }, R.va[n - 1].toFixed(3))), h('div', null, h('div', { class: 'k' }, '早停建議棵數'), h('div', { class: 'v good' }, R.best))), nt(msg, over || under ? 'warn' : '')); }
-    ctl.append(row(lbl('學習率'), seg([[.05, '0.05'], [.1, '0.1'], [.3, '0.3'], [1, '1.0']], () => lr, v => lr = v, draw), lbl('樹深'), seg([[1, '1（樁）'], [2, '2'], [4, '4']], () => d, v => d = v, draw), slider('棵數', 1, MAXN, 1, () => n, v => n = v, draw)));
-    $('#w-gb').append(ctl, out); draw();
-  })();
   (function () {
     const tree = (sv, ox, edges, leafs, hl) => { edges.forEach(([a, b]) => U.s('line', { x1: ox + a[0], y1: a[1], x2: ox + b[0], y2: b[1], stroke: '#8a929c', 'stroke-width': 1.6 }, sv)); const nodes = new Map(); edges.forEach(([a, b]) => { nodes.set(a.join(), a); nodes.set(b.join(), b); });
       nodes.forEach(p => { const leaf = leafs.some(l => l[0] === p[0] && l[1] === p[1]); U.s('circle', { cx: ox + p[0], cy: p[1], r: 7, fill: leaf ? '#fff' : (hl && hl.some(q => q[0] === p[0] && q[1] === p[1]) ? C.amber : C.accent), stroke: C.accent, 'stroke-width': 2 }, sv); }); };

@@ -35,7 +35,7 @@
       // 左：交易清單
       T(sv, 10, 18, '處方（最低支持度＝出現 2 次）', { fs: 12, w: 700, c: 'var(--muted)' });
       TX.forEach((t, i) => { const y = 28 + i * 33, cur = step >= 2 && step <= 11 && i === step - 2, done = step >= 2 && i < step - 2 || step === 12;
-        R(sv, 10, y, 300, 28, { f: cur ? '#fdf1e2' : done ? '#f4faf9' : '#fff', st: cur ? C.amber : C.line, sw: cur ? 2 : 1 }); T(sv, 20, y + 19, `T${i + 1}`, { fs: 11.5, w: 700, c: 'var(--muted)' });
+        R(sv, 10, y, 300, 28, { f: cur ? '#fdf0e7' : done ? '#f4faf9' : '#fff', st: cur ? C.amber : C.line, sw: cur ? 2 : 1 }); T(sv, 20, y + 19, `T${i + 1}`, { fs: 11.5, w: 700, c: 'var(--muted)' });
         const items = step >= 1 ? sortTx(t).concat(t.filter(x => cnt[x] < MIN)) : t; let x = 56;
         items.forEach(it => { const bad = cnt[it] < MIN && step >= 1; const w = it.length * 13 + 14; R(sv, x, y + 5, w, 18, { f: bad ? '#fff' : (COLS[it] || C.gray), st: bad ? C.bad : 'none', rx: 9, dash: bad ? '3 2' : null }); T(sv, x + w / 2, y + 18, it, { a: 'middle', fs: 11.5, w: 600, c: bad ? C.bad : '#fff' }); if (bad) L(sv, x + 2, y + 14, x + w - 2, y + 14, { c: C.bad, w: 1.5 }); x += w + 6; }); });
       if (step === 1 || step >= 2) { // 計數
@@ -48,7 +48,7 @@
         const ox = 340, ow = 470, oy = 200, dy = 46; const X = v => ox + (nLeaf === 1 ? ow / 2 : 30 + v / (nLeaf - 1) * (ow - 60)), Y = d => oy + d * dy;
         T(sv, ox, oy - 14, 'FP 前綴樹（共用的前綴只存一次）', { fs: 12, w: 700, c: 'var(--muted)' });
         const walk = (nd, f) => { f(nd); nd.ch.forEach(c => walk(c, f)); };
-        walk(root, nd => nd.ch.forEach(c => L(sv, X(nd.x), Y(nd.d) + 12, X(c.x), Y(c.d) - 12, { c: last.includes(c) && step <= 11 ? C.amber : C.line2 || '#d3ccbe', w: last.includes(c) && step <= 11 ? 2.5 : 1.5 })));
+        walk(root, nd => nd.ch.forEach(c => L(sv, X(nd.x), Y(nd.d) + 12, X(c.x), Y(c.d) - 12, { c: last.includes(c) && step <= 11 ? C.amber : C.line2 || '#cdd8e8', w: last.includes(c) && step <= 11 ? 2.5 : 1.5 })));
         walk(root, nd => { const hl = last.includes(nd) && step <= 11; if (nd.name === 'root') { R(sv, X(nd.x) - 26, Y(0) - 12, 52, 24, { f: C.ink, st: C.ink, rx: 12 }); T(sv, X(nd.x), Y(0) + 5, 'root', { a: 'middle', fs: 11.5, w: 700, c: '#fff' }); return; }
           const lab = `${nd.name}:${nd.n}`, w = lab.length * 11 + 14; R(sv, X(nd.x) - w / 2, Y(nd.d) - 12, w, 24, { f: COLS[nd.name], st: hl ? C.ink : 'none', sw: hl ? 2.5 : 0, rx: 12 }); T(sv, X(nd.x), Y(nd.d) + 5, lab, { a: 'middle', fs: 12, w: 700, c: '#fff' }); });
         const nodes = (() => { let c = 0; walk(root, () => c++); return c - 1; })(), items = TX.slice(0, k).reduce((a, t) => a + sortTx(t).length, 0);
@@ -76,7 +76,7 @@
       out.append(h('div', { class: 'row' }, U.slider('漏報一位（FN）的代價', 10, 400, 10, () => cfn, v => cfn = v, draw), U.slider('誤報一次（FP）的代價', 1, 50, 1, () => cfp, v => cfp = v, draw)));
       const ps = cfp / (cfp + cfn);
       const W = 820, H = 150; const hold = box(); const sv = svgBox(hold, W, H); out.append(hold);
-      const X = U.scale(0, 1, 40, 790); R(sv, 40, 50, 750, 24, { f: '#ebe7de', st: 'none', rx: 4 }); R(sv, X(ps), 50, X(1) - X(ps), 24, { f: 'rgba(192,57,43,.25)', st: 'none', rx: 0 });
+      const X = U.scale(0, 1, 40, 790); R(sv, 40, 50, 750, 24, { f: '#eef3fa', st: 'none', rx: 4 }); R(sv, X(ps), 50, X(1) - X(ps), 24, { f: 'rgba(192,57,43,.25)', st: 'none', rx: 0 });
       [0, .25, .5, .75, 1].forEach(t => T(sv, X(t), 92, (t * 100) + '%', { a: 'middle', fs: 11, c: 'var(--muted)' }));
       L(sv, X(.5), 40, X(.5), 82, { c: C.gray, dash: '4 3', w: 2 }); T(sv, X(.5), 34, '預設門檻 0.5', { a: 'middle', fs: 11.5, c: 'var(--muted)' });
       L(sv, X(ps), 30, X(ps), 82, { c: C.bad, w: 3 }); T(sv, X(ps) + 6, 22, `p* ＝ ${cfp} ÷ (${cfp} ＋ ${cfn}) ＝ ${fmt(ps * 100, 1)}%`, { fs: 13, w: 700, c: C.bad });
@@ -91,7 +91,7 @@
       out.append(h('div', { class: 'row' }, U.slider('少數類權重 w', 1, 30, 1, () => w, v => w = v, draw, v => v + ' 倍'), U.slider('病人的真實風險', .01, .3, .01, () => p0, v => p0 = v, draw, v => (v * 100).toFixed(0) + '%')));
       const pw = w * p0 / (w * p0 + 1 - p0);
       const W2 = 820, H2 = 128; const hold2 = box(); const sv2 = svgBox(hold2, W2, H2); out.append(hold2);
-      R(sv2, 40, 46, 750, 20, { f: '#ebe7de', st: 'none', rx: 4 });
+      R(sv2, 40, 46, 750, 20, { f: '#eef3fa', st: 'none', rx: 4 });
       [[p0, C.accent, '真實風險 ' + fmt(p0 * 100, 0) + '%', 30], [pw, C.amber, '加權後模型說 ' + fmt(pw * 100, 0) + '%', 92], [ps, C.bad, '最佳門檻 p* ' + fmt(ps * 100, 1) + '%', 118]].forEach(([v, c, t, ty]) => { L(sv2, X(v), 40, X(v), 72, { c, w: 3 }); T(sv2, Math.max(60, X(v)), ty, t, { a: X(v) < 60 ? 'start' : 'middle', fs: 12, w: 700, c }); });
       out.append(note(`漏報代價 ${cfn}、誤報 ${cfp} 時，最佳門檻只有 ${fmt(ps * 100, 1)}%，遠低於預設的 50%。但若訓練時把少數類權重放大 ${w} 倍，真實風險 ${fmt(p0 * 100, 0)}% 的病人會被模型報成 ${fmt(pw * 100, 0)}%——再拿去跟 p* 比，等於把代價算了兩次。落地三步：訓練模型排高低 → 在獨立校準集做 Platt 校準 → 依代價定門檻 p*。`));
       out.append(src('預設代價（漏報 200、誤報 3）取自講義 M4 第 47–48 頁的 1,000 人敗血症預警例。加權後機率依勝算乘以 w 換算。'));

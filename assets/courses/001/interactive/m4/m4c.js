@@ -58,7 +58,7 @@
       const tot = S.sum(imp) || 1;
       const items = F.map((n, j) => ({ n, v: imp[j] / tot })).sort((a, b) => b.v - a.v);
       const gg = h('div', { style: { display: 'grid', gridTemplateColumns: '84px 1fr 46px', gap: '5px 8px', alignItems: 'center', fontSize: '12.5px' } });
-      items.forEach(it => gg.append(h('div', { style: { textAlign: 'right' } }, it.n), h('div', { style: { background: '#efece5', borderRadius: '4px' } }, h('i', { style: { display: 'block', height: '15px', borderRadius: '4px', background: C.blue, width: (it.v * 100 / (items[0].v || 1)) + '%', transition: 'width .3s' } })), h('div', { style: { fontFamily: 'var(--mono)' } }, Math.round(it.v * 100) + '%')));
+      items.forEach(it => gg.append(h('div', { style: { textAlign: 'right' } }, it.n), h('div', { style: { background: '#e3eaf4', borderRadius: '4px' } }, h('i', { style: { display: 'block', height: '15px', borderRadius: '4px', background: C.blue, width: (it.v * 100 / (items[0].v || 1)) + '%', transition: 'width .3s' } })), h('div', { style: { fontFamily: 'var(--mono)' } }, Math.round(it.v * 100) + '%')));
       im.append(gg); g.append(lc, im); out.append(g);
       let msg = '按開始，看驗證損失（綠線）先降後升的那個轉折——那就是早停點。';
       if (M >= 20) msg = lr >= 1 ? '學習率 1.0：前幾棵就把訓練損失壓下去，但驗證損失很快就回升——每一步走太大，記住了雜訊。' : depth === 6 ? '每棵深度 6：單棵樹本身就很複雜，沒長幾棵就開始過擬合。GBDT 的精神是「很多棵淺樹」。' : `學習率 ${lr}、深度 ${depth}：驗證損失在第 ${bestV.m} 棵左右最低，之後的樹只是在記住訓練集——實務上就用早停。重要性前三名是 ${items.slice(0, 3).map(i => i.n).join('、')}。注意兩件事：白蛋白 < 3.2、eGFR < 30 才陡升的「門檻效應」是樹模型比 Logistic 擅長抓的；而年齡這種切點很多的連續欄位，分裂增益型的重要性容易被高估（M9 會談更穩健的 permutation importance）。`;
@@ -116,7 +116,7 @@
       const W = 920, Hh = 330, ml = 60, sv = U.svgBox(chart, W, Hh), x = U.scale(0, T, ml, W - 10);
       const rows = [['心跳 HR', HR, 50, 140, C.bad], ['血氧 SpO₂', SP, 68, 100, C.blue], ['呼吸 RR', RR, 8, 36, C.accent]];
       EV.forEach(e => U.s('rect', { x: x(e.a), y: 4, width: Math.max(3, x(e.b) - x(e.a)), height: Hh - 30, fill: e.color, opacity: .1 }, sv));
-      for (let d = 0; d <= 3; d++) { U.s('line', { x1: x(d * 144), x2: x(d * 144), y1: 4, y2: Hh - 26, stroke: '#e2ddd2' }, sv); U.s('text', { x: x(d * 144), y: Hh - 10, 'text-anchor': 'middle', text: `第 ${d * 24} 小時`, style: 'font-size:11px;fill:#8a929c' }, sv); }
+      for (let d = 0; d <= 3; d++) { U.s('line', { x1: x(d * 144), x2: x(d * 144), y1: 4, y2: Hh - 26, stroke: '#cdd8e8' }, sv); U.s('text', { x: x(d * 144), y: Hh - 10, 'text-anchor': d === 3 ? 'end' : d ? 'middle' : 'start', text: `第 ${d * 24} 小時`, style: 'font-size:11px;fill:#8a929c' }, sv); }
       rows.forEach(([n, a, lo, hi, col], k) => { const y0 = 8 + k * 100, y = U.scale(lo, hi, y0 + 90, y0);
         U.s('text', { x: ml - 6, y: y0 + 48, 'text-anchor': 'end', text: n, style: `font-size:11.5px;fill:${col};font-weight:600` }, sv);
         U.s('polyline', { points: a.slice(0, cur).map((v, t) => `${x(t)},${y(Math.max(lo, Math.min(hi, v)))}`).join(' '), fill: 'none', stroke: col, 'stroke-width': 1.4 }, sv); });
@@ -180,11 +180,11 @@
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
       const sc = h('div'); sc.append(sub('每個點是一條規則：橫軸 support、縱軸 confidence、大小與顏色是 lift（點一下看說明）'));
       const all = RULES.filter(r => r.c >= 5);
-      U.scatter(sc, all.map(r => { const ok = r.sup >= minS && r.conf >= minC; return { x: r.sup, y: r.conf, r: Math.min(10, 2 + r.lift * 1.6), c: !ok ? '#d6d1c6' : r.lift >= 1.5 ? C.good : r.lift >= 1 ? C.amber : C.bad, op: ok ? .8 : .5, stroke: sel && r.a === sel.a && r.b === sel.b ? C.ink : null }; }),
+      U.scatter(sc, all.map(r => { const ok = r.sup >= minS && r.conf >= minC; return { x: r.sup, y: r.conf, r: Math.min(10, 2 + r.lift * 1.6), c: !ok ? '#e3eaf4' : r.lift >= 1.5 ? C.good : r.lift >= 1 ? C.amber : C.bad, op: ok ? .8 : .5, stroke: sel && r.a === sel.a && r.b === sel.b ? C.ink : null }; }),
         { w: 440, h: 320, xmin: 0, xmax: .35, ymin: 0, ymax: 1, xlabel: 'support', ylabel: 'confidence',
           over: [(sv, x, y) => { U.s('line', { x1: x(minS), x2: x(minS), y1: y(0), y2: y(1), stroke: C.ink, 'stroke-dasharray': '4 3' }, sv); U.s('line', { x1: x(0), x2: x(.35), y1: y(minC), y2: y(minC), stroke: C.ink, 'stroke-dasharray': '4 3' }, sv);
             all.forEach(r => { const c = U.s('circle', { cx: x(r.sup), cy: y(r.conf), r: 9, fill: 'transparent', style: 'cursor:pointer' }, sv); c.addEventListener('click', () => { sel = r; draw(); }); }); }] });
-      sc.append(h('div', { class: 'row', style: { gap: '12px', fontSize: '12px', color: 'var(--muted)' } }, ...[[C.good, 'lift ≥ 1.5'], [C.amber, '1–1.5'], [C.bad, '< 1（負相關）'], ['#d6d1c6', '沒通過門檻']].map(([c, t]) => h('span', null, h('i', { style: { display: 'inline-block', width: '9px', height: '9px', borderRadius: '50%', background: c, marginRight: '4px' } }), t))));
+      sc.append(h('div', { class: 'row', style: { gap: '12px', fontSize: '12px', color: 'var(--muted)' } }, ...[[C.good, 'lift ≥ 1.5'], [C.amber, '1–1.5'], [C.bad, '< 1（負相關）'], ['#e3eaf4', '沒通過門檻']].map(([c, t]) => h('span', null, h('i', { style: { display: 'inline-block', width: '9px', height: '9px', borderRadius: '50%', background: c, marginRight: '4px' } }), t))));
       const tb = h('table', { class: 'dt', style: { fontSize: '12.5px' } }, h('tr', null, ['規則', 'support', 'conf', 'lift'].map(t => h('th', null, t))));
       rs.slice(0, 10).forEach(r => { const tr = h('tr', { style: { cursor: 'pointer', background: sel === r ? 'var(--accent-soft)' : r.lift < 1 ? 'var(--bad-soft)' : null } }, h('td', null, `${r.a} → ${r.b}`), h('td', { style: { fontFamily: 'var(--mono)' } }, r.sup.toFixed(3)), h('td', { style: { fontFamily: 'var(--mono)' } }, r.conf.toFixed(2)), h('td', { style: { fontFamily: 'var(--mono)', fontWeight: 700, color: r.lift >= 1.5 ? C.good : r.lift < 1 ? C.bad : C.amber } }, r.lift.toFixed(2))); tr.onclick = () => { sel = r; draw(); }; tb.append(tr); });
       g.append(sc, h('div', null, sub(`排序後前 10 條（共 ${rs.length} 條）`), h('div', { class: 'tscroll' }, tb))); out.append(g);

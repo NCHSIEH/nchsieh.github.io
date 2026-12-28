@@ -3,7 +3,7 @@
   'use strict';
   const { h, $, S, C, rng, randn, seg, slider, check, lc } = U;
   U.initModule('m5');
-  const cap = (el, px) => { el.style.maxWidth = px + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
+  const cap = (el, px) => { el.style.maxWidth = Math.round(px * 1.2) + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
   const row = (...a) => h('div', { class: 'row', style: { marginBottom: '6px' } }, ...a);
   const lbl = t => h('span', { style: { fontSize: '14px', color: 'var(--muted)' } }, t);
   const nt = (t, cls = '') => h('div', { class: 'note ' + cls, style: { fontSize: '14px' } }, t);
@@ -56,23 +56,6 @@
   })();
 
   // ================= P03 前向傳播 =================
-  (function () {
-    const P = { x: [.8, 1.2, .5], w1: [.5, -.3, .8], b1: .1, w2: [.2, .6, -.4], b2: -.2, v: [1.2, -.7], c: .3, y: 1 }; const ctl = h('div'), out = h('div');
-    function draw() { out.innerHTML = ''; const z1 = P.w1.reduce((s, w, i) => s + w * P.x[i], P.b1), z2 = P.w2.reduce((s, w, i) => s + w * P.x[i], P.b2), h1 = Math.max(0, z1), h2 = Math.max(0, z2), zo = P.v[0] * h1 + P.v[1] * h2 + P.c, p = sig(zo), L = -(P.y ? Math.log(p) : Math.log(1 - p));
-      const sv0 = h('div'), sv = U.svgBox(sv0, 640, 250), IN = [[70, 50], [70, 125], [70, 200]], HD = [[320, 80], [320, 170]], OU = [560, 125], nm = ['年齡（標準化）', '住院天數', '共病數'];
-      IN.forEach((a, i) => HD.forEach((b, j) => { const w = (j ? P.w2 : P.w1)[i]; U.s('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: w >= 0 ? C.accent : C.bad, 'stroke-width': 1 + Math.abs(w) * 3, opacity: .7 }, sv); U.s('text', { x: a[0] + (b[0] - a[0]) * .32, y: a[1] + (b[1] - a[1]) * .32 - 4, text: w, style: 'font-size:11px;font-weight:600' }, sv); }));
-      HD.forEach((b, j) => { U.s('line', { x1: b[0], y1: b[1], x2: OU[0], y2: OU[1], stroke: P.v[j] >= 0 ? C.accent : C.bad, 'stroke-width': 1 + Math.abs(P.v[j]) * 3, opacity: .7 }, sv); U.s('text', { x: (b[0] + OU[0]) / 2, y: (b[1] + OU[1]) / 2 - 6, text: P.v[j], style: 'font-size:11px;font-weight:600' }, sv); });
-      IN.forEach((a, i) => { U.s('circle', { cx: a[0], cy: a[1], r: 20, fill: '#fff', stroke: C.ink, 'stroke-width': 1.5 }, sv); U.s('text', { x: a[0], y: a[1] + 4, 'text-anchor': 'middle', text: P.x[i], style: 'font-weight:700' }, sv); U.s('text', { x: a[0] - 26, y: a[1] + 4, 'text-anchor': 'end', text: nm[i], style: 'font-size:11px' }, sv); });
-      [[h1, 'h1'], [h2, 'h2']].forEach(([v, n], j) => { U.s('circle', { cx: HD[j][0], cy: HD[j][1], r: 24, fill: C.soft, stroke: C.accent, 'stroke-width': 2 }, sv); U.s('text', { x: HD[j][0], y: HD[j][1] + 4, 'text-anchor': 'middle', text: v.toFixed(2), style: 'font-weight:700' }, sv); U.s('text', { x: HD[j][0], y: HD[j][1] - 30, 'text-anchor': 'middle', text: n + '（ReLU）', style: 'font-size:11px' }, sv); });
-      U.s('circle', { cx: OU[0], cy: OU[1], r: 28, fill: '#fbe3df', stroke: C.bad, 'stroke-width': 2 }, sv); U.s('text', { x: OU[0], y: OU[1] + 5, 'text-anchor': 'middle', text: (p * 100).toFixed(1) + '%', style: 'font-weight:700;font-size:14px' }, sv); U.s('text', { x: OU[0], y: OU[1] + 46, 'text-anchor': 'middle', text: '再入院機率（Sigmoid）', style: 'font-size:11px' }, sv);
-      const f = v => (v < 0 ? '(' + v + ')' : v);
-      const lines = [['h1 的加權和', `z = ${P.w1.map((w, i) => `${f(w)}×${P.x[i]}`).join(' + ')} + ${f(P.b1)} = ${z1.toFixed(3)}`, `ReLU → ${h1.toFixed(3)}`], ['h2 的加權和', `z = ${P.w2.map((w, i) => `${f(w)}×${P.x[i]}`).join(' + ')} + ${f(P.b2)} = ${z2.toFixed(3)}`, `ReLU → ${h2.toFixed(3)}`], ['輸出層', `z = ${f(P.v[0])}×${h1.toFixed(3)} + ${f(P.v[1])}×${h2.toFixed(3)} + ${P.c} = ${zo.toFixed(3)}`, `Sigmoid → ${p.toFixed(3)}`], [`損失（真實 y = ${P.y}）`, `交叉熵 = −ln(${P.y ? p.toFixed(3) : (1 - p).toFixed(3)})`, `= ${L.toFixed(3)}`]];
-      out.append(cap(sv0, 660), h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, lines.map(([a, b, c]) => h('tr', null, h('td', { style: { fontWeight: 600, whiteSpace: 'nowrap' } }, a), h('td', { class: 'mono', style: { fontSize: '13px' } }, b), h('td', { class: 'mono hl', style: { whiteSpace: 'nowrap', fontWeight: 700 } }, c))))),
-        nt(z1 < 0 || z2 < 0 ? `有一個隱藏神經元的加權和是負的，ReLU 把它變成 0——它這一次「沒有發言」。ReLU 負區梯度為 0，若一直這樣，這個神經元就「死掉」了。` : `訓練就是在調這些線上的數字，讓損失（${L.toFixed(3)}）越來越小。真實答案是「${P.y ? '會' : '不會'}」再入院：模型說 ${(p * 100).toFixed(1)}%，${P.y ? (p > .5 ? '方向對了' : '方向錯了，損失會很大') : (p < .5 ? '方向對了' : '方向錯了，損失會很大')}。`, z1 < 0 || z2 < 0 ? 'warn' : '')); }
-    build();
-    function build() { ctl.append(row(slider('年齡', -2, 2, .1, () => P.x[0], v => P.x[0] = +v.toFixed(1), draw), slider('住院天數', -2, 2, .1, () => P.x[1], v => P.x[1] = +v.toFixed(1), draw), slider('共病數', -2, 2, .1, () => P.x[2], v => P.x[2] = +v.toFixed(1), draw)), row(slider('h1←住院天數的權重', -1, 1, .1, () => P.w1[1], v => P.w1[1] = +v.toFixed(1), draw), lbl('真實答案'), seg([[1, '會再入院'], [0, '不會']], () => P.y, v => P.y = v, draw), h('button', { class: 'btn sm', onclick: () => { Object.assign(P, { x: [.8, 1.2, .5], w1: [.5, -.3, .8], y: 1 }); ctl.innerHTML = ''; build(); draw(); } }, '↺ 講義數值'))); }
-    $('#w-fwd').append(ctl, out); draw();
-  })();
 
   // ================= P04 激活函數 =================
   (function () {
@@ -87,37 +70,13 @@
   (function () {
     let n = 10; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const Ls = Array.from({ length: n }, (_, i) => i + 1), b = h('div');
-      lc(b, [{ pts: Ls.map(l => [l, Math.log10(.25 ** l)]), color: C.bad, w: 2.4, dots: true }, { pts: Ls.map(l => [l, 0]), color: C.accent, w: 2.4, dots: true }], { w: 460, h: 240, xmin: 1, xmax: n, ymin: Math.min(-1, Math.floor(Math.log10(.25 ** n))), ymax: .5, yfmt: t => '10^' + Math.round(t), xl: '往回傳了幾層', yl: '梯度剩下的比例', legend: [['Sigmoid（每層 ×0.25）', C.bad], ['ReLU（正區每層 ×1）', C.accent]], legW: 160 });
+      lc(b, [{ pts: Ls.map(l => [l, Math.log10(.25 ** l)]), color: C.bad, w: 2.4, dots: true }, { pts: Ls.map(l => [l, 0]), color: C.accent, w: 2.4, dots: true }], { w: 460, h: 240, xmin: 1, xmax: n, ymin: Math.min(-1, Math.floor(Math.log10(.25 ** n))), ymax: .5, yfmt: t => '10^' + Math.round(t), xl: '往回傳了幾層', yl: '梯度剩下的比例', ml: 66, legend: [['Sigmoid（每層 ×0.25）', C.bad], ['ReLU（正區每層 ×1）', C.accent]], legW: 160 });
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi([`Sigmoid ${n} 層後`, (.25 ** n).toExponential(1), 'bad'], ['ReLU', '1']), nt(`Sigmoid 的導數最大只有 0.25。往回傳 ${n} 層，最好的情況也只剩 0.25^${n} ≈ ${(.25 ** n).toExponential(1)}——前面幾層幾乎學不動（梯度消失）。處方：隱藏層改用 ReLU、加捷徑（第 07 節的 ResNet）、批次正規化。反過來，一直乘大於 1 的數就是梯度爆炸，Loss 會變成 NaN；處理方法是梯度裁剪、降低學習率。`)))); }
     ctl.append(row(slider('層數', 2, 20, 1, () => n, v => n = v, draw)));
     $('#w-vanish').append(ctl, out); draw();
   })();
 
   // ================= P05 梯度下降 =================
-  (function () {
-    const Lf = w => .5 * (w - 1) ** 2 + .4, dL = w => (w - 1);
-    let lr = .3, st = 25; const ctl = h('div'), out = h('div'), G = Array.from({ length: 161 }, (_, i) => -3 + i * .05);
-    function draw() { out.innerHTML = ''; let w = -2.6; const path = [[w, Lf(w)]]; let div = false; for (let i = 0; i < st; i++) { w -= lr * dL(w); if (Math.abs(w) > 30) { div = true; break; } path.push([w, Lf(w)]); }
-      const b = h('div'); lc(b, [{ pts: G.map(x => [x, Lf(x)]), color: '#9aa3ad', w: 2.2 }, { pts: path.map(p => [Math.max(-3, Math.min(3, p[0])), p[1]]), color: C.bad, w: 1.4, dots: true, r: 4 }], { w: 460, h: 260, xmin: -3, xmax: 3, ymin: 0, ymax: 8, xl: '權重值 w', yl: '損失', over: [(sv, x, y) => { const e = path[path.length - 1]; U.s('circle', { cx: x(Math.max(-3, Math.min(3, e[0]))), cy: y(Math.min(8, e[1])), r: 8, fill: 'none', stroke: C.ink, 'stroke-width': 2.4 }, sv); U.s('text', { x: x(1), y: y(.4) + 16, 'text-anchor': 'middle', text: '谷底', style: 'font-size:11px' }, sv); }] });
-      const fin = path[path.length - 1], good = !div && Math.abs(fin[0] - 1) < .05;
-      const msg = div ? `學習率 ${lr} 太大：每一步都跨過谷底而且越跳越遠——發散（實務上 Loss 會變成 NaN）。` : lr <= .05 ? `學習率 ${lr} 太小：${st} 步後還在半山腰，訓練不完。` : lr > 1 ? `學習率 ${lr}：每一步都跨過谷底、在兩側來回彈跳${good ? '，最後才勉強收斂' : ''}。Loss 上下亂跳時，第一個該懷疑的就是學習率。` : `學習率 ${lr}：每一步都往谷底走，穩定收斂。`;
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi(['最後的 w（谷底在 1）', div ? '發散' : fin[0].toFixed(3), div ? 'bad' : good ? 'good' : ''], ['最後的損失', div ? 'NaN' : fin[1].toFixed(3), good ? 'good' : 'bad']), nt(msg, good && lr <= 1 ? '' : 'warn')))); }
-    ctl.append(row(lbl('學習率'), seg([[.02, '0.02'], [.3, '0.3'], [1.5, '1.5'], [1.9, '1.9'], [2.1, '2.1']], () => lr, v => lr = v, draw), slider('走幾步', 1, 60, 1, () => st, v => st = v, draw)));
-    $('#w-gd').append(ctl, out); draw();
-  })();
-  (function () {
-    const f = (x, y) => .05 * x * x + 2 * y * y, g = (x, y) => [.1 * x, 4 * y]; let lr = .2, n = 40; const ctl = h('div'), out = h('div');
-    const run = kind => { let x = -9, y = 1.6, vx = 0, vy = 0, mx = 0, my = 0, sx = 0, sy = 0; const P = [[x, y]]; for (let t = 1; t <= n; t++) { const [gx, gy] = g(x, y);
-      if (kind === 'sgd') { x -= lr * gx; y -= lr * gy; } else if (kind === 'mom') { vx = .9 * vx + gx; vy = .9 * vy + gy; x -= lr * vx; y -= lr * vy; } else { const a = lr * 2.5; mx = .9 * mx + .1 * gx; my = .9 * my + .1 * gy; sx = .999 * sx + .001 * gx * gx; sy = .999 * sy + .001 * gy * gy; x -= a * (mx / (1 - .9 ** t)) / (Math.sqrt(sx / (1 - .999 ** t)) + 1e-8); y -= a * (my / (1 - .9 ** t)) / (Math.sqrt(sy / (1 - .999 ** t)) + 1e-8); }
-      if (!Number.isFinite(x) || Math.abs(y) > 50) break; P.push([x, y]); } return P; };
-    function draw() { out.innerHTML = ''; const R = { sgd: run('sgd'), mom: run('mom'), adam: run('adam') }, CL = { sgd: C.bad, mom: C.amber, adam: C.accent };
-      const b = h('div'); U.scatter(b, [], { w: 560, h: 260, xmin: -10, xmax: 2, ymin: -2.2, ymax: 2.2, noGrid: true, xlabel: '權重 1（平緩方向）', ylabel: '權重 2（陡峭方向）', under: [(sv, x, y) => { const cid = 'optclip' + Math.random().toString(36).slice(2, 7), cp = U.s('clipPath', { id: cid }, sv); U.s('rect', { x: x(-10), y: y(2.2), width: x(2) - x(-10), height: y(-2.2) - y(2.2) }, cp); [.5, 1.5, 3, 5, 8].forEach(lv => { const pts = []; for (let a = 0; a <= 64; a++) { const t = a / 64 * 2 * Math.PI; pts.push(`${x(Math.sqrt(lv / .05) * Math.cos(t))},${y(Math.sqrt(lv / 2) * Math.sin(t))}`); } U.s('polyline', { points: pts.join(' '), fill: 'none', stroke: '#d6d2c8', 'clip-path': `url(#${cid})` }, sv); }); U.s('circle', { cx: x(0), cy: y(0), r: 5, fill: C.ink }, sv); }],
-        over: [(sv, x, y) => Object.entries(R).forEach(([k, P]) => U.s('polyline', { points: P.map(p => `${x(Math.max(-10, Math.min(2, p[0])))},${y(Math.max(-2.2, Math.min(2.2, p[1])))}`).join(' '), fill: 'none', stroke: CL[k], 'stroke-width': 2.2 }, sv))] });
-      const d = k => { const p = R[k][R[k].length - 1]; return Math.hypot(p[0], p[1]); }; const best = ['sgd', 'mom', 'adam'].reduce((m, k) => d(k) < d(m) ? k : m, 'sgd'), BN = { sgd: 'SGD', mom: 'Momentum', adam: 'Adam' };
-      out.append(cap(b, 580), kpi(['SGD 離谷底', d('sgd').toFixed(2), best === 'sgd' ? 'good' : d('sgd') > 1 ? 'bad' : ''], ['Momentum', d('mom').toFixed(2), best === 'mom' ? 'good' : ''], ['Adam', d('adam').toFixed(2), best === 'adam' ? 'good' : '']), nt(lr >= .5 ? 'SGD 的學習率太大，在陡峭方向來回震盪甚至發散——但在平緩方向又走得很慢。單一學習率顧不了兩個方向。' : 'SGD（紅）在平緩方向走得很慢；Momentum（橘）累積慣性加速，但會衝過頭；Adam（綠）每個參數各自調步伐，兩個方向一起前進，適合先試（實務常從 0.001 開始）。這張圖裡 Adam 的學習率是上方設定的 2.5 倍（0.2 時用 0.5），和講義第 16 頁相同。這組設定下最接近谷底的是 ' + BN[best] + '：哪個優化器最好會隨學習率與步數改變，實務仍要試。H2O 用的是同家族的 ADADELTA。', lr >= .5 ? 'warn' : '')); }
-    ctl.append(row(lbl('學習率'), seg([[.1, '0.1'], [.2, '0.2'], [.45, '0.45'], [.52, '0.52']], () => lr, v => lr = v, draw), slider('步數', 5, 120, 5, () => n, v => n = v, draw)));
-    $('#w-opt').append(ctl, out); draw();
-  })();
 
   // ================= P06 層堆疊 =================
   (function () {
@@ -150,7 +109,7 @@
     const RES = {}; Object.entries(OPT).forEach(([k, [, X, Xv, o]]) => { RES[k] = mlp(X, D.y, { hidden: [8], act: 'relu', lr: .02, epochs: 150, seed: 3, Xv, yv: V.y, fast: true, ...o }); });
     let sel = 'zero'; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const CL = { good: C.accent, raw: C.amber, zero: C.bad, large: C.blue }, b = h('div');
-      lc(b, Object.entries(RES).map(([k, m]) => ({ pts: m.va, color: CL[k], w: k === sel ? 3.2 : 1.4, op: k === sel ? 1 : .45 })), { w: 440, h: 260, xmin: 1, xmax: 150, ymin: 0, ymax: 1, xl: 'Epoch', yl: '驗證 Loss', legend: [['標準化', C.accent], ['未標準化', C.amber], ['全設 0', C.bad], ['太大', C.blue]], legW: 74 });
+      lc(b, Object.entries(RES).map(([k, m]) => ({ pts: m.va, color: CL[k], w: k === sel ? 3.2 : 1.4, op: k === sel ? 1 : .45 })), { w: 440, h: 260, xmin: 1, xmax: 150, ymin: 0, ymax: 1.15, yt: [0, .2, .4, .6, .8, 1], xl: 'Epoch', yl: '驗證 Loss', legend: [['標準化', C.accent], ['未標準化', C.amber], ['全設 0', C.bad], ['太大', C.blue]], legW: 74 });
       const m = RES[sel], W0 = m.W[0], spread = S.mean(W0[0].map((_, k) => S.sd(W0.map(rw => rw[k])))), acc = accOf(m.f, OPT[sel][2], V.y);
       const msg = { good: '標準化＋適當的隨機初始化：Loss 穩定下降。H2O 運算子會自動處理這兩件事，用 DL4J 自訂架構時要自己確認。', raw: '特徵 2 的尺度是特徵 1 的 100 倍：梯度被大尺度特徵主導，訓練卡住或極慢。做法：Z-score 標準化——★ 參數只能用訓練集算，再套用到驗證與測試集。', zero: `權重全設 0：8 個隱藏神經元算出來一模一樣（彼此差異 ${spread.toExponential(1)}），對稱永遠打不破，等於只有一個神經元——學不出圈形。`, large: '權重太大又用 Sigmoid：加權和落在兩端，導數趨近 0，梯度消失、Loss 幾乎不動。現代作法：He 初始化（ReLU）或 Xavier（Sigmoid／Tanh）——框架預設好了，但要知道為什麼。' }[sel];
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 460), h('div', null, kpi(['驗證準確率', (acc * 100).toFixed(1) + '%', acc > .9 ? 'good' : 'bad'], ['隱藏神經元彼此差異', spread < 1e-6 ? '0（完全相同）' : spread.toFixed(2), spread < 1e-6 ? 'bad' : '']), nt(msg, sel === 'good' ? '' : 'warn')))); }
@@ -176,8 +135,8 @@
     const R = rng(909), D = ring(R, 240, .06); const cache = {};
     const lossC = bs => { if (!cache[bs]) cache[bs] = mlp(D.X, D.y, { hidden: [8], lr: .01, epochs: bs < 50 ? 10 : 300, batch: bs, seed: 5, fast: true }); return cache[bs]; };
     function draw() { out.innerHTML = ''; const it = Math.ceil(N / B), nb = Math.min(it, 40);
-      const blocks = h('div', { style: { display: 'flex', gap: '3px', flexWrap: 'wrap', margin: '6px 0' } }, Array.from({ length: nb }, (_, i) => h('div', { style: { flex: `1 0 ${Math.max(14, 600 / nb - 3)}px`, height: '30px', background: i % 2 ? '#3d8f8a' : C.accent, borderRadius: '4px', color: '#fff', fontSize: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, nb < 25 ? '批' + (i + 1) : '')), it > 40 ? h('span', { style: { fontSize: '12px', color: 'var(--muted)' } }, `…共 ${it} 批`) : '');
-      const c1 = lossC(8), c2 = lossC(240), b = h('div'); lc(b, [{ pts: c1.gn.slice(0, 300).map((v, i) => [i + 1, v]), color: C.amber, w: 1 }, { pts: c2.gn.slice(0, 300).map((v, i) => [i + 1, v]), color: C.accent, w: 2.4 }], { w: 440, h: 200, xmin: 1, xmax: 300, ymin: 0, xl: '權重更新次數', yl: '梯度大小', legend: [['batch = 8（雜訊多）', C.amber], ['batch = 全部（平滑）', C.accent]], legW: 150 });
+      const blocks = h('div', { style: { display: 'flex', gap: '3px', flexWrap: 'wrap', margin: '6px 0' } }, Array.from({ length: nb }, (_, i) => h('div', { style: { flex: `1 0 ${Math.max(14, 600 / nb - 3)}px`, height: '30px', background: i % 2 ? '#5aa3a9' : C.accent, borderRadius: '4px', color: '#fff', fontSize: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, nb < 25 ? '批' + (i + 1) : '')), it > 40 ? h('span', { style: { fontSize: '12px', color: 'var(--muted)' } }, `…共 ${it} 批`) : '');
+      const c1 = lossC(8), c2 = lossC(240), b = h('div'); lc(b, [{ pts: c1.gn.slice(0, 300).map((v, i) => [i + 1, v]), color: C.amber, w: 1 }, { pts: c2.gn.slice(0, 300).map((v, i) => [i + 1, v]), color: C.good, w: 2.4 }], { w: 440, h: 200, xmin: 1, xmax: 300, ymin: 0, xl: '權重更新次數', yl: '梯度大小', legend: [['batch = 8（雜訊多）', C.amber], ['batch = 全部（平滑）', C.good]], legW: 150 });
       out.append(blocks, kpi(['每個 Epoch 的 Iteration', `${N} ÷ ${B} = ${it}`], ['總權重更新次數', `${it} × ${E} = ${(it * E).toLocaleString()}`]), h('div', { class: 'grid2', style: { alignItems: 'center', marginTop: '8px' } }, cap(b, 460), nt('小批次每次只看幾筆，梯度估計雜訊多（橘線），但省記憶體，有時泛化較好；大批次梯度穩定（綠線），每個 Epoch 也較快。常從 32 或 64 開始試。Epoch 太少學不夠，太多會過擬合，交給早停決定。'))); }
     ctl.append(row(slider('訓練集筆數', 100, 10000, 100, () => N, v => N = v, draw, v => v.toLocaleString()), slider('batch_size', 8, 512, 8, () => B, v => B = v, draw), slider('Epoch', 1, 100, 1, () => E, v => E = v, draw)));
     $('#w-ebi').append(ctl, out); draw();
