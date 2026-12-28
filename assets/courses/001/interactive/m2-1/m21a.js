@@ -3,7 +3,7 @@
   'use strict';
   const { h, $, S, fmt, C, rng, randn, quiz, seg, slider, check } = U;
   U.initModule('m21');
-  const cap = (el, px) => { el.style.maxWidth = px + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
+  const cap = (el, px) => { el.style.maxWidth = Math.round(px * 1.25) + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
   const fitLine = (x, y) => { const b = ML.ols(x.map(v => [v]), y); return { a: b[0], b: b[1] }; };
 
   // ================= P01 三種用途 =================
@@ -17,7 +17,7 @@
         over: [(sv, x, y) => {
           U.s('line', { x1: x(42), y1: y(L.a + L.b * 42), x2: x(88), y2: y(L.a + L.b * 88), stroke: C.accent, 'stroke-width': 2.5 }, sv);
           if (mode === 'pred') { U.s('line', { x1: x(age), x2: x(age), y1: y(2), y2: y(yv), stroke: C.amber, 'stroke-dasharray': '4 3' }, sv); U.s('line', { x1: x(42), x2: x(age), y1: y(yv), y2: y(yv), stroke: C.amber, 'stroke-dasharray': '4 3' }, sv); U.s('circle', { cx: x(age), cy: y(yv), r: 7, fill: C.amber, stroke: '#fff', 'stroke-width': 2 }, sv); }
-          if (mode === 'inf') { const x0 = 55, y0 = L.a + L.b * x0; U.s('path', { d: `M${x(x0)},${y(y0)} L${x(x0 + 10)},${y(y0)} L${x(x0 + 10)},${y(y0 + 10 * L.b)}`, fill: 'none', stroke: C.amber, 'stroke-width': 2 }, sv); U.s('text', { x: x(x0 + 5), y: y(y0) + 16, 'text-anchor': 'middle', text: '每 10 歲', style: 'fill:#b45309;font-weight:600' }, sv); U.s('text', { x: x(x0 + 10) + 6, y: y(y0 + 5 * L.b), text: `+${(10 * L.b).toFixed(1)} 天`, style: 'fill:#b45309;font-weight:600' }, sv); }
+          if (mode === 'inf') { const x0 = 55, y0 = L.a + L.b * x0; U.s('path', { d: `M${x(x0)},${y(y0)} L${x(x0 + 10)},${y(y0)} L${x(x0 + 10)},${y(y0 + 10 * L.b)}`, fill: 'none', stroke: C.amber, 'stroke-width': 2 }, sv); U.s('text', { x: x(x0 + 5), y: y(y0) + 16, 'text-anchor': 'middle', text: '每 10 歲', style: 'fill:#c8561b;font-weight:600' }, sv); U.s('text', { x: x(x0 + 10) + 6, y: y(y0 + 5 * L.b), text: `+${(10 * L.b).toFixed(1)} 天`, style: 'fill:#c8561b;font-weight:600' }, sv); }
           if (mode === 'sim') U.s('line', { x1: x(42), y1: y(L.a - shift + L.b * 42), x2: x(88), y2: y(L.a - shift + L.b * 88), stroke: C.bad, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, sv);
         }] });
       const msg = { pred: `新病人 ${age} 歲 → 預測住院 ${yv.toFixed(1)} 天。只在乎準不準，可以用黑箱模型。`, inf: `斜率 = +${L.b.toFixed(3)} 天／歲，每 10 歲約 +${(10 * L.b).toFixed(1)} 天。這個數字本身才是重點——要做解釋，必須檢查假設。`, sim: `「若提早介入，整條線往下平移 ${shift.toFixed(1)} 天」——這是假想。迴歸係數不代表因果，回答這題需要實驗或準實驗設計。` }[mode];
@@ -53,29 +53,7 @@
 
   // ================= P03 OLS 手算 =================
   const OLS_D = [['P1', 45, 3], ['P2', 52, 4], ['P3', 61, 6], ['P4', 68, 7], ['P5', 73, 9]];
-  (function () {
-    const D = OLS_D.map(r => r.slice()); let view = 'res'; const out = h('div'); const res = h('div');
-    function calc() { res.innerHTML = '';
-      const x = D.map(d => d[1]), y = D.map(d => d[2]), mx = S.mean(x), my = S.mean(y);
-      const sxy = S.sum(x.map((v, i) => (v - mx) * (y[i] - my))), sxx = S.sum(x.map(v => (v - mx) ** 2)), b = sxx ? sxy / sxx : 0, a = my - b * mx;
-      const pr = x.map(v => a + b * v), e = y.map((v, i) => v - pr[i]), sse = S.sum(e.map(v => v * v)), sst = S.sum(y.map(v => (v - my) ** 2)), r2 = sst ? 1 - sse / sst : 0;
-      const t = h('table', { class: 'dt' }, h('tr', null, ['病人', '年齡 x', '天數 y', 'x−x̄', 'y−ȳ', '(x−x̄)(y−ȳ)', '(x−x̄)²', '預測 ŷ', '殘差 e'].map(c => h('th', null, c))),
-        D.map((d, i) => h('tr', null, h('td', null, d[0]), [1, 2].map(j => { const inp = h('input', { type: 'number', value: d[j], style: { width: '58px' } }); inp.onchange = () => { const v = parseFloat(inp.value); if (!isNaN(v)) { D[i][j] = v; calc(); } }; return h('td', null, inp); }), [x[i] - mx, y[i] - my, (x[i] - mx) * (y[i] - my), (x[i] - mx) ** 2, pr[i], e[i]].map((v, k) => h('td', { class: 'num' + (k === 5 ? ' hl' : '') }, (k === 5 && v > 0 ? '+' : '') + fmt(v, k >= 4 ? 2 : 1))))),
-        h('tr', null, h('td', { style: { fontWeight: 700 } }, '合計'), h('td', { class: 'num' }, 'x̄=' + fmt(mx, 1)), h('td', { class: 'num' }, 'ȳ=' + fmt(my, 1)), h('td'), h('td'), h('td', { class: 'num', style: { fontWeight: 700 } }, fmt(sxy, 1)), h('td', { class: 'num', style: { fontWeight: 700 } }, fmt(sxx, 1)), h('td'), h('td', { class: 'num' }, 'SSE ' + fmt(sse, 3))));
-      const ch = h('div'); const X0 = Math.min(...x) - 6, X1 = Math.max(...x) + 6, Y0 = 0, Y1 = Math.max(...y) + 3;
-      U.scatter(ch, D.map((d, i) => ({ x: d[1], y: d[2], c: C.ink, r: 5, title: d[0] })), { w: 420, h: 300, xmin: X0, xmax: X1, ymin: Y0, ymax: Y1, xlabel: '年齡', ylabel: '住院天數',
-        under: [(sv, X, Y) => { const ppu = Y(0) - Y(1);
-          if (view === 'res') { D.forEach((d, i) => U.s('line', { x1: X(d[1]), x2: X(d[1]), y1: Y(d[2]), y2: Y(pr[i]), stroke: C.bad, 'stroke-width': 2, 'stroke-dasharray': '3 2' }, sv)); }
-          else { const useMean = view === 'tot'; D.forEach((d, i) => { const base = useMean ? my : pr[i], s = Math.abs(d[2] - base) * ppu; U.s('rect', { x: X(d[1]), y: Math.min(Y(d[2]), Y(base)), width: s, height: s, fill: useMean ? C.bad : C.good, 'fill-opacity': .28, stroke: useMean ? C.bad : C.good }, sv); }); if (useMean) U.s('line', { x1: X(X0), x2: X(X1), y1: Y(my), y2: Y(my), stroke: C.bad, 'stroke-dasharray': '5 3' }, sv); }
-          if (view !== 'tot') U.s('line', { x1: X(X0), y1: Y(a + b * X0), x2: X(X1), y2: Y(a + b * X1), stroke: C.accent, 'stroke-width': 2.5 }, sv); }] });
-      res.append(h('div', { class: 'tscroll' }, t), h('div', { class: 'grid2', style: { marginTop: '10px', alignItems: 'start' } }, h('div', null, h('div', { class: 'row', style: { marginBottom: '6px' } }, seg([['res', '殘差'], ['tot', 'SS_tot 方塊'], ['sse', 'SS_res 方塊']], () => view, v => view = v, calc)), cap(ch, 440)),
-        h('div', null, h('div', { class: 'note', style: { fontFamily: 'var(--mono)', fontSize: '14px' } }, h('div', null, `斜率 b = ${fmt(sxy, 1)} ÷ ${fmt(sxx, 1)} = ${b.toFixed(4)}`), h('div', null, `截距 a = ${fmt(my, 2)} − ${b.toFixed(4)} × ${fmt(mx, 1)} = ${a.toFixed(2)}`), h('div', { style: { fontWeight: 700, fontSize: '16px', marginTop: '4px' } }, `ŷ = ${a.toFixed(2)} ${b < 0 ? '−' : '+'} ${Math.abs(b).toFixed(4)} x`)),
-          h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, 'SS_tot（只用平均值猜）'), h('div', { class: 'v' }, fmt(sst, 2))), h('div', null, h('div', { class: 'k' }, 'SS_res（用了模型）'), h('div', { class: 'v' }, fmt(sse, 3))), h('div', null, h('div', { class: 'k' }, 'R² = 1 − SS_res/SS_tot'), h('div', { class: 'v good' }, r2.toFixed(3)))),
-          h('p', { class: 'ai' }, `解讀：在樣本年齡範圍內，年齡每增 1 歲，預測住院平均增加約 ${b.toFixed(2)} 天。截距是 0 歲時的預測值，沒有現實意義。R² 的本質：跟直接用平均值猜相比，模型好多少。本例只有五筆且刻意造得線性；真實醫療資料 R² 常在 0.2–0.6。`))));
-      const rs = h('button', { class: 'btn sm' }, '還原講義數字'); rs.onclick = () => { OLS_D.forEach((d, i) => D[i] = d.slice()); calc(); }; res.prepend(h('div', { class: 'row', style: { marginBottom: '8px' } }, rs, h('span', { style: { fontSize: '13px', color: 'var(--muted)' } }, '試試：把 P5 的天數改成 4，看 R² 掉多少。')));
-    }
-    out.append(res); $('#w-ols').append(out); calc();
-  })();
+  window.M21 = { OLS_D };
 
   // ================= P03 外插 =================
   (function () {
@@ -95,10 +73,10 @@
       const W = 620, rowH = 34, H = V.length * rowH + 40, sv = U.svgBox(h('div'), W, H), x = U.scale(-1.2, 2.2, 160, W - 120);
       [-1, -.5, 0, .5, 1, 1.5, 2].forEach(t => { U.s('line', { x1: x(t), x2: x(t), y1: 8, y2: H - 28, class: t === 0 ? '' : 'grid', stroke: t === 0 ? C.bad : null, 'stroke-width': t === 0 ? 1.8 : null }, sv); U.s('text', { x: x(t), y: H - 12, 'text-anchor': 'middle', text: t }, sv); });
       const rows = V.map(([nm, b, se], i) => { const s = se * Math.sqrt(100 / n), lo = b - 1.96 * s, hi = b + 1.96 * s, sig = lo > 0 || hi < 0, Y = 20 + i * rowH;
-        U.s('text', { x: 150, y: Y + 4, 'text-anchor': 'end', text: nm, style: 'font-size:12px;fill:#1c2430' }, sv);
+        U.s('text', { x: 150, y: Y + 4, 'text-anchor': 'end', text: nm, style: 'font-size:12px;fill:#14274a' }, sv);
         U.s('line', { x1: x(Math.max(-1.2, lo)), x2: x(Math.min(2.2, hi)), y1: Y, y2: Y, stroke: sig ? C.accent : C.gray, 'stroke-width': 3 }, sv);
         U.s('circle', { cx: x(b), cy: Y, r: 6, fill: sig ? C.accent : '#fff', stroke: sig ? C.accent : C.gray, 'stroke-width': 2 }, sv);
-        U.s('text', { x: W - 110, y: Y + 4, text: `β=${b > 0 ? '+' : ''}${b}  ${sig ? '顯著 ✓' : '不顯著'}`, style: `font-size:12px;fill:${sig ? '#08504d' : '#8a929c'};font-weight:${sig ? 600 : 400}` }, sv);
+        U.s('text', { x: W - 110, y: Y + 4, text: `β=${b > 0 ? '+' : ''}${b}  ${sig ? '顯著 ✓' : '不顯著'}`, style: `font-size:12px;fill:${sig ? '#0a5a62' : '#8a929c'};font-weight:${sig ? 600 : 400}` }, sv);
         return { nm, sig, lo, hi }; });
       const bmi = rows[3];
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('樣本數 n', 30, 3000, 10, () => n, v => n = v, draw, v => v.toLocaleString())), sv.parentNode,
@@ -134,18 +112,6 @@
   })();
 
   // ================= P05 槓桿點 =================
-  (function () {
-    const r = rng(41), P = []; for (let i = 0; i < 40; i++) { const a = 40 + r() * 45; P.push({ x: a, y: .6 + .115 * a + 1.1 * randn(r) }); }
-    let inc = false, px = 95, py = 3; const out = h('div');
-    function draw() { out.innerHTML = '';
-      const Q = inc ? P.concat([{ x: px, y: py }]) : P, L0 = fitLine(P.map(p => p.x), P.map(p => p.y)), L1 = fitLine(Q.map(p => p.x), Q.map(p => p.y));
-      let cook = null; if (inc) { const n = Q.length, mx = S.mean(Q.map(p => p.x)), sxx = S.sum(Q.map(p => (p.x - mx) ** 2)), e = Q.map(p => p.y - (L1.a + L1.b * p.x)), mse = S.sum(e.map(v => v * v)) / (n - 2), hh = 1 / n + (px - mx) ** 2 / sxx; cook = e[n - 1] ** 2 / (2 * mse) * hh / (1 - hh) ** 2; }
-      const ch = h('div'); U.scatter(ch, Q.map((p, i) => ({ x: p.x, y: p.y, c: i === 40 ? C.bad : C.gray, r: i === 40 ? 7 : 3 })), { w: 480, h: 280, xmin: 38, xmax: 100, ymin: 0, ymax: 15, xlabel: '年齡', ylabel: '住院天數', over: [(sv, x, y) => { U.s('line', { x1: x(38), y1: y(L0.a + L0.b * 38), x2: x(100), y2: y(L0.a + L0.b * 100), stroke: C.accent, 'stroke-width': 2 }, sv); if (inc) U.s('line', { x1: x(38), y1: y(L1.a + L1.b * 38), x2: x(100), y2: y(L1.a + L1.b * 100), stroke: C.bad, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, sv); }] });
-      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, check('加入一位 95 歲的病人', () => inc, v => inc = v, draw), inc ? slider('他的住院天數', 1, 14, .5, () => py, v => py = v, draw, v => v + ' 天') : ''),
-        h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(ch, 500), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '不含此點斜率'), h('div', { class: 'v' }, '+' + L0.b.toFixed(3))), inc ? h('div', null, h('div', { class: 'k' }, '含此點斜率'), h('div', { class: 'v bad' }, (L1.b >= 0 ? '+' : '') + L1.b.toFixed(3))) : '', inc ? h('div', null, h('div', { class: 'k' }, "Cook's D（> 4/n = 0.098 值得查）"), h('div', { class: 'v ' + (cook > 4 / 41 ? 'bad' : '') }, cook.toFixed(2))) : ''),
-          h('div', { class: 'note', style: { fontSize: '14px' } }, '高槓桿：x 遠離其他資料，對線有很大的拉力；高影響：同時偏離趨勢，加入後斜率明顯改變。先查是不是輸入錯誤；確認是真實個案時，分別跑含與不含的版本並報告差異。')))); }
-    $('#w-lever').append(out); draw();
-  })();
 
   // ================= P06 淨效果 =================
   (function () {
@@ -163,24 +129,6 @@
   })();
 
   // ================= P06 共線性 =================
-  (function () {
-    const n = 60, r0 = rng(77), z = [], e = [], ny = []; for (let i = 0; i < n; i++) { z.push(randn(r0)); e.push(randn(r0)); ny.push(randn(r0)); }
-    const BS = []; const rb = rng(99); for (let k = 0; k < 40; k++) BS.push(Array.from({ length: n }, () => Math.floor(rb() * n)));
-    let rho = .95; const out = h('div');
-    function draw() { out.innerHTML = '';
-      const hgt = z, wgt = z.map((v, i) => rho * v + Math.sqrt(1 - rho * rho) * e[i]), y = z.map((v, i) => .4 * hgt[i] + .5 * wgt[i] + 1.5 * ny[i]);
-      const coefs = BS.map(idx => { const b = ML.ols(idx.map(i => [hgt[i], wgt[i]]), idx.map(i => y[i])); return [b[1], b[2]]; });
-      const full = ML.ols(hgt.map((v, i) => [v, wgt[i]]), y), pred = hgt.map((v, i) => full[0] + full[1] * v + full[2] * wgt[i]), my = S.mean(y), r2 = 1 - S.sum(y.map((v, i) => (v - pred[i]) ** 2)) / S.sum(y.map(v => (v - my) ** 2));
-      const sdH = S.sd(coefs.map(c => c[0])), sdW = S.sd(coefs.map(c => c[1])), flips = coefs.filter(c => c[0] < 0 || c[1] < 0).length;
-      const ch = h('div'); U.scatter(ch, coefs.map(c => ({ x: c[0], y: c[1], c: (c[0] < 0 || c[1] < 0) ? C.bad : C.accent, r: 4 })), { w: 380, h: 300, xmin: -2.5, xmax: 3, ymin: -2.5, ymax: 3, xlabel: '身高係數', ylabel: '體重係數', under: [(sv, x, y) => { U.s('line', { x1: x(0), x2: x(0), y1: y(-2.5), y2: y(3), stroke: C.bad, 'stroke-dasharray': '3 3' }, sv); U.s('line', { x1: x(-2.5), x2: x(3), y1: y(0), y2: y(0), stroke: C.bad, 'stroke-dasharray': '3 3' }, sv); U.s('circle', { cx: x(.4), cy: y(.5), r: 7, fill: 'none', stroke: C.ink, 'stroke-width': 2 }, sv); }] });
-      const vif = 1 / (1 - rho * rho);
-      const leg = h('div', { class: 'legend', style: { marginTop: '4px' } }, h('span', null, h('i', { style: { background: C.accent } }), '兩係數皆正'), h('span', null, h('i', { style: { background: C.bad } }), '至少一係數翻負'), h('span', null, '○ 真實係數 (0.4, 0.5)'));
-      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('身高與體重的相關 r', 0, .99, .01, () => rho, v => rho = v, draw, v => (+v).toFixed(2))),
-        h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, cap(ch, 400), leg), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, 'VIF ≈ 1/(1−r²)'), h('div', { class: 'v ' + (vif > 10 ? 'bad' : vif > 5 ? '' : 'good') }, fmt(vif, 1))), h('div', null, h('div', { class: 'k' }, '係數標準差（身高／體重）'), h('div', { class: 'v' }, `${sdH.toFixed(2)} / ${sdW.toFixed(2)}`)), h('div', null, h('div', { class: 'k' }, 'R²（全樣本）'), h('div', { class: 'v' }, r2.toFixed(2)))),
-          h('div', { class: 'note ' + (vif > 10 ? 'bad' : ''), style: { fontSize: '14px' } }, `重抽 40 次，有 ${flips} 次至少一個係數翻成負的（紅點）。黑圈是真實係數 (0.4, 0.5)。${vif > 10 ? '資訊高度重疊：係數不穩、正負翻轉，無法回答「哪個比較重要」——但 R² 幾乎沒變。受害的是解釋，不是預測。' : '相關不高時，係數穩定地聚在真實值附近。'}`),
-          h('p', { class: 'ai' }, '處理三選一：刪一個、合成新變數（如 BMI）、或改用 Ridge。目的只是預測可以容忍；要解釋因素影響就必須處理。')))); }
-    $('#w-coll').append(out); draw();
-  })();
 
   // ================= P07 指標 =================
   (function () {

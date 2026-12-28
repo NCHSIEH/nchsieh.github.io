@@ -291,7 +291,7 @@
       if (on[2]) U.s('circle', { cx: 125, cy: 55, r: 45, fill: C.accent, 'fill-opacity': .55 }, sv);
       if (on[1]) { const g = U.s('g', { 'clip-path': `url(#cl${t})` }, sv); U.s('circle', { cx: 125, cy: 55, r: 45, fill: C.accent, 'fill-opacity': on[0] || on[2] ? .35 : .8 }, g); }
       U.s('circle', { cx: 75, cy: 55, r: 45, fill: 'none', stroke: C.ink, 'stroke-width': 1.2 }, sv); U.s('circle', { cx: 125, cy: 55, r: 45, fill: 'none', stroke: C.ink, 'stroke-width': 1.2 }, sv);
-      U.s('text', { x: 50, y: 58, text: '左表', 'text-anchor': 'middle', style: 'fill:#1c2430;font-size:12px' }, sv); U.s('text', { x: 150, y: 58, text: '右表', 'text-anchor': 'middle', style: 'fill:#1c2430;font-size:12px' }, sv);
+      U.s('text', { x: 50, y: 58, text: '左表', 'text-anchor': 'middle', style: 'fill:#14274a;font-size:12px' }, sv); U.s('text', { x: 150, y: 58, text: '右表', 'text-anchor': 'middle', style: 'fill:#14274a;font-size:12px' }, sv);
       return W;
     }
     function draw() {

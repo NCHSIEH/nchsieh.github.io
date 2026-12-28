@@ -67,9 +67,9 @@
       right.append(h('div', { style: { fontSize: '14px', marginBottom: '6px' } }, h('b', null, r.d.id), `：預測再入院機率 ${fmt(r.p * 100, 1)}%（平均病人約 ${fmt(ML.sigmoid(b[0]) * 100, 1)}%）`));
       const max = Math.max(...contrib.map(c => Math.abs(c.v)), .1), W = 440, rh = 28, Hh = contrib.length * rh + 26, sv = U.svgBox(right, W, Hh), x = U.scale(-max, max, 150, W - 60);
       U.s('line', { x1: x(0), x2: x(0), y1: 2, y2: Hh - 20, stroke: C.ink, 'stroke-dasharray': '3 3' }, sv);
-      contrib.forEach((c, i) => { const y = 6 + i * rh; U.s('text', { x: 144, y: y + 14, 'text-anchor': 'end', text: `${c.name} = ${c.raw}`, style: 'font-size:12px;fill:#1c2430' }, sv);
+      contrib.forEach((c, i) => { const y = 6 + i * rh; U.s('text', { x: 144, y: y + 14, 'text-anchor': 'end', text: `${c.name} = ${c.raw}`, style: 'font-size:12px;fill:#14274a' }, sv);
         U.s('rect', { x: Math.min(x(0), x(c.v)), y: y + 3, width: Math.abs(x(c.v) - x(0)), height: rh - 10, fill: c.v > 0 ? C.bad : C.blue, rx: 3 }, sv);
-        U.s('text', { x: c.v > 0 ? x(c.v) + 4 : x(c.v) - 4, y: y + 15, 'text-anchor': c.v > 0 ? 'start' : 'end', text: (c.v > 0 ? '+' : '') + fmt(c.v, 2), style: 'font-size:11.5px;font-family:var(--mono);fill:#5d6774' }, sv); });
+        U.s('text', { x: c.v > 0 ? x(c.v) + 4 : x(c.v) - 4, y: y + 15, 'text-anchor': c.v > 0 ? 'start' : 'end', text: (c.v > 0 ? '+' : '') + fmt(c.v, 2), style: 'font-size:11.5px;font-family:var(--mono);fill:#4a5b75' }, sv); });
       U.s('text', { x: x(0), y: Hh - 4, 'text-anchor': 'middle', text: '← 拉低風險　｜　推高風險 →', style: 'font-size:11px;fill:#8a929c' }, sv);
       right.append(h('div', { class: 'ai' }, '長條＝係數 × 這位病人與平均的差距（標準化後），加總起來就是 log-odds。'));
       g.append(left, right); out.append(g);
@@ -168,7 +168,7 @@
       const ppv = TP / (TP + FP), npv = TN / (TN + FN), alerts = (TP + FP) / N, perAlert = (TP + FP) / TP;
       const cell = (t, v, bg) => h('div', { style: { background: bg, borderRadius: '8px', padding: '10px', textAlign: 'center' } }, h('div', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, t), h('div', { class: 'mono', style: { fontSize: '20px', fontWeight: 700 } }, fmt(v, 0)));
       res.append(h('div', { class: 'grid2', style: { alignItems: 'start', marginTop: '10px' } },
-        h('div', null, h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' } }, cell('真陽性 TP（抓到）', TP, 'var(--good-soft)'), cell('偽陰性 FN（漏掉）', FN, 'var(--bad-soft)'), cell('偽陽性 FP（誤報）', FP, 'var(--amber-soft)'), cell('真陰性 TN', TN, '#f1efe9')), h('div', { style: { fontSize: '12.5px', color: 'var(--muted)', marginTop: '6px' } }, `共 ${fmt(N, 0)} 次住院；敗血症 ${fmt(P, 0)} 次（盛行率 ${prev.toFixed(1)}%）`)),
+        h('div', null, h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' } }, cell('真陽性 TP（抓到）', TP, 'var(--good-soft)'), cell('偽陰性 FN（漏掉）', FN, 'var(--bad-soft)'), cell('偽陽性 FP（誤報）', FP, 'var(--amber-soft)'), cell('真陰性 TN', TN, '#eef3fa')), h('div', { style: { fontSize: '12.5px', color: 'var(--muted)', marginTop: '6px' } }, `共 ${fmt(N, 0)} 次住院；敗血症 ${fmt(P, 0)} 次（盛行率 ${prev.toFixed(1)}%）`)),
         h('div', { class: 'kpi' }, kpi('PPV（警示是真的）', (ppv * 100).toFixed(1) + '%', ppv < 0.2 ? 'bad' : ''), kpi('NPV', (npv * 100).toFixed(1) + '%'), kpi('被警示的住院比例', (alerts * 100).toFixed(1) + '%'), kpi('幾個警示才有 1 個真的', perAlert.toFixed(1)), kpi('漏掉的敗血症', fmt(FN, 0), 'bad'))));
       const real = Math.abs(prev - 2552 / N * 100) < 0.05;
       res.append(note(real

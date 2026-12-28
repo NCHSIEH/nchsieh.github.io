@@ -3,7 +3,7 @@
   'use strict';
   const { h, $, S, fmt, C, rng, randn, quiz, seg, slider, check } = U;
   U.initModule('m22');
-  const cap = (el, px) => { el.style.maxWidth = px + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
+  const cap = (el, px) => { el.style.maxWidth = Math.round(px * 1.25) + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
 
   // ---------- 共用資料 ----------
   const M22 = window.M22 = { cap };
@@ -21,7 +21,7 @@
     M22.d2 = P; M22.tr = P.slice(0, 120);
     // 測試集另抽 1,500 筆（同一個分布），避免只有 60 筆時分數忽高忽低
     const r2 = rng(7702), Q = []; for (let i = 0; i < 1500; i++) { const x = r2() * 9, y = r2() * 9, m = (y - (4.2 + 1.5 * Math.sin(x * .8))) * 1.25; Q.push({ x: [x, y], y: r2() < 1 / (1 + Math.exp(-m)) ? 1 : 0 }); } M22.te = Q;
-    M22.map = (box, f, pts, o = {}) => { const g = U.scatter(box, pts.map(p => ({ x: p.x[0], y: p.x[1], c: p.y ? C.bad : C.blue, r: o.r || 3.4, op: .9, stroke: p.ring ? '#1c2430' : null })), { w: o.w || 380, h: o.h || 330, xmin: 0, xmax: 9, ymin: 0, ymax: 9, noGrid: true, xlabel: '特徵 1', ylabel: '特徵 2', under: [(sv, x, y) => ML.regionMap(sv, x, y, (a, b) => f([a, b]), 0, 9, 0, 9, o.nx || 54, o.ny || 54)] }); return g; };
+    M22.map = (box, f, pts, o = {}) => { const g = U.scatter(box, pts.map(p => ({ x: p.x[0], y: p.x[1], c: p.y ? C.bad : C.blue, r: o.r || 3.4, op: .9, stroke: p.ring ? '#14274a' : null })), { w: o.w || 380, h: o.h || 330, xmin: 0, xmax: 9, ymin: 0, ymax: 9, noGrid: true, xlabel: '特徵 1', ylabel: '特徵 2', under: [(sv, x, y) => ML.regionMap(sv, x, y, (a, b) => f([a, b]), 0, 9, 0, 9, o.nx || 54, o.ny || 54)] }); return g; };
     M22.acc = (f, pts) => S.mean(pts.map(p => ((f(p.x) >= .5 ? 1 : 0) === p.y) ? 1 : 0));
   })();
 
@@ -54,20 +54,6 @@
   })();
 
   // ================= P03 k-NN 手算 =================
-  (function () {
-    const D = [['P1', 55, 3, 0], ['P2', 78, 9, 1], ['P3', 62, 5, 0], ['P4', 81, 11, 1], ['P5', 70, 7, 1]], Q = [72, 8];
-    let k = 3, norm = true; const out = h('div');
-    function draw() { out.innerHTML = '';
-      const all = D.map(d => [d[1], d[2]]).concat([Q]), mn = [0, 1].map(j => S.min(all.map(a => a[j]))), mx = [0, 1].map(j => S.max(all.map(a => a[j])));
-      const tf = a => norm ? a.map((v, j) => (v - mn[j]) / (mx[j] - mn[j])) : a, q = tf(Q);
-      const R = D.map(d => { const v = tf([d[1], d[2]]); return { d, v, dist: Math.hypot(v[0] - q[0], v[1] - q[1]) }; }), order = R.slice().sort((a, b) => a.dist - b.dist), nn = new Set(order.slice(0, k).map(o => o.d[0]));
-      const yes = order.slice(0, k).filter(o => o.d[3]).length;
-      const t = h('table', { class: 'dt' }, h('tr', null, ['病人', '年齡', '住院天數', '再入院', norm ? '正規化 (年齡, 天數)' : '原始座標', '距 P6'].map(c => h('th', null, c))), R.map(o => h('tr', null, h('td', { class: nn.has(o.d[0]) ? 'hl' : '' }, o.d[0] + (nn.has(o.d[0]) ? ' ★' : '')), h('td', { class: 'num' }, o.d[1]), h('td', { class: 'num' }, o.d[2]), h('td', null, o.d[3] ? '是' : '否'), h('td', { class: 'mono' }, `(${o.v.map(v => fmt(v, 2)).join(', ')})`), h('td', { class: 'num' + (nn.has(o.d[0]) ? ' hl' : '') }, fmt(o.dist, 3)))), h('tr', null, h('td', { style: { fontWeight: 700 } }, 'P6'), h('td', { class: 'num' }, Q[0]), h('td', { class: 'num' }, Q[1]), h('td', null, '？'), h('td', { class: 'mono' }, `(${q.map(v => fmt(v, 2)).join(', ')})`), h('td', null, '—')));
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, seg([[1, 'k = 1'], [3, 'k = 3'], [5, 'k = 5']], () => k, v => k = v, draw), check('先做 Min-Max 正規化', () => norm, v => norm = v, draw)),
-        h('div', { class: 'grid2' }, h('div', { class: 'tscroll' }, t), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, `最近 ${k} 位投票`), h('div', { class: 'v' }, `是 ${yes} : 否 ${k - yes}`)), h('div', null, h('div', { class: 'k' }, '判定'), h('div', { class: 'v ' + (yes * 2 > k ? 'bad' : '') }, yes * 2 > k ? '會再入院' : '不會')), h('div', null, h('div', { class: 'k' }, '機率（比例）'), h('div', { class: 'v' }, (yes / k).toFixed(2)))),
-          h('div', { class: 'note ' + (norm ? '' : 'warn'), style: { fontSize: '14px' } }, norm ? '步驟：① 正規化 → ② 歐氏距離 → ③ 取最近 k 個 → ④ 多數決（或比例當機率）。' : '沒有正規化：年齡值域 26、天數值域 8，距離幾乎只由年齡決定，住院天數形同虛設——這是 k-NN 最常見的死法。')))); }
-    $('#w-knnhand').append(out); draw();
-  })();
 
   // ================= P03 k-NN 邊界 =================
   (function () {
@@ -77,13 +63,13 @@
     function draw() { out.innerHTML = ''; const f = knn(k), tr = M22.acc(f, TR), te = M22.acc(f, TE);
       const m = h('div'); M22.map(m, f, TR, { nx: 50, ny: 50 });
       const c2 = h('div'); const W = 340, H = 240, mg = { l: 40, r: 12, t: 12, b: 34 }, sv = U.svgBox(c2, W, H), x = U.scale(0, curve.length - 1, mg.l, W - mg.r), y = U.scale(.6, 1, H - mg.b, mg.t);
-      [.6, .7, .8, .9, 1].forEach(t => { U.s('line', { x1: mg.l, x2: W - mg.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: mg.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t.toFixed(1) }, sv); }); curve.forEach((c, i) => U.s('text', { x: x(i), y: H - mg.b + 16, 'text-anchor': 'middle', text: c.k }, sv)); U.s('text', { x: (mg.l + W - mg.r) / 2, y: H - 3, 'text-anchor': 'middle', text: 'k（右邊越平滑）', style: 'font-size:12px;fill:#5d6774' }, sv);
+      [.6, .7, .8, .9, 1].forEach(t => { U.s('line', { x1: mg.l, x2: W - mg.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: mg.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t.toFixed(1) }, sv); }); curve.forEach((c, i) => U.s('text', { x: x(i), y: H - mg.b + 16, 'text-anchor': 'middle', text: c.k }, sv)); U.s('text', { x: (mg.l + W - mg.r) / 2, y: H - 3, 'text-anchor': 'middle', text: 'k（右邊越平滑）', style: 'font-size:12px;fill:#4a5b75' }, sv);
       [['tr', C.gray], ['te', C.blue]].forEach(([kk, c]) => U.s('polyline', { points: curve.map((q, i) => `${x(i)},${y(q[kk])}`).join(' '), fill: 'none', stroke: c, 'stroke-width': 2.5 }, sv));
       // 標示目前 k 在曲線上的位置
       let ki = curve.findIndex(q => q.k >= k); if (ki < 0) ki = curve.length - 1;
       const kx = ki > 0 && curve[ki].k !== k ? (ki - 1) + (k - curve[ki - 1].k) / (curve[ki].k - curve[ki - 1].k) : ki;
       U.s('line', { x1: x(kx), x2: x(kx), y1: mg.t, y2: H - mg.b, stroke: C.amber, 'stroke-dasharray': '4 3', 'stroke-width': 2 }, sv);
-      U.s('text', { x: Math.min(W - mg.r - 20, Math.max(mg.l + 16, x(kx))), y: mg.t + 10, 'text-anchor': 'middle', text: `k=${k}`, style: 'fill:#b45309;font-weight:700;font-size:11px' }, sv);
+      U.s('text', { x: Math.min(W - mg.r - 20, Math.max(mg.l + 22, x(kx))), y: H - mg.b - 8, 'text-anchor': 'middle', text: `k=${k}`, style: 'fill:#c8561b;font-weight:700;font-size:11px' }, sv);
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('k', 1, 61, 2, () => k, v => k = v, draw)),
         h('div', { class: 'grid2' }, cap(m, 400), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '訓練正確率'), h('div', { class: 'v' }, tr.toFixed(2))), h('div', null, h('div', { class: 'k' }, '測試正確率'), h('div', { class: 'v' }, te.toFixed(2)))), cap(c2, 360), h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: C.gray } }), '訓練'), h('span', null, h('i', { style: { background: C.blue } }), '測試')),
           h('div', { class: 'note ' + (k <= 3 ? 'warn' : ''), style: { fontSize: '14px' } }, k === 1 ? 'k = 1：訓練正確率必為 1.0——每個點最近的鄰居就是它自己。邊界圍著單一樣本挖出小島，那是記憶不是學習。' : k >= 41 ? 'k 很大：邊界太平滑，開始欠擬合。' : '選 k 的方法：在合理範圍掃描，依交叉驗證取最高點。與 M2-1 的多項式次數是同一個過擬合故事。')))); }
@@ -95,9 +81,9 @@
     let b0 = -6, b1 = .08, age = 72; const out = h('div');
     function draw() { out.innerHTML = ''; const f = a => ML.sigmoid(b0 + b1 * a), z = b0 + b1 * age, bd = -b0 / b1;
       const W = 520, H = 260, m = { l: 44, r: 12, t: 14, b: 34 }, ch = h('div'), sv = U.svgBox(ch, W, H), x = U.scale(20, 100, m.l, W - m.r), y = U.scale(0, 1, H - m.b, m.t);
-      [0, .25, .5, .75, 1].forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid', 'stroke-dasharray': t === .5 ? '4 3' : null }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t }, sv); }); [20, 40, 60, 80, 100].forEach(t => U.s('text', { x: x(t), y: H - m.b + 16, 'text-anchor': 'middle', text: t }, sv)); U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: '年齡', style: 'font-size:12px;fill:#5d6774' }, sv);
+      [0, .25, .5, .75, 1].forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid', 'stroke-dasharray': t === .5 ? '4 3' : null }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t }, sv); }); [20, 40, 60, 80, 100].forEach(t => U.s('text', { x: x(t), y: H - m.b + 16, 'text-anchor': 'middle', text: t }, sv)); U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: '年齡', style: 'font-size:12px;fill:#4a5b75' }, sv);
       const pts = []; for (let a = 20; a <= 100; a += .5) pts.push(`${x(a)},${y(f(a))}`); U.s('polyline', { points: pts.join(' '), fill: 'none', stroke: C.accent, 'stroke-width': 3 }, sv);
-      if (bd > 20 && bd < 100) { U.s('line', { x1: x(bd), x2: x(bd), y1: m.t, y2: H - m.b, stroke: C.bad, 'stroke-dasharray': '5 3' }, sv); U.s('text', { x: x(bd) + 4, y: m.t + 10, text: `決策邊界 ${bd.toFixed(0)} 歲`, style: 'fill:#c0392b;font-weight:600' }, sv); }
+      if (bd > 20 && bd < 100) { U.s('line', { x1: x(bd), x2: x(bd), y1: m.t, y2: H - m.b, stroke: C.bad, 'stroke-dasharray': '5 3' }, sv); U.s('text', { x: x(bd) + 4, y: m.t + 10, text: `決策邊界 ${bd.toFixed(0)} 歲`, style: 'fill:#bc3838;font-weight:600' }, sv); }
       U.s('circle', { cx: x(age), cy: y(f(age)), r: 7, fill: C.amber, stroke: '#fff', 'stroke-width': 2 }, sv);
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('β₀ 截距', -12, 2, .1, () => b0, v => b0 = v, draw, v => (+v).toFixed(1)), slider('β₁ 年齡係數', 0, .2, .005, () => b1, v => b1 = v, draw, v => (+v).toFixed(3)), slider('病人年齡', 20, 100, 1, () => age, v => age = v, draw)),
         h('div', { class: 'grid2', style: { alignItems: 'center' } }, ch, h('div', null, h('div', { class: 'note', style: { fontFamily: 'var(--mono)', fontSize: '14px' } }, h('div', null, `z = ${b0.toFixed(1)} + ${b1.toFixed(3)} × ${age} = ${z.toFixed(2)}`), h('div', { style: { fontWeight: 700, fontSize: '16px' } }, `p = 1 / (1 + e^(−z)) = ${f(age).toFixed(3)}`)),
@@ -134,35 +120,9 @@
 
   // ================= P06 混淆矩陣 =================
   (function () {
-    let th = .2, src = 'lec', lth = .5; const out = h('div');
-    function draw() { out.innerHTML = ''; const lec = src === 'lec', { tp, fp, fn, tn } = lec ? M22.lecCm(lth) : M22.cm(th), N = 1000;
-      const acc = (tp + tn) / N, prec = tp / (tp + fp || 1), rec = tp / (tp + fn), spec = tn / (tn + fp), npv = tn / (tn + fn || 1), f1 = 2 * prec * rec / (prec + rec || 1), bal = (rec + spec) / 2, gm = Math.sqrt(rec * spec), mcc = (tp * tn - fp * fn) / Math.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn) || 1);
-      const cell = (l, v, c) => h('td', { style: { background: c, textAlign: 'center', padding: '12px', fontSize: '15px' } }, h('div', { style: { fontSize: '12px', color: 'var(--muted)' } }, l), h('div', { class: 'mono', style: { fontSize: '22px', fontWeight: 700 } }, v));
-      const t = h('table', { class: 'dt', style: { width: 'auto' } }, h('tr', null, h('th'), h('th', { style: { textAlign: 'center' } }, '模型：會'), h('th', { style: { textAlign: 'center' } }, '模型：不會'), h('th', null, '小計')), h('tr', null, h('th', null, '實際：會'), cell('TP', tp, 'var(--good-soft)'), cell('FN 漏掉', fn, 'var(--bad-soft)'), h('td', { class: 'num' }, tp + fn)), h('tr', null, h('th', null, '實際：不會'), cell('FP 誤報', fp, 'var(--amber-soft)'), cell('TN', tn, '#eef3f6'), h('td', { class: 'num' }, fp + tn)), h('tr', null, h('th', null, '小計'), h('td', { class: 'num' }, tp + fp), h('td', { class: 'num' }, fn + tn), h('td', { class: 'num' }, N)));
-      const M = [['Accuracy', acc, '(TP+TN)/N', acc < .94 ? 'bad' : ''], ['Precision（PPV）', prec, 'TP/(TP+FP)'], ['Recall（敏感度）', rec, 'TP/(TP+FN)'], ['特異度', spec, 'TN/(TN+FP)'], ['NPV', npv, 'TN/(TN+FN)'], ['F1', f1, '2PR/(P+R)'], ['Balanced Accuracy', bal, '(敏感度+特異度)/2'], ['MCC', mcc, '同時看四格；−1 到 +1'], ['G-mean', gm, '√(敏感度×特異度)']];
-      const BASE = { 'Accuracy': '0.940', 'Precision（PPV）': '—', 'Recall（敏感度）': '0.000', '特異度': '1.000', 'NPV': '0.940', 'F1': '0.000', 'Balanced Accuracy': '0.500', 'MCC': '0.000*', 'G-mean': '0.000' };
-      const mt = h('table', { class: 'dt' }, h('tr', null, ['指標', '這個模型', '全判不會', '公式'].map(c => h('th', null, c))), M.map(([n, v, f, c]) => h('tr', null, h('td', null, n), h('td', { class: 'num ' + (c === 'bad' ? 'hl' : '') }, v.toFixed(3)), h('td', { class: 'num', style: { color: 'var(--muted)' } }, BASE[n]), h('td', { class: 'mono', style: { fontSize: '12px' } }, f))));
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, seg([['lec', '講義第 28 頁的模型'], ['sim', '另一份模擬資料：自由拉門檻']], () => src, v => src = v, draw)));
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, ...(lec ? [h('span', { style: { fontSize: '14px' } }, '門檻'), seg(M22.LEC.map(q => [q[0], q[0].toFixed(1)]), () => lth, v => lth = v, draw)] : [slider('門檻', .02, .9, .01, () => th, v => th = v, draw, v => (+v).toFixed(2)), h('button', { class: 'btn sm', onclick: () => { th = .5; draw(); } }, '預設 0.50'), h('button', { class: 'btn sm', onclick: () => { th = .2; draw(); } }, '平衡 0.20'), h('button', { class: 'btn sm', onclick: () => { th = .1; draw(); } }, '高敏感 0.10')]), h('span', { class: 'tag gray' }, '60 位再入院 / 940 位未再入院')),
-        h('div', { class: 'grid2' }, h('div', null, t, h('div', { class: 'note warn', style: { fontSize: '14px', marginTop: '10px' } }, `「全判不會」的 Accuracy = 940/1000 = 0.940。${acc < .94 ? `模型的 ${acc.toFixed(3)} 反而比較低——但它抓到了 ${tp}/60 個真陽性。` : '模型略高，但這個數字幾乎全靠 TN 撐著。'} 抓到 ${tp} 位，代價是多追蹤 ${fp} 位——值不值得由臨床決定。${lec && lth === .5 ? '這就是講義第 28 頁的六個指標。' : lec ? '數字同講義第 35、38 頁。' : '這是另一個模型的分數，數字和講義不同，趨勢相同。'}`)), h('div', { class: 'tscroll' }, mt, h('div', { class: 'ai' }, '「全判不會」什麼都沒做：好的指標要能看出它沒用。*MCC 此時無法計算，慣例記為 0（講義第 56 頁）。')))); }
-    $('#w-cm').append(out); draw();
-  })();
-  (function () {
     const T = [['Recall／TPR', '敏感度 Sensitivity', 'TP/(TP+FN)', '真的有病的，抓到幾成？'], ['—', '特異度 Specificity', 'TN/(TN+FP)', '沒病的，正確排除幾成？'], ['Precision', '陽性預測值 PPV', 'TP/(TP+FP)', '說有病的，幾成真的有？'], ['—', '陰性預測值 NPV', 'TN/(TN+FN)', '說沒病的，幾成真的沒有？'], ['FPR', '1 − 特異度', 'FP/(FP+TN)', '沒病卻被誤判的比例']];
     $('#w-terms').append(h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, ['ML 用語', '醫學用語', '公式', '回答的問題'].map(c => h('th', null, c))), T.map(r => h('tr', null, r.map((v, j) => h('td', { class: j === 2 ? 'mono' : '' }, v)))))), h('p', { class: 'ai' }, '敏感度、特異度的分母是「實際有沒有病」，盛行率改變時不會跟著變（但病人組成不同仍會影響）；PPV、NPV 的分母是「模型說了什麼」，會隨盛行率大幅改變——下一節就是這件事。'));
   })();
 
   // ================= P07 盛行率 =================
-  (function () {
-    let se = .9, sp = .95, pv = .1; const out = h('div');
-    function draw() { out.innerHTML = ''; const N = 10000, P = N * pv, tp = se * P, fn = P - tp, fp = (1 - sp) * (N - P), tn = N - P - fp, ppv = tp / (tp + fp), npv = tn / (tn + fn);
-      const g = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(50, 1fr)', gap: '2px', maxWidth: '560px' } }); const n1 = 1000, a = Math.round(tp / 10), b = Math.round(fn / 10), c = Math.round(fp / 10);
-      for (let i = 0; i < n1; i++) { const col = i < a ? C.good : i < a + b ? C.bad : i < a + b + c ? C.amber : '#dfe6ea'; g.append(h('div', { style: { aspectRatio: '1', background: col, borderRadius: '1.5px' } })); }
-      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('敏感度', .5, .99, .01, () => se, v => se = v, draw, v => (+v).toFixed(2)), slider('特異度', .5, .99, .01, () => sp, v => sp = v, draw, v => (+v).toFixed(2)), slider('盛行率', .005, .5, .005, () => pv, v => pv = v, draw, v => (v * 100).toFixed(1) + '%')),
-        h('div', { class: 'row', style: { marginBottom: '8px' } }, h('button', { class: 'btn sm', onclick: () => { se = .9; sp = .95; pv = .1; draw(); } }, '高風險科別 10%'), h('button', { class: 'btn sm', onclick: () => { se = .9; sp = .95; pv = .01; draw(); } }, '社區篩檢 1%'), h('button', { class: 'btn sm', onclick: () => { se = .9; sp = .95; pv = .02; draw(); } }, '隨堂檢核：盛行率 2%')),
-        h('div', { class: 'grid2' }, h('div', null, g, h('div', { class: 'legend', style: { marginTop: '6px' } }, h('span', null, h('i', { style: { background: C.good } }), '真陽性'), h('span', null, h('i', { style: { background: C.bad } }), '漏掉'), h('span', null, h('i', { style: { background: C.amber } }), '誤報'), h('span', null, h('i', { style: { background: '#dfe6ea' } }), '真陰性'))),
-          h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '每萬人：真陽性'), h('div', { class: 'v' }, Math.round(tp))), h('div', null, h('div', { class: 'k' }, '每萬人：誤報'), h('div', { class: 'v' }, Math.round(fp))), h('div', null, h('div', { class: 'k' }, 'PPV'), h('div', { class: 'v ' + (ppv < .3 ? 'bad' : 'good') }, (ppv * 100).toFixed(1) + '%')), h('div', null, h('div', { class: 'k' }, 'NPV'), h('div', { class: 'v' }, (npv * 100).toFixed(1) + '%'))),
-            h('div', { class: 'note ' + (ppv < .3 ? 'bad' : ''), style: { fontSize: '14px' } }, `模型沒變，敏感度 ${se.toFixed(2)}、特異度 ${sp.toFixed(2)}。盛行率 ${(pv * 100).toFixed(1)}% 時，健康人是病人的 ${((1 - pv) / pv).toFixed(0)} 倍；就算只誤判 ${((1 - sp) * 100).toFixed(0)}%，誤報仍${fp > tp ? `是真陽性的 ${(fp / tp).toFixed(1)} 倍` : '少於真陽性'}。對策：依部署場域重估 PPV、提高門檻、或兩階段篩檢。`)))); }
-    $('#w-prev').append(out); draw();
-  })();
 })();

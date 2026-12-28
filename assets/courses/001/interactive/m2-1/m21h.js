@@ -55,15 +55,15 @@
     // A∩Y∩O 改歸給其他欄位
     const gAYO = s('g', { 'clip-path': 'url(#v21-y)' }, sv); const g2 = s('g', { 'clip-path': 'url(#v21-a)' }, gAYO);
     const ayo = s('circle', { cx: O[0], cy: O[1], r: O[2], fill: C.amber, opacity: 0 }, g2);
-    T(sv, Y[0] + 60, Y[1] - 70, 'y 入學機率', { fs: 13, w: 700, c: C.blue });
-    T(sv, A[0] - 70, A[1] - 72, '學校評級', { fs: 13, w: 700, c: C.accent });
+    T(sv, Y[0] + 98, Y[1] - 74, 'y 入學機率', { fs: 13, w: 700, c: C.blue });
+    T(sv, A[0] - 122, A[1] - 52, '學校評級', { fs: 13, w: 700, c: C.accent });
     const oT = T(sv, O[0] - 90, O[1] + 108, '其餘 6 欄（成績、推薦信…）', { fs: 13, w: 700, c: C.amber, op: 0 });
     // 右側長條
     const bx = 520, bw = 280;
     T(sv, bx, 40, '學校評級的係數（每升一級，入學機率多幾個百分點）', { fs: 12.5, w: 700 });
     const lab1 = T(sv, bx, 82, '簡單迴歸（只放評級）', { fs: 12.5 }), lab2 = T(sv, bx, 152, '多元迴歸（再控制其餘 6 欄）', { fs: 12.5, op: 0 });
-    R(sv, bx, 90, bw, 22, { f: '#f1eee7', st: 'none', rx: 4 }); const b1 = R(sv, bx, 90, 0, 22, { f: C.accent, st: 'none', rx: 4 }); const t1 = T(sv, bx + 6, 106, '', { fs: 12.5, w: 700, c: '#fff' });
-    const r2bg = R(sv, bx, 160, bw, 22, { f: '#f1eee7', st: 'none', rx: 4, op: 0 }); const b2 = R(sv, bx, 160, 0, 22, { f: C.accent, st: 'none', rx: 4 }); const t2 = T(sv, bx + 6, 176, '', { fs: 12.5, w: 700, c: C.accent });
+    R(sv, bx, 90, bw, 22, { f: '#eef3fa', st: 'none', rx: 4 }); const b1 = R(sv, bx, 90, 0, 22, { f: C.accent, st: 'none', rx: 4 }); const t1 = T(sv, bx + 6, 106, '', { fs: 12.5, w: 700, c: '#fff' });
+    const r2bg = R(sv, bx, 160, bw, 22, { f: '#eef3fa', st: 'none', rx: 4, op: 0 }); const b2 = R(sv, bx, 160, 0, 22, { f: C.accent, st: 'none', rx: 4 }); const t2 = T(sv, bx + 6, 176, '', { fs: 12.5, w: 700, c: C.accent });
     const sc = v => v / .0852 * bw;
     const cap = T(sv, bx, 222, '', { fs: 12.5, c: 'var(--muted)' }); const cap2 = T(sv, bx, 242, '', { fs: 12.5, c: 'var(--muted)' });
     void lab1;

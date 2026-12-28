@@ -77,8 +77,9 @@
       const W = 840, H = 230, bw = 38, x0 = 20; const sv = svgBox(wrap(), W, H); out.append(sv.parentNode);
       T(sv, x0, 18, `檔案裡的位元組（${file === 'utf8' ? 'UTF-8：中文每字 3 個位元組' : 'Big5：中文每字 2 個位元組'}）`, { fs: 12, w: 700, c: 'var(--muted)' });
       const bx = i => x0 + i * (bw + 2);
-      const cells = bytes.map((b, i) => { const r = R(sv, bx(i), 28, bw, 30, { f: '#fff', st: C.line2 || '#d3ccbe', rx: 4 }); T(sv, bx(i) + bw / 2, 48, b.toString(16).toUpperCase().padStart(2, '0'), { a: 'middle', fs: 12.5, mono: true }); return r; });
-      T(sv, x0, 92, `用 ${reader === 'utf8' ? 'UTF-8' : 'Big5'} 的規則分組、查表`, { fs: 12, w: 700, c: 'var(--muted)' });
+      const cells = bytes.map((b, i) => { const r = R(sv, bx(i), 28, bw, 30, { f: '#fff', st: C.line2 || '#cdd8e8', rx: 4 }); T(sv, bx(i) + bw / 2, 48, b.toString(16).toUpperCase().padStart(2, '0'), { a: 'middle', fs: 12.5, mono: true }); return r; });
+      const tl = T(sv, x0, 92, `用 ${reader === 'utf8' ? 'UTF-8' : 'Big5'} 的規則分組、查表`, { fs: 12, w: 700, c: 'var(--muted)' });
+      tl.style.cssText += ';paint-order:stroke;stroke:#fff;stroke-width:5px'; queueMicrotask(() => sv.append(tl)); // 文字放到最上層，不被連線蓋住
       const ok = file === reader;
       const gEls = G.map(g => {
         const x1 = bx(g.i), x2 = bx(g.i + g.n - 1) + bw, col = g.bad ? C.bad : (ok ? C.good : C.amber);
@@ -129,7 +130,7 @@
       const W = 840, H = 205; const sv = svgBox(wrap(), W, H); out.append(sv.parentNode);
       const COL = { A001: C.accent, A002: C.amber };
       T(sv, 20, 18, '一列＝一次就診（5 列）', { fs: 12.5, w: 700, c: 'var(--muted)' }); T(sv, 470, 18, '一列＝一位病人（2 列）', { fs: 12.5, w: 700, c: 'var(--muted)' });
-      const hdr = (x, cols, ws) => { let xx = x; cols.forEach((c, i) => { R(sv, xx, 28, ws[i], 26, { f: '#f3f0ea', st: C.line, rx: 0 }); T(sv, xx + ws[i] / 2, 46, c, { a: 'middle', fs: 12, w: 700 }); xx += ws[i]; }); };
+      const hdr = (x, cols, ws) => { let xx = x; cols.forEach((c, i) => { R(sv, xx, 28, ws[i], 26, { f: '#e9eff8', st: C.line, rx: 0 }); T(sv, xx + ws[i] / 2, 46, c, { a: 'middle', fs: 12, w: 700 }); xx += ws[i]; }); };
       const lw = [70, 70, 70, 80]; hdr(20, ['病歷號', '就診日', '科別', '費用'], lw);
       const rw = [70, 80, 80, 80, 70]; hdr(470, ['病歷號', '就診次數', '總費用', '平均費用', '科別數'], rw);
       V.forEach((v, j) => { const g = s('g', null, sv); let xx = 0; v.forEach((c, i) => { R(g, xx, 0, lw[i], 28, { f: '#fff', st: C.line, rx: 0 }); T(g, xx + lw[i] / 2, 19, i === 3 ? c.toLocaleString() : c, { a: 'middle', fs: 12.5, c: i === 0 ? COL[v[0]] : 'var(--ink)', w: i === 0 ? 700 : 400 }); xx += lw[i]; }); g.setAttribute('transform', `translate(20,${54 + j * 28})`); });
@@ -157,11 +158,11 @@
       const W = 840, H = 270; const sv = svgBox(wrap(), W, H); out.append(sv.parentNode);
       const CC = { '血糖': C.accent, HbA1c: C.blue, LDL: C.amber };
       T(sv, 20, 18, '長表：一列＝一筆檢驗（6 列）', { fs: 12.5, w: 700, c: 'var(--muted)' }); T(sv, 470, 18, '寬表：一列＝一位病人（3 列）', { fs: 12.5, w: 700, c: 'var(--muted)' });
-      const lw = [80, 80, 70]; let xx = 20; ['病歷號', '檢驗', '值'].forEach((c, i) => { R(sv, xx, 28, lw[i], 26, { f: '#f3f0ea', st: C.line, rx: 0 }); T(sv, xx + lw[i] / 2, 46, c, { a: 'middle', fs: 12, w: 700 }); xx += lw[i]; });
+      const lw = [80, 80, 70]; let xx = 20; ['病歷號', '檢驗', '值'].forEach((c, i) => { R(sv, xx, 28, lw[i], 26, { f: '#e9eff8', st: C.line, rx: 0 }); T(sv, xx + lw[i] / 2, 46, c, { a: 'middle', fs: 12, w: 700 }); xx += lw[i]; });
       LONG.forEach((r, j) => { let x = 20; r.forEach((c, i) => { R(sv, x, 54 + j * 28, lw[i], 28, { f: '#fff', st: C.line, rx: 0 }); if (i < 2) T(sv, x + lw[i] / 2, 73 + j * 28, c, { a: 'middle', fs: 12.5, c: i === 1 ? CC[r[1]] : 'var(--ink)', w: i === 1 ? 700 : 400 }); x += lw[i]; }); });
       const ww = 80, cols = ['病歷號', '血糖', 'HbA1c', 'LDL'], pid = ['A001', 'A002', 'A003'];
       const hdrG = s('g', { opacity: 0 }, sv);
-      cols.forEach((c, i) => { R(hdrG, 470 + i * ww, 28, ww, 26, { f: '#f3f0ea', st: C.line, rx: 0 }); T(hdrG, 470 + i * ww + ww / 2, 46, c, { a: 'middle', fs: 12, w: 700, c: i ? CC[c] : 'var(--ink)' }); });
+      cols.forEach((c, i) => { R(hdrG, 470 + i * ww, 28, ww, 26, { f: '#e9eff8', st: C.line, rx: 0 }); T(hdrG, 470 + i * ww + ww / 2, 46, c, { a: 'middle', fs: 12, w: 700, c: i ? CC[c] : 'var(--ink)' }); });
       const cellBg = []; pid.forEach((p, j) => cols.forEach((c, i) => { const r = R(sv, 470 + i * ww, 54 + j * 28, ww, 28, { f: '#fff', st: C.line, rx: 0, op: 0 }); cellBg.push(r); if (!i) { const t = T(sv, 470 + ww / 2, 73 + j * 28, p, { a: 'middle', fs: 12.5, op: 0 }); cellBg.push(t); } }));
       const flyers = LONG.map((r, j) => { const t = T(sv, 0, 0, r[2], { a: 'middle', fs: 13, w: 700, c: CC[r[1]] }); const from = [20 + 160 + 35, 73 + j * 28], to = [470 + cols.indexOf(r[1]) * ww + ww / 2, 73 + pid.indexOf(r[0]) * 28]; return [t, from, to]; });
       const holes = []; pid.forEach((p, j) => cols.forEach((c, i) => { if (i && !LONG.some(r => r[0] === p && r[1] === c)) holes.push(T(sv, 470 + i * ww + ww / 2, 73 + j * 28, '?', { a: 'middle', fs: 14, w: 700, c: C.bad, op: 0 })); }));
@@ -274,7 +275,7 @@
       const miss = D.map(d => d.u < pMiss(d));
       const dots = D.map(d => CI(sv, x(d.age), y(d.glu), 5, { f: C.ink, op: .85 }));
       const trueM = D.reduce((a, d) => a + d.glu, 0) / N, obs = D.filter((d, i) => !miss[i]), obsM = obs.reduce((a, d) => a + d.glu, 0) / obs.length;
-      const lT = L(sv, 420, y(trueM), 810, y(trueM), { c: C.gray, w: 2, dash: '6 4' }); T(sv, 806, y(trueM) - 5, `全體平均 ${trueM.toFixed(0)}`, { a: 'end', fs: 11.5, c: 'var(--muted)', w: 700 });
+      const lT = L(sv, 420, y(trueM), 810, y(trueM), { c: C.gray, w: 2, dash: '6 4' }); T(sv, 806, y(trueM) + 16, `全體平均 ${trueM.toFixed(0)}`, { a: 'end', fs: 11.5, c: 'var(--muted)', w: 700 });
       const lO = L(sv, 420, y(trueM), 810, y(trueM), { c: C.bad, w: 2.5, op: 0 }); const tO = T(sv, 426, 0, '', { fs: 11.5, c: C.bad, w: 700 });
       void lT;
       const kpi = h('div', { class: 'kpi', style: { margin: '8px 0', opacity: 0, transition: 'opacity .5s' } },
@@ -284,7 +285,7 @@
       const frame = p => {
         dots.forEach((d, i) => { if (!miss[i]) return; const q = clamp(p * 1.4 - (D[i].u * .4), 0, 1); d.setAttribute('fill', q > 0 ? C.bad : C.ink); d.setAttribute('opacity', .85 - .7 * q); d.setAttribute('r', 5 - 2 * q); });
         const m = lerp(trueM, obsM, ease(clamp((p - .6) / .4, 0, 1)));
-        lO.setAttribute('y1', y(m)); lO.setAttribute('y2', y(m)); lO.setAttribute('opacity', p > .6 ? 1 : 0); tO.setAttribute('y', y(m) + 15); tO.textContent = p > .6 ? `有驗者平均 ${m.toFixed(0)}` : '';
+        lO.setAttribute('y1', y(m)); lO.setAttribute('y2', y(m)); lO.setAttribute('opacity', p > .6 ? 1 : 0); tO.setAttribute('y', y(m) + (m >= trueM ? -7 : 16)); tO.textContent = p > .6 ? `有驗者平均 ${m.toFixed(0)}` : '';
         kpi.style.opacity = p >= 1 ? 1 : 0;
       };
       const play = () => { if (anim) anim.stop(); frame(0); anim = tween(3600, frame); };

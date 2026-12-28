@@ -35,7 +35,7 @@
       const bar = h('i', { style: { display: 'block', height: (o.bh || 16) + 'px', width: '0%', background: it.color || C.accent, borderRadius: '4px', transition: 'width .7s cubic-bezier(.2,.8,.2,1)' } });
       const lab = h('div', { style: { textAlign: 'right', color: 'var(--ink)', cursor: it.onclick ? 'pointer' : null, fontWeight: it.on ? 700 : 400 } }, it.label);
       if (it.onclick) lab.onclick = it.onclick;
-      const track = h('div', { style: { background: '#efece5', borderRadius: '4px', cursor: it.onclick ? 'pointer' : null, outline: it.on ? '2px solid ' + (it.color || C.accent) : null } }, bar);
+      const track = h('div', { style: { background: '#e9eff8', borderRadius: '4px', cursor: it.onclick ? 'pointer' : null, outline: it.on ? '2px solid ' + (it.color || C.accent) : null } }, bar);
       if (it.onclick) track.onclick = it.onclick;
       box.append(lab, track, h('div', { style: { fontFamily: 'var(--mono)', fontSize: '13px' } }, it.text ?? fmt(it.value, 0)));
       requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = Math.max(it.value > 0 ? 1.5 : 0, it.value / max * 100) + '%'; }));
@@ -81,14 +81,14 @@
       const play = h('button', { class: 'btn primary' }, n === 0 ? '▶ 開始掃描 765 列' : n < B.length ? '掃描中…' : '↻ 重新掃描');
       play.disabled = n > 0 && n < B.length;
       play.onclick = () => { n = 0; pick = null; clearInterval(timer); timer = setInterval(() => { n = Math.min(B.length, n + 19); draw(); if (n >= B.length) clearInterval(timer); }, 45); };
-      const prog = h('div', { style: { flex: 1, minWidth: '180px', height: '10px', background: '#efece5', borderRadius: '5px', overflow: 'hidden' } }, h('i', { style: { display: 'block', height: '100%', width: (n / B.length * 100) + '%', background: C.accent } }));
+      const prog = h('div', { style: { flex: 1, minWidth: '180px', height: '10px', background: '#e9eff8', borderRadius: '5px', overflow: 'hidden' } }, h('i', { style: { display: 'block', height: '100%', width: (n / B.length * 100) + '%', background: C.accent } }));
       out.append(h('div', { class: 'row', style: { gap: '12px', alignItems: 'center', marginBottom: '10px' } }, play, prog, h('span', { style: { fontFamily: 'var(--mono)', fontSize: '13px' } }, `${n} / ${B.length} 列`)));
       out.append(h('div', { class: 'kpi', style: { marginBottom: '12px' } }, kpi('已掃描', fmt(n, 0)), kpi('有問題的列', fmt(bad, 0), bad ? 'bad' : ''), kpi('問題格子數', fmt(Object.values(c).reduce((a, b) => a + b, 0), 0), 'bad'), kpi('乾淨的列', n ? Math.round((n - bad) / n * 100) + '%' : '—')));
       const items = DIMS.map(([d, col]) => ({ label: d, value: d === '時效性' ? 0 : c[d], color: col, text: d === '時效性' ? '看不出來' : `${c[d]} 格`, on: pick === d, onclick: n >= B.length && d !== '時效性' ? () => { pick = d; draw(); } : null }));
       // 不用動畫重繪：直接設定寬度
       const max = Math.max(1, ...items.map(i => i.value));
       const g = h('div', { style: { display: 'grid', gridTemplateColumns: '70px 1fr 90px', gap: '6px 10px', alignItems: 'center', fontSize: '13.5px' } });
-      items.forEach(it => { const tr = h('div', { style: { background: '#efece5', borderRadius: '4px', cursor: it.onclick ? 'pointer' : 'default', outline: it.on ? '2px solid ' + it.color : null } }, h('i', { style: { display: 'block', height: '18px', width: (it.value / max * 100) + '%', background: it.color, borderRadius: '4px', transition: 'width .2s' } })); if (it.onclick) tr.onclick = it.onclick; const lb = h('div', { style: { textAlign: 'right', fontWeight: it.on ? 700 : 400, cursor: it.onclick ? 'pointer' : 'default' } }, it.label); if (it.onclick) lb.onclick = it.onclick; g.append(lb, tr, h('div', { style: { fontFamily: 'var(--mono)', fontSize: '13px' } }, it.text)); });
+      items.forEach(it => { const tr = h('div', { style: { background: '#e9eff8', borderRadius: '4px', cursor: it.onclick ? 'pointer' : 'default', outline: it.on ? '2px solid ' + it.color : null } }, h('i', { style: { display: 'block', height: '18px', width: (it.value / max * 100) + '%', background: it.color, borderRadius: '4px', transition: 'width .2s' } })); if (it.onclick) tr.onclick = it.onclick; const lb = h('div', { style: { textAlign: 'right', fontWeight: it.on ? 700 : 400, cursor: it.onclick ? 'pointer' : 'default' } }, it.label); if (it.onclick) lb.onclick = it.onclick; g.append(lb, tr, h('div', { style: { fontFamily: 'var(--mono)', fontSize: '13px' } }, it.text)); });
       out.append(g);
       if (n >= B.length) {
         out.append(h('div', { class: 'hint', style: { marginTop: '8px' } }, '點任一條看實際的列。時效性沒辦法從資料本身看出來——要問「這份資料是哪一天擷取的、多久更新一次」。'));

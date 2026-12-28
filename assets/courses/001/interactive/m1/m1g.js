@@ -49,14 +49,14 @@
       const skip = path[0] === null;
       // 第 0 關：缺失 > 50% 且不關鍵
       const on0 = step >= 1;
-      R(sv, 10, 10, 250, 40, { f: skip && on0 ? '#fde9d4' : '#fff', st: skip && on0 ? C.amber : C.line2 || '#d3ccbe', sw: skip && on0 ? 2 : 1 });
+      R(sv, 10, 10, 250, 40, { f: skip && on0 ? '#fde9d4' : '#fff', st: skip && on0 ? C.amber : C.line2 || '#cdd8e8', sw: skip && on0 ? 2 : 1 });
       T(sv, 135, 35, '0 缺 > 50% 且這欄不關鍵？', { a: 'middle', fs: 12.5, w: 700 });
-      R(sv, 290, 10, 140, 40, { f: skip && on0 ? C.amber : '#f4f2ed', st: C.amber, dash: skip && on0 ? null : '4 3' }); T(sv, 360, 35, '整欄刪除', { a: 'middle', fs: 13, w: 700, c: skip && on0 ? '#fff' : C.amber });
+      R(sv, 290, 10, 140, 40, { f: skip && on0 ? C.amber : '#e9eff8', st: C.amber, dash: skip && on0 ? null : '4 3' }); T(sv, 360, 35, '整欄刪除', { a: 'middle', fs: 13, w: 700, c: skip && on0 ? '#fff' : C.amber });
       L(sv, 260, 30, 286, 30, { c: skip && on0 ? C.amber : C.gray, m: skip && on0 ? am : ag }); T(sv, 273, 24, '是', { a: 'middle', fs: 11, c: 'var(--muted)' });
       for (let i = 0; i < 3; i++) {
         const y = 70 + i * 72, reached = !skip && step >= i + 1 && path.slice(0, i).every(v => v === false), ans = path[i], yes = reached && ans === true;
         L(sv, 135, y - 20, 135, y - 2, { c: reached ? C.accent : C.gray, w: reached ? 2.5 : 1.2, m: reached ? am : ag }); T(sv, 145, y - 6, i === 0 ? '否' : '否', { fs: 11, c: 'var(--muted)' });
-        R(sv, 10, y, 470, 44, { f: reached ? '#e3f1ef' : '#fff', st: reached ? C.accent : C.line2 || '#d3ccbe', sw: reached ? 2 : 1 });
+        R(sv, 10, y, 470, 44, { f: reached ? '#e3f1ef' : '#fff', st: reached ? C.accent : C.line2 || '#cdd8e8', sw: reached ? 2 : 1 });
         T(sv, 22, y + 27, Q[i], { fs: 13, w: reached ? 700 : 400 });
         L(sv, 480, y + 22, 556, y + 22, { c: yes ? OUT[i][1] : C.gray, w: yes ? 2.5 : 1.2, m: yes ? am : ag }); T(sv, 518, y + 16, '是', { a: 'middle', fs: 11, c: 'var(--muted)' });
         R(sv, 560, y, 250, 44, { f: yes ? OUT[i][1] : '#fff', st: OUT[i][1], sw: yes ? 2 : 1.2, dash: yes ? null : '4 3' });
@@ -114,9 +114,9 @@
         T(sv, X(fx[1]) + 4, m.t + 12, `身高 IQR 上界 ${fx[1].toFixed(0)}`, { fs: 11, c: C.amber }); T(sv, m.l + 4, Y(fy[1]) - 4, `體重 IQR 上界 ${fy[1].toFixed(0)}`, { fs: 11, c: C.amber });
       }
       // BMI 等值線
-      [[12.3, '#c0392b'], [18.5, C.gray], [24, C.gray], [35, '#c0392b']].forEach(([b, col]) => { const seg2 = []; for (let hx = 135; hx <= 200; hx += 1) { const ww = b * (hx / 100) ** 2; if (ww >= 30 && ww <= 125) seg2.push([hx, ww]); } if (seg2.length < 2) return; s('path', { d: seg2.map((p2, i) => (i ? 'L' : 'M') + X(p2[0]) + ',' + Y(p2[1])).join(' '), stroke: col, 'stroke-width': 1, 'stroke-dasharray': '2 4', fill: 'none' }, sv); const lp = seg2[seg2.length - 1]; T(sv, X(lp[0]) - 4, Y(lp[1]) - 4, 'BMI ' + b, { a: 'end', fs: 10.5, c: col }); });
+      [[12.3, '#bc3838'], [18.5, C.gray], [24, C.gray], [35, '#bc3838']].forEach(([b, col]) => { const seg2 = []; for (let hx = 135; hx <= 200; hx += 1) { const ww = b * (hx / 100) ** 2; if (ww >= 30 && ww <= 125) seg2.push([hx, ww]); } if (seg2.length < 2) return; s('path', { d: seg2.map((p2, i) => (i ? 'L' : 'M') + X(p2[0]) + ',' + Y(p2[1])).join(' '), stroke: col, 'stroke-width': 1, 'stroke-dasharray': '2 4', fill: 'none' }, sv); const lp = seg2[seg2.length - 1]; T(sv, X(lp[0]) - 4, Y(lp[1]) - 4, 'BMI ' + b, { a: 'end', fs: 10.5, c: col }); });
       U.ticks(140, 200, 6).forEach(t => { T(sv, X(t), H - m.b + 16, t, { a: 'middle', fs: 11, c: 'var(--muted)' }); }); U.ticks(30, 125, 5).forEach(t => T(sv, m.l - 6, Y(t) + 4, t, { a: 'end', fs: 11, c: 'var(--muted)' }));
-      L(sv, m.l, H - m.b, W - m.r, H - m.b, { c: C.line2 || '#d3ccbe', w: 1 }); L(sv, m.l, m.t, m.l, H - m.b, { c: C.line2 || '#d3ccbe', w: 1 });
+      L(sv, m.l, H - m.b, W - m.r, H - m.b, { c: C.line2 || '#cdd8e8', w: 1 }); L(sv, m.l, m.t, m.l, H - m.b, { c: C.line2 || '#cdd8e8', w: 1 });
       T(sv, (m.l + W - m.r) / 2, H - 6, '身高 cm', { a: 'middle', fs: 12, c: 'var(--muted)' }); T(sv, 14, m.t + 4, 'kg', { fs: 12, c: 'var(--muted)' });
       all.forEach((p, i) => { if (p.plant) return; s('circle', { cx: X(p.x), cy: Y(p.y), r: flag[i] ? 4.5 : 3, fill: flag[i] ? C.bad : C.accent, opacity: flag[i] ? .95 : .45 }, sv); });
       PLANT.forEach((p, k) => { const i = pts.length + k, f = flag[i]; s('circle', { cx: X(p.x), cy: Y(p.y), r: 8, fill: f ? C.bad : '#fff', stroke: C.bad, 'stroke-width': 2.5 }, sv); T(sv, X(p.x) + 12, Y(p.y) + 4, `${p.id}：${p.x} cm／${p.y} kg`, { fs: 12, w: 700, c: C.bad }); });
@@ -187,7 +187,7 @@
       const W = 820, H = 220; const holder = box(); const sv = svgBox(holder, W, H); out.append(holder);
       const am = arrow(sv, C.gray);
       const xs = [20, 180, 340, 520, 670], wd = [140, 140, 160, 130, 130];
-      STG.forEach((t, i) => { const fw = i === 1; R(sv, xs[i], 20, wd[i], 44, { f: fw ? C.ink : '#fff', st: fw ? C.ink : C.line2 || '#d3ccbe', rx: 8 }); T(sv, xs[i] + wd[i] / 2, 47, t, { a: 'middle', fs: 13, w: 700, c: fw ? '#fff' : 'var(--ink)' }); if (i < 4) L(sv, xs[i] + wd[i] + 2, 42, xs[i + 1] - 4, 42, { m: am }); });
+      STG.forEach((t, i) => { const fw = i === 1; R(sv, xs[i], 20, wd[i], 44, { f: fw ? C.ink : '#fff', st: fw ? C.ink : C.line2 || '#cdd8e8', rx: 8 }); T(sv, xs[i] + wd[i] / 2, 47, t, { a: 'middle', fs: 13, w: 700, c: fw ? '#fff' : 'var(--ink)' }); if (i < 4) L(sv, xs[i] + wd[i] + 2, 42, xs[i + 1] - 4, 42, { m: am }); });
 
       // 洩漏標記：位置 0=挑欄位（時間、目標）、1=切分（重複樣本）、2=前處理（前處理、過取樣）
       const LX = [470, 75, 200, 325, 610];
@@ -243,7 +243,7 @@
           : 'pre（preprocessing model）埠裡裝的就是「訓練集算出的補值平均、平均 μ、標準差 σ」。Group Models 把前處理和模型綁成一顆，測試集只「套用」不「重算」。上線時醫院進來 1 位新病人，沒辦法算整批平均，照樣能用這顆模型推論。', wrong ? 'bad' : ''));
       } else {
         const ag = arrow(sv, C.accent);
-        R(sv, 10, 10, 800, 230, { f: '#fbfaf6', st: C.line2 || '#d3ccbe', rx: 10 }); T(sv, 24, 32, 'Cross Validation（雙擊進入）— 每一折自動重做一次', { fs: 13, w: 700 });
+        R(sv, 10, 10, 800, 230, { f: '#f7faff', st: C.line2 || '#cdd8e8', rx: 10 }); T(sv, 24, 32, 'Cross Validation（雙擊進入）— 每一折自動重做一次', { fs: 13, w: 700 });
         R(sv, 24, 46, 450, 180, { f: '#fff', st: C.accent, rx: 8, dash: '5 4' }); T(sv, 36, 66, 'Training（K−1 折）', { fs: 12, w: 700, c: C.accent });
         R(sv, 490, 46, 306, 180, { f: '#fff', st: C.blue, rx: 8, dash: '5 4' }); T(sv, 502, 66, 'Testing（第 K 折）', { fs: 12, w: 700, c: C.blue });
         node(sv, 40, 90, 120, '補值＋縮放', '輸出 pre'); node(sv, 180, 90, 120, '預測模型', '如邏輯斯迴歸'); node(sv, 320, 90, 130, 'Group Models', '綁成一顆 mod', { st: C.blue, c: C.blue });

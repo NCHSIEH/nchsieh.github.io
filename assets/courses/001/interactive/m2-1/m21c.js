@@ -88,7 +88,7 @@
       const pct = sse / SST;
       side.append(h('div', { class: 'kpi', style: { marginBottom: '10px' } }, kpi('目前的殘差平方和 SSE', fmt(sse, 1), sse - best < 0.5 ? 'good' : 'bad'), kpi('最小可能的 SSE', fmt(best, 1)), kpi('R²', fmt(1 - pct, 3))));
       // SSE 量表
-      const bar = h('div', { style: { height: '22px', background: '#efece5', borderRadius: '6px', position: 'relative', overflow: 'hidden', margin: '4px 0 4px' } },
+      const bar = h('div', { style: { height: '22px', background: '#eef3fa', borderRadius: '6px', position: 'relative', overflow: 'hidden', margin: '4px 0 4px' } },
         h('i', { style: { position: 'absolute', left: 0, top: 0, bottom: 0, width: Math.min(100, sse / (SST * 1.6) * 100) + '%', background: sse - best < 0.5 ? C.good : C.amber, transition: 'width .15s' } }),
         h('i', { style: { position: 'absolute', left: (best / (SST * 1.6) * 100) + '%', top: 0, bottom: 0, width: '2px', background: C.ink } }));
       side.append(h('div', { style: { fontSize: '13px', color: 'var(--muted)' } }, 'SSE 量表（黑線＝最小值；水平線的 SSE 就是 SS_tot）'), bar);
@@ -139,7 +139,7 @@
       const W = 470, rh = 30, lw = 110, Hh = rows.length * rh + 30, sv = U.svgBox(coef, W, Hh), x = U.scale(-lim, lim, lw, W - 70);
       U.s('line', { x1: x(0), x2: x(0), y1: 4, y2: Hh - 22, stroke: C.ink, 'stroke-dasharray': '3 3' }, sv);
       rows.forEach((r, i) => { const y = 14 + i * rh; const col = r.sig ? (r.b > 0 ? C.bad : C.blue) : C.gray;
-        U.s('text', { x: lw - 8, y: y + 4, 'text-anchor': 'end', text: r.name, style: 'font-size:12.5px;fill:#1c2430' }, sv);
+        U.s('text', { x: lw - 8, y: y + 4, 'text-anchor': 'end', text: r.name, style: 'font-size:12.5px;fill:#14274a' }, sv);
         U.s('line', { x1: x(r.lo), x2: x(r.hi), y1: y, y2: y, stroke: col, 'stroke-width': 2.4 }, sv);
         U.s('circle', { cx: x(r.b), cy: y, r: 5, fill: col }, sv);
         U.s('text', { x: W - 66, y: y + 4, text: (r.b > 0 ? '+' : '') + fmt(r.b, logY ? 1 : 2) + (logY ? '%' : ''), style: `font-size:12px;font-family:var(--mono);fill:${col}` }, sv); });

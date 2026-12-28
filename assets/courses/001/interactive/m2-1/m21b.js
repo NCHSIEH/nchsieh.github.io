@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { h, $, S, fmt, C, rng, randn, Store, seg, slider, check } = U;
-  const cap = (el, px) => { el.style.maxWidth = px + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
+  const cap = (el, px) => { el.style.maxWidth = Math.round(px * 1.25) + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
   const rmse = (y, p) => Math.sqrt(S.mean(y.map((v, i) => (v - p[i]) ** 2)));
 
   // ================= P08 五個假設 =================
@@ -28,46 +28,8 @@
   })();
 
   // ================= P09 多項式 =================
-  (function () {
-    const r = rng(26), f0 = x => 1 + 1.6 * x - .17 * x * x, TR = [], TE = [];
-    for (let i = 0; i < 12; i++) { const x = .3 + r() * 7.4; TR.push({ x, y: f0(x) + .7 * randn(r) }); }
-    for (let i = 0; i < 60; i++) { const x = .5 + r() * 7; TE.push({ x, y: f0(x) + .7 * randn(r) }); }
-    const curve = d => ML.polyfit(TR.map(p => p.x), TR.map(p => p.y), d, 0, 8);
-    const ALL = Array.from({ length: 9 }, (_, i) => { const f = curve(i + 1); return { d: i + 1, tr: rmse(TR.map(p => p.y), TR.map(p => f(p.x))), te: rmse(TE.map(p => p.y), TE.map(p => f(p.x))) }; });
-    const best = ALL.reduce((a, b) => b.te < a.te ? b : a);
-    let deg = 1; const out = h('div');
-    function draw() { out.innerHTML = ''; const f = curve(deg), cur = ALL[deg - 1];
-      const c1 = h('div'); U.scatter(c1, [...TE.map(p => ({ x: p.x, y: p.y, c: C.gray, r: 2.5, op: .5 })), ...TR.map(p => ({ x: p.x, y: p.y, c: C.ink, r: 4.5 }))], { w: 420, h: 280, xmin: 0, xmax: 8, ymin: -2, ymax: 9, xlabel: '特徵 x', ylabel: 'y', over: [(sv, x, y) => { const pts = []; for (let v = .3; v <= 7.7; v += .02) pts.push(`${x(v)},${y(Math.max(-2, Math.min(9, f(v))))}`); U.s('polyline', { points: pts.join(' '), fill: 'none', stroke: deg === best.d ? C.accent : deg > 4 ? C.bad : C.amber, 'stroke-width': 2.5 }, sv); }] });
-      const c2 = h('div'); const W = 380, H = 280, m = { l: 40, r: 12, t: 14, b: 34 }, sv = U.svgBox(c2, W, H), x = U.scale(1, 9, m.l, W - m.r), y = U.scale(0, 4, H - m.b, m.t);
-      [0, 1, 2, 3, 4].forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t }, sv); }); for (let d = 1; d <= 9; d++) U.s('text', { x: x(d), y: H - m.b + 16, 'text-anchor': 'middle', text: d }, sv);
-      U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: '多項式次數', style: 'font-size:12px;fill:#5d6774' }, sv);
-      [['tr', C.gray], ['te', C.blue]].forEach(([k, c]) => U.s('polyline', { points: ALL.map(a => `${x(a.d)},${y(Math.min(4, a[k]))}`).join(' '), fill: 'none', stroke: c, 'stroke-width': 2.5 }, sv));
-      U.s('line', { x1: x(deg), x2: x(deg), y1: m.t, y2: H - m.b, stroke: C.amber, 'stroke-dasharray': '4 3', 'stroke-width': 2 }, sv); U.s('text', { x: x(best.d), y: y(Math.min(4, best.te)) - 10, 'text-anchor': 'middle', text: '▲ 甜蜜點', style: 'fill:#0d6b67;font-weight:600' }, sv);
-      const state = deg < best.d ? ['欠擬合', '模型太簡單，訓練與測試誤差都高', 'warn'] : deg === best.d ? ['剛好', '訓練與測試接近且都不高——偏誤與變異的平衡點', ''] : cur.te > cur.tr * 1.6 ? ['過擬合', '訓練誤差很低，測試誤差回升——開始背雜訊', 'bad'] : ['略複雜', '測試誤差已不再下降', 'warn'];
-      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('多項式次數', 1, 9, 1, () => deg, v => deg = v, draw)),
-        h('div', { class: 'grid2' }, h('div', null, cap(c1, 440), h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: C.ink } }), '訓練 12 筆'), h('span', null, h('i', { style: { background: C.gray } }), '測試 60 筆'))), h('div', null, cap(c2, 400), h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: C.gray } }), '訓練 RMSE'), h('span', null, h('i', { style: { background: C.blue } }), '測試 RMSE')))),
-        h('div', { class: 'kpi', style: { margin: '8px 0' } }, h('div', null, h('div', { class: 'k' }, '訓練 RMSE'), h('div', { class: 'v' }, cur.tr.toFixed(2))), h('div', null, h('div', { class: 'k' }, '測試 RMSE'), h('div', { class: 'v ' + (state[2] === 'bad' ? 'bad' : '') }, cur.te > 9 ? '> 9' : cur.te.toFixed(2))), h('div', null, h('div', { class: 'k' }, '判定'), h('div', { class: 'v' }, state[0]))),
-        h('div', { class: 'note ' + state[2], style: { fontSize: '14px' } }, state[1] + '。這條曲線到處都是：k-NN 的 k、樹的深度、正則化的 λ——換個參數名，同一個故事。')); }
-    $('#w-poly').append(out); draw();
-  })();
 
   // ================= P09 交叉驗證 =================
-  (function () {
-    const r = rng(52), P = []; for (let i = 0; i < 120; i++) { const x = r() * 10; P.push({ x, y: 2 + .8 * x + 1.6 * randn(r) }); }
-    let k = 5, seed = 1, singles = []; const out = h('div');
-    const fitEval = (tr, te) => { const b = ML.ols(tr.map(p => [p.x]), tr.map(p => p.y)); return rmse(te.map(p => p.y), te.map(p => b[0] + b[1] * p.x)); };
-    function draw() { out.innerHTML = '';
-      const rr = rng(seed * 31), idx = P.map((_, i) => [rr(), i]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
-      const folds = Array.from({ length: k }, (_, f) => idx.filter((_, j) => j % k === f));
-      const sc = folds.map(f => { const te = f.map(i => P[i]), tr = P.filter((_, i) => !f.includes(i)); return fitEval(tr, te); });
-      const grid = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '3px' } }); folds.forEach((_, f) => grid.append(h('div', { style: { display: 'flex', alignItems: 'center', gap: '6px' } }, h('span', { class: 'mono', style: { width: '44px', fontSize: '12px', color: 'var(--muted)' } }, `第 ${f + 1} 折`), h('div', { style: { display: 'flex', flex: 1, gap: '2px' } }, Array.from({ length: k }, (_, j) => h('div', { style: { flex: 1, height: '16px', borderRadius: '3px', background: j === f ? C.amber : '#cfe3e0' } }))), h('span', { class: 'mono', style: { width: '90px', fontSize: '12px' } }, 'RMSE ' + sc[f].toFixed(2)))));
-      const bt = h('button', { class: 'btn sm' }, '單次 80/20 切分 ×20'); bt.onclick = () => { const rs = rng(Date.now() % 1e6); singles = Array.from({ length: 20 }, () => { const id = P.map((_, i) => [rs(), i]).sort((a, b) => a[0] - b[0]).map(a => a[1]); return fitEval(id.slice(0, 96).map(i => P[i]), id.slice(96).map(i => P[i])); }); draw(); };
-      const strip = h('div'); if (singles.length) { const sv = U.svgBox(strip, 420, 60), x = U.scale(1, 2.4, 20, 400); [1.2, 1.6, 2, 2.4].forEach(t => U.s('text', { x: x(t), y: 56, 'text-anchor': 'middle', text: t }, sv)); singles.forEach(v => U.s('circle', { cx: x(v), cy: 22, r: 5, fill: C.gray, 'fill-opacity': .7 }, sv)); U.s('line', { x1: x(S.mean(sc)), x2: x(S.mean(sc)), y1: 6, y2: 38, stroke: C.amber, 'stroke-width': 3 }, sv); }
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, seg([[5, '5-fold'], [10, '10-fold']], () => k, v => k = v, draw), h('button', { class: 'btn sm', onclick: () => { seed++; draw(); } }, '重新洗牌'), bt),
-        h('div', { class: 'grid2' }, grid, h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, `${k}-fold CV RMSE`), h('div', { class: 'v' }, `${S.mean(sc).toFixed(2)} ± ${S.sd(sc).toFixed(2)}`))), singles.length ? h('div', null, h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginTop: '6px' } }, `20 次單次切分的 RMSE：${S.min(singles).toFixed(2)}–${S.max(singles).toFixed(2)}（灰點）；橘線為 CV 平均`), strip) : '',
-          h('div', { class: 'note', style: { fontSize: '14px' } }, '正確寫法：「5-fold CV：RMSE 2.3 ± 0.2 天」。只寫一個數字，讀者無從判斷它有多可信。小資料集：驗證集可用交叉驗證取代，但測試集仍要獨立保留、只看一次。')))); }
-    $('#w-cv').append(out); draw();
-  })();
 
   // ================= P10 虛擬變數 =================
   (function () {
@@ -116,16 +78,16 @@
     const GRID = { ridge: Array.from({ length: 41 }, (_, i) => 10 ** (-2 + i * .125)), lasso: Array.from({ length: 41 }, (_, i) => 10 ** (-3 + i * .085)) };
     const fit = (mode, lam) => mode === 'ridge' ? ML.ols(std.Z, ytr, lam) : ML.lasso(std.Z, ytr, lam);
     const PATH = {}; ['ridge', 'lasso'].forEach(m => PATH[m] = GRID[m].map(l => { const b = fit(m, l); return { l, b, te: rmse(yte, Zte.map(rw => ML.predict(b, rw))) }; }));
-    let mode = 'ridge', li = 0; const out = h('div'); const COL = ['#0d6b67', '#c0392b', '#2b6cb0', '#b45309', '#7c3aed', '#8a929c', '#a3abb4', '#2f7d4f'];
+    let mode = 'ridge', li = 0; const out = h('div'); const COL = ['#0e7a84', '#bc3838', '#2c67b5', '#c8561b', '#6b49a8', '#8a929c', '#a3abb4', '#2c7a4b'];
     function draw() { out.innerHTML = ''; const P = PATH[mode], cur = P[li], best = P.reduce((a, b) => b.te < a.te ? b : a);
       const W = 520, H = 300, m = { l: 44, r: 14, t: 14, b: 36 }, ch = h('div'), sv = U.svgBox(ch, W, H), x = U.scale(Math.log10(P[0].l), Math.log10(P[P.length - 1].l), m.l, W - m.r), lo = -5, hi = 7, yy = U.scale(lo, hi, H - m.b, m.t);
       [-4, -2, 0, 2, 4, 6].forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: yy(t), y2: yy(t), class: 'grid', stroke: t === 0 ? C.ink : null }, sv); U.s('text', { x: m.l - 6, y: yy(t) + 4, 'text-anchor': 'end', text: t }, sv); });
       for (let e = Math.ceil(Math.log10(P[0].l)); e <= Math.log10(P[P.length - 1].l); e++) U.s('text', { x: x(e), y: H - m.b + 16, 'text-anchor': 'middle', text: 10 ** e >= 1 ? 10 ** e : (10 ** e).toPrecision(1) }, sv);
-      U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: '懲罰強度 λ（對數軸）', style: 'font-size:12px;fill:#5d6774' }, sv);
+      U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: '懲罰強度 λ（對數軸）', style: 'font-size:12px;fill:#4a5b75' }, sv);
       for (let j = 0; j < p; j++) U.s('polyline', { points: P.map(q => `${x(Math.log10(q.l))},${yy(Math.max(lo, Math.min(hi, q.b[j + 1])))}`).join(' '), fill: 'none', stroke: COL[j], 'stroke-width': j < 2 ? 2.8 : 1.8 }, sv);
       U.s('line', { x1: x(Math.log10(cur.l)), x2: x(Math.log10(cur.l)), y1: m.t, y2: H - m.b, stroke: C.amber, 'stroke-width': 2, 'stroke-dasharray': '4 3' }, sv);
-      U.s('line', { x1: x(Math.log10(best.l)), x2: x(Math.log10(best.l)), y1: m.t, y2: H - m.b, stroke: C.good, 'stroke-width': 1.5 }, sv); U.s('text', { x: x(Math.log10(best.l)) + 4, y: m.t + 10, text: '驗證最佳', style: 'fill:#2f7d4f;font-weight:600' }, sv);
-      const bars = h('div'); U.hbars(bars, cur.b.slice(1).map((v, j) => ({ label: `x${j + 1} = ${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}（真值 ${TRUE[j]}）`, value: Math.abs(v), color: Math.abs(v) < 1e-6 ? '#e2ddd2' : COL[j] })), { w: 380, lw: 170, rowH: 22, max: 7, fmt: () => '' });
+      U.s('line', { x1: x(Math.log10(best.l)), x2: x(Math.log10(best.l)), y1: m.t, y2: H - m.b, stroke: C.good, 'stroke-width': 1.5 }, sv); U.s('text', { x: x(Math.log10(best.l)) + 4, y: m.t + 10, text: '驗證最佳', style: 'fill:#2c7a4b;font-weight:600' }, sv);
+      const bars = h('div'); U.hbars(bars, cur.b.slice(1).map((v, j) => ({ label: `x${j + 1} = ${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}（真值 ${TRUE[j]}）`, value: Math.abs(v), color: Math.abs(v) < 1e-6 ? '#cdd8e8' : COL[j] })), { w: 380, lw: 170, rowH: 22, max: 7, fmt: () => '' });
       const zeros = cur.b.slice(1).filter(v => Math.abs(v) < 1e-6).length;
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, seg([['ridge', 'Ridge（L2）'], ['lasso', 'Lasso（L1）']], () => mode, v => mode = v, draw), slider('λ', 0, 40, 1, () => li, v => li = v, draw, v => { const l = PATH[mode][v].l; return l < .1 ? l.toPrecision(2) : l.toFixed(l < 10 ? 2 : 0); })),
         h('div', { class: 'grid2' }, h('div', null, ch, h('div', { class: 'legend' }, COL.map((c, j) => h('span', null, h('i', { style: { background: c } }), 'x' + (j + 1))))), h('div', null, h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' } }, '目前的係數（長條為絕對值，標準化尺度）'), bars,

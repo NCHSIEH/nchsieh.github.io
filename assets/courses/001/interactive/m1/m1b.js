@@ -82,13 +82,13 @@
     function draw() {
       out.innerHTML = '';
       const order = P.map((p, i) => i); if (sorted) order.sort((a, b) => P[b].age - P[a].age);
-      const W = 560, cw = 62, ch = 9, lx = 90, top = 34, H = top + N * ch + 30;
+      const W = 552, cw = 62, ch = 9, lx = 108, top = 36, H = top + N * ch + 30;
       const sv = U.svgBox(h('div'), W, H);
-      cols.forEach((c, j) => { U.s('text', { x: lx + j * cw + cw / 2, y: 14, 'text-anchor': 'middle', text: c, style: 'font-size:11px;fill:#1c2430' }, sv); const rate = M.filter(m => m[j]).length / N; U.s('text', { x: lx + j * cw + cw / 2, y: 27, 'text-anchor': 'middle', text: Math.round(rate * 100) + '%', style: `font-size:11px;font-family:var(--mono);fill:${rate > .25 ? C.bad : '#5d6774'}` }, sv); });
-      order.forEach((i, k) => { cols.forEach((c, j) => U.s('rect', { x: lx + j * cw + 2, y: top + k * ch, width: cw - 4, height: ch - 1, fill: M[i][j] ? C.bad : '#d9e6e4' }, sv)); if (sorted && (k === 0 || (P[order[k - 1]].age >= 65) !== (P[i].age >= 65))) { U.s('text', { x: lx - 8, y: top + k * ch + 8, 'text-anchor': 'end', text: P[i].age >= 65 ? '65 歲以上 ↓' : '65 歲以下 ↓', style: 'font-size:11px;fill:#b45309;font-weight:600' }, sv); if (k) U.s('line', { x1: lx - 4, x2: lx + cols.length * cw, y1: top + k * ch - .5, y2: top + k * ch - .5, stroke: C.amber, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, sv); } });
-      if (!sorted) U.s('text', { x: lx - 8, y: top + 8, 'text-anchor': 'end', text: '病人（隨機順序）', style: 'font-size:11px;fill:#5d6774' }, sv);
+      cols.forEach((c, j) => { U.s('text', { x: lx + j * cw + cw / 2, y: 12, 'text-anchor': 'middle', text: c, style: 'font-size:11px;fill:#14274a' }, sv); const rate = M.filter(m => m[j]).length / N; U.s('text', { x: lx + j * cw + cw / 2, y: 28, 'text-anchor': 'middle', text: Math.round(rate * 100) + '%', style: `font-size:11px;font-family:var(--mono);fill:${rate > .25 ? C.bad : '#4a5b75'}` }, sv); });
+      order.forEach((i, k) => { cols.forEach((c, j) => U.s('rect', { x: lx + j * cw + 2, y: top + k * ch, width: cw - 4, height: ch - 1, fill: M[i][j] ? C.bad : '#d7e3f2' }, sv)); if (sorted && (k === 0 || (P[order[k - 1]].age >= 65) !== (P[i].age >= 65))) { U.s('text', { x: lx - 8, y: top + k * ch + 8, 'text-anchor': 'end', text: P[i].age >= 65 ? '65 歲以上 ↓' : '65 歲以下 ↓', style: 'font-size:11px;fill:#c8561b;font-weight:600' }, sv); if (k) U.s('line', { x1: lx - 4, x2: lx + cols.length * cw, y1: top + k * ch - .5, y2: top + k * ch - .5, stroke: C.amber, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, sv); } });
+      if (!sorted) U.s('text', { x: lx - 8, y: top + 8, 'text-anchor': 'end', text: '病人（隨機順序）', style: 'font-size:11px;fill:#4a5b75' }, sv);
       const b = h('button', { class: 'btn sm' + (sorted ? ' on' : '') }, sorted ? '✓ 已依年齡排序' : '依年齡排序'); b.onclick = () => { sorted = !sorted; draw(); };
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, b, h('span', { class: 'legend' }, h('span', null, h('i', { style: { background: C.bad } }), '缺失'), h('span', null, h('i', { style: { background: '#d9e6e4' } }), '有值'))), sv.parentNode,
+      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, b, h('span', { class: 'legend' }, h('span', null, h('i', { style: { background: C.bad } }), '缺失'), h('span', null, h('i', { style: { background: '#d7e3f2' } }), '有值'))), sv.parentNode,
         h('div', { class: 'note ' + (sorted ? '' : 'warn'), style: { fontSize: '14px' } }, sorted ? '糖化血色素：上半（65 歲以上）幾乎都有，下半大量缺——這是 MAR，不是隨機。若直接刪除有缺失的列，剩下的資料會嚴重偏向年長者。胰島素缺近一半：先決定整欄捨棄，還是保留並標記。' : '隨機順序下看不出規律。試著依年齡排序。'));
     }
     $('#w-pattern').append(out); draw();
@@ -113,59 +113,8 @@
   })();
 
   // ================= P06 填補比較 =================
-  (function () {
-    const N = 600, r = rng(11), X = [], u = [];
-    for (let i = 0; i < N; i++) { X.push(Math.min(318, Math.exp(4.4 + .55 * randn(r)))); u.push(r()); }
-    let rate = .45, meth = 'mean'; const out = h('div');
-    function draw() {
-      out.innerHTML = '';
-      const miss = u.map(x => x < rate), obs = X.filter((_, i) => !miss[i]);
-      const mean = S.mean(obs), med = S.median(obs);
-      const res = { del: obs, mean: X.map((x, i) => miss[i] ? mean : x), med: X.map((x, i) => miss[i] ? med : x) };
-      const ymax = Math.max(...['mean', 'med'].map(k => { const c = new Array(32).fill(0); res[k].forEach(v => c[Math.min(31, Math.floor(v / 10))]++); return Math.max(...c); })) * 1.05;
-      const ch = h('div'); const fill = meth === 'mean' ? mean : meth === 'med' ? med : null;
-      U.hist(ch, [{ values: X, color: '#6b7280', outline: true, dash: true }, { values: res[meth], color: C.accent, opacity: .8, highlight: fill == null ? null : (a, b) => fill >= a && fill < b, hcolor: C.amber }], { min: 0, max: 320, bins: 32, ymax, w: 560, h: 230, xlabel: '胰島素值', marks: fill == null ? [] : [{ x: fill, label: `填補值 ${fmt(fill, 0)}`, color: C.amber }] });
-      const row = (name, a) => h('tr', null, h('td', null, name), h('td', { class: 'num' }, a.length), h('td', { class: 'num' }, fmt(S.mean(a), 1)), h('td', { class: 'num' }, fmt(S.median(a), 1)), h('td', { class: 'num' }, fmt(S.sd(a), 1)), h('td', { class: 'num' }, fmt(S.q(a, .75) - S.q(a, .25), 1)));
-      const t = h('table', { class: 'dt' }, h('tr', null, ['', 'n', '平均', '中位數', '標準差', 'IQR'].map(x => h('th', null, x))), row('真實（看不到）', X), row('① 刪除', res.del), row('② 平均填補', res.mean), row('③ 中位數填補', res.med));
-      const sdT = S.sd(X), sdM = S.sd(res.mean);
-      out.append(h('div', { class: 'row', style: { marginBottom: '10px' } }, seg([['del', '① 刪除'], ['mean', '② 平均填補'], ['med', '③ 中位數填補']], () => meth, v => meth = v, draw), slider('缺失比例', .05, .65, .01, () => rate, v => rate = v, draw, v => Math.round(v * 100) + '%')),
-        h('div', { class: 'grid2' }, h('div', null, ch, h('div', { class: 'legend' }, h('span', null, h('i', { style: { border: '1.5px dashed #6b7280', background: 'transparent' } }), '真實分布'), h('span', null, h('i', { style: { background: C.accent } }), '處理後'), h('span', null, h('i', { style: { background: C.amber } }), '被灌入的填補值'))),
-          h('div', null, h('div', { class: 'tscroll' }, t), h('div', { class: 'note warn', style: { fontSize: '14px' } }, `平均填補讓標準差從 ${fmt(sdT, 1)} 降到 ${fmt(sdM, 1)}（低估 ${fmt((1 - sdM / sdT) * 100, 0)}%）——中間長出一根不存在的尖峰。偏態資料（平均 ${fmt(mean, 0)} ≫ 中位數 ${fmt(med, 0)}）用中位數較貼近多數人。`))));
-    }
-    $('#w-impute').append(out); draw();
-  })();
 
   // ================= P07 離群值 =================
-  (function () {
-    const r = rng(5), base = []; for (let i = 0; i < 300; i++) base.push(Math.round(79 + 8 * randn(r)));
-    const ext = [138, 132, 145, 128, 150, 141, 135, 147, 129, 152];
-    let k = 3, zero = false, zt = 3, ik = 1.5; const out = h('div');
-    function draw() {
-      out.innerHTML = '';
-      const D = base.concat(ext.slice(0, k), zero ? [0, 0, 0] : []);
-      const m = S.mean(D), sd = S.sd(D), zl = m - zt * sd, zh = m + zt * sd;
-      const q1 = S.q(D, .25), q3 = S.q(D, .75), iqr = q3 - q1, il = q1 - ik * iqr, ih = q3 + ik * iqr;
-      const zF = D.filter(v => v < zl || v > zh), iF = D.filter(v => v < il || v > ih);
-      const ch = h('div');
-      const g = U.hist(ch, [{ values: D, color: C.accent, opacity: .8 }], { min: -5, max: 160, bins: 55, w: 600, h: 190, xlabel: '舒張壓 mmHg', marks: [{ x: zl, label: `z=−${zt}`, color: C.bad }, { x: zh, label: `z=+${zt}`, color: C.bad, anchor: 'end' }] });
-      const bx = h('div'); const sv = U.svgBox(bx, 600, 70); const x = U.scale(-5, 160, 40, 588);
-      U.s('text', { x: 4, y: 30, text: '盒鬚圖', style: 'font-size:11px;fill:#5d6774' }, sv);
-      U.boxplot(sv, D, x, 26, 22, ik);
-      [il, ih].forEach(v => U.s('line', { x1: x(v), x2: x(v), y1: 6, y2: 46, stroke: C.amber, 'stroke-dasharray': '3 3' }, sv));
-      U.s('text', { x: x(ih) + 4, y: 60, text: `Q3+${ik}×IQR = ${fmt(ih, 0)}`, style: 'font-size:11px;fill:#b45309' }, sv);
-      U.s('text', { x: x(il) - 4, y: 60, 'text-anchor': 'end', text: `Q1−${ik}×IQR = ${fmt(il, 0)}`, style: 'font-size:11px;fill:#b45309' }, sv);
-      const zc = h('input', { type: 'checkbox' }); zc.checked = zero; zc.onchange = () => { zero = zc.checked; draw(); };
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, slider('加入極端高值', 0, 10, 1, () => k, v => k = v, draw, v => v + ' 個'), h('label', { class: 'ctl' }, zc, '加入 3 筆「0（未量測）」'), slider('z 門檻', 2, 4, .1, () => zt, v => zt = v, draw, v => (+v).toFixed(1)), h('label', { class: 'ctl' }, 'IQR 倍數', seg([[1.5, '1.5'], [3, '3']], () => ik, v => ik = v, draw))),
-        ch, bx,
-        h('div', { class: 'kpi', style: { marginTop: '6px' } },
-          h('div', null, h('div', { class: 'k' }, '平均 / 標準差'), h('div', { class: 'v' }, `${fmt(m, 1)} / ${fmt(sd, 1)}`)),
-          h('div', null, h('div', { class: 'k' }, `標準差法門檻 (|z|>${zt})`), h('div', { class: 'v' }, `${fmt(zl, 0)} ～ ${fmt(zh, 0)}`), h('div', { class: 'k' }, `標記 ${zF.length} 筆`)),
-          h('div', null, h('div', { class: 'k' }, `IQR 法門檻 (${ik} 倍)`), h('div', { class: 'v' }, `${fmt(il, 0)} ～ ${fmt(ih, 0)}`), h('div', { class: 'k' }, `標記 ${iF.length} 筆`))),
-        h('div', { class: 'note warn', style: { fontSize: '14px' } }, '觀察：極端值與「0」越多，標準差被撐得越大，z 門檻越寬，反而抓不到它們（遮蔽效應）。四分位數幾乎不動，所以 IQR 法較穩健。血壓 0 是遺失，不是離群值——應先轉成遺失再偵測。'),
-        h('p', { class: 'ai' }, h('b', null, '另外兩種方法：'), '距離法（第 k 個最近鄰居有多遠，須先縮放）與密度法 LOF（周圍密度比鄰居稀疏多少，LOF 明顯 > 1）。W7 異常偵測會深入。AI Studio：Detect Outlier 系列會新增 outlier 欄位。'));
-    }
-    $('#w-out').append(out); draw();
-  })();
 
   // ================= P07 逐筆判斷 =================
   (function () {
@@ -275,28 +224,6 @@
   })();
 
   // ================= P09 手算 r =================
-  (function () {
-    const D = [[120, 78], [132, 85], [118, 74], [145, 94], [138, 90], [126, 82]];
-    const out = h('div'); const res = h('div');
-    function calc() {
-      res.innerHTML = '';
-      const x = D.map(d => d[0]), y = D.map(d => d[1]), mx = S.mean(x), my = S.mean(y);
-      const dx = x.map(v => v - mx), dy = y.map(v => v - my), p = dx.map((v, i) => v * dy[i]);
-      const sp = S.sum(p), sx = S.sum(dx.map(v => v * v)), sy = S.sum(dy.map(v => v * v)), den = Math.sqrt(sx * sy), r = sp / den;
-      const t = h('table', { class: 'dt' }, h('tr', null, ['病人', '收縮壓 x', '舒張壓 y', 'x−x̄', 'y−ȳ', '(x−x̄)(y−ȳ)', '(x−x̄)²', '(y−ȳ)²'].map(c => h('th', null, c))),
-        D.map((d, i) => h('tr', null, h('td', null, 'P' + (i + 1)), [0, 1].map(j => { const inp = h('input', { type: 'number', value: d[j], style: { width: '64px' } }); inp.oninput = () => { const v = parseFloat(inp.value); if (!isNaN(v)) { D[i][j] = v; calc(); inp2focus(i, j); } }; return h('td', { 'data-c': i + '-' + j }, inp); }), [dx[i], dy[i], p[i], dx[i] ** 2, dy[i] ** 2].map((v, k) => h('td', { class: 'num' + (k === 2 ? ' hl' : '') }, fmt(v, 2)))),),
-        h('tr', null, h('td', { style: { fontWeight: 700 } }, '合計'), h('td', { class: 'num' }, 'x̄=' + fmt(mx, 2)), h('td', { class: 'num' }, 'ȳ=' + fmt(my, 2)), h('td'), h('td'), h('td', { class: 'num hl', style: { fontWeight: 700 } }, fmt(sp, 2)), h('td', { class: 'num', style: { fontWeight: 700 } }, fmt(sx, 2)), h('td', { class: 'num', style: { fontWeight: 700 } }, fmt(sy, 2))));
-      res.append(h('div', { class: 'tscroll' }, t), h('div', { class: 'note', style: { fontSize: '15px', fontFamily: 'var(--mono)' } },
-        h('div', null, 'r = Σ(x−x̄)(y−ȳ) ÷ √( Σ(x−x̄)² × Σ(y−ȳ)² )'),
-        h('div', null, `分子 = ${fmt(sp, 2)}`), h('div', null, `分母 = √(${fmt(sx, 2)} × ${fmt(sy, 2)}) = ${fmt(den, 2)}`),
-        h('div', { style: { fontSize: '18px', fontWeight: 700, color: Math.abs(r) >= .8 ? 'var(--bad)' : 'var(--ink)' } }, `r = ${fmt(sp, 2)} ÷ ${fmt(den, 2)} = ${isNaN(r) ? '—' : r.toFixed(4)}`)),
-        h('p', { class: 'ai' }, '分子：x 與 y 是否一起偏離各自的平均（同方向 → 正）。分母：把單位除掉，所以 r 無單位、落在 −1 到 +1。★ 本例為教學用數字；真實族群收縮壓與舒張壓 r 約 0.6–0.75。AI Studio：Correlation Matrix 一次算完。'));
-    }
-    let focusKey = null; function inp2focus(i, j) { const el = res.querySelector(`td[data-c="${i}-${j}"] input`); if (el) { el.focus(); const v = el.value; el.value = ''; el.value = v; } }
-    const reset = h('button', { class: 'btn sm' }, '還原講義數字'); reset.onclick = () => { [[120, 78], [132, 85], [118, 74], [145, 94], [138, 90], [126, 82]].forEach((d, i) => D[i] = d); calc(); };
-    out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, reset, h('span', { style: { fontSize: '13px', color: 'var(--muted)' } }, '試試：把 P4 的舒張壓改成 70，r 會掉多少？')), res);
-    $('#w-hand').append(out); calc();
-  })();
 
   // ================= P09 相關矩陣 =================
   (function () {
@@ -308,8 +235,8 @@
       out.innerHTML = '';
       const cs = 52, lx = 60, ty = 26, W = lx + cs * 6 + 10, H = ty + cs * 6 + 10;
       const sv = U.svgBox(h('div'), W, H);
-      V.forEach((v, i) => { U.s('text', { x: lx + i * cs + cs / 2, y: 16, 'text-anchor': 'middle', text: v, style: 'font-size:11px;fill:#1c2430' }, sv); U.s('text', { x: lx - 6, y: ty + i * cs + cs / 2 + 4, 'text-anchor': 'end', text: v, style: 'font-size:11px;fill:#1c2430' }, sv); });
-      M.forEach((row, i) => row.forEach((r, j) => { const a = Math.abs(r); const g = U.s('g', { style: 'cursor:pointer' }, sv); U.s('rect', { x: lx + j * cs + 1, y: ty + i * cs + 1, width: cs - 2, height: cs - 2, rx: 4, fill: i === j ? '#eceae4' : `rgba(13,107,103,${Math.min(1, a * 1.05)})`, stroke: (sel[0] === i && sel[1] === j) || (sel[0] === j && sel[1] === i) ? C.amber : (a >= .8 && i !== j ? C.bad : 'none'), 'stroke-width': 2.5 }, g); U.s('text', { x: lx + j * cs + cs / 2, y: ty + i * cs + cs / 2 + 4, 'text-anchor': 'middle', text: r.toFixed(2), style: `font-size:12px;font-family:var(--mono);fill:${a > .5 && i !== j ? '#fff' : '#1c2430'}` }, g); g.addEventListener('click', () => { if (i !== j) { sel = [i, j]; draw(); } }); }));
+      V.forEach((v, i) => { U.s('text', { x: lx + i * cs + cs / 2, y: 16, 'text-anchor': 'middle', text: v, style: 'font-size:11px;fill:#14274a' }, sv); U.s('text', { x: lx - 6, y: ty + i * cs + cs / 2 + 4, 'text-anchor': 'end', text: v, style: 'font-size:11px;fill:#14274a' }, sv); });
+      M.forEach((row, i) => row.forEach((r, j) => { const a = Math.abs(r); const g = U.s('g', { style: 'cursor:pointer' }, sv); U.s('rect', { x: lx + j * cs + 1, y: ty + i * cs + 1, width: cs - 2, height: cs - 2, rx: 4, fill: i === j ? '#eef3fa' : `rgba(13,107,103,${Math.min(1, a * 1.05)})`, stroke: (sel[0] === i && sel[1] === j) || (sel[0] === j && sel[1] === i) ? C.amber : (a >= .8 && i !== j ? C.bad : 'none'), 'stroke-width': 2.5 }, g); U.s('text', { x: lx + j * cs + cs / 2, y: ty + i * cs + cs / 2 + 4, 'text-anchor': 'middle', text: r.toFixed(2), style: `font-size:12px;font-family:var(--mono);fill:${a > .5 && i !== j ? '#fff' : '#14274a'}` }, g); g.addEventListener('click', () => { if (i !== j) { sel = [i, j]; draw(); } }); }));
       const [i, j] = sel, r = M[i][j], key = [Math.min(i, j), Math.max(i, j)].join('-');
       const rr = rng(99 + i * 7 + j), pts = []; for (let k = 0; k < 70; k++) { const x = randn(rr), e = randn(rr); pts.push({ x, y: r * x + Math.sqrt(1 - r * r) * e }); }
       const sc = h('div'); U.scatter(sc, pts, { w: 280, h: 200, xmin: -3, xmax: 3, ymin: -3.5, ymax: 3.5, noGrid: true, xlabel: V[j] + '（標準化）', ylabel: V[i] });

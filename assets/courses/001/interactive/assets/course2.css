@@ -77,3 +77,5 @@ table.dt td.near{background:#e4f3f4!important;font-weight:700;color:#0a5a62}
 table.dt tr.used td{background:#eef5ff}
 .fn-track{display:flex;align-items:center;gap:8px;background:#eef3fa;border-radius:6px}
 .fn-bar{height:28px;border-radius:6px;transition:width .55s cubic-bezier(.4,0,.2,1)}
+
+details.details-note{background:#f3f7fd}

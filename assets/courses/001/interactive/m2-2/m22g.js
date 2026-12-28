@@ -36,7 +36,7 @@
       s('path', { d: `M${X(A[0])},${Y(A[1])} L${X(B[0])},${Y(A[1])} L${X(B[0])},${Y(B[1])}`, fill: 'none', stroke: C.amber, 'stroke-width': 3, 'stroke-dasharray': '7 4' }, sv);
       // 歐氏
       L(sv, X(A[0]), Y(A[1]), X(B[0]), Y(B[1]), { c: C.accent, w: 3 });
-      s('circle', { cx: X(A[0]), cy: Y(A[1]), r: 8, fill: C.blue }, sv); T(sv, X(A[0]) - 10, Y(A[1]) + 18, `A (${A})`, { a: 'end', fs: 12, w: 700, c: C.blue });
+      s('circle', { cx: X(A[0]), cy: Y(A[1]), r: 8, fill: C.blue }, sv); T(sv, X(A[0]) + 8, Y(A[1]) + 22, `A (${A})`, { fs: 12, w: 700, c: C.blue });
       s('circle', { cx: X(B[0]), cy: Y(B[1]), r: 8, fill: C.bad }, sv); T(sv, X(B[0]) + 10, Y(B[1]) - 8, `B (${B})`, { fs: 12, w: 700, c: C.bad });
       const rows = [[C.accent, '① 歐氏距離', `√(${dx}² + ${dy}²) = ${fmt(eu)}`, '直線斜邊；平方會放大單一欄的差距'], [C.amber, '② 曼哈頓距離', `|${dx}| + |${dy}| = ${mh}`, '沿棋盤街道走；對單欄離群值較穩健'], ['#9b59b6', '③ 餘弦相似度', `cos θ = ${fmt(cos, 3)}（θ = ${fmt(ang, 0)}°）`, '只看方向比例，不看總量']];
       rows.forEach(([c, n, f, d], i) => { const y0 = 40 + i * 86; R(sv, 440, y0, 370, 74, { f: '#fff', st: c, sw: 2, rx: 10 }); T(sv, 456, y0 + 22, n, { fs: 14, w: 700, c }); T(sv, 456, y0 + 44, f, { fs: 14, w: 700 }); T(sv, 456, y0 + 64, d, { fs: 11.5, c: 'var(--muted)' }); });
@@ -102,7 +102,7 @@
         T(sv, x0, y0 + ch * 3 + 44, '紅框：差兩級（1 級判成 3 級、3 級判成 1 級，各 2 例）', { fs: 12, w: 600, c: C.bad });
         // 右側指標
         const rx = 560; T(sv, rx, 40, `${LAB[ci]}`, { fs: 14, w: 700, c: C.accent });
-        [['Recall', rec[ci], `${M[ci][ci]} ÷ ${rowS[ci]}`], ['Precision', prec[ci], `${M[ci][ci]} ÷ ${colS[ci]}`], ['F1', f1[ci], '2PR ÷ (P+R)']].forEach(([k, v, f], i) => { const y = 64 + i * 34; T(sv, rx, y + 14, k, { fs: 12.5, c: 'var(--muted)' }); R(sv, rx + 76, y + 2, 120, 16, { f: '#ebe7de', st: 'none', rx: 3 }); R(sv, rx + 76, y + 2, 120 * v, 16, { f: C.accent, st: 'none', rx: 3 }); T(sv, rx + 204, y + 15, fmt(v), { fs: 13, w: 700 }); T(sv, rx + 76, y + 30, f, { fs: 10.5, c: 'var(--faint)' }); });
+        [['Recall', rec[ci], `${M[ci][ci]} ÷ ${rowS[ci]}`], ['Precision', prec[ci], `${M[ci][ci]} ÷ ${colS[ci]}`], ['F1', f1[ci], '2PR ÷ (P+R)']].forEach(([k, v, f], i) => { const y = 64 + i * 34; T(sv, rx, y + 14, k, { fs: 12.5, c: 'var(--muted)' }); R(sv, rx + 76, y + 2, 120, 16, { f: '#eef3fa', st: 'none', rx: 3 }); R(sv, rx + 76, y + 2, 120 * v, 16, { f: C.accent, st: 'none', rx: 3 }); T(sv, rx + 204, y + 15, fmt(v), { fs: 13, w: 700 }); T(sv, rx + 76, y + 30, f, { fs: 10.5, c: 'var(--faint)' }); });
         T(sv, rx, 186, `Micro-F1 ${fmt(micro)}（被大類主導）`, { fs: 12.5, w: 700 }); T(sv, rx, 208, `Macro-F1 ${fmt(macro)}（每類平權）`, { fs: 12.5, w: 700 });
         out.append(note(`整體正確率 ${fmt(micro)}（對角線 ${M[0][0] + M[1][1] + M[2][2]} ÷ ${tot}）看起來不錯，但 3 級的 Recall 只有 ${fmt(rec[2])}。40 位漏掉 12 位。假如 3 級是你最不能漏的等級，就該先看它。多元分類一律附完整混淆矩陣，逐級看 Recall；等級有順序時還要看「錯到哪一格」，1 級判成 3 級比判成 2 級嚴重。`));
       } else {
@@ -110,7 +110,7 @@
         const am = (P + Rr) / 2, f1 = 2 * P * Rr / (P + Rr);
         const W = 820, H = 210; const hold = box(); const sv = svgBox(hold, W, H); out.append(hold);
         const X = U.scale(0, 1, 160, 760);
-        [['Precision', P, C.blue], ['Recall', Rr, C.amber], ['一般平均', am, C.gray], ['F1（調和平均）', f1, C.accent]].forEach(([k, v, c], i) => { const y = 14 + i * 44; T(sv, 150, y + 22, k, { a: 'end', fs: 13, w: 700 }); R(sv, X(0), y + 8, X(1) - X(0), 22, { f: '#ebe7de', st: 'none', rx: 4 }); R(sv, X(0), y + 8, Math.max(2, X(v) - X(0)), 22, { f: c, st: 'none', rx: 4 }); T(sv, X(v) + 8, y + 24, fmt(v, 3), { fs: 13, w: 700, c }); });
+        [['Precision', P, C.blue], ['Recall', Rr, C.amber], ['一般平均', am, C.gray], ['F1（調和平均）', f1, C.accent]].forEach(([k, v, c], i) => { const y = 14 + i * 44; T(sv, 150, y + 22, k, { a: 'end', fs: 13, w: 700 }); R(sv, X(0), y + 8, X(1) - X(0), 22, { f: '#eef3fa', st: 'none', rx: 4 }); R(sv, X(0), y + 8, Math.max(2, X(v) - X(0)), 22, { f: c, st: 'none', rx: 4 }); T(sv, X(v) + 8, y + 24, fmt(v, 3), { fs: 13, w: 700, c }); });
         const pre = [['A', .5, .5], ['B', .9, .1], ['C', .7, .3]].map(([n, p, r]) => h('button', { class: 'btn sm' }, `模型 ${n}：P ${p}、R ${r}`)); pre.forEach((b, i) => b.onclick = () => { [P, Rr] = [[.5, .5], [.9, .1], [.7, .3]][i]; draw(); });
         out.append(h('div', { class: 'row' }, h('span', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, '講義的三個模型：'), ...pre));
         out.append(note(`一般平均 ${fmt(am, 3)}、F1 ${fmt(f1, 3)}。${Math.abs(P - Rr) > .4 ? '兩者差很多時，F1 會被比較低的那個拖下來——高 Precision、低 Recall 的模型「只喊最有把握的、漏掉大半」，一般平均看不出這有多糟。' : 'P 與 R 接近時，F1 與一般平均差不多。'}F1 把漏診與誤報看成一樣重要；醫療上兩者代價通常不相等，此時改看 F2 或直接算期望成本。`));

@@ -13,7 +13,7 @@
       const M = { 'Min-Max': X.map(x => (x - mn) / (mx - mn)), 'Z-Score': X.map(x => (x - m) / sd), 'Robust（中位數／IQR）': X.map(x => (x - md) / iqr) };
       const t = h('table', { class: 'dt' }, h('tr', null, h('th', null, '原始 x'), Object.keys(M).map(k => h('th', null, k))), X.map((x, i) => h('tr', null, h('td', { class: 'num' + (x === 180 ? ' hl' : '') }, x), Object.values(M).map(a => h('td', { class: 'num' }, a[i].toFixed(2))))));
       const strips = h('div');
-      Object.entries(M).forEach(([k, a]) => { const lo = Math.min(-3, ...a), hi = Math.max(3, ...a); const sv = U.svgBox(h('div'), 420, 40); const x = U.scale(k === 'Min-Max' ? -.1 : lo, k === 'Min-Max' ? 1.1 : hi, 130, 410); U.s('text', { x: 0, y: 24, text: k, style: 'font-size:11px;fill:#1c2430' }, sv); U.s('line', { x1: 130, x2: 410, y1: 20, y2: 20, class: 'axis' }, sv); a.forEach((v, i) => U.s('circle', { cx: x(v), cy: 20, r: 5, fill: X[i] === 180 ? C.bad : C.accent, 'fill-opacity': .7 }, sv)); strips.append(sv.parentNode); });
+      Object.entries(M).forEach(([k, a]) => { const lo = Math.min(-3, ...a), hi = Math.max(3, ...a); const sv = U.svgBox(h('div'), 420, 40); const x = U.scale(k === 'Min-Max' ? -.1 : lo, k === 'Min-Max' ? 1.1 : hi, 130, 410); U.s('text', { x: 0, y: 24, text: k, style: 'font-size:11px;fill:#14274a' }, sv); U.s('line', { x1: 130, x2: 410, y1: 20, y2: 20, class: 'axis' }, sv); a.forEach((v, i) => U.s('circle', { cx: x(v), cy: 20, r: 5, fill: X[i] === 180 ? C.bad : C.accent, 'fill-opacity': .7 }, sv)); strips.append(sv.parentNode); });
       out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, check('加入一個極端值 180', () => outlier, v => outlier = v, draw)),
         h('div', { class: 'grid2' }, h('div', { class: 'tscroll' }, t), h('div', null, strips, h('div', { class: 'note ' + (outlier ? 'warn' : ''), style: { fontSize: '14px' } }, outlier ? 'Min-Max 對極端值最敏感：一個 180 把其他所有值壓縮到 0–0.3。Z-Score 也受影響；Robust 縮放用中位數與 IQR，較不受影響。' : 'Min-Max：(x−min)/(max−min)，固定 0–1。Z-Score：(x−平均)/標準差，平均 0、標準差 1。兩者都是線性轉換——★ 不會讓分布變成常態。'))));
     }
@@ -21,27 +21,6 @@
   })();
 
   // ================= P10 k-NN =================
-  (function () {
-    const r = rng(31), P = []; for (let i = 0; i < 120; i++) P.push({ age: 20 + r() * 60, inc: Math.max(150, Math.min(1200, 550 + 230 * randn(r))) });
-    const ma = S.mean(P.map(p => p.age)), sa = S.sd(P.map(p => p.age)), mi = S.mean(P.map(p => p.inc)), si = S.sd(P.map(p => p.inc));
-    let q = { age: 30, inc: 600 }; const out = h('div');
-    function nn(z) { return P.map((p, i) => { const da = z ? (p.age - q.age) / sa : p.age - q.age, di = z ? (p.inc - q.inc) / si : p.inc - q.inc; return { i, d: Math.sqrt(da * da + di * di), da2: da * da, di2: di * di }; }).sort((a, b) => a.d - b.d).slice(0, 5); }
-    function panel(title, z) {
-      const N = nn(z), set = new Set(N.map(n => n.i)); const box = h('div');
-      const g = U.scatter(box, P.map((p, i) => ({ x: p.age, y: p.inc, c: set.has(i) ? C.amber : C.gray, r: set.has(i) ? 5 : 3, op: set.has(i) ? 1 : .55 })), { w: 380, h: 280, xmin: 18, xmax: 82, ymin: 100, ymax: 1250, xlabel: '年齡', ylabel: '收入（千元）',
-        over: [(sv, x, y) => { N.forEach(n => U.s('line', { x1: x(q.age), y1: y(q.inc), x2: x(P[n.i].age), y2: y(P[n.i].inc), stroke: C.amber, 'stroke-width': 1 }, sv)); U.s('circle', { cx: x(q.age), cy: y(q.inc), r: 7, fill: C.bad, stroke: '#fff', 'stroke-width': 2 }, sv); }] });
-      g.sv.style.cursor = 'crosshair';
-      g.sv.addEventListener('click', e => { const pt = g.sv.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(g.sv.getScreenCTM().inverse()); q = { age: Math.max(20, Math.min(80, g.x.inv(p.x))), inc: Math.max(150, Math.min(1200, g.y.inv(p.y))) }; draw(); });
-      const ages = N.map(n => P[n.i].age), share = S.mean(N.map(n => n.di2 / (n.da2 + n.di2 || 1)));
-      return h('div', null, h('div', { style: { fontWeight: 600, fontSize: '14px' } }, title), box, h('div', { style: { fontSize: '13px', color: 'var(--muted)' } }, `5 個鄰居年齡：${fmt(S.min(ages), 0)}–${fmt(S.max(ages), 0)} 歲　·　距離中收入佔 ${Math.round(share * 100)}%`));
-    }
-    function draw() {
-      out.innerHTML = '';
-      out.append(h('div', { class: 'grid2' }, panel('① 原始尺度的 5 個最近鄰居', false), panel('② Z-Score 後的 5 個最近鄰居', true)),
-        h('div', { class: 'note', style: { fontSize: '14px' } }, `查詢點：${fmt(q.age, 0)} 歲、收入 ${fmt(q.inc, 0)} 千元。原始尺度下，收入差 50 與年齡差 5 平方後，收入的貢獻是年齡的 100 倍——鄰居落在一條水平帶上，年齡幾乎沒作用。Z-Score 後兩者都變成「離平均幾個標準差」，等權參與。影響所有用距離的方法：k-NN、K-Means、PCA、SVM、神經網路。`));
-    }
-    $('#w-knn').append(out); draw();
-  })();
 
   // ================= P10 K-Means =================
   (function () {
@@ -60,7 +39,9 @@
       return best.lab;
     }
     function purity(lab) { let s = 0; for (let c = 0; c < 3; c++) { const g = [0, 0, 0]; P.forEach((p, n) => { if (lab[n] === c) g[p.g]++; }); s += Math.max(...g); } return s / P.length; }
-    const COL = [C.accent, C.amber, C.blue];
+    const COL = [C.blue, C.amber, C.good];
+    // 群號依收入、年齡排序，讓三張圖同一群同色（和 M3 一致）
+    const relab = (lab, key) => { const m = [0, 1, 2].map(k => S.mean(P.filter((_, n) => lab[n] === k).map(key))), o = [0, 1, 2].sort((a, b) => m[a] - m[b]); return lab.map(l => o.indexOf(l)); };
     let seed = 1; const out = h('div');
     function draw() {
       out.innerHTML = '';
@@ -71,7 +52,7 @@
       const pr = purity(raw), pz = purity(zl);
       const bt = h('button', { class: 'btn sm' }, '換一組初始中心重跑'); bt.onclick = () => { seed++; draw(); };
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, bt, h('span', { style: { fontSize: '13px', color: 'var(--muted)' } }, '180 筆模擬資料：中低收入年輕、中低收入年長、高收入中年')),
-        h('div', { class: 'grid3' }, pnl('真實結構', P.map(p => p.g)), pnl(`未縮放　純度 ${Math.round(pr * 100)}%`, raw), pnl(`Z-Score 後　純度 ${Math.round(pz * 100)}%`, zl)),
+        h('div', { class: 'grid3' }, pnl('真實結構', P.map(p => p.g)), pnl(`未縮放　純度 ${Math.round(pr * 100)}%`, relab(raw, p => p.i)), pnl(`Z-Score 後　純度 ${Math.round(pz * 100)}%`, relab(zl, p => p.i > 750 ? 1000 : p.a))),
         h('div', { class: 'note', style: { fontSize: '14px' } }, '未縮放時切線幾乎全是水平的——收入的值域是年齡的十幾倍，距離完全被它主導，年齡等於沒有參與。★ 作業一任務 4 要你在 Mall Customer 資料上親手跑出這組對照。'));
     }
     $('#w-kmeans').append(out); draw();
@@ -144,10 +125,10 @@
     const WHO = [[18.5, 'Underweight'], [25, 'Normal'], [30, 'Pre-obese'], [35, 'Obese I'], [40, 'Obese II'], [99, 'Obese III']];
     const cat = (b, T) => T.find(t => b < t[0])[1];
     function band(T, b, title) {
-      const sv = U.svgBox(h('div'), 520, 52), x = U.scale(14, 42, 10, 510), cols = ['#9fc5e8', '#9fd3c7', '#f6d58e', '#f3b07b', '#e8836b', '#c0392b'];
-      let prev = 14; T.forEach((t, i) => { const e = Math.min(42, t[0]); U.s('rect', { x: x(prev), y: 18, width: x(e) - x(prev), height: 16, fill: cols[i] }, sv); U.s('text', { x: (x(prev) + x(e)) / 2, y: 30, 'text-anchor': 'middle', text: t[1], style: 'font-size:10px;fill:#1c2430' }, sv); if (t[0] < 42) U.s('text', { x: x(e), y: 46, 'text-anchor': 'middle', text: t[0], style: 'font-size:10px;font-family:var(--mono)' }, sv); prev = e; });
-      U.s('text', { x: 10, y: 12, text: title, style: 'font-size:11px;fill:#1c2430;font-weight:600' }, sv);
-      const X = x(Math.max(14, Math.min(42, b))); U.s('path', { d: `M${X - 6},14 L${X + 6},14 L${X},22 Z`, fill: C.ink }, sv);
+      const sv = U.svgBox(h('div'), 520, 52), x = U.scale(14, 44, 10, 510), cols = ['#9fc5e8', '#9fd3c7', '#f6d58e', '#f3b07b', '#e8836b', '#bc3838'];
+      let prev = 14; T.forEach((t, i) => { const e = Math.min(44, t[0]); U.s('rect', { x: x(prev), y: 18, width: x(e) - x(prev), height: 16, fill: cols[i] }, sv); U.s('text', { x: (x(prev) + x(e)) / 2, y: 30, 'text-anchor': 'middle', text: t[1], style: `font-size:10px;fill:${i === 5 ? '#fff' : '#14274a'}` }, sv); if (t[0] < 44) U.s('text', { x: x(e), y: 46, 'text-anchor': 'middle', text: t[0], style: 'font-size:10px;font-family:var(--mono)' }, sv); prev = e; });
+      U.s('text', { x: 10, y: 12, text: title, style: 'font-size:11px;fill:#14274a;font-weight:600' }, sv);
+      const X = x(Math.max(14, Math.min(44, b))); U.s('path', { d: `M${X - 6},14 L${X + 6},14 L${X},22 Z`, fill: C.ink }, sv);
       return sv.parentNode;
     }
     function draw() {
@@ -192,9 +173,9 @@
       out.innerHTML = '';
       const W = 640, H = 40 + F.length * 30, sv = U.svgBox(h('div'), W, H), x = U.scale(0, 1, 170, 630), cut = x(.62);
       U.s('rect', { x: x(0), y: 6, width: cut - x(0), height: H - 12, fill: '#eef6f4' }, sv); U.s('rect', { x: cut, y: 6, width: x(1) - cut, height: H - 12, fill: '#fbefed' }, sv);
-      [['入院', 0], ['住院期間', .3], ['出院＝預測時點', .62], ['出院後 30 天', .85]].forEach(([t, v]) => U.s('text', { x: x(v) + 4, y: 20, text: t, style: 'font-size:11px;fill:#5d6774' }, sv));
+      [['入院', 0], ['住院期間', .3], ['出院＝預測時點', .62], ['出院後 30 天', .85]].forEach(([t, v]) => U.s('text', { x: x(v) + 4, y: 20, text: t, style: 'font-size:11px;fill:#4a5b75' }, sv));
       U.s('line', { x1: cut, x2: cut, y1: 6, y2: H - 6, stroke: C.bad, 'stroke-width': 2.5 }, sv);
-      F.forEach(([n, t, leak], i) => { const Y = 34 + i * 30, st = ans[i]; U.s('text', { x: 160, y: Y + 13, 'text-anchor': 'end', text: n, style: 'font-size:12px;fill:#1c2430' }, sv); const show = st != null; U.s('rect', { x: x(t) - 6, y: Y + 2, width: 12, height: 16, rx: 3, fill: show ? (leak ? C.bad : C.good) : C.gray }, sv); });
+      F.forEach(([n, t, leak], i) => { const Y = 34 + i * 30, st = ans[i]; U.s('text', { x: 160, y: Y + 13, 'text-anchor': 'end', text: n, style: 'font-size:12px;fill:#14274a' }, sv); const show = st != null; U.s('rect', { x: x(t) - 6, y: Y + 2, width: 12, height: 16, rx: 3, fill: show ? (leak ? C.bad : C.good) : C.gray }, sv); });
       const list = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: '6px', marginTop: '8px' } });
       let ok = 0; F.forEach(([n, , leak], i) => { const st = ans[i]; if (st === leak) ok++; list.append(h('div', { class: 'row', style: { justifyContent: 'space-between', padding: '4px 8px', border: '1px solid ' + (st == null ? 'var(--line)' : st === leak ? 'var(--good)' : 'var(--bad)'), borderRadius: '8px', background: '#fff' } }, h('span', { style: { fontSize: '14px' } }, n), h('span', { class: 'row', style: { gap: '4px' } }, ...[[0, '可以用'], [1, '洩漏']].map(([v, l]) => { const b = h('button', { class: 'btn sm' + (st === v ? ' on' : '') }, l); b.onclick = () => { ans[i] = v; draw(); }; return b; })))); });
       out.append(sv.parentNode, list, h('div', { class: 'row', style: { marginTop: '8px' } }, h('span', { class: 'tag ' + (ok === F.length ? 'good' : 'gray') }, `答對 ${ok} / ${F.length}`), h('span', { style: { fontSize: '13px', color: 'var(--muted)' } }, '把每個欄位問一次：「預測那一刻，我真的拿得到這個值嗎？」')));
@@ -243,27 +224,6 @@
   })();
 
   // ================= P12 群組切分 =================
-  (function () {
-    const V = []; [['A', 3], ['B', 4], ['C', 2], ['D', 3]].forEach(([p, n]) => { for (let i = 1; i <= n; i++) V.push(p + i); });
-    let mode = 'visit', seed = 3; const out = h('div');
-    function split() {
-      const r = rng(seed);
-      if (mode === 'visit') { const idx = V.map((v, i) => [r(), i]).sort((a, b) => a[0] - b[0]); const test = new Set(idx.slice(0, 3).map(x => V[x[1]])); return v => test.has(v); }
-      const pts = ['A', 'B', 'C', 'D']; const tp = pts[Math.floor(r() * 4)]; return v => v[0] === tp;
-    }
-    function draw() {
-      out.innerHTML = '';
-      const isTest = split(), tr = V.filter(v => !isTest(v)), te = V.filter(isTest);
-      const pT = new Set(tr.map(v => v[0])), pE = new Set(te.map(v => v[0])), inter = [...pE].filter(p => pT.has(p));
-      const PC = { A: '#0d6b67', B: '#b45309', C: '#2b6cb0', D: '#7c3aed' };
-      const chip = v => h('span', { style: { display: 'inline-block', padding: '3px 9px', borderRadius: '6px', background: PC[v[0]], color: '#fff', fontFamily: 'var(--mono)', fontSize: '13px', margin: '2px', outline: inter.includes(v[0]) ? '2px solid #c0392b' : 'none', outlineOffset: '1px' } }, v);
-      const bt = h('button', { class: 'btn sm' }, '重新隨機切'); bt.onclick = () => { seed++; draw(); };
-      out.append(h('div', { class: 'row', style: { marginBottom: '10px' } }, seg([['visit', '✗ 依就診隨機切'], ['patient', '✓ 依病人切']], () => mode, v => mode = v, draw), bt, h('span', { style: { fontSize: '13px', color: 'var(--muted)' } }, '4 位病人、12 次就診')),
-        h('div', { class: 'grid2' }, h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px', background: '#fff' } }, h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' } }, `訓練集（${tr.length}）`), tr.map(chip)), h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px', background: '#fff' } }, h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' } }, `測試集（${te.length}）`), te.map(chip))),
-        h('div', { class: 'note ' + (inter.length ? 'bad' : ''), style: { fontSize: '14px' } }, inter.length ? `交集：${inter.join('、')} 共 ${inter.length} 人 → 洩漏。模型在測試時認出「老朋友」，分數虛高。` : '交集：0 人 → 測試集全是新病人。AI Studio：病歷號設成 batch 角色，Cross Validation 勾選 split on batch attribute。'));
-    }
-    $('#w-group').append(out); draw();
-  })();
 
   // ================= P12 洩漏實測（真實資料） =================
   (function () {

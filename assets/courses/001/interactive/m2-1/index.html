@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M2-1 迴歸：預測連續數值 · 互動學習</title>
-<link rel="stylesheet" href="../assets/style.css">
-<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style><link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/style.css?v=db41fa6447">
+<style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style><link rel="stylesheet" href="../assets/course.css?v=810cbd820b">
+<link rel="stylesheet" href="../assets/course2.css?v=1ba4f1e805">
 </head>
 <body>
 <div class="topbar"><div class="in">
@@ -45,8 +46,8 @@
     </details></div><small>首頁圖解採用教學示例，可拖動滑桿試算。</small>
   </header>
 
-  <section class="part" data-part-number="01" style="--chapter:#2c67b5" data-group="迴歸入門" id="p01" data-t="迴歸 101">
-    <div class="ph"><span class="num">01</span><div><h2>迴歸 101</h2><div class="en">REGRESSION BASICS · 三種目標與工作流程</div></div></div>
+  <section class="part" data-part-number="01" style="--chapter:#0e7a84" data-group="迴歸入門" id="p01" data-t="迴歸 101">
+    <div class="ph"><div class="art" style="background-image:url(img/part01.webp)" aria-hidden="true"></div><span class="num">01</span><div><h2>迴歸 101</h2><div class="en">REGRESSION BASICS · 三種目標與工作流程</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 5–8 頁（PART 01）</p>
     <p class="ask">預測一位病人會住幾天，和估計病房平均住幾天，不確定的程度一樣嗎？</p>
     <p class="one">迴歸做一件事：用已知的欄位，預測一個連續的數值——住院天數、醫療費用、血糖值。</p>
@@ -60,8 +61,8 @@
     <div class="wd"><div class="wh"><h3>迴歸的三種目標與家族</h3><span class="tag blue">講義第 5、7 頁</span></div><div id="w-targets"></div></div>
   </section>
 
-  <section class="part" data-part-number="02" style="--chapter:#0e7a84" id="p02" data-t="迴歸的 EDA">
-    <div class="ph"><span class="num">02</span><div><h2>迴歸的 EDA</h2><div class="en">EDA FOR REGRESSION · 三個必看</div></div></div>
+  <section class="part" data-part-number="02" style="--chapter:#2c7a4b" id="p02" data-t="迴歸的 EDA">
+    <div class="ph"><div class="art" style="background-image:url(img/part02.webp)" aria-hidden="true"></div><span class="num">02</span><div><h2>迴歸的 EDA</h2><div class="en">EDA FOR REGRESSION · 三個必看</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 10–11 頁（PART 02）</p>
     <p class="ask">少數高價車會怎麼影響車價分布和迴歸線？</p>
     <p class="one">建模前先看目標的分布、特徵與目標的關係、特徵之間的相關。EDA 的產出不是圖，而是一張待辦清單。</p>
@@ -73,12 +74,12 @@
     <div class="wd"><div class="wh"><h3>三張必看的圖</h3><span class="tag amber">互動</span></div><div id="w-eda"></div></div>
   </section>
 
-  <section class="part" data-part-number="03" style="--chapter:#6b49a8" id="p03" data-t="最小平方法手算">
-    <div class="ph"><span class="num">03</span><div><h2>簡單線性迴歸：最小平方法手算</h2><div class="en">SIMPLE LINEAR REGRESSION · OLS</div></div></div>
+  <section class="part" data-part-number="03" style="--chapter:#0e7a84" id="p03" data-t="最小平方法手算">
+    <div class="ph"><div class="art" style="background-image:url(img/part03.webp)" aria-hidden="true"></div><span class="num">03</span><div><h2>簡單線性迴歸：最小平方法手算</h2><div class="en">SIMPLE LINEAR REGRESSION · OLS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 13–17 頁（PART 03 前半）</p>
     <p class="ask">移動直線，觀察五筆資料的殘差平方和。哪條線讓總和最小？</p>
     <p class="one">找一條線讓「殘差平方和」最小。取平方是為了正負不抵消，且大誤差被加重懲罰。公式看過就忘，算過一遍會記得為什麼。</p>
-    <div class="wd"><div class="wh"><h3>五位病人：以年齡預測住院天數</h3><span class="tag amber">核心互動</span></div><p class="hint">直接改表格數字，係數、殘差、R² 會即時重算。右側可以切換「殘差」與「R² 方塊」兩種視角。</p><div id="w-ols"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>五位病人：以年齡預測住院天數</h3><span class="tag amber">核心互動</span><span class="tag amber">動畫</span></div><p class="hint">直接改表格數字，係數、殘差、R² 會即時重算。右側可以切換「殘差」與「R² 方塊」兩種視角。</p><div id="w-ols"></div></div>
     <div class="wd"><div class="wh"><h3>拖動直線，找最小的殘差平方和</h3><span class="tag blue">500 位病人資料集</span></div><p class="hint">40 位病人。自己轉動直線讓 SSE 變小，再按「讓電腦自己下山」看梯度下降怎麼一步步找到同一個答案。</p><div id="w-sse"></div></div>
     <div class="wd"><div class="wh"><h3>用模型預測：小心外插</h3></div><div id="w-extrap"></div></div>
     <div id="q03"></div>
@@ -87,8 +88,8 @@
     <!--/lab-sec-->
   </section>
 
-  <section class="part" data-part-number="03" style="--chapter:#6b49a8" id="p04" data-t="讀懂模型輸出">
-    <div class="ph"><span class="num">03</span><div><h2>讀懂模型輸出</h2><div class="en">R² · F 檢定 · t 檢定 · 信賴區間</div></div></div>
+  <section class="part" data-part-number="03" style="--chapter:#0e7a84" id="p04" data-t="讀懂模型輸出">
+    <div class="ph"><div class="art" style="background-image:url(img/part03.webp)" aria-hidden="true"></div><span class="num">03</span><div><h2>讀懂模型輸出</h2><div class="en">R² · F 檢定 · t 檢定 · 信賴區間</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 18–20 頁（PART 03 後半）</p>
     <p class="ask">只看 R²，能判斷哪個變數對預測有幫助嗎？</p>
     <p class="one">看區間不看點估計。統計顯著（p &lt; 0.05）與臨床重要（效果夠大）是兩回事——樣本夠大時，微不足道的效果也會顯著。</p>
@@ -101,18 +102,18 @@
     <div class="wd"><div class="wh"><h3>係數森林圖：樣本數如何改變結論</h3><span class="tag amber">互動</span></div><p class="hint">拉大樣本數，看區間變窄、BMI 變成「顯著」——但係數 0.04 天臨床上仍可能毫無意義。</p><div id="w-forest"></div></div>
   </section>
 
-  <section class="part" data-part-number="04" style="--chapter:#ad511b" data-group="模型診斷與評估" id="p05" data-t="殘差圖">
-    <div class="ph"><span class="num">04</span><div><h2>殘差圖：模型的健康檢查</h2><div class="en">RESIDUAL PLOTS</div></div></div>
+  <section class="part" data-part-number="04" style="--chapter:#bf541d" data-group="模型診斷與評估" id="p05" data-t="殘差圖">
+    <div class="ph"><div class="art" style="background-image:url(img/part04.webp)" aria-hidden="true"></div><span class="num">04</span><div><h2>殘差圖：模型的健康檢查</h2><div class="en">RESIDUAL PLOTS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 22–24 頁（PART 04）</p>
     <p class="ask">如果殘差排成一條弧線，原來的直線漏掉了什麼？</p>
     <p class="one">R² 告訴你擬合多緊，殘差圖告訴你哪裡出錯。看圖順序：先殘差圖（形式對不對），再 R²（解釋力夠不夠）。</p>
     <div class="wd"><div class="wh"><h3>四種殘差形狀，四種診斷</h3><span class="tag amber">互動</span></div><div id="w-resid"></div></div>
     <div class="wd"><div class="wh"><h3>直線硬配曲線：劑量-反應</h3></div><p class="hint">切換線性與二次模型，看殘差圖與 R² 怎麼變。</p><div id="w-dose"></div></div>
-    <div class="wd"><div class="wh"><h3>一個點就能扭轉整條線</h3></div><div id="w-lever"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>一個點就能扭轉整條線</h3><span class="tag amber">動畫</span></div><div id="w-lever"></div></div>
   </section>
 
-  <section class="part" data-part-number="05" style="--chapter:#267450" id="p06" data-t="多元迴歸與共線性">
-    <div class="ph"><span class="num">05</span><div><h2>多元迴歸與共線性</h2><div class="en">MULTIPLE REGRESSION · COLLINEARITY</div></div></div>
+  <section class="part" data-part-number="05" style="--chapter:#6b49a8" id="p06" data-t="多元迴歸與共線性">
+    <div class="ph"><div class="art" style="background-image:url(img/part05.webp)" aria-hidden="true"></div><span class="num">05</span><div><h2>多元迴歸與共線性</h2><div class="en">MULTIPLE REGRESSION · COLLINEARITY</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 26–30 頁（PART 05）</p>
     <p class="ask">只看學校評級，和同時考慮成績、推薦信，係數為什麼不同？</p>
     <p class="one">固定其他欄位後，係數描述條件關聯，不能單憑它判定因果。但若兩個變數講的是同一件事，係數會不穩甚至翻正負。</p>
@@ -123,15 +124,15 @@
       <div><b>共線性診斷</b>相關矩陣、VIF &gt; 10、係數單獨 vs 同時納入翻正負</div>
     </div>
     <div class="wd"><div class="wh"><h3>為什麼控制嚴重度後，年齡係數變小</h3><span class="tag amber">互動</span></div><div id="w-net"></div></div>
-    <div class="wd"><div class="wh"><h3>係數為什麼變小：重疊的資訊被分走了</h3><span class="tag blue">講義第 26 頁</span><span class="tag amber">動畫</span></div><p class="hint">入學資料的真實係數：只放學校評級時 +0.0852，再控制其餘 6 欄後只剩 +0.0061。按播放看重疊的資訊被分給誰。</p><div id="w-venn21"></div></div>
-    <div class="wd"><div class="wh"><h3>共線性：重抽 40 次的係數</h3><span class="tag amber">互動</span></div><p class="hint">拉高身高與體重的相關，看係數在 0 的兩側擺盪——但 R² 幾乎不動。</p><div id="w-coll"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>係數為什麼變小：重疊的資訊被分走了</h3><span class="tag blue">講義第 26 頁</span><span class="tag amber">動畫</span></div><p class="hint">入學資料的真實係數：只放學校評級時 +0.0852，再控制其餘 6 欄後只剩 +0.0061。按播放看重疊的資訊被分給誰。</p><div id="w-venn21"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>共線性：重抽 40 次的係數</h3><span class="tag amber">互動</span><span class="tag amber">動畫</span></div><p class="hint">拉高身高與體重的相關，看係數在 0 的兩側擺盪——但 R² 幾乎不動。</p><div id="w-coll"></div></div>
     <div class="wd"><div class="wh"><h3>變數選擇的四種策略：每一步留下誰</h3><span class="tag blue">講義第 28 頁</span></div><p class="hint">切換四種策略，看每一步放入（黃框）或剔除（紅虛線）哪個變數，以及調整後 R² 怎麼變。</p><div id="w-varsel"></div></div>
     <div class="wd"><div class="wh"><h3>多元迴歸實驗台：哪些欄位真的有用？</h3><span class="tag blue">500 位病人資料集</span></div><p class="hint">350 人訓練、150 人測試。點欄位放進或拿出模型，看係數、信賴區間與測試 RMSE 怎麼變；或按「逐步加入」看電腦怎麼挑。</p><div id="w-lab21"></div></div>
     <div class="wrong"><b>這一步做錯會怎樣：</b>在共線性下解讀個別係數，係數正負可能只是抽樣的偶然；變數數不同的模型直接比 R²，永遠會選到最複雜的那個。</div>
   </section>
 
-  <section class="part" data-part-number="06" style="--chapter:#2c67b5" id="p07" data-t="評估指標">
-    <div class="ph"><span class="num">06</span><div><h2>評估指標</h2><div class="en">MAE · MSE · RMSE · MAPE</div></div></div>
+  <section class="part" data-part-number="06" style="--chapter:#bf541d" id="p07" data-t="評估指標">
+    <div class="ph"><div class="art" style="background-image:url(img/part06.webp)" aria-hidden="true"></div><span class="num">06</span><div><h2>評估指標</h2><div class="en">MAE · MSE · RMSE · MAPE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 32–33 頁（PART 06）</p>
     <p class="ask">兩個模型的 MAE 完全一樣，哪個模型比較常出現大誤差？</p>
     <p class="one">兩個模型的 MAE 完全一樣，其中一個卻明顯比較危險。任何誤差指標都要附基準線——沒有比較對象的 RMSE 是沒有意義的數字。</p>
@@ -141,26 +142,26 @@
     <div id="q07"></div>
   </section>
 
-  <section class="part" data-part-number="07" style="--chapter:#0e7a84" id="p08" data-t="五個假設與對數轉換">
-    <div class="ph"><span class="num">07</span><div><h2>線性迴歸的五個假設</h2><div class="en">THE FIVE ASSUMPTIONS</div></div></div>
+  <section class="part" data-part-number="07" style="--chapter:#2c7a4b" id="p08" data-t="五個假設與對數轉換">
+    <div class="ph"><div class="art" style="background-image:url(img/part07.webp)" aria-hidden="true"></div><span class="num">07</span><div><h2>線性迴歸的五個假設</h2><div class="en">THE FIVE ASSUMPTIONS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 35–41 頁（PART 07）</p>
     <p class="ask">預測值越大、殘差越散，係數和預測區間各會受什麼影響？</p>
     <p class="one">違反假設不會報錯，模型照樣給數字——只是 p 值、信賴區間、預測區間都不能信了。醫療資料最常違反等變異與共線性。</p>
     <div class="wd"><div class="wh"><h3>五個假設：檢查、後果、處理</h3></div><div id="w-assume"></div></div>
-    <div class="wd"><div class="wh"><h3>Q-Q 圖：殘差像不像常態，看它貼不貼直線</h3><span class="tag blue">講義第 36 頁</span></div><p class="hint">切換三種殘差，左邊直方圖與右邊 Q-Q 圖對照看。</p><div id="w-qq"></div></div>
+    <div class="wd" data-main><div class="wh"><h3>Q-Q 圖：殘差像不像常態，看它貼不貼直線</h3><span class="tag blue">講義第 36 頁</span></div><p class="hint">切換三種殘差，左邊直方圖與右邊 Q-Q 圖對照看。</p><div id="w-qq"></div></div>
     <div class="wd"><div class="wh"><h3>右偏資料取對數，與係數的百分比解讀</h3><span class="tag amber">互動</span></div><div id="w-log"></div></div>
     <div class="wd"><div class="wh"><h3>真實公式：eGFR 是對數線性迴歸</h3><span class="tag blue">CKD‑EPI 2021（NEJM）</span></div><p class="hint">調年齡、肌酸酐與性別。每一項都是「乘數」，取 ln 之後就是線性迴歸的一項；看哪一項把 eGFR 拉下來最多。對應講義 M2-1 第 40 頁。</p><div id="w-egfr"></div></div>
     <div class="wd"><div class="wh"><h3>拿掉種族係數的 eGFR：改一個變數，誰被重新分類</h3><span class="tag blue">NEJM 2021・Kidney Med 2024</span></div><p class="hint">迴歸係數不是自然定律。看新舊公式的差別、誤差方向怎麼換，再做三題判斷。對應講義 M2-1 第 41 頁。</p><div id="w-egfr-race"></div></div>
   </section>
 
-  <section class="part" data-part-number="08" style="--chapter:#6b49a8" data-group="驗證與模型改良" id="p09" data-t="過擬合與偏誤-變異">
-    <div class="ph"><span class="num">08</span><div><h2>過擬合與偏誤-變異取捨</h2><div class="en">OVERFITTING · BIAS-VARIANCE</div></div></div>
+  <section class="part" data-part-number="08" style="--chapter:#2c67b5" data-group="驗證與模型改良" id="p09" data-t="過擬合與偏誤-變異">
+    <div class="ph"><div class="art" style="background-image:url(img/part08.webp)" aria-hidden="true"></div><span class="num">08</span><div><h2>過擬合與偏誤-變異取捨</h2><div class="en">OVERFITTING · BIAS-VARIANCE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 43–50 頁（PART 08）</p>
     <p class="ask">模型越複雜，訓練誤差越小。測試誤差也會跟著下降嗎？</p>
     <p class="one">訓練集上的分數是「它記住了多少」，測試集上的分數才是「它學會了多少」。</p>
-    <div class="wd"><div class="wh"><h3>多項式次數實驗</h3><span class="tag amber">核心互動</span></div><p class="hint">拉次數滑桿：曲線、訓練與測試 RMSE 同步更新；右側是整條「複雜度曲線」。</p><div id="w-poly"></div></div>
-    <div class="wd"><div class="wh"><h3>偏誤與變異：同一個模型，換一批病人就變了</h3><span class="tag blue">講義第 43–45 頁</span><span class="tag amber">動畫</span></div><p class="hint">從同一個真實關係抽 20 批樣本，每批重新擬合。比較 1、3、9 次多項式：曲線是集體偏一邊，還是彼此亂甩？</p><div id="w-bv"></div></div>
-    <div class="wd"><div class="wh"><h3>交叉驗證：讓每一筆都當過一次驗證資料</h3></div><div id="w-cv"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>多項式次數實驗</h3><span class="tag amber">核心互動</span><span class="tag amber">動畫</span></div><p class="hint">拉次數滑桿：曲線、訓練與測試 RMSE 同步更新；右側是整條「複雜度曲線」。</p><div id="w-poly"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>偏誤與變異：同一個模型，換一批病人就變了</h3><span class="tag blue">講義第 43–45 頁</span><span class="tag amber">動畫</span></div><p class="hint">從同一個真實關係抽 20 批樣本，每批重新擬合。比較 1、3、9 次多項式：曲線是集體偏一邊，還是彼此亂甩？</p><div id="w-bv"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>交叉驗證：讓每一筆都當過一次驗證資料</h3><span class="tag amber">動畫</span></div><div id="w-cv"></div></div>
     <div class="wrong"><b>這一步做錯會怎樣：</b>先對全部資料縮放或填補再切分，測試集的資訊已滲入訓練——分數虛高，部署後大幅下滑，而且不會有任何錯誤訊息。</div>
     <div class="wd"><div class="wh"><h3>三份資料的正確用法，與「順序反了」的洩漏</h3><span class="tag blue">講義第 46–47、50 頁</span></div><div id="w-split3"></div></div>
     <!--lab-sec-->
@@ -168,8 +169,8 @@
     <!--/lab-sec-->
   </section>
 
-  <section class="part" data-part-number="09" style="--chapter:#ad511b" id="p10" data-t="迴歸的特徵工程">
-    <div class="ph"><span class="num">09</span><div><h2>迴歸的特徵工程</h2><div class="en">POLYNOMIAL · INTERACTION · DUMMY · BINNING</div></div></div>
+  <section class="part" data-part-number="09" style="--chapter:#94680c" id="p10" data-t="迴歸的特徵工程">
+    <div class="ph"><div class="art" style="background-image:url(img/part09.webp)" aria-hidden="true"></div><span class="num">09</span><div><h2>迴歸的特徵工程</h2><div class="en">POLYNOMIAL · INTERACTION · DUMMY · BINNING</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 52–57 頁（PART 09）</p>
     <p class="ask">馬力對車價的影響，會隨排氣量而改變嗎？</p>
     <p class="one">模型只能學到你給它的形狀。關係是彎的就給它彎的項，有交互作用就給它乘積項。這些都還是「線性迴歸」——線性指的是對係數線性。</p>
@@ -179,8 +180,8 @@
     <div class="wd"><div class="wh"><h3>樣本數不是猜的：Riley 準則計算器（二元結果）</h3><span class="tag blue">BMJ 2020</span></div><div id="w-riley"></div></div>
   </section>
 
-  <section class="part" data-part-number="10" style="--chapter:#267450" id="p11" data-t="正則化 Ridge／Lasso">
-    <div class="ph"><span class="num">10</span><div><h2>正則化迴歸</h2><div class="en">RIDGE · LASSO · ELASTIC NET</div></div></div>
+  <section class="part" data-part-number="10" style="--chapter:#6b49a8" id="p11" data-t="正則化 Ridge／Lasso">
+    <div class="ph"><div class="art" style="background-image:url(img/part10.webp)" aria-hidden="true"></div><span class="num">10</span><div><h2>正則化迴歸</h2><div class="en">RIDGE · LASSO · ELASTIC NET</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 59–61 頁（PART 10 前段）</p>
     <p class="ask">逐步增加懲罰強度，哪一種方法會讓係數變成零？</p>
     <p class="one">變數多、樣本不多、又彼此相關時，給係數加一條韁繩反而讓模型更穩。正則化前必須標準化；λ 用交叉驗證選。</p>
@@ -190,14 +191,14 @@
       <div><b>Elastic Net</b>兩者混合；AI Studio GLM 的 alpha：0＝Ridge、1＝Lasso</div>
     </div>
     <div class="wd"><div class="wh"><h3>係數路徑：拉動 λ</h3><span class="tag amber">核心互動</span></div><div id="w-ridge"></div></div>
-    <div class="wd"><div class="wh"><h3>Ridge 與 Lasso 的幾何：為什麼 Lasso 會把係數壓成 0</h3><span class="tag blue">講義第 59 頁</span><span class="tag amber">動畫</span></div><p class="hint">左圓右菱形是係數的限制區。播放時限制慢慢收緊，看紅點（最佳解）怎麼移動、Lasso 何時碰到尖角。</p><div id="w-l1l2"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>Ridge 與 Lasso 的幾何：為什麼 Lasso 會把係數壓成 0</h3><span class="tag blue">講義第 59 頁</span><span class="tag amber">動畫</span></div><p class="hint">左圓右菱形是係數的限制區。播放時限制慢慢收緊，看紅點（最佳解）怎麼移動、Lasso 何時碰到尖角。</p><div id="w-l1l2"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B2">B2 正則化迴歸 Ridge／Lasso</a></p>
     <!--/lab-sec-->
   </section>
 
-  <section class="part" data-part-number="10" style="--chapter:#267450" id="p12" data-t="信賴區間 vs 預測區間">
-    <div class="ph"><span class="num">10</span><div><h2>信賴區間 vs 預測區間</h2><div class="en">CONFIDENCE VS PREDICTION INTERVAL</div></div></div>
+  <section class="part" data-part-number="10" style="--chapter:#6b49a8" id="p12" data-t="信賴區間 vs 預測區間">
+    <div class="ph"><div class="art" style="background-image:url(img/part10.webp)" aria-hidden="true"></div><span class="num">10</span><div><h2>信賴區間 vs 預測區間</h2><div class="en">CONFIDENCE VS PREDICTION INTERVAL</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 62–66 頁（PART 10 後段）</p>
     <p class="ask">估計平均住院天數和預測下一位病人的住院天數，哪個區間比較寬？</p>
     <p class="one">信賴區間回答「這個年齡的病人平均住幾天」，預測區間回答「下一位這個年齡的病人住幾天」。跟病人溝通個人預後，要用預測區間。</p>
@@ -206,8 +207,8 @@
     <div class="wd"><div class="wh"><h3>標準報告格式與建模前五個提問</h3><span class="tag blue">講義第 64、66 頁</span></div><div id="w-report"></div></div>
   </section>
 
-  <section class="part" data-part-number="11" style="--chapter:#2c67b5" data-group="實作與作業" id="p13" data-t="AI Studio 實作">
-    <div class="ph"><span class="num">11</span><div><h2>AI Studio 實作</h2><div class="en">HANDS-ON LABS</div></div></div>
+  <section class="part" data-part-number="11" style="--chapter:#0e7a84" data-group="實作與作業" id="p13" data-t="AI Studio 實作">
+    <div class="ph"><div class="art" style="background-image:url(img/part11.webp)" aria-hidden="true"></div><span class="num">11</span><div><h2>AI Studio 實作</h2><div class="en">HANDS-ON LABS</div></div></div>
     <p><a href="../rmp.html?m=M2-1" class="btn">查詢 M2-1 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="./M2-1_AI_Studio.zip" download>下載 M2-1 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M2-1_Data.zip">下載 M2-1 實作資料（ZIP）</a></p>
     <p>　含 4 個流程檔與資料對照表。請解壓兩個 ZIP，依對照表設定資料讀取位置。</p>
@@ -217,16 +218,16 @@
     <div class="wd"><div class="wh"><h3>三個實作</h3></div><div id="w-labs"></div></div>
     <div class="wd"><div class="wh"><h3>Car Sales 五輪比較紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">邊做邊填，右側自動算出每輪相對前一輪的改善（實證基準可對照講義第 72 頁）。內容只存在你的瀏覽器。</p><div id="w-rounds"></div><details><summary>核對第 72 頁｜428 輛車的十折結果</summary><p>合併折外預測後評分。基準 MAE 用各訓練折中位數，RMSE 與 R² 用平均值。單次切分不適用這張表。</p><div class="tscroll"><table class="dt"><tr><th>設定</th><th>MAE（美元）</th><th>RMSE（美元）</th><th>R²</th></tr><tr><td>常數</td><td>12,605</td><td>19,475</td><td>-0.007</td></tr><tr><td>0　七個數值欄</td><td>6,859</td><td>10,459</td><td>0.710</td></tr><tr><td>1　加入汽缸數</td><td>6,745</td><td>10,322</td><td>0.717</td></tr><tr><td>2　加入類別欄</td><td>5,974</td><td>9,656</td><td>0.752</td></tr><tr><td>3　對數還原校正</td><td>4,903</td><td>8,492</td><td>0.809</td></tr><tr><td>4　平方與交互項</td><td>4,956</td><td>8,810</td><td>0.794</td></tr></table></div><p>重算程式位於 4.2 Car Sales／M21_verify.py。第 4 輪誤差上升，請說明如何查明原因。</p></details></div>
     </section>
-  <section class="part" data-part-number="12" style="--chapter:#0e7a84" id="assignment" data-t="帶回家作業（迴歸篇）">
-    <div class="ph"><span class="num">12</span><div><h2>帶回家作業（迴歸篇）</h2><div class="en">TAKE-HOME ASSIGNMENT</div></div></div>
+  <section class="part" data-part-number="12" style="--chapter:#bf541d" id="assignment" data-t="帶回家作業（迴歸篇）">
+    <div class="ph"><div class="art" style="background-image:url(img/part12.webp)" aria-hidden="true"></div><span class="num">12</span><div><h2>帶回家作業（迴歸篇）</h2><div class="en">TAKE-HOME ASSIGNMENT</div></div></div>
     <p class="ai">對應講義 M2-1：第 74–77 頁</p>
     <p class="ask">用殘差圖和驗證誤差，說明你為何選擇最後的模型。</p>
     <div class="wd"><div class="wh"><h3>作業任務（迴歸篇）</h3></div><div id="w-tasks"></div></div>
     <div class="wd"><div class="wh"><h3>必答思考題（寫入報告）</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think21"></div></div>
   </section>
 
-  <section class="part" data-part-number="回顧" style="--chapter:#2c67b5" id="p14" data-t="術語、測驗與回顧">
-    <div class="ph"><span class="num">回顧</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
+  <section class="part" data-part-number="回顧" style="--chapter:#4a5b75" id="p14" data-t="術語、測驗與回顧">
+    <div class="ph noart"><span class="num">回顧</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M2-1：第 76、78、83–88 頁（術語、專題評量、回顧與參考文獻）</p>
     <p class="ask">先試著說出每個術語的意思，再翻卡核對。</p>
     <div class="wd"><div class="wh"><h3>常見錯誤自我檢查</h3></div><div id="w-errors"></div></div>
@@ -236,7 +237,9 @@
   </section>
 </main>
 </div>
-<script src="../assets/common.js?v=m0rev2"></script>
+<script src="../assets/common.js?v=766000d15b"></script>
+<script src="../assets/theme2027.js?v=6185462b9a"></script>
+<script src="../assets/motion.js?v=1794c534f6"></script>
 <script>
 if(!U.Store.get('m21:split-v1')){
   const done=new Set(U.Store.get('m21:done',[]))
@@ -245,18 +248,19 @@ if(!U.Store.get('m21:split-v1')){
   U.Store.set('m21:split-v1',true)
 }
 </script>
-<script src="../assets/case.js"></script>
-<script src="../assets/ml.js"></script>
-<script src="m21a.js?v=b575e0ce77"></script>
-<script src="m21b.js?v=26da7080df"></script>
-<script src="m21c.js?v=rev2-6d6f7da1e0"></script>
-<script src="m21case.js?v=eaf9b280ab"></script>
-<script src="m21e.js?v=rev2-e6f4e3f78d"></script>
-<script src="m21f.js?v=c4399f6c33"></script>
-<script src="m21g.js?v=c3dfe9c40c"></script>
-<script src="m21h.js?v=cce5bf9c39"></script>
-<script src="../assets/course-nav.js"></script>
-<script src="../assets/course-demo.js"></script>
+<script src="../assets/case.js?v=add8255ff8"></script>
+<script src="../assets/ml.js?v=2933267844"></script>
+<script src="m21a.js?v=db2cd8af88"></script>
+<script src="m21b.js?v=1076fbd917"></script>
+<script src="m21c.js?v=d996dfd800"></script>
+<script src="m21case.js?v=fcdf1545bf"></script>
+<script src="m21e.js?v=21c296dff0"></script>
+<script src="m21f.js?v=7426686dc3"></script>
+<script src="m21g.js?v=9dc91d27a4"></script>
+<script src="m21h.js?v=6380496c82"></script>
+<script src="m21i.js?v=70817c497b"></script>
+<script src="../assets/course-nav.js?v=07c35d554f"></script>
+<script src="../assets/course-demo.js?v=54caf88a91"></script>
 </body>
 </html>
 

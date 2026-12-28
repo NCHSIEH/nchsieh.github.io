@@ -34,9 +34,9 @@
       T(sv, 10, 20, '步驟', { fs: 12, w: 700, c: 'var(--muted)' }); T(sv, 90, 20, '模型裡的變數（深色＝放入；鎖頭＝臨床必納）', { fs: 12, w: 700, c: 'var(--muted)' }); T(sv, 640, 20, '調整後 R²', { fs: 12, w: 700, c: 'var(--muted)' });
       P.st.forEach((cols, i) => { const y0 = top + i * rh; T(sv, 20, y0 + 26, String(i), { fs: 14, w: 700 });
         V.forEach((v, j) => { const on = cols.includes(j), lock = plan === 'dom' && j < 2, added = i > 0 && on && !P.st[i - 1].includes(j), removed = i > 0 && !on && P.st[i - 1].includes(j);
-          R(sv, 90 + j * 105, y0 + 6, 96, 30, { f: on ? (lock ? C.ink : C.accent) : '#fff', st: removed ? C.bad : added ? C.amber : on ? C.accent : C.line2 || '#d3ccbe', sw: added || removed ? 2.5 : 1, rx: 15, dash: removed ? '4 3' : null });
+          R(sv, 90 + j * 105, y0 + 6, 96, 30, { f: on ? (lock ? C.ink : C.accent) : '#fff', st: removed ? C.bad : added ? C.amber : on ? C.accent : C.line2 || '#cdd8e8', sw: added || removed ? 2.5 : 1, rx: 15, dash: removed ? '4 3' : null });
           T(sv, 138 + j * 105, y0 + 26, (lock ? '🔒 ' : '') + v, { a: 'middle', fs: 12.5, w: 600, c: on ? '#fff' : removed ? C.bad : 'var(--faint)' }); });
-        const a = adjR2(cols); R(sv, 640, y0 + 12, 120, 18, { f: '#ebe7de', st: 'none', rx: 3 }); R(sv, 640, y0 + 12, 120 * Math.max(0, a), 18, { f: C.accent, st: 'none', rx: 3 }); T(sv, 766, y0 + 26, a.toFixed(3), { fs: 12.5, w: 700, c: C.accent }); });
+        const a = adjR2(cols); R(sv, 640, y0 + 12, 120, 18, { f: '#eef3fa', st: 'none', rx: 3 }); R(sv, 640, y0 + 12, 120 * Math.max(0, a), 18, { f: C.accent, st: 'none', rx: 3 }); T(sv, 766, y0 + 26, a.toFixed(3), { fs: 12.5, w: 700, c: C.accent }); });
       const fin = P.st[P.st.length - 1];
       out.append(h('div', { class: 'grid2', style: { marginTop: '6px' } }, card(h('b', { style: { color: C.good } }, '✓ 優點　'), P.pro), card(h('b', { style: { color: C.bad } }, '✗ 風險　'), P.con)));
       const msg = { all: '五個全放：「性別」「收入」對住院天數其實沒有作用（資料就是這樣產生的），但它們還是佔了位置；收入又跟年齡高度負相關，係數會不穩。', fwd: `前向選擇最後留下「${fin.map(j => V[j]).join('、')}」。注意它每一步只看「加哪一個最好」，一旦先選了某個變數就回不去。`, bwd: `後向淘汰從五個開始，逐一剔除貢獻最小的，最後剩「${fin.map(j => V[j]).join('、')}」。`, dom: `先依臨床知識鎖定年齡與共病數，再讓統計決定其餘三個要不要放；最後是「${fin.map(j => V[j]).join('、')}」。這樣的模型最好向審查委員辯護。` }[plan];
@@ -102,16 +102,16 @@
       cnt.forEach((c, i) => R(sv, hx(-lim + i * bw) + .5, hy(c), hx(bw) - hx(0) - 1, 280 - hy(c), { f: C.accent, st: 'none', rx: 0 }));
       // 常態曲線
       s('path', { d: Array.from({ length: 81 }, (_, i) => { const x = -lim + i * 2 * lim / 80; const yy = n * bw * Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI); return (i ? 'L' : 'M') + hx(x) + ',' + hy(yy); }).join(' '), fill: 'none', stroke: C.amber, 'stroke-width': 2 }, sv);
-      L(sv, 30, 280, 380, 280, { c: C.line2 || '#d3ccbe', w: 1 }); [-lim, 0, lim].forEach(t => T(sv, hx(t), 296, t, { a: 'middle', fs: 11, c: 'var(--muted)' }));
+      L(sv, 30, 280, 380, 280, { c: C.line2 || '#cdd8e8', w: 1 }); [-lim, 0, lim].forEach(t => T(sv, hx(t), 296, t, { a: 'middle', fs: 11, c: 'var(--muted)' }));
       T(sv, 380, 46, '橘線＝若是常態該有的樣子', { a: 'end', fs: 11, c: C.amber });
       // 右：Q-Q
       const ql = Math.max(lim, 3.2), qx = U.scale(-3.2, 3.2, 450, 800), qy = U.scale(-ql, ql, 290, 30);
       T(sv, 450, 20, 'Q-Q 圖', { fs: 12.5, w: 700 });
-      R(sv, 450, 30, 350, 260, { f: '#fbfaf6', st: C.line, rx: 0 });
+      R(sv, 450, 30, 350, 260, { f: '#f7faff', st: C.line, rx: 0 });
       L(sv, qx(-3.2), qy(-3.2), qx(3.2), qy(3.2), { c: C.amber, w: 2, dash: '5 4' });
       a.forEach((v, i) => s('circle', { cx: qx(th[i]), cy: qy(Math.max(-ql, Math.min(ql, v))), r: 2.6, fill: Math.abs(v - th[i]) > .6 ? C.bad : C.accent, opacity: .8 }, sv));
       T(sv, 625, 312, '理論常態分位數 →', { a: 'middle', fs: 11, c: 'var(--muted)' }); T(sv, 444, 40, '實際', { a: 'end', fs: 11, c: 'var(--muted)' }); T(sv, 444, 54, '分位數', { a: 'end', fs: 11, c: 'var(--muted)' });
-      T(sv, 795, 48, '虛線＝「若真是常態，點該落在這裡」', { a: 'end', fs: 11, c: C.amber });
+      T(sv, 795, 266, '虛線＝「若真是常態，點該落在這裡」', { a: 'end', fs: 11, c: C.amber });
       const off = a.filter((v, i) => Math.abs(v - th[i]) > .6).length;
       const I = INFO[k];
       out.append(note(`${I[0]}：${I[1]}（偏離超過 0.6 的紅點 ${off} 個）。${I[2]} 直方圖要靠肉眼比形狀，Q-Q 圖把「像不像常態」變成「貼不貼直線」，偏離的方向就是處方箋。樣本數上百時，常態假設對 p 值的影響會變小。`));

@@ -3,7 +3,7 @@
   'use strict';
   const { h, $, S, fmt, C, rng, randn, Store, seg, slider, check } = U;
   const { cap } = M22;
-  const axes = (sv, x, y, W, H, m, xl, yl, xt, yt) => { yt.forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t }, sv); }); xt.forEach(t => U.s('text', { x: x(t), y: H - m.b + 16, 'text-anchor': 'middle', text: t }, sv)); U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: xl, style: 'font-size:12px;fill:#5d6774' }, sv); U.s('text', { x: 12, y: (m.t + H - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`, text: yl, style: 'font-size:12px;fill:#5d6774' }, sv); };
+  const axes = (sv, x, y, W, H, m, xl, yl, xt, yt) => { yt.forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t }, sv); }); xt.forEach(t => U.s('text', { x: x(t), y: H - m.b + 16, 'text-anchor': 'middle', text: t }, sv)); U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: xl, style: 'font-size:12px;fill:#4a5b75' }, sv); U.s('text', { x: 12, y: (m.t + H - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + H - m.b) / 2})`, text: yl, style: 'font-size:12px;fill:#4a5b75' }, sv); };
 
   // ================= P08 ROC / PR =================
   const SC = M22.scores, SORTED = SC.slice().sort((a, b) => b.p - a.p);
@@ -19,7 +19,7 @@
         const pts = (lec ? (kind === 'roc' ? [{ fpr: 0, tpr: 0 }, ...LP, { fpr: 1, tpr: 1 }] : [...LP, { tpr: 1, prec: .06 }]) : CURVE.filter((_, i) => kind === 'roc' || i > 3)).map(c => kind === 'roc' ? `${x(c.fpr)},${y(c.tpr)}` : `${x(c.tpr)},${y(c.prec)}`); U.s('polyline', { points: pts.join(' '), fill: 'none', stroke: C.accent, 'stroke-width': 2.5 }, sv);
         if (lec) LP.forEach(c => U.s('circle', { cx: kind === 'roc' ? x(c.fpr) : x(c.tpr), cy: kind === 'roc' ? y(c.tpr) : y(c.prec), r: 4, fill: C.accent }, sv));
         const cx = kind === 'roc' ? x(fpr) : x(tpr), cy = kind === 'roc' ? y(tpr) : y(prec); U.s('circle', { cx, cy, r: 7, fill: C.amber, stroke: '#fff', 'stroke-width': 2 }, sv);
-        U.s('text', { x: kind === 'roc' ? x(.55) : x(lec ? .03 : .55), y: kind === 'roc' ? y(.15) : y(.11), text: kind === 'roc' ? lec ? 'AUC ≈ 0.93' : `AUC = ${AUC.toFixed(2)}` : '基準線 = 陽性比例 0.06', style: 'font-size:12px;fill:#1c2430;font-weight:600' }, sv); return box; };
+        U.s('text', { x: kind === 'roc' ? x(.55) : x(lec ? .03 : .55), y: kind === 'roc' ? y(.15) : y(.11), text: kind === 'roc' ? lec ? 'AUC ≈ 0.93' : `AUC = ${AUC.toFixed(2)}` : '基準線 = 陽性比例 0.06', style: 'font-size:12px;fill:#14274a;font-weight:600' }, sv); return box; };
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, seg([['lec', '講義第 35、38 頁的門檻'], ['sim', '另一份模擬資料：連續拉門檻']], () => src, v => src = v, draw)),
         h('div', { class: 'row', style: { marginBottom: '6px' } }, ...(lec ? [h('span', { style: { fontSize: '14px' } }, '門檻'), seg(LP.map(q => [q.th, q.th.toFixed(1)]), () => lth, v => lth = v, draw)] : [slider('門檻', .02, .9, .01, () => th, v => th = v, draw, v => (+v).toFixed(2))]), h('span', { class: 'tag gray' }, `抓到 ${tp}、漏掉 ${fn}、誤報 ${fp}`)),
         h('div', { class: 'grid3', style: { alignItems: 'start' } }, h('div', null, h('b', { style: { fontSize: '14px' } }, 'ROC'), mk('roc')), h('div', null, h('b', { style: { fontSize: '14px' } }, 'PR'), mk('pr')),
@@ -35,9 +35,9 @@
     function drawLec() { // 講義的整數範例：四個候選門檻
       const rows = M22.LEC.filter(q => q[0] >= .2 && q[0] <= .7).map(([t, tp, fp]) => ({ t, fn: 60 - tp, fp, c: (60 - tp) * R + fp })), best = rows.reduce((a, b) => b.c < a.c ? b : a), mx = Math.max(...rows.map(q => q.c));
       const W = 520, H = 210, box = h('div'), sv = U.svgBox(box, W, H), x = U.scale(0, mx, 78, W - 60);
-      rows.forEach((q, i) => { const y = 14 + i * 46, a = q.fn * R; U.s('text', { x: 70, y: y + 20, 'text-anchor': 'end', text: `門檻 ${q.t.toFixed(1)}`, style: 'font-size:13px;font-weight:700;fill:#1c2430' }, sv);
+      rows.forEach((q, i) => { const y = 14 + i * 46, a = q.fn * R; U.s('text', { x: 70, y: y + 20, 'text-anchor': 'end', text: `門檻 ${q.t.toFixed(1)}`, style: 'font-size:13px;font-weight:700;fill:#14274a' }, sv);
         U.s('rect', { x: x(0), y, width: x(a) - x(0), height: 28, fill: C.bad }, sv); U.s('rect', { x: x(a), y, width: x(q.c) - x(a), height: 28, fill: C.amber }, sv);
-        U.s('text', { x: x(q.c) + 6, y: y + 19, text: q.c + (q === best ? ' ★' : ''), style: `font-size:13px;font-weight:700;fill:${q === best ? '#b45309' : '#1c2430'}` }, sv); });
+        U.s('text', { x: x(q.c) + 6, y: y + 19, text: q.c + (q === best ? ' ★' : ''), style: `font-size:13px;font-weight:700;fill:${q === best ? '#c8561b' : '#14274a'}` }, sv); });
       const tb = h('table', { class: 'dt' }, h('tr', null, ['門檻', '漏掉', '誤報', '5:1', '10:1', '20:1'].map(c => h('th', null, c))), rows.map(q => h('tr', null, h('td', { class: q === best ? 'hl' : '' }, q.t.toFixed(2)), h('td', { class: 'num' }, q.fn), h('td', { class: 'num' }, q.fp), [5, 10, 20].map(k => { const v = q.fn * k + q.fp, m = Math.min(...rows.map(z => z.fn * k + z.fp)); return h('td', { class: 'num ' + (v === m ? 'ok' : '') }, v + (v === m ? ' ★' : '')); }))));
       out.append(pick(), h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('代價比（漏一個 : 誤報一次）', 1, 40, 1, () => R, v => R = v, draw, v => v + ' : 1'), [5, 10, 20].map(k => h('button', { class: 'btn sm', onclick: () => { R = k; draw(); } }, k + ' : 1'))),
         h('div', { class: 'grid2', style: { alignItems: 'center' } }, h('div', null, box, h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: C.bad } }), '漏掉的成本'), h('span', null, h('i', { style: { background: C.amber } }), '誤報的成本'))), h('div', null, h('div', { class: 'tscroll' }, tb),
@@ -49,7 +49,7 @@
       axes(sv, x, y, W, H, m, '門檻', '期望總成本', [0, .2, .4, .6, .8], U.ticks(0, ymax, 4));
       U.s('polyline', { points: costs.map(c => `${x(c.t)},${y(c.c)}`).join(' '), fill: 'none', stroke: C.accent, 'stroke-width': 2.5 }, sv);
       U.s('line', { x1: x(.5), x2: x(.5), y1: m.t, y2: H - m.b, stroke: C.gray, 'stroke-dasharray': '4 3' }, sv); U.s('text', { x: x(.5) + 4, y: m.t + 10, text: '軟體預設 0.5', style: 'fill:#8a929c' }, sv);
-      U.s('circle', { cx: x(best.t), cy: y(best.c), r: 7, fill: C.amber, stroke: '#fff', 'stroke-width': 2 }, sv); U.s('text', { x: x(best.t) + 8, y: y(best.c) - 8, text: `最低成本 @ ${best.t.toFixed(2)}`, style: 'fill:#b45309;font-weight:600' }, sv);
+      U.s('circle', { cx: x(best.t), cy: y(best.c), r: 7, fill: C.amber, stroke: '#fff', 'stroke-width': 2 }, sv); U.s('text', { x: x(best.t) + 8, y: y(best.c) - 8, text: `最低成本 @ ${best.t.toFixed(2)}`, style: 'fill:#c8561b;font-weight:600' }, sv);
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('代價比（漏一個 : 誤報一次）', 1, 40, 1, () => R, v => R = v, draw, v => v + ' : 1')),
         h('div', { class: 'grid2', style: { alignItems: 'center' } }, box, h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '最佳門檻'), h('div', { class: 'v' }, best.t.toFixed(2))), h('div', null, h('div', { class: 'k' }, '理論值 1/(1+代價比)'), h('div', { class: 'v' }, theo.toFixed(2))), h('div', null, h('div', { class: 'k' }, '此時 漏掉／誤報'), h('div', { class: 'v' }, `${best.fn} / ${best.fp}`))),
           h('div', { class: 'note', style: { fontSize: '14px' } }, `總成本 = FN × ${R} + FP × 1。代價比越大，最佳門檻越往左（用誤報買回漏網之魚）。若機率已校準，理論最佳門檻＝1/(1+代價比)。${Math.abs(best.t - theo) < .04 ? '本例兩者相近。' : '本例有落差：只有 60 位陽性，成本曲線底部很平，抽樣誤差就會讓最佳點偏移；若落差在大樣本仍很大，代表機率需要校準。'}`), h('p', { class: 'ai' }, '資料科學家的工作：把「選門檻」翻譯成「選代價比」這個臨床與管理者答得出的問題，並在報告附上 5:1、10:1、20:1 三種代價比。AI Studio：Performance (Costs)、Find Threshold。門檻應在驗證／CV 內選定。')))); }
@@ -116,7 +116,7 @@
   (function () {
     const D = [[500, .95, .68], [2000, .9, .75], [5000, .87, .8], [12000, .86, .83]];
     const W = 520, H = 260, m = { l: 44, r: 14, t: 14, b: 36 }, box = h('div'), sv = U.svgBox(box, W, H), x = U.scale(Math.log10(400), Math.log10(14000), m.l, W - m.r), y = U.scale(.6, 1, H - m.b, m.t);
-    [.6, .7, .8, .9, 1].forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t.toFixed(1) }, sv); }); D.forEach(d => U.s('text', { x: x(Math.log10(d[0])), y: H - m.b + 16, 'text-anchor': 'middle', text: d[0].toLocaleString() }, sv)); U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: '訓練樣本數（對數軸）', style: 'font-size:12px;fill:#5d6774' }, sv);
+    [.6, .7, .8, .9, 1].forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t.toFixed(1) }, sv); }); D.forEach(d => U.s('text', { x: x(Math.log10(d[0])), y: H - m.b + 16, 'text-anchor': 'middle', text: d[0].toLocaleString() }, sv)); U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: '訓練樣本數（對數軸）', style: 'font-size:12px;fill:#4a5b75' }, sv);
     U.s('polygon', { points: [...D.map(d => `${x(Math.log10(d[0]))},${y(d[1])}`), ...D.slice().reverse().map(d => `${x(Math.log10(d[0]))},${y(d[2])}`)].join(' '), fill: C.bad, 'fill-opacity': .1 }, sv);
     [[1, C.gray, '訓練 AUC'], [2, C.blue, '交叉驗證 AUC']].forEach(([k, c]) => { U.s('polyline', { points: D.map(d => `${x(Math.log10(d[0]))},${y(d[k])}`).join(' '), fill: 'none', stroke: c, 'stroke-width': 2.5 }, sv); D.forEach(d => U.s('circle', { cx: x(Math.log10(d[0])), cy: y(d[k]), r: 4, fill: c }, sv)); });
     const lcLeg = h('div', { class: 'legend', style: { marginTop: '4px' } }, h('span', null, h('i', { style: { background: C.gray } }), '訓練 AUC'), h('span', null, h('i', { style: { background: C.blue } }), '交叉驗證 AUC'));
@@ -124,48 +124,19 @@
   })();
 
   // ================= P11 Gini =================
-  (function () {
-    const st = { n: 100, k: 30, an: 50, ak: 8, bn: 60, bk: 12 }; const out = h('div'); const g = ML.gini;
-    function draw() { out.innerHTML = ''; const g0 = g(st.k, st.n);
-      const cand = [['年齡 ≥ 65', st.an, st.ak], ['糖尿病 = 有', st.bn, st.bk]].map(([nm, ln, lk]) => { const rn = st.n - ln, rk = st.k - lk, gl = g(lk, ln), gr = g(rk, rn), w = (ln * gl + rn * gr) / st.n; return { nm, ln, lk, rn, rk, gl, gr, w, gain: g0 - w }; });
-      const win = cand[0].gain >= cand[1].gain ? 0 : 1;
-      const num = (k, a, b) => { const i = h('input', { type: 'number', value: st[k], min: a, max: b, style: { width: '64px' } }); i.onchange = () => { const v = Math.round(+i.value); if (!isNaN(v)) { st[k] = Math.max(a, Math.min(b, v)); st.k = Math.min(st.k, st.n); st.an = Math.max(1, Math.min(st.an, st.n - 1)); st.bn = Math.max(1, Math.min(st.bn, st.n - 1)); st.ak = Math.min(st.ak, st.k, st.an); st.bk = Math.min(st.bk, st.k, st.bn); draw(); } }; return i; };
-      const t = h('table', { class: 'dt' }, h('tr', null, ['候選切點', '左：人數', '左：再入院', '右（自動）', '左 Gini', '右 Gini', '加權 Gini', '增益'].map(c => h('th', null, c))), cand.map((c, i) => h('tr', null, h('td', { class: i === win ? 'hl' : '', style: { fontWeight: 600 } }, c.nm + (i === win ? ' ★' : '')), h('td', null, num(i ? 'bn' : 'an', 1, st.n - 1)), h('td', null, num(i ? 'bk' : 'ak', 0, Math.min(st.k, i ? st.bn : st.an))), h('td', { class: 'num' }, `${c.rk}/${c.rn}`), h('td', { class: 'num' }, c.gl.toFixed(4)), h('td', { class: 'num' }, c.gr.toFixed(4)), h('td', { class: 'num' }, c.w.toFixed(4)), h('td', { class: 'num ' + (i === win ? 'ok' : '') }, c.gain.toFixed(4)))));
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, h('label', { class: 'ctl' }, '母節點人數', num('n', 10, 1000)), h('label', { class: 'ctl' }, '母節點再入院', num('k', 0, st.n)), h('span', { class: 'tag' }, `母節點 Gini = 1 − (${(st.k / st.n).toFixed(2)}² + ${(1 - st.k / st.n).toFixed(2)}²) = ${g0.toFixed(4)}`), h('button', { class: 'btn sm', onclick: () => { Object.assign(st, { n: 100, k: 30, an: 50, ak: 8, bn: 60, bk: 12 }); draw(); } }, '還原講義數字')),
-        h('div', { class: 'tscroll' }, t), h('div', { class: 'note', style: { fontSize: '14px' } }, `第一刀切「${cand[win].nm}」，增益 ${cand[win].gain.toFixed(4)} vs ${cand[1 - win].gain.toFixed(4)}。Gini＝隨機抽兩筆、類別不同的機率（0 全純、0.5 最亂）。演算法對每個特徵×每個切點都算一次增益，挑最大的切下去再遞迴。差距很小時換一批資料就可能翻盤——這就是單棵樹不穩定的根源。若第一刀切的是「病歷號 > 5000」，該做的是查洩漏。`)); }
-    $('#w-gini').append(out); draw();
-  })();
 
   // ================= P11 深度 =================
-  (function () {
-    const TR = M22.tr, TE = M22.te, cache = {}; const tree = d => cache[d] || (cache[d] = ML.cart(TR, d, { minLeaf: 1 }));
-    const curve = [1, 2, 3, 4, 5, 6, 8, 10].map(d => { const t = tree(d); return { d, tr: M22.acc(x => ML.treeP(t, x), TR), te: M22.acc(x => ML.treeP(t, x), TE) }; });
-    let d = 3; const out = h('div');
-    function draw() { out.innerHTML = ''; const t = tree(d), f = x => ML.treeP(t, x), tr = M22.acc(f, TR), te = M22.acc(f, TE);
-      const m = h('div'); M22.map(m, f, TR, { nx: 72, ny: 72 });
-      const c2 = h('div'); const W = 340, H = 240, mg = { l: 40, r: 12, t: 12, b: 34 }, sv = U.svgBox(c2, W, H), x = U.scale(0, curve.length - 1, mg.l, W - mg.r), y = U.scale(.6, 1, H - mg.b, mg.t);
-      [.6, .7, .8, .9, 1].forEach(v => { U.s('line', { x1: mg.l, x2: W - mg.r, y1: y(v), y2: y(v), class: 'grid' }, sv); U.s('text', { x: mg.l - 6, y: y(v) + 4, 'text-anchor': 'end', text: v.toFixed(1) }, sv); }); curve.forEach((c, i) => U.s('text', { x: x(i), y: H - mg.b + 16, 'text-anchor': 'middle', text: c.d }, sv)); U.s('text', { x: (mg.l + W - mg.r) / 2, y: H - 3, 'text-anchor': 'middle', text: 'maximal depth', style: 'font-size:12px;fill:#5d6774' }, sv);
-      [['tr', C.gray], ['te', C.blue]].forEach(([k, c]) => U.s('polyline', { points: curve.map((q, i) => `${x(i)},${y(q[k])}`).join(' '), fill: 'none', stroke: c, 'stroke-width': 2.5 }, sv));
-      let di = curve.findIndex(q => q.d >= d); if (di < 0) di = curve.length - 1;
-      const dx = di > 0 && curve[di].d !== d ? (di - 1) + (d - curve[di - 1].d) / (curve[di].d - curve[di - 1].d) : di;
-      U.s('line', { x1: x(dx), x2: x(dx), y1: mg.t, y2: H - mg.b, stroke: C.amber, 'stroke-dasharray': '4 3', 'stroke-width': 2 }, sv);
-      U.s('text', { x: Math.min(W - mg.r - 22, Math.max(mg.l + 22, x(dx))), y: mg.t + 10, 'text-anchor': 'middle', text: `d=${d}`, style: 'fill:#b45309;font-weight:700;font-size:11px' }, sv);
-      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('樹的最大深度', 1, 10, 1, () => d, v => d = v, draw)),
-        h('div', { class: 'grid2' }, cap(m, 400), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '訓練正確率'), h('div', { class: 'v' }, tr.toFixed(2))), h('div', null, h('div', { class: 'k' }, '測試正確率'), h('div', { class: 'v' }, te.toFixed(2)))), cap(c2, 360), h('div', { class: 'legend' }, h('span', null, h('i', { style: { background: C.gray } }), '訓練'), h('span', null, h('i', { style: { background: C.blue } }), '測試')),
-          h('div', { class: 'note ' + (d >= 7 ? 'warn' : ''), style: { fontSize: '14px' } }, '邊界是軸平行的階梯——每一刀只問一個特徵，斜線要切很多刀。同樣的曲線見過幾次了：多項式次數、λ、k、depth 都是控制模型複雜度的旋鈕。醫療小資料起手：depth 4–6、minimal leaf size ≥ 20、開啟剪枝；用 Optimize Parameters 包住 CV 掃描。')))); }
-    $('#w-depth').append(out); draw();
-  })();
 
   // ================= P11 印出來的樹 =================
   (function () {
     const LEAF = [['低風險', 2, 26, '年齡 < 65 且 共病數 < 2'], ['中風險', 6, 24, '年齡 < 65 且 共病數 ≥ 2'], ['中風險', 9, 27, '年齡 ≥ 65 且 非護理之家'], ['高風險', 13, 23, '年齡 ≥ 65 且 出院到護理之家']];
     let sel = 3; const out = h('div');
     function draw() { out.innerHTML = ''; const W = 640, H = 270, sv = U.svgBox(h('div'), W, H);
-      const node = (x, y, t, s, fill) => { U.s('rect', { x: x - 95, y, width: 190, height: 44, rx: 8, fill: fill || '#fff', stroke: C.accent }, sv); U.s('text', { x, y: y + 18, 'text-anchor': 'middle', text: t, style: 'font-size:12.5px;fill:#1c2430;font-weight:600' }, sv); U.s('text', { x, y: y + 34, 'text-anchor': 'middle', text: s, style: 'font-size:11px' }, sv); };
-      const ln = (x1, y1, x2, y2, l) => { U.s('line', { x1, y1, x2, y2, stroke: C.line2 || '#c9c2b4', 'stroke-width': 1.5 }, sv); U.s('text', { x: (x1 + x2) / 2 + (x2 < x1 ? -10 : 10), y: (y1 + y2) / 2, 'text-anchor': 'middle', text: l, style: 'font-size:11px;fill:#5d6774' }, sv); };
+      const node = (x, y, t, s, fill) => { U.s('rect', { x: x - 95, y, width: 190, height: 44, rx: 8, fill: fill || '#fff', stroke: C.accent }, sv); U.s('text', { x, y: y + 18, 'text-anchor': 'middle', text: t, style: 'font-size:12.5px;fill:#14274a;font-weight:600' }, sv); U.s('text', { x, y: y + 34, 'text-anchor': 'middle', text: s, style: 'font-size:11px' }, sv); };
+      const ln = (x1, y1, x2, y2, l) => { U.s('line', { x1, y1, x2, y2, stroke: C.line2 || '#c9c2b4', 'stroke-width': 1.5 }, sv); U.s('text', { x: (x1 + x2) / 2 + (x2 < x1 ? -10 : 10), y: (y1 + y2) / 2, 'text-anchor': 'middle', text: l, style: 'font-size:11px;fill:#4a5b75' }, sv); };
       ln(320, 50, 170, 100, '否'); ln(320, 50, 470, 100, '是'); ln(170, 144, 85, 196, '否'); ln(170, 144, 245, 196, '是'); ln(470, 144, 395, 196, '否'); ln(470, 144, 555, 196, '是');
       node(320, 6, '年齡 ≥ 65？', '100 人・30 位再入院（30%）', 'var(--accent-soft)'); node(170, 100, '共病數 ≥ 2？', '50 人・8 位（16%）'); node(470, 100, '出院去向＝護理之家？', '50 人・22 位（44%）');
-      [85, 245, 395, 555].forEach((x, i) => { const [t, k, n] = LEAF[i], p = k / n, g = U.s('g', { style: 'cursor:pointer' }, sv); U.s('rect', { x: x - 72, y: 196, width: 144, height: 58, rx: 8, fill: i === sel ? C.amber : p > .5 ? '#f6d1cb' : p > .2 ? '#fbe7c9' : '#d8ece6', stroke: i === sel ? C.ink : 'none', 'stroke-width': 2 }, g); U.s('text', { x, y: 218, 'text-anchor': 'middle', text: `${t} ${Math.round(p * 100)}%`, style: `font-size:13px;font-weight:700;fill:${i === sel ? '#fff' : '#1c2430'}` }, g); U.s('text', { x, y: 238, 'text-anchor': 'middle', text: `n = ${n}（${k} 位）`, style: `font-size:11.5px;fill:${i === sel ? '#fff' : '#5d6774'}` }, g); g.addEventListener('click', () => { sel = i; draw(); }); });
+      [85, 245, 395, 555].forEach((x, i) => { const [t, k, n] = LEAF[i], p = k / n, g = U.s('g', { style: 'cursor:pointer' }, sv); U.s('rect', { x: x - 72, y: 196, width: 144, height: 58, rx: 8, fill: i === sel ? C.amber : p > .5 ? '#f6d1cb' : p > .2 ? '#fbe7c9' : '#d8ece6', stroke: i === sel ? C.ink : 'none', 'stroke-width': 2 }, g); U.s('text', { x, y: 218, 'text-anchor': 'middle', text: `${t} ${Math.round(p * 100)}%`, style: `font-size:13px;font-weight:700;fill:${i === sel ? '#fff' : '#14274a'}` }, g); U.s('text', { x, y: 238, 'text-anchor': 'middle', text: `n = ${n}（${k} 位）`, style: `font-size:11.5px;fill:${i === sel ? '#fff' : '#4a5b75'}` }, g); g.addEventListener('click', () => { sel = i; draw(); }); });
       const [t, k, n, path] = LEAF[sel], [lo, hi] = ML.wilson(k, n);
       out.append(sv.parentNode, h('div', { class: 'note', style: { fontSize: '14px' } }, h('b', null, `${path} → ${t} ${Math.round(k / n * 100)}%`), h('div', null, `${n} 人中 ${k} 人再入院；95% 信賴區間約 ${Math.round(lo * 100)}%–${Math.round(hi * 100)}%（Wilson）。`), h('div', { style: { color: 'var(--muted)' } }, '葉節點太小時比率不穩：可調大 minimal leaf size，或在報告中附區間。每個葉節點都要同時看「比率」與「人數」——這是把模型交給臨床人員時最重要的溝通能力。'))); }
     $('#w-printtree').append(out); draw();

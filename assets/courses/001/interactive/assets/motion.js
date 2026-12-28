@@ -98,7 +98,8 @@
   function fold(skip) {
     $$('section.part').forEach(p => {
       const w = Array.from(p.children).filter(c => c.classList.contains('wd'));
-      if (skip.includes(p.id) || w.length < 2) return;
+      if (skip.includes(p.id)) return;
+      if (w.length < 2) { if (w[0]) w[0].classList.add('main'); return; }
       const main = w.find(x => x.dataset.main != null) || w[0], rest = w.filter(x => x !== main && x.dataset.keep == null);
       if (main !== w[0]) w[0].before(main);
       if (!rest.length) return;

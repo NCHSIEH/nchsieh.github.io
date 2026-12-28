@@ -72,7 +72,7 @@
       const dP = pts.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ',' + Yv(q[1]).toFixed(1)).join('');
       path.setAttribute('d', dP); area.setAttribute('d', dP + `L${X(pts[pts.length - 1][0])},${Yv(0)}Z`);
       const last = pts[pts.length - 1]; dot.setAttribute('cx', X(last[0])); dot.setAttribute('cy', Yv(last[1]));
-      rows.forEach((rc, i) => rc.setAttribute('fill', i < k ? (D[i].y ? 'var(--bad-soft)' : '#f1eee7') : '#fff'));
+      rows.forEach((rc, i) => rc.setAttribute('fill', i < k ? (D[i].y ? 'var(--bad-soft)' : '#eef3fa') : '#fff'));
       const [cx0, cy0] = k === 0 ? [cell(0)[0], 33] : [cell(k - 1)[0], cell(k - 1)[1] + 20];
       thr.setAttribute('x1', cx0 - 4); thr.setAttribute('x2', cx0 + 164); thr.setAttribute('y1', cy0); thr.setAttribute('y2', cy0);
       const cut = k === 0 ? '> 最高分' : k >= 30 ? '≤ 最低分' : `≥ ${D[k - 1].p.toFixed(2)}`;
@@ -145,7 +145,7 @@
     let age = 72, com = 1, dest = 'home', anim = null; const out = h('div');
     const W = 840, H = 300; const sv = svgBox(wrap(), W, H);
     const eEl = {};
-    E.forEach(([a, b, l]) => { const A2 = N[a], B2 = N[b]; eEl[a + b] = L(sv, A2.x, A2.y + 24, B2.x, B2.y - 24, { c: C.gray, w: 2 }); T(sv, (A2.x + B2.x) / 2 + (B2.x > A2.x ? 8 : -8), (A2.y + B2.y) / 2 + 4, l, { a: B2.x > A2.x ? 'start' : 'end', fs: 12, c: 'var(--muted)', w: 700 }); });
+    E.forEach(([a, b, l]) => { const A2 = N[a], B2 = N[b]; eEl[a + b] = L(sv, A2.x, A2.y + 24, B2.x, B2.y - 24, { c: C.gray, w: 2 }); T(sv, (A2.x + B2.x) / 2 + (B2.x > A2.x ? 16 : -16), (A2.y + B2.y) / 2 - 1, l, { a: B2.x > A2.x ? 'start' : 'end', fs: 12, c: 'var(--muted)', w: 700 }); });
     const nEl = {};
     Object.entries(N).forEach(([k, n]) => { const w = n.leaf ? 150 : 200; nEl[k] = R(sv, n.x - w / 2, n.y - 24, w, 48, { f: n.leaf ? '#fff' : '#fff', st: n.leaf || C.accent, sw: 1.6, rx: 10 }); T(sv, n.x, n.y - 3, n.t, { a: 'middle', fs: 13, w: 700, c: n.leaf || C.accent }); T(sv, n.x, n.y + 15, n.s, { a: 'middle', fs: 11, c: 'var(--muted)' }); });
     const ball = s('g', { opacity: 0 }, sv); CI(ball, 0, 0, 11, { f: C.blue, st: '#fff', sw: 2 }); T(ball, 0, 4, '人', { a: 'middle', fs: 10.5, w: 700, c: '#fff' });
@@ -159,7 +159,7 @@
       cap.innerHTML = ''; void Q;
       anim = tween(RM ? 1 : 3600, q => {
         const f = q * (p.length - 1), i = Math.min(p.length - 2, Math.floor(f)), t2 = f - i, A2 = N[p[i]], B2 = N[p[i + 1]];
-        const x = lerp(A2.x, B2.x, ease(t2)), y = lerp(A2.y, B2.y, ease(t2)); ball.setAttribute('transform', `translate(${x},${y})`);
+        const x = lerp(A2.x, B2.x, ease(t2)), y = lerp(A2.y, B2.y, ease(t2)) - 27; ball.setAttribute('transform', `translate(${x},${y})`);
         for (let j = 0; j <= i; j++) { const e = eEl[p[j] + p[j + 1]]; if (j < i || t2 > .05) { e.setAttribute('stroke', C.blue); e.setAttribute('stroke-width', 4); } }
         nEl[p[Math.min(p.length - 1, Math.round(f))]].setAttribute('stroke-width', 3.5);
         cap.innerHTML = ''; cap.append(h('b', null, '路徑：'), p.slice(0, Math.min(p.length - 1, Math.floor(f)) + 1).filter(k => ask[k]).map(k => ask[k]).join('　→　') || '從根節點開始問第一個問題');
