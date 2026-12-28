@@ -68,10 +68,10 @@
       const X = U.scale(0, 8, 30, 470), Y = U.scale(0, 6, 260, 20);
       s('ellipse', { cx: X(1.9), cy: Y(2.3), rx: 80, ry: 70, fill: 'rgba(13,107,103,.07)', stroke: C.accent, 'stroke-dasharray': '4 3' }, sv); T(sv, X(1.9), Y(4.6), '群 A', { a: 'middle', fs: 13, w: 700, c: C.accent });
       s('ellipse', { cx: X(6.0), cy: Y(3.7), rx: 80, ry: 70, fill: 'rgba(180,83,9,.07)', stroke: C.amber, 'stroke-dasharray': '4 3' }, sv); T(sv, X(6.0), Y(5.9), '群 B', { a: 'middle', fs: 13, w: 700, c: C.amber });
-      pairs.forEach(p => { const on = mode === 'average' || (mode === 'single' && p.d === dmin) || (mode === 'complete' && p.d === dmax); L(sv, X(A[p.i][0]), Y(A[p.i][1]), X(B[p.j][0]), Y(B[p.j][1]), { c: on ? (mode === 'average' ? '#8e44ad' : C.bad) : '#e3dfd6', w: on ? (mode === 'average' ? 1.3 : 3) : 1 }); });
+      pairs.forEach(p => { const on = mode === 'average' || (mode === 'single' && p.d === dmin) || (mode === 'complete' && p.d === dmax); L(sv, X(A[p.i][0]), Y(A[p.i][1]), X(B[p.j][0]), Y(B[p.j][1]), { c: on ? (mode === 'average' ? '#8e44ad' : C.bad) : '#eef3fa', w: on ? (mode === 'average' ? 1.3 : 3) : 1 }); });
       A.forEach(p => s('circle', { cx: X(p[0]), cy: Y(p[1]), r: 7, fill: C.accent }, sv)); B.forEach(p => s('circle', { cx: X(p[0]), cy: Y(p[1]), r: 7, fill: C.amber }, sv));
       const rows = [['single', '單一連結：最短的一對', dmin, '容易產生鏈狀的長條群'], ['complete', '完全連結：最長的一對', dmax, '傾向大小相近的緊密群'], ['average', '平均連結：九對取平均', davg, '最常用的折衷']];
-      rows.forEach(([k, n, d, t], i) => { const y = 40 + i * 70, on = k === mode; R(sv, 500, y, 310, 58, { f: on ? '#fff' : '#fbfaf6', st: on ? C.bad : C.line, sw: on ? 2 : 1, rx: 8 }); T(sv, 514, y + 22, n, { fs: 13, w: 700 }); T(sv, 514, y + 44, t, { fs: 11.5, c: 'var(--muted)' }); T(sv, 798, y + 34, 'd = ' + fmt(d), { a: 'end', fs: 15, w: 700, c: on ? C.bad : 'var(--muted)' }); });
+      rows.forEach(([k, n, d, t], i) => { const y = 40 + i * 70, on = k === mode; R(sv, 500, y, 310, 58, { f: on ? '#fff' : '#f7faff', st: on ? C.bad : C.line, sw: on ? 2 : 1, rx: 8 }); T(sv, 514, y + 22, n, { fs: 13, w: 700 }); T(sv, 514, y + 44, t, { fs: 11.5, c: 'var(--muted)' }); T(sv, 798, y + 34, 'd = ' + fmt(d), { a: 'end', fs: 15, w: 700, c: on ? C.bad : 'var(--muted)' }); });
       out.append(note(`同一組點，「兩群有多遠」三種定義差了將近一倍（${fmt(dmin)} ～ ${fmt(dmax)}）。換一種定義，合併順序可能改變，長出來的樹也不同。還有 Ward 法：挑「合併後組內平方和增加最少」的兩群（AI Studio 沒有，要用 Python）。`));
       // 合併順序
       out.append(h('div', { style: { fontWeight: 700, margin: '14px 0 4px' } }, '合併順序：從距離矩陣看（講義第 27 頁的五個點，平均連結）'));
@@ -139,8 +139,8 @@
       const W = 820, H = 330; const hold = box(); const sv = svgBox(hold, W, H); out.append(hold);
       const cen = step >= 1, D = cen ? Z : P, lo = cen ? -2 : 0, hi = cen ? 2 : 3.6;
       const X = U.scale(lo, hi, 40, 360), Y = U.scale(lo, hi, 310, 20);
-      R(sv, 40, 20, 320, 290, { f: '#fbfaf6', st: C.line, rx: 0 });
-      if (cen) { L(sv, X(0), 20, X(0), 310, { c: C.line2 || '#d3ccbe', w: 1 }); L(sv, 40, Y(0), 360, Y(0), { c: C.line2 || '#d3ccbe', w: 1 }); }
+      R(sv, 40, 20, 320, 290, { f: '#f7faff', st: C.line, rx: 0 });
+      if (cen) { L(sv, X(0), 20, X(0), 310, { c: C.line2 || '#cdd8e8', w: 1 }); L(sv, 40, Y(0), 360, Y(0), { c: C.line2 || '#cdd8e8', w: 1 }); }
       if (step >= 4) { [[v1, C.bad, 'PC1'], [v2, C.blue, 'PC2']].forEach(([v, c, n], k) => { const sc = k ? 1.2 : 2; L(sv, X(-v[0] * sc), Y(-v[1] * sc), X(v[0] * sc), Y(v[1] * sc), { c, w: k ? 2 : 3 }); T(sv, X(v[0] * sc) + 4, Y(v[1] * sc) - 4, n, { fs: 13, w: 700, c }); }); }
       if (step >= 5) D.forEach(p => { const t = p[0] * v1[0] + p[1] * v1[1]; L(sv, X(p[0]), Y(p[1]), X(t * v1[0]), Y(t * v1[1]), { c: C.amber, w: 1.2, dash: '3 3' }); s('circle', { cx: X(t * v1[0]), cy: Y(t * v1[1]), r: 4, fill: C.amber }, sv); });
       D.forEach(p => s('circle', { cx: X(p[0]), cy: Y(p[1]), r: 5.5, fill: C.accent, opacity: .9 }, sv));
@@ -158,7 +158,7 @@
       if (step >= 4) line(`PC1 = (${fmt(v1[0], 3)}, ${fmt(v1[1], 3)})　PC2 = (${fmt(v2[0], 3)}, ${fmt(v2[1], 3)})`, { fs: 12.5, w: step === 4 ? 700 : 400, c: step === 4 ? 'var(--ink)' : 'var(--muted)' });
       if (step === 4) { line(`PC1 ＝ ${fmt(v1[0])} × 特徵1 ＋ ${fmt(v1[1])} × 特徵2`, { fs: 12.5, c: C.bad }); line('新軸是原始特徵的線性組合——這就是難解釋的原因', { fs: 12, c: 'var(--muted)' }); }
       if (step >= 5) { line('每個點垂直投影到 PC1（橘點）＝PC1 分數'); { const z = Z[0]; line(`第 1 筆：${fmt(v1[0], 3)} × ${fmt(z[0], 4)} ＋ ${fmt(v1[1], 3)} × ${fmt(z[1], 3)} ＝ ${fmt(z[0] * v1[0] + z[1] * v1[1])}`, { fs: 12.5 }); } line(`保留 PC1：維度減半，只丟掉 ${fmt(lam[1] / tot * 100, 1)}% 的變異`, { c: C.bad, w: 700 }); }
-      if (step >= 3) { const bw = 330; R(sv, rx, 270, bw, 22, { f: '#ebe7de', st: 'none', rx: 4 }); R(sv, rx, 270, bw * lam[0] / tot, 22, { f: C.bad, st: 'none', rx: 4 }); T(sv, rx + 8, 286, `PC1 ${fmt(lam[0] / tot * 100, 1)}%`, { fs: 12, w: 700, c: '#fff' }); T(sv, rx + bw + 6, 286, `PC2 ${fmt(lam[1] / tot * 100, 1)}%`, { fs: 11.5, w: 700, c: C.blue }); }
+      if (step >= 3) { const bw = 330; R(sv, rx, 270, bw, 22, { f: '#eef3fa', st: 'none', rx: 4 }); R(sv, rx, 270, bw * lam[0] / tot, 22, { f: C.bad, st: 'none', rx: 4 }); T(sv, rx + 8, 286, `PC1 ${fmt(lam[0] / tot * 100, 1)}%`, { fs: 12, w: 700, c: '#fff' }); T(sv, rx + bw + 6, 286, `PC2 ${fmt(lam[1] / tot * 100, 1)}%`, { fs: 11.5, w: 700, c: C.blue }); }
       const nx = h('button', { class: 'btn sm primary', disabled: step >= 5 }, '下一步 →'); nx.onclick = () => { step++; draw(); };
       out.append(h('div', { class: 'row', style: { marginTop: '6px' } }, nx));
       out.append(note('PCA 就是對「置中後資料的共變異數矩陣」做特徵分解：特徵值決定每條新軸承載多少變異，特徵向量決定新軸的方向。第一主成分永遠最大，之後遞減。'));

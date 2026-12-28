@@ -32,7 +32,7 @@
   })();
 
   // ================= P09 異常偵測 =================
-  const AN = (() => { const r = rng(909), X = []; for (let i = 0; i < 180; i++) { const a = randn(r), b = randn(r); X.push([5 + 1.1 * a, 5 + .7 * a + .8 * b]); } [[1, 9], [9.3, 1.2], [9.4, 9.2], [.8, 1.5]].forEach(p => X.push(p)); return X; })();
+  const AN = (() => { const r = rng(909), X = []; for (let i = 0; i < 180; i++) { const a = randn(r), b = randn(r); X.push([5 + 1.1 * a, 5 + .7 * a + .8 * b]); } [[1, 9], [9.3, 1.2], [9.4, 9.2], [.8, 1.5]].forEach(p => X.push(p)); return X; })(); M3.AN = AN;
   (function () {
     const X = AN, Z = ML.standardize(X).Z; let n = 6, zt = 3; const out = h('div');
     const kd = Z.map(p => Z.map(q => Math.sqrt(ML.d2(p, q))).sort((a, b) => a - b)[5]), iso = ML.isoPath(X, 150, 3, 128);
@@ -45,18 +45,7 @@
         h('div', { class: 'note', style: { fontSize: '14px' } }, `四個刻意放進去的離群點：統計法抓到 ${caught(zs)}、距離法 ${caught(ks)}、孤立森林 ${caught(is)}；三種方法同時標出 ${all3} 點。邊緣的點，不同方法標的不一樣。把比例拉到 20 點：後兩種方法照樣標出 20 點，不管實際只有 4 個。（講義第 46 頁的同一份資料：|z| > 3、標出 6 點。）`)); }
     $('#w-anom').append(out); draw();
   })();
-  (function () {
-    const X = AN; const DENSE = 86; let sel = 181, seed = 1; const out = h('div');
-    function draw() { out.innerHTML = ''; const r = rng(seed * 37 + sel); let box = [0, 10, 0, 10], ids = X.map((_, i) => i); const cuts = [];
-      while (ids.length > 1 && cuts.length < 40) { const j = r() < .5 ? 0 : 1, lo = Math.min(...ids.map(i => X[i][j])), hi = Math.max(...ids.map(i => X[i][j])); if (lo === hi) break; const s = lo + r() * (hi - lo); cuts.push({ j, s, box: box.slice() }); const left = X[sel][j] < s; ids = ids.filter(i => (X[i][j] < s) === left);
-        if (j === 0) { if (left) box[1] = s; else box[0] = s; } else { if (left) box[3] = s; else box[2] = s; } }
-      const avg = (() => { let t = 0; for (let k = 0; k < 100; k++) { const rr = rng(k * 7 + 3 + sel); let ii = X.map((_, i) => i), c = 0; while (ii.length > 1 && c < 40) { const j = rr() < .5 ? 0 : 1, lo = Math.min(...ii.map(i => X[i][j])), hi = Math.max(...ii.map(i => X[i][j])); if (lo === hi) break; const s = lo + rr() * (hi - lo), L = X[sel][j] < s; ii = ii.filter(i => (X[i][j] < s) === L); c++; } t += c; } return t / 100; })();
-      const b = h('div'); U.scatter(b, X.map((p, i) => ({ x: p[0], y: p[1], c: i === sel ? C.bad : C.gray, r: i === sel ? 6 : 3, op: i === sel ? 1 : .55, onclick: () => { sel = i; draw(); }, title: '點我追蹤' })), { w: 420, h: 360, xmin: 0, xmax: 10, ymin: 0, ymax: 10, noGrid: true, under: [(sv, x, y) => { cuts.forEach(c => { const bx = c.box; if (c.j === 0) U.s('line', { x1: x(c.s), x2: x(c.s), y1: y(bx[2]), y2: y(bx[3]), stroke: C.blue, 'stroke-width': 1 }, sv); else U.s('line', { x1: x(bx[0]), x2: x(bx[1]), y1: y(c.s), y2: y(c.s), stroke: C.blue, 'stroke-width': 1 }, sv); }); U.s('rect', { x: x(box[0]), y: y(box[3]), width: x(box[1]) - x(box[0]), height: y(box[2]) - y(box[3]), fill: 'none', stroke: C.ink, 'stroke-width': 2.2 }, sv); }] });
-      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, h('button', { class: 'btn sm', onclick: () => { sel = DENSE; seed = 1; draw(); } }, '追蹤密集區的點'), h('button', { class: 'btn sm', onclick: () => { sel = 181; seed = 1; draw(); } }, '追蹤離群點'), h('button', { class: 'btn primary sm', onclick: () => { seed++; draw(); } }, '重新隨機切一次')),
-        h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 440), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '這一次切了幾刀'), h('div', { class: 'v' }, cuts.length)), h('div', null, h('div', { class: 'k' }, '100 次平均刀數'), h('div', { class: 'v ' + (avg < 6 ? 'bad' : '') }, avg.toFixed(1)))),
-          h('div', { class: 'note', style: { fontSize: '14px' } }, avg < 6 ? '離群的點：三刀左右就被單獨隔開 → 異常分數高。' : '密集區的點：要切很多刀，框裡才只剩它自己 → 正常。'), h('p', { class: 'ai' }, '細線＝隨機切的一刀（隨機選一個特徵、在範圍內隨機選切點），粗框＝追蹤點目前所在、還沒被切開的區域。重複很多棵樹，取平均刀數：越少，異常分數越高。不必算距離，欄位多也能用。講義第 47 頁就是「密集區的點」與「離群點」這兩張圖（同一份 184 筆資料）。')))); }
-    $('#w-iso').append(out); draw();
-  })();
+
 
   // ================= P10 PCA =================
   (function () {
@@ -77,9 +66,9 @@
     const P = pca(ML.standardize(X).Z), tot = S.sum(P.vals), ratio = P.vals.map(v => v / tot), cum = ratio.map((_, i) => S.sum(ratio.slice(0, i + 1))); const LV = [42, 23, 13, 8, 5.5, 3.5, 2, 1.5, .8, .7], SETS = { lec: { P: { vals: LV.map(v => v / 10) }, ratio: LV.map(v => v / 100) }, sim: { P, ratio } }; let th = 80, ds = 'lec'; const out = h('div');
     function draw() { out.innerHTML = ''; const { P, ratio } = SETS[ds], cum = ratio.map((_, i) => S.sum(ratio.slice(0, i + 1))); const nk = cum.findIndex(c => c * 100 >= th - 1e-9) + 1, kai = P.vals.filter(v => v > 1).length;
       const W = 560, H = 260, m = { l: 44, r: 44, t: 14, b: 34 }, box = h('div'), sv = U.svgBox(box, W, H), bw = (W - m.l - m.r) / 10, y = U.scale(0, Math.ceil(P.vals[0]), H - m.b, m.t), y2 = U.scale(0, 1, H - m.b, m.t);
-      U.ticks(0, Math.ceil(P.vals[0]), 4).forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t }, sv); }); [0, .5, 1].forEach(t => U.s('text', { x: W - m.r + 6, y: y2(t) + 4, text: t * 100 + '%', style: 'fill:#b45309' }, sv));
+      U.ticks(0, Math.ceil(P.vals[0]), 4).forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t }, sv); }); [0, .5, 1].forEach(t => U.s('text', { x: W - m.r + 6, y: y2(t) + 4, text: t * 100 + '%', style: 'fill:#c8561b' }, sv));
       P.vals.forEach((v, i) => { U.s('rect', { x: m.l + i * bw + 4, y: y(v), width: bw - 8, height: y(0) - y(v), fill: i < nk ? C.accent : C.gray, rx: 2 }, sv); U.s('text', { x: m.l + (i + .5) * bw, y: H - m.b + 16, 'text-anchor': 'middle', text: 'PC' + (i + 1) }, sv); U.s('text', { x: m.l + (i + .5) * bw, y: y(v) - 4, 'text-anchor': 'middle', text: +(ratio[i] * 100).toFixed(ds === 'lec' ? 1 : 0) + '%', style: 'font-size:10px' }, sv); });
-      U.s('line', { x1: m.l, x2: W - m.r, y1: y(1), y2: y(1), stroke: C.blue, 'stroke-dasharray': '4 3' }, sv); U.s('text', { x: W - m.r - 4, y: y(1) - 4, 'text-anchor': 'end', text: 'λ = 1（Kaiser）', style: 'fill:#2b6cb0;font-size:11px' }, sv);
+      U.s('line', { x1: m.l, x2: W - m.r, y1: y(1), y2: y(1), stroke: C.blue, 'stroke-dasharray': '4 3' }, sv); U.s('text', { x: W - m.r - 4, y: y(1) - 4, 'text-anchor': 'end', text: 'λ = 1（Kaiser）', style: 'fill:#2c67b5;font-size:11px' }, sv);
       U.s('polyline', { points: cum.map((c, i) => `${m.l + (i + .5) * bw},${y2(c)}`).join(' '), fill: 'none', stroke: C.amber, 'stroke-width': 2.2 }, sv); cum.forEach((c, i) => U.s('circle', { cx: m.l + (i + .5) * bw, cy: y2(c), r: 3, fill: C.amber }, sv)); U.s('line', { x1: m.l, x2: W - m.r, y1: y2(th / 100), y2: y2(th / 100), stroke: C.amber, 'stroke-dasharray': '6 4' }, sv);
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, seg([['lec', '講義第 55 頁的例子'], ['sim', '另一份：由 3 個因素產生']], () => ds, v => ds = v, draw), slider('累積解釋變異門檻', 60, 95, 5, () => th, v => th = v, draw, v => v + '%')), cap(box, 600),
         h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, `累積 ≥ ${th}%`), h('div', { class: 'v' }, nk + ' 個')), h('div', null, h('div', { class: 'k' }, 'Kaiser（λ > 1）'), h('div', { class: 'v' }, kai + ' 個')), h('div', null, h('div', { class: 'k' }, '陡坡轉折'), h('div', { class: 'v' }, ds === 'lec' ? '4 個' : '3 個'))),
@@ -92,7 +81,7 @@
     let di = 1; const out = h('div');
     function draw() { out.innerHTML = ''; const cur = R[di];
       const W = 320, H = 220, m = { l: 44, r: 10, t: 12, b: 34 }, box = h('div'), sv = U.svgBox(box, W, H), x = U.scale(0, DS.length - 1, m.l, W - m.r), y = U.scale(0, 3, H - m.b, m.t);
-      [0, 1, 2, 3].forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t * 100 + '%' }, sv); }); DS.forEach((d, i) => U.s('text', { x: x(i), y: H - m.b + 16, 'text-anchor': 'middle', text: d }, sv)); U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: '維度數', style: 'font-size:12px;fill:#5d6774' }, sv);
+      [0, 1, 2, 3].forEach(t => { U.s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'grid' }, sv); U.s('text', { x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end', text: t * 100 + '%' }, sv); }); DS.forEach((d, i) => U.s('text', { x: x(i), y: H - m.b + 16, 'text-anchor': 'middle', text: d }, sv)); U.s('text', { x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', text: '維度數', style: 'font-size:12px;fill:#4a5b75' }, sv);
       U.s('polyline', { points: R.map((o, i) => `${x(i)},${y(o.ratio)}`).join(' '), fill: 'none', stroke: C.bad, 'stroke-width': 2.4 }, sv); R.forEach((o, i) => U.s('circle', { cx: x(i), cy: y(o.ratio), r: i === di ? 6 : 3.5, fill: i === di ? C.amber : C.bad }, sv));
       const hb = h('div'); U.hist(hb, [{ values: cur.ds.map(v => v / S.mean(cur.ds)), color: C.accent }], { w: 320, h: 220, bins: 24, min: 0, max: Math.max(2, Math.ceil(S.max(cur.ds) / S.mean(cur.ds))), xlabel: '距離 ÷ 平均距離' });
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, h('span', { style: { fontSize: '14px', color: 'var(--muted)' } }, '維度'), seg(DS.map((d, i) => [i, String(d)]), () => di, v => di = v, draw)),

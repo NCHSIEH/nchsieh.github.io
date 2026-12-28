@@ -68,7 +68,7 @@
       const sv = svgBox(wrap(), W, H); out.append(sv.parentNode);
       const LANES = [['結構化檢驗', 'eGFR・HbA1c・用藥', C.accent], ['文字病歷', '主訴・交班紀錄', C.amber], ['醫學影像', '胸部 X 光・心電圖', C.blue], ['連續生理訊號', '居家血壓・穿戴血氧', '#7b4fa0']];
       const ly = i => 46 + i * 56;
-      LANES.forEach((l, i) => { R(sv, 6, ly(i) - 20, x1 + 8, 44, { f: i % 2 ? '#fff' : '#faf8f3', st: 'none', rx: 4 }); T(sv, 12, ly(i) - 2, l[0], { fs: 13, w: 700, c: l[2] }); T(sv, 12, ly(i) + 14, l[1], { fs: 11, c: 'var(--muted)' }); });
+      LANES.forEach((l, i) => { R(sv, 6, ly(i) - 20, x1 + 8, 44, { f: i % 2 ? '#fff' : '#f7faff', st: 'none', rx: 4 }); T(sv, 12, ly(i) - 2, l[0], { fs: 13, w: 700, c: l[2] }); T(sv, 12, ly(i) + 14, l[1], { fs: 11, c: 'var(--muted)' }); });
       const STAGE = [[2023, '2023 門診追蹤'], [2024, '2024 急診住院'], [2025, '2025 出院準備'], [2026, '2026 社區長照']];
       STAGE.forEach(([t, l]) => { L(sv, yr(t), 24, yr(t), 268, { c: C.line, w: 1, dash: '3 3' }); T(sv, yr(t) + 6, 18, l, { fs: 12, w: 600, c: 'var(--muted)' }); });
       const EV = [[2023.15, 0, 'HbA1c 8.1%'], [2023.3, 1, '門診：活動後會喘'], [2023.7, 0, 'eGFR 58'], [2024.25, 2, '胸部 X 光'], [2024.3, 1, '急診交班紀錄'], [2024.62, 2, '心電圖'], [2024.55, 0, '利尿劑加量'],
@@ -109,7 +109,7 @@
       const need = new Set([2, 5, 9, 13, 17, 20, 26, 30, 33, 38, 41, 45]);
       const acc = new Set([5, 9, 20, 33, 41, 45, 7, 23, 36, 47]);
       const sv = svgBox(wrap(), W, H); out.append(sv.parentNode);
-      R(sv, 10, 30, 300, 240, { f: '#faf8f3', st: C.line, rx: 10 }); T(sv, 160, 22, '社區裡的 48 位長者（真實情況）', { a: 'middle', fs: 13, w: 700 });
+      R(sv, 10, 30, 300, 240, { f: '#f7faff', st: C.line, rx: 10 }); T(sv, 160, 22, '社區裡的 48 位長者（真實情況）', { a: 'middle', fs: 13, w: 700 });
       R(sv, 500, 30, 310, 240, { f: 'var(--blue-soft)', st: C.blue, rx: 10 }); T(sv, 655, 22, '醫院資料庫（模型看得到的）', { a: 'middle', fs: 13, w: 700, c: C.blue });
       const ar = arrow(sv, 'm0g-ar-miss', C.gray); L(sv, 330, 150, 480, 150, { c: C.gray, w: 2, m: ar }); T(sv, 405, 140, '有就醫才有紀錄', { a: 'middle', fs: 12, c: 'var(--muted)' });
       const home = i => [40 + (i % cols) * 35, 62 + Math.floor(i / cols) * 36];
@@ -203,7 +203,7 @@
         h('div', { style: { fontSize: '15px', margin: '10px 0 2px', textAlign: 'center' } }, '王伯伯（78 歲）　風險 ', h('b', { style: { color: C.bad, fontFamily: 'var(--mono)' } }, '0.84')),
         h('div', { style: { fontSize: '13px', color: 'var(--muted)', margin: '6px 0' } }, '主要推高風險的因素（對分數的貢獻）'),
         ...REASONS.map(([t, v]) => { const b = h('div', { class: 'm0g-bar', style: { width: '0%', background: C.amber } }); bars.push([b, v]);
-          return h('div', { style: { display: 'grid', gridTemplateColumns: '170px 1fr 48px', gap: '8px', alignItems: 'center', fontSize: '13.5px', margin: '4px 0' } }, h('span', null, t), h('div', { style: { background: '#f1eee7', borderRadius: '4px' } }, b), h('span', { style: { fontFamily: 'var(--mono)', color: C.amber } }, '+' + v.toFixed(2))); }),
+          return h('div', { style: { display: 'grid', gridTemplateColumns: '170px 1fr 48px', gap: '8px', alignItems: 'center', fontSize: '13.5px', margin: '4px 0' } }, h('span', null, t), h('div', { style: { background: '#eef3fa', borderRadius: '4px' } }, b), h('span', { style: { fontFamily: 'var(--mono)', color: C.amber } }, '+' + v.toFixed(2))); }),
         h('div', { class: 'note', style: { fontSize: '13.5px' } }, '建議動作：出院前 48 小時內安排腎功能回診＋藥事人員整合用藥；聯絡家屬確認照顧安排。（需個管師確認）'));
       const grid = h('div', { class: 'grid2' }, left, right); out.append(grid);
       const play = () => { bars.forEach(([b]) => b.style.width = '0%'); setTimeout(() => bars.forEach(([b, v], i) => setTimeout(() => b.style.width = (v / .21 * 100) + '%', RM ? 0 : i * 180)), 60); };
@@ -258,7 +258,7 @@
           if (n >= 3) {
             const F = [['胸痛', '0（已否定）', .0], ['呼吸喘', '1', .62], ['持續天數', '3', .41], ['發燒', '0', .0]];
             R(layer, 40, 156, 420, 132, { f: '#fff', st: C.line, rx: 8 }); T(layer, 52, 176, '特徵表（一列＝這一筆病歷）', { fs: 12.5, w: 700 });
-            F.forEach(([k, v, w], i) => { const y = 198 + i * 22; T(layer, 56, y, k, { fs: 12.5 }); T(layer, 150, y, v, { fs: 12.5, c: 'var(--muted)' }); R(layer, 260, y - 11, 180, 12, { f: '#f1eee7', st: 'none', rx: 3 }); R(layer, 260, y - 11, 180 * w, 12, { f: col, st: col, rx: 3 }); T(layer, 446, y, w.toFixed(2), { a: 'end', fs: 11, c: 'var(--muted)' }); });
+            F.forEach(([k, v, w], i) => { const y = 198 + i * 22; T(layer, 56, y, k, { fs: 12.5 }); T(layer, 150, y, v, { fs: 12.5, c: 'var(--muted)' }); R(layer, 260, y - 11, 180, 12, { f: '#eef3fa', st: 'none', rx: 3 }); R(layer, 260, y - 11, 180 * w, 12, { f: col, st: col, rx: 3 }); T(layer, 446, y, w.toFixed(2), { a: 'end', fs: 11, c: 'var(--muted)' }); });
             T(layer, 446, 176, 'TF-IDF 權重（示意）', { a: 'end', fs: 11, c: 'var(--muted)' });
           }
           if (n >= 4) {
@@ -399,7 +399,7 @@
       T(sv, 20, 22, '每一回合：選夜班護理人力 → 模擬一晚 → 得到獎勵（越接近 0 越好）', { fs: 12.5, w: 700 });
       const bx = i => 50 + i * 86, base = 60, sc = 2.6;
       T(sv, 20, base - 8, '模型估計的每種選擇平均獎勵（長條越短越好）', { fs: 11.5, c: 'var(--muted)' });
-      const rects = ACT.map((a, i) => { T(sv, bx(i) + 30, 262, a + ' 人', { a: 'middle', fs: 13, w: 700 }); R(sv, bx(i), base, 60, 180, { f: '#faf8f3', st: C.line, rx: 4 }); return [R(sv, bx(i), base, 60, 0, { f: C.accent, st: 'none', rx: 4 }), T(sv, bx(i) + 30, base + 16, '', { a: 'middle', fs: 11.5, w: 700, c: '#fff' }), T(sv, bx(i) + 30, 248, '', { a: 'middle', fs: 11, c: 'var(--muted)' })]; });
+      const rects = ACT.map((a, i) => { T(sv, bx(i) + 30, 262, a + ' 人', { a: 'middle', fs: 13, w: 700 }); R(sv, bx(i), base, 60, 180, { f: '#f7faff', st: C.line, rx: 4 }); return [R(sv, bx(i), base, 60, 0, { f: C.accent, st: 'none', rx: 4 }), T(sv, bx(i) + 30, base + 16, '', { a: 'middle', fs: 11.5, w: 700, c: '#fff' }), T(sv, bx(i) + 30, 248, '', { a: 'middle', fs: 11, c: 'var(--muted)' })]; });
       const agent = s('g', null, sv); s('polygon', { points: '0,0 -8,-14 8,-14', fill: C.bad }, agent);
       R(sv, 500, 40, 300, 200, { f: '#fff', st: C.line, rx: 8 }); T(sv, 512, 60, '近 10 回合平均獎勵', { fs: 12, w: 700 });
       const curve = P(sv, '', { c: C.amber, w: 2 }); const lab = T(sv, 512, 232, '', { fs: 12.5, w: 700, c: C.amber });
@@ -434,9 +434,9 @@
         it.w.forEach((w, i) => { const ww = 16 * w.length + 20; const g = s('g', null, sv); const rc = R(g, x, 36, ww, 36, { f: '#fff', st: C.line, rx: 6 }); const t = T(g, x + ww / 2, 60, w, { a: 'middle', fs: 15, w: 600 }); boxes.push([rc, t, x, ww]); x += ww + 6; });
         const [mrc, mt, mx, mw] = boxes[it.m];
         T(sv, 20, 104, '模型的猜測（機率）', { fs: 12, c: 'var(--muted)', w: 700 });
-        const rows = it.c.map(([w, p], i) => { const y = 116 + i * 26; T(sv, 20, y + 14, w, { fs: 13.5, w: i ? 400 : 700 }); R(sv, 100, y + 2, 400, 16, { f: '#f1eee7', st: 'none', rx: 3 }); return [R(sv, 100, y + 2, 0, 16, { f: i ? C.gray : C.accent, st: 'none', rx: 3 }), T(sv, 510, y + 14, '', { fs: 12, c: 'var(--muted)' }), p]; });
+        const rows = it.c.map(([w, p], i) => { const y = 116 + i * 26; T(sv, 20, y + 14, w, { fs: 13.5, w: i ? 400 : 700 }); R(sv, 100, y + 2, 400, 16, { f: '#eef3fa', st: 'none', rx: 3 }); return [R(sv, 100, y + 2, 0, 16, { f: i ? C.gray : C.accent, st: 'none', rx: 3 }), T(sv, 510, y + 14, '', { fs: 12, c: 'var(--muted)' }), p]; });
         const verdict = T(sv, 560, 150, '', { fs: 14, w: 700, c: C.good });
-        mrc.setAttribute('fill', '#1c2430'); mt.textContent = '[遮住]'; mt.setAttribute('style', 'font-size:13px;fill:#fff;font-weight:700');
+        mrc.setAttribute('fill', '#14274a'); mt.textContent = '[遮住]'; mt.setAttribute('style', 'font-size:13px;fill:#fff;font-weight:700');
         anim = tween(1800, p => { rows.forEach(([rc, t, pr]) => { rc.setAttribute('width', 400 * pr * ease(p)); t.textContent = (pr * ease(p) * 100).toFixed(0) + '%'; }); }, () => {
           setTimeout(() => { mrc.setAttribute('fill', 'var(--good-soft)'); mrc.setAttribute('stroke', C.good); mt.textContent = it.w[it.m]; mt.setAttribute('style', `font-size:15px;fill:${C.good};font-weight:700`);
             verdict.textContent = `答案就是原文的「${it.w[it.m]}」：猜對了`; s('text', { x: 560, y: 174, text: '猜錯時，差距就是訓練訊號', style: 'font-size:12px;fill:var(--muted)' }, sv); }, RM ? 0 : 500); });
@@ -459,7 +459,7 @@
     const STEPS = ['問題理解', '資料蒐集', '基礎清理', '資料切分', 'EDA 特徵', '建立模型', '模型評估', '超參調校', '結果溝通', '系統部署', '持續監控'];
     const W = 880, H = 312, ny = 120; const sv = svgBox(wrap(), W, H);
     const pos = STEPS.map((_, i) => [40 + i * 76 + (i >= 4 ? 18 : 0) + (i >= 8 ? 18 : 0), ny]);
-    const zone = [[0, 2, '①–③ 切分前：不看分布的清理', '#faf8f3'], [4, 7, '⑤–⑧ 訓練開發區（只用訓練集 fit）', 'var(--accent-soft)'], [8, 10, '⑨–⑪ 落地交付區（最常卡關）', 'var(--amber-soft)']];
+    const zone = [[0, 2, '①–③ 切分前：不看分布的清理', '#f7faff'], [4, 7, '⑤–⑧ 訓練開發區（只用訓練集 fit）', 'var(--accent-soft)'], [8, 10, '⑨–⑪ 落地交付區（最常卡關）', 'var(--amber-soft)']];
     zone.forEach(([a, b, t, f]) => { const x1 = pos[a][0] - 34, x2 = pos[b][0] + 34; R(sv, x1, 56, x2 - x1, 120, { f, st: 'none', rx: 10 }); T(sv, x1 + 6, 72, t, { fs: 11.5, w: 700, c: 'var(--muted)' }); });
     const fx = pos[3][0] + 46; R(sv, fx - 4, 40, 8, 160, { f: C.bad, st: 'none', rx: 3 }); T(sv, fx, 34, '✂ 切分防線', { a: 'middle', fs: 12.5, w: 700, c: C.bad });
     const nodes = STEPS.map((t, i) => { const g = s('g', null, sv), [x, y] = pos[i]; const rc = R(g, x - 32, y - 28, 64, 56, { f: '#fff', st: i === 3 ? C.bad : C.line2, sw: i === 3 ? 2 : 1, rx: 8 });
@@ -554,7 +554,7 @@
       T(sv, x0, 196, '輸入特徵 X（綠）＋目標 y（橘）＝一個結構化預測問題', { fs: 12, c: 'var(--muted)' });
       const ar = arrow(sv, 'm0g-ar-pa', C.accent); const al = L(sv, 446, 110, 500, 110, { c: C.accent, w: 2, m: ar, op: 0 });
       const mod = s('g', { opacity: 0 }, sv); R(mod, 506, 30, 300, 170, { f: '#fff', st: C.accent, rx: 10 }); T(mod, 520, 52, '基準線模型（AI Studio）', { fs: 13, w: 700, c: C.accent });
-      const bars = [['邏輯斯迴歸', .71], ['決策樹', .66]].map(([n, v], i) => { T(mod, 520, 86 + i * 40, n, { fs: 12.5 }); R(mod, 610, 74 + i * 40, 160, 16, { f: '#f1eee7', st: 'none', rx: 3 }); return [R(mod, 610, 74 + i * 40, 0, 16, { f: C.accent, st: 'none', rx: 3 }), T(mod, 776, 86 + i * 40, '', { a: 'end', fs: 11.5, w: 700, c: '#fff' }), v]; });
+      const bars = [['邏輯斯迴歸', .71], ['決策樹', .66]].map(([n, v], i) => { T(mod, 520, 86 + i * 40, n, { fs: 12.5 }); R(mod, 610, 74 + i * 40, 160, 16, { f: '#eef3fa', st: 'none', rx: 3 }); return [R(mod, 610, 74 + i * 40, 0, 16, { f: C.accent, st: 'none', rx: 3 }), T(mod, 776, 86 + i * 40, '', { a: 'end', fs: 11.5, w: 700, c: '#fff' }), v]; });
       T(mod, 520, 168, 'Recall（抓到幾成需求會增加的個案）', { fs: 11.5, c: 'var(--muted)' }); T(mod, 520, 188, '為什麼看 Recall：漏掉的人會延誤追蹤', { fs: 11.5, c: C.amber });
       anim = tween(3200, p => {
         cells.forEach((r, j) => r.forEach((t, i) => t.setAttribute('opacity', clamp(p * 2.2 - j * .2 - i * .03, 0, 1))));

@@ -58,14 +58,14 @@
       D.forEach(([l, v, act, kind], i) => {
         const Y = top + i * rowH, xVal = view === 'lin' ? x(v) : x(Math.log10(v)), barW = Math.max(2, xVal - lw);
         const col = kind === 'local' ? C.good : kind === 'moe' ? (C.amber || '#b7791f') : C.accent;
-        U.s('text', { x: lw - 8, y: Y + rowH / 2 + 4, 'text-anchor': 'end', text: l, style: 'font-size:12px;fill:#1c2430' }, sv);
+        U.s('text', { x: lw - 8, y: Y + rowH / 2 + 4, 'text-anchor': 'end', text: l, style: 'font-size:12px;fill:#14274a' }, sv);
         U.s('rect', { x: lw, y: Y + 5, width: barW, height: rowH - 10, rx: 3, fill: col, 'fill-opacity': act ? .35 : 1 }, sv);
         if (act) {
           const xAct = view === 'lin' ? x(act) : x(Math.log10(act)), actW = Math.max(2, xAct - lw);
           U.s('rect', { x: lw, y: Y + 5, width: actW, height: rowH - 10, rx: 3, fill: col }, sv);
         }
         const txt = act ? `${v.toLocaleString('en-US')}B (啟用 ${act}B)` : `${v.toLocaleString('en-US')} B`;
-        U.s('text', { x: lw + barW + 6, y: Y + rowH / 2 + 4, text: txt, style: 'font-size:11px;font-family:var(--mono);fill:#1c2430;font-weight:600' }, sv);
+        U.s('text', { x: lw + barW + 6, y: Y + rowH / 2 + 4, text: txt, style: 'font-size:11px;font-family:var(--mono);fill:#14274a;font-weight:600' }, sv);
       });
       U.s('line', { x1: lw, x2: W - rpad, y1: H - bot, y2: H - bot, class: 'axis' }, sv);
       out.append(note(view === 'lin' ? '一般刻度下，0.11B 到 1,600B 相差超過 1.4 萬倍，小模型幾乎縮成一條細線看不見——切到「對數刻度」才能同時看清雲端巨模型與院內本地小模型的雙軌分流。' : '對數刻度下，每格放大 10 倍，看得出兩條路線：往大走的 MoE 靠稀疏啟用把單次推論壓回 ~49B 成本；往小走的醫療專用模型（如 MedGemma 2 26B 每次啟用 4B、另有 E4B 離線版）在一張顯卡或筆電就能跑，病歷不必送出院外。'));

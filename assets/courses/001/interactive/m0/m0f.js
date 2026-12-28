@@ -39,7 +39,7 @@
       [0, 2, 4, 6, 8, 10].forEach(t => { L(sv, x(t), top - 4, x(t), top + TASKS.length * rh, { c: C.line, w: 1 }); T(sv, x(t), top + TASKS.length * rh + 14, t, { a: 'middle', c: 'var(--muted)', fs: 11 }); });
       TASKS.forEach((t, i) => {
         const y = top + i * rh, col = t[1] === 'imp' ? C.gray : C.accent;
-        if (i === 4) L(sv, 0, y - 3, W, y - 3, { c: C.line2 || '#d3ccbe', w: 1, dash: '4 3' });
+        if (i === 4) L(sv, 0, y - 3, W, y - 3, { c: C.line2 || '#cdd8e8', w: 1, dash: '4 3' });
         T(sv, lw - 10, y + 18, t[0], { a: 'end', fs: 13 });
         if (yr === '2026') R(sv, x(0), y + 6, x(t[2]) - x(0), rh - 12, { f: 'none', st: C.gray, dash: '3 3', rx: 3 });
         R(sv, x(0), y + 6, x(t[k]) - x(0), rh - 12, { f: col, st: col, rx: 3 });
@@ -105,7 +105,7 @@
       const W = 820, H = 380, m = { l: 96, r: 20, t: 16, b: 46 };
       const sv = svgBox(h('div', { class: 'm0f-sv' }), W, H); out.append(sv.parentNode);
       const X = v => m.l + v / 10 * (W - m.l - m.r), Y = v => H - m.b - v / 10 * (H - m.t - m.b);
-      R(sv, m.l, m.t, W - m.l - m.r, H - m.t - m.b, { f: '#fbfaf6', st: C.line, rx: 4 });
+      R(sv, m.l, m.t, W - m.l - m.r, H - m.t - m.b, { f: '#f7faff', st: C.line, rx: 4 });
       R(sv, X(0.15), Y(4.1), X(4.6) - X(0.15), Y(0.15) - Y(4.1), { f: 'rgba(47,125,79,.10)', st: C.good, sw: 2, rx: 10 });
       T(sv, X(0.3), Y(3.75), '本課先做紮實（Phase C）', { fs: 12, w: 700, c: C.good });
       const ar = arrowDef(sv, 'hpar', C.gray);
@@ -166,7 +166,7 @@
         const cols = i === 0 ? ['年齡', '共病', '住院史', 'Hb', '再入院'] : ['年齡', 'ADL', '共病', '獨居', ''];
         const rows = i === 0 ? [['82', '4', '3', '9.8', '是'], ['67', '1', '0', '13.2', '否'], ['75', '3', '2', '10.5', '是'], ['58', '0', '1', '14.0', '否']] : [['82', '45', '4', '是'], ['67', '90', '1', '否'], ['75', '60', '3', '是'], ['58', '95', '0', '否']];
         const n = i === 0 ? 5 : 4, cw = 44;
-        cols.slice(0, n).forEach((c, j) => { R(sv, x + j * cw, y, cw, 22, { f: j === 4 ? '#fde9d4' : '#f1eee7', st: C.line, rx: 0 }); T(sv, x + j * cw + cw / 2, y + 15, c, { a: 'middle', fs: 11, w: 600, c: j === 4 ? C.amber : 'var(--muted)' }); });
+        cols.slice(0, n).forEach((c, j) => { R(sv, x + j * cw, y, cw, 22, { f: j === 4 ? '#fde9d4' : '#eef3fa', st: C.line, rx: 0 }); T(sv, x + j * cw + cw / 2, y + 15, c, { a: 'middle', fs: 11, w: 600, c: j === 4 ? C.amber : 'var(--muted)' }); });
         rows.forEach((r, k) => r.slice(0, n).forEach((v, j) => { R(sv, x + j * cw, y + 22 + k * 22, cw, 22, { f: j === 4 ? '#fef6ec' : '#fff', st: C.line, rx: 0 }); T(sv, x + j * cw + cw / 2, y + 37 + k * 22, v, { a: 'middle', fs: 11.5 }); }));
         if (i === 1) T(sv, x + n * cw / 2, y + 132, '沒有「答案」欄', { a: 'middle', fs: 11.5, c: C.bad, w: 600 });
         else T(sv, x + n * cw / 2, y + 132, '最後一欄＝答案 y', { a: 'middle', fs: 11.5, c: C.amber, w: 600 });
@@ -177,13 +177,13 @@
         R(sv, x, y, 200, 125, { f: '#fff' });
         ['病程紀錄 12/10', '病人主訴胸悶，否認胸痛。', '夜間 SpO2 降至 91%，', '給予 O2 2L/min 後回升。', '家屬詢問出院時間，', '明日復查胸部 X 光。'].forEach((t, k) => T(sv, x + 10, y + 20 + k * 18, t, { fs: k ? 11.5 : 11, w: k ? 400 : 700, c: k ? 'var(--ink)' : 'var(--muted)' }));
       } else {
-        [['長照給付規定', '2.0 版 §4'], ['照顧計畫指引', '附錄三'], ['王伯伯評估紀錄', 'ADL 60→45']].forEach(([a, b], k) => { const xx = x + k * 14, yy = y + k * 44; R(sv, xx, yy, 200, 36, { f: k === 2 ? '#e8f0fa' : '#fff', st: k === 2 ? C.blue : '#d3ccbe' }); T(sv, xx + 10, yy + 23, a, { fs: 12.5, w: 700 }); T(sv, xx + 190, yy + 23, b, { a: 'end', fs: 11, c: 'var(--muted)' }); });
+        [['長照給付規定', '2.0 版 §4'], ['照顧計畫指引', '附錄三'], ['王伯伯評估紀錄', 'ADL 60→45']].forEach(([a, b], k) => { const xx = x + k * 14, yy = y + k * 44; R(sv, xx, yy, 200, 36, { f: k === 2 ? '#e8f0fa' : '#fff', st: k === 2 ? C.blue : '#cdd8e8' }); T(sv, xx + 10, yy + 23, a, { fs: 12.5, w: 700 }); T(sv, xx + 190, yy + 23, b, { a: 'end', fs: 11, c: 'var(--muted)' }); });
         T(sv, x, y + 148, '上兩份＝規定文件；藍色＝個案紀錄', { fs: 11, c: 'var(--muted)' });
       }
     }
     function outputArt(sv, i, x, y) {
       if (i === 0) {
-        [['P01 82 歲', .78], ['P03 75 歲', .64], ['P02 67 歲', .21], ['P04 58 歲', .09]].forEach(([n, p], k) => { const yy = y + k * 30; T(sv, x, yy + 15, n, { fs: 11.5 }); R(sv, x + 72, yy + 4, 110, 14, { f: '#f1eee7', st: 'none', rx: 3 }); R(sv, x + 72, yy + 4, 110 * p, 14, { f: p > .5 ? C.bad : C.good, st: 'none', rx: 3 }); T(sv, x + 188, yy + 15, p.toFixed(2), { fs: 11.5, w: 700, c: p > .5 ? C.bad : C.good }); });
+        [['P01 82 歲', .78], ['P03 75 歲', .64], ['P02 67 歲', .21], ['P04 58 歲', .09]].forEach(([n, p], k) => { const yy = y + k * 30; T(sv, x, yy + 15, n, { fs: 11.5 }); R(sv, x + 72, yy + 4, 110, 14, { f: '#eef3fa', st: 'none', rx: 3 }); R(sv, x + 72, yy + 4, 110 * p, 14, { f: p > .5 ? C.bad : C.good, st: 'none', rx: 3 }); T(sv, x + 188, yy + 15, p.toFixed(2), { fs: 11.5, w: 700, c: p > .5 ? C.bad : C.good }); });
         T(sv, x, y + 136, '排序後：今天先訪視前 2 位', { fs: 11.5, c: C.accent, w: 600 });
       } else if (i === 1) {
         const r = U.rng(3), cs = [[40, 40, C.accent, '高齡獨居群'], [140, 50, C.amber, '多重共病群'], [90, 105, C.blue, '輕度失能群']];
@@ -202,7 +202,7 @@
         T(sv, x + 10, y + 20, '建議：下週加派 6 小時', { fs: 12.5, w: 700, c: C.accent });
         T(sv, x + 10, y + 40, '依據① ADL 60→45', { fs: 11 }); T(sv, x + 10, y + 56, '依據② 風險機率 0.78', { fs: 11 }); T(sv, x + 10, y + 72, '依據③ 規定 2.0 版 §4：尚餘 6 小時', { fs: 11 });
         R(sv, x + 10, y + 82, 92, 22, { f: C.accent, st: C.accent, rx: 5 }); T(sv, x + 56, y + 97, '個管師確認', { a: 'middle', fs: 11.5, c: '#fff', w: 700 });
-        R(sv, x + 110, y + 82, 60, 22, { f: '#fff', st: C.line2 || '#d3ccbe', rx: 5 }); T(sv, x + 140, y + 97, '修改', { a: 'middle', fs: 11.5 });
+        R(sv, x + 110, y + 82, 60, 22, { f: '#fff', st: C.line2 || '#cdd8e8', rx: 5 }); T(sv, x + 140, y + 97, '修改', { a: 'middle', fs: 11.5 });
       }
     }
     function draw() {
@@ -222,7 +222,7 @@
       outputArt(sv, cur, 560, 30);
       // 週次軸
       const y0 = 232, X = w => 40 + (w - 1) / 16 * 740;
-      L(sv, X(1), y0, X(17), y0, { c: C.line2 || '#d3ccbe', w: 2 });
+      L(sv, X(1), y0, X(17), y0, { c: C.line2 || '#cdd8e8', w: 2 });
       for (let w = 1; w <= 17; w++) { const on = c.wk.includes(w); s('circle', { cx: X(w), cy: y0, r: on ? 7 : 3.5, fill: on ? C.amber : '#fff', stroke: on ? C.amber : C.gray, 'stroke-width': 1.5 }, sv); if (on || w === 1 || w === 17 || w % 4 === 1) T(sv, X(w), y0 + 22, 'W' + w, { a: 'middle', fs: 11, w: on ? 700 : 400, c: on ? C.amber : 'var(--muted)' }); }
       SC.forEach((sc, i) => sc.wk.forEach(w => { if (i !== cur) s('circle', { cx: X(w), cy: y0, r: 4, fill: C.gray }, sv); }));
       T(sv, X(17), y0 + 44, `本場景在第 ${c.wk.join('、')} 週（${c.unit}）`, { a: 'end', fs: 12, w: 600, c: C.amber });
@@ -278,7 +278,7 @@
           const y = top + i * rh; if (i % 2 === 0) R(sv, 0, y, W, rh, { f: '#f7f5f0', st: 'none', rx: 0 });
           T(sv, cx[0] + 4, y + 23, r[0], { fs: 13, w: 700 }); T(sv, cx[1], y + 23, r[1], { fs: 12, c: r[1] === '生成' ? C.amber : 'var(--muted)', w: r[1] === '生成' ? 700 : 400 });
           T(sv, cx[2], y + 23, r[2], { fs: 12, c: r[5] ? 'var(--ink)' : C.bad }); T(sv, cx[3], y + 23, r[3], { fs: 12, c: C.accent });
-          for (let k = 0; k < 4; k++) { const fill = r[5] >= k + 1 ? 1 : r[5] > k ? r[5] - k : 0; R(sv, cx[4] + k * 44, y + 11, 38, 14, { f: '#ebe7de', st: 'none', rx: 3 }); if (fill) R(sv, cx[4] + k * 44, y + 11, 38 * fill, 14, { f: C.gray, st: 'none', rx: 3 }); }
+          for (let k = 0; k < 4; k++) { const fill = r[5] >= k + 1 ? 1 : r[5] > k ? r[5] - k : 0; R(sv, cx[4] + k * 44, y + 11, 38, 14, { f: '#eef3fa', st: 'none', rx: 3 }); if (fill) R(sv, cx[4] + k * 44, y + 11, 38 * fill, 14, { f: C.gray, st: 'none', rx: 3 }); }
           T(sv, cx[5], y + 23, r[4], { fs: 12, c: 'var(--muted)' });
         });
         T(sv, cx[4], H - 6, '灰格＝傳統方法能勝任的程度（課程示意）', { fs: 11, c: 'var(--faint)' });
@@ -302,7 +302,7 @@
       const hiStep = sel >= 0 ? OPS[sel][2] : step;
       OPS.forEach((o, i) => { const y = top + i * rh, sy = top + o[2] * rh + rh / 2 - 4, on = o[2] === hiStep; s('path', { d: `M250,${y + rh / 2 - 4} C330,${y + rh / 2 - 4} 340,${sy} 420,${sy}`, fill: 'none', stroke: on ? C.accent : C.gray, 'stroke-width': on ? 2.5 : 1.2, opacity: on ? 1 : .5 }, sv); });
       OPS.forEach((o, i) => { const y = top + i * rh, on = o[2] === hiStep; const g = s('g', { style: 'cursor:pointer' }, sv); g.onclick = () => { sel = i; step = o[2]; draw(); };
-        R(g, 20, y, 230, rh - 8, { f: on ? '#e3f1ef' : '#fff', st: on ? C.accent : C.line2 || '#d3ccbe', sw: on ? 2 : 1 }); T(g, 32, y + 17, o[0], { fs: 13, w: 700 }); T(g, 32, y + 32, o[1], { fs: 11.5, c: 'var(--muted)' }); });
+        R(g, 20, y, 230, rh - 8, { f: on ? '#e3f1ef' : '#fff', st: on ? C.accent : C.line2 || '#cdd8e8', sw: on ? 2 : 1 }); T(g, 32, y + 17, o[0], { fs: 13, w: 700 }); T(g, 32, y + 32, o[1], { fs: 11.5, c: 'var(--muted)' }); });
       STEPS.forEach((st, i) => { const y = top + i * rh, on = i === hiStep; const g = s('g', { style: 'cursor:pointer' }, sv); g.onclick = () => { step = i; sel = -1; draw(); };
         R(g, 420, y, 140, rh - 8, { f: st[1] ? '#f4f2ed' : on ? C.accent : '#fff', st: st[1] ? C.gray : C.accent, sw: on ? 2.5 : 1.2, dash: st[1] ? '5 4' : null });
         T(g, 432, y + 24, st[0], { fs: 13, w: 700, c: st[1] ? 'var(--muted)' : on ? '#fff' : C.accent });
@@ -336,7 +336,7 @@
         T(sv, 410, 108, '問號比答案多', { a: 'middle', fs: 12, c: 'var(--muted)' });
       } else if (i === 1) {
         const X = hh => 50 + hh / 72 * 720, y = 80;
-        L(sv, X(0), y, X(72), y, { c: C.line2 || '#d3ccbe', w: 3 });
+        L(sv, X(0), y, X(72), y, { c: C.line2 || '#cdd8e8', w: 3 });
         [[0, '入院'], [24, '早交班 8:00（出院前一天）'], [48, '出院'], [58, '出院結帳'], [72, '回家']].forEach(([hh, t]) => { s('circle', { cx: X(hh), cy: y, r: 6, fill: hh === 24 ? C.accent : hh === 58 ? C.bad : '#fff', stroke: hh === 24 ? C.accent : hh === 58 ? C.bad : C.gray, 'stroke-width': 2 }, sv); T(sv, X(hh), y - 14, t, { a: 'middle', fs: 12, w: 600, c: hh === 24 ? C.accent : hh === 58 ? C.bad : 'var(--ink)' }); });
         R(sv, X(0), y + 20, X(24) - X(0), 30, { f: 'rgba(13,107,103,.12)', st: C.accent, rx: 4 }); T(sv, (X(0) + X(24)) / 2, y + 40, '模型只能用這段已存在的資料', { a: 'middle', fs: 12, c: C.accent, w: 600 });
         R(sv, X(24), y + 20, X(72) - X(24), 30, { f: 'rgba(192,57,43,.10)', st: C.bad, rx: 4, dash: '4 3' }); T(sv, (X(24) + X(72)) / 2, y + 40, '名單產出之後才發生的事＝不能用（例：出院結帳金額）', { a: 'middle', fs: 12, c: C.bad, w: 600 });
@@ -344,7 +344,7 @@
       } else if (i === 2) {
         R(sv, 30, 70, 150, 50, { f: '#fde9d4', st: C.amber, rx: 10 }); T(sv, 105, 100, '現場痛點', { a: 'middle', fs: 14, w: 700, c: C.amber });
         const ar = arrowDef(sv, 'swar', C.amber);
-        ['為什麼獨居長者常被漏掉？', '早交班時手上有哪些資訊？', '回來的人事前有沒有跡象？'].forEach((t, k) => { const y = 20 + k * 58; L(sv, 180, 95, 268, y + 22, { c: C.amber, m: ar }); R(sv, 272, y, 300, 44, { f: '#fff', st: C.line2 || '#d3ccbe', rx: 8 }); T(sv, 286, y + 27, `Q${k + 1}　${t}`, { fs: 13 }); });
+        ['為什麼獨居長者常被漏掉？', '早交班時手上有哪些資訊？', '回來的人事前有沒有跡象？'].forEach((t, k) => { const y = 20 + k * 58; L(sv, 180, 95, 268, y + 22, { c: C.amber, m: ar }); R(sv, 272, y, 300, 44, { f: '#fff', st: C.line2 || '#cdd8e8', rx: 8 }); T(sv, 286, y + 27, `Q${k + 1}　${t}`, { fs: 13 }); });
         T(sv, 600, 90, '先發散問題，', { fs: 13, c: 'var(--muted)' }); T(sv, 600, 110, '不要先想 AI', { fs: 13, c: 'var(--muted)', w: 700 });
       } else if (i === 3) {
         const OPT = [['訪談個管師 5 位', 1, '極低', C.good], ['規則：75 歲以上＋獨居', 2, '低', C.good], ['評估表加欄位', 4, '低', C.blue], ['預測模型', 10, '高', C.amber]];
@@ -362,7 +362,7 @@
       } else if (i === 5) {
         const rows = [['P01', '3/01', '2'], ['P01', '5/04', '3'], ['P02', '4/12', '1']];
         T(sv, 20, 18, '原始：一列＝一次住院', { fs: 12, w: 700, c: 'var(--muted)' });
-        ['病人', '出院日', '共病'].forEach((c, j) => { R(sv, 20 + j * 60, 26, 60, 22, { f: '#f1eee7', st: C.line, rx: 0 }); T(sv, 50 + j * 60, 41, c, { a: 'middle', fs: 11.5, w: 600 }); });
+        ['病人', '出院日', '共病'].forEach((c, j) => { R(sv, 20 + j * 60, 26, 60, 22, { f: '#eef3fa', st: C.line, rx: 0 }); T(sv, 50 + j * 60, 41, c, { a: 'middle', fs: 11.5, w: 600 }); });
         rows.forEach((r, k) => r.forEach((v, j) => { R(sv, 20 + j * 60, 48 + k * 22, 60, 22, { f: k < 2 ? '#fdf6d8' : '#fff', st: C.line, rx: 0 }); T(sv, 50 + j * 60, 63 + k * 22, v, { a: 'middle', fs: 11.5 }); }));
         T(sv, 20, 132, 'P01 兩次住院要放同一邊', { fs: 11.5, c: C.amber, w: 600 }); T(sv, 20, 148, '（依病人切分，避免洩漏）', { fs: 11.5, c: C.amber });
         const F = [['年齡、共病數、住院天數', '現成', C.good], ['近一年住院次數', '現成', C.good], ['近半年急診次數變化', '要衍生', C.blue], ['照顧者能力', '理想但難拿', C.gray], ['出院結帳總金額', '洩漏 ✘', C.bad]];

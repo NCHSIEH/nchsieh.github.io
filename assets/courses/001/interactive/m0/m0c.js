@@ -11,33 +11,7 @@
   /* ====================================================================
      ① 第 11 節：腎結石兩種療法，700 位病人的辛普森悖論（Charig et al., BMJ 1986）
      ==================================================================== */
-  (function simpson() {
-    const box = $('#w-simpson'); if (!box) return;
-    // [組別, 療法, 成功, 總數]
-    const D = { A: { small: [81, 87], large: [192, 263] }, B: { small: [234, 270], large: [55, 80] } };
-    const NAME = { A: '療法 A：開放式手術', B: '療法 B：經皮腎造廔取石' };
-    let strat = false;
-    const out = h('div');
-    function dots(succ, tot, color) { const g = h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '2px', maxWidth: '300px' } }); for (let i = 0; i < tot; i++) g.append(h('i', { style: { display: 'block', width: '7px', height: '7px', borderRadius: '50%', background: i < succ ? color : '#e3dfd6' } })); return g; }
-    function draw() {
-      out.innerHTML = '';
-      out.append(h('div', { class: 'row', style: { gap: '10px', marginBottom: '10px' } }, lab('看法'), seg([[false, '全部合在一起'], [true, '依結石大小分開']], () => strat, v => strat = v, draw)));
-      const tot = k => [D[k].small[0] + D[k].large[0], D[k].small[1] + D[k].large[1]];
-      const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
-      ['A', 'B'].forEach(k => {
-        const col = k === 'A' ? C.accent : C.blue, c = h('div', { style: { border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px' } }, h('div', { style: { fontWeight: 700, marginBottom: '6px' } }, NAME[k]));
-        if (!strat) { const [s0, n] = tot(k); c.append(h('div', { style: { fontSize: '13px', marginBottom: '4px' } }, `${n} 人，成功 ${s0} 人`), dots(s0, n, col), h('div', { style: { fontSize: '26px', fontWeight: 700, fontFamily: 'var(--mono)', marginTop: '6px', color: col } }, pc(s0 / n))); }
-        else ['small', 'large'].forEach(z => { const [s0, n] = D[k][z]; c.append(h('div', { style: { fontSize: '13px', margin: '6px 0 3px' } }, `${z === 'small' ? '小結石（< 2 公分）' : '大結石（≥ 2 公分）'}：${n} 人，成功 ${s0} 人　`, h('b', { style: { fontFamily: 'var(--mono)', color: col, fontSize: '15px' } }, pc(s0 / n))), dots(s0, n, col)); });
-        g.append(c);
-      });
-      out.append(g);
-      const ta = tot('A'), tb = tot('B');
-      out.append(h('div', { class: 'kpi', style: { marginTop: '10px' } }, kpi('整體成功率', `A ${pc(ta[0] / ta[1])}　B ${pc(tb[0] / tb[1])}`), kpi('小結石', `A ${pc(81 / 87)}　B ${pc(234 / 270)}`, 'good'), kpi('大結石', `A ${pc(192 / 263)}　B ${pc(55 / 80)}`, 'good'), kpi('大結石病人分到 A 的比例', pc(263 / 350))));
-      out.append(note(strat ? '分開看：不論小結石還是大結石，療法 A 的成功率都比較高。但合起來卻是 B 贏——原因是 A 收的病人裡 75% 是比較難治的大結石（263／350），B 只有 23%（80／350）。「結石大小」同時影響「選哪個療法」和「會不會成功」，它就是干擾因子。'
-        : `合在一起看，療法 B 成功率 ${pc(tb[0] / tb[1])}，比 A 的 ${pc(ta[0] / ta[1])} 高，好像該選 B？切到「依結石大小分開」再看一次。這是 1986 年發表在 BMJ 的真實資料，也是辛普森悖論最常被引用的例子。`));
-    }
-    box.append(out); draw();
-  })();
+  
 
   /* ====================================================================
      ② 第 04 節：純雜訊也能考高分——先篩特徵再交叉驗證的洩漏
@@ -111,9 +85,9 @@
       const sc = h('div'); sc.append(sub('每一點是一輛車（顏色＝產地）；點一下看車名'));
       const ch = h('div'); sc.append(ch);
       const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-      U.scatter(ch, D.map((d, i) => ({ x: xs[i] + (vx === 1 ? (i % 7 - 3) * .06 : 0), y: ys[i], c: OC[d[7]], r: sel === i ? 7 : 3, op: sel === i ? 1 : .55, stroke: sel === i ? '#1c2430' : null, title: `${d[8]}（19${d[6]}，${ORI[d[7]]}）：${d[0]} mpg`, onclick: () => { sel = i; draw(); } })), {
+      U.scatter(ch, D.map((d, i) => ({ x: xs[i] + (vx === 1 ? (i % 7 - 3) * .06 : 0), y: ys[i], c: OC[d[7]], r: sel === i ? 7 : 3, op: sel === i ? 1 : .55, stroke: sel === i ? '#14274a' : null, title: `${d[8]}（19${d[6]}，${ORI[d[7]]}）：${d[0]} mpg`, onclick: () => { sel = i; draw(); } })), {
         w: 460, h: 320, xmin: x0, xmax: x1, ymin: y0, ymax: y1, xlabel: VARS.find(v => v[0] === vx)[1], ylabel: logY ? 'log(mpg)' : '每加侖英里 mpg', yfmt: logY ? (v => (+v).toFixed(1)) : null,
-        over: [(sv, x, y) => U.s('line', { x1: x(x0), x2: x(x1), y1: y(f.a + f.b * x0), y2: y(f.a + f.b * x1), stroke: '#1c2430', 'stroke-width': 2 }, sv)]
+        over: [(sv, x, y) => U.s('line', { x1: x(x0), x2: x(x1), y1: y(f.a + f.b * x0), y2: y(f.a + f.b * x1), stroke: '#14274a', 'stroke-width': 2 }, sv)]
       });
       sc.append(h('div', { style: { display: 'flex', gap: '12px', fontSize: '12px', marginTop: '4px' } }, ...ORI.map((o, i) => h('span', null, h('i', { style: { display: 'inline-block', width: '10px', height: '10px', borderRadius: '50%', background: OC[i], marginRight: '4px' } }), `${o}（${D.filter(d => d[7] === i).length}）`))));
       const rt = h('div');

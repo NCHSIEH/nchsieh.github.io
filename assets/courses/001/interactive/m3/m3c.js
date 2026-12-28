@@ -24,7 +24,7 @@
     P.push(v); TRUE.push(t);
   }
   const st = ML.standardize(P), Z = st.Z;
-  const PAL = [C.accent, C.amber, C.blue, '#7b3fa8', C.bad, '#2f7d4f'];
+  const PAL = [C.accent, C.amber, C.blue, '#7b3fa8', C.bad, '#2c7a4b'];
   const kpi = (k, v, cls) => h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v' + (cls ? ' ' + cls : '') }, v));
   /* PCA（9 維） */
   const E = ML.eigSym(ML.covMatrix(Z)); const totVar = S.sum(E.values);
@@ -106,11 +106,11 @@
       const hm = h('div');
       hm.append(h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginBottom: '6px' } }, '群組剖析熱圖：每格＝該群平均與全體平均的差（Z-Score）；紅＝高、藍＝低'));
       const cw = 46, rh = 34, lw = 90, W = lw + FEATS.length * cw + 10, Hh = 70 + K * rh, sv = U.svgBox(hm, W, Hh);
-      FEATS.forEach(([n], j) => U.s('text', { x: lw + j * cw + cw / 2, y: 60, 'text-anchor': 'start', transform: `rotate(-40 ${lw + j * cw + cw / 2} 60)`, text: n.replace(' GDS', ''), style: `font-size:11.5px;fill:${on.has(j) ? '#1c2430' : '#b5bcc4'}` }, sv));
-      cen.forEach((c, i) => { U.s('circle', { cx: 12, cy: 70 + i * rh + rh / 2, r: 6, fill: PAL[i] }, sv); U.s('text', { x: 24, y: 70 + i * rh + rh / 2 + 4, text: `群 ${i + 1}（${Math.round(sizes[order[i]] / N * 100)}%）`, style: 'font-size:12px;fill:#1c2430' }, sv);
+      FEATS.forEach(([n], j) => U.s('text', { x: lw + j * cw + cw / 2, y: 60, 'text-anchor': 'start', transform: `rotate(-40 ${lw + j * cw + cw / 2} 60)`, text: n.replace(' GDS', ''), style: `font-size:11.5px;fill:${on.has(j) ? '#14274a' : '#b5bcc4'}` }, sv));
+      cen.forEach((c, i) => { U.s('circle', { cx: 12, cy: 70 + i * rh + rh / 2, r: 6, fill: PAL[i] }, sv); U.s('text', { x: 24, y: 70 + i * rh + rh / 2 + 4, text: `群 ${i + 1}（${Math.round(sizes[order[i]] / N * 100)}%）`, style: 'font-size:12px;fill:#14274a' }, sv);
         c.forEach((v, j) => { const a = Math.min(1, Math.abs(v) / 1.5); const col = v > 0 ? `rgba(192,57,43,${a})` : `rgba(43,108,176,${a})`;
           U.s('rect', { x: lw + j * cw + 1, y: 70 + i * rh + 1, width: cw - 2, height: rh - 2, fill: col, rx: 3, opacity: on.has(j) ? 1 : .25 }, sv);
-          U.s('text', { x: lw + j * cw + cw / 2, y: 70 + i * rh + rh / 2 + 4, 'text-anchor': 'middle', text: (v > 0 ? '+' : '') + v.toFixed(1), style: `font-size:11px;font-family:var(--mono);fill:${Math.abs(v) > .9 ? '#fff' : '#1c2430'}` }, sv); }); });
+          U.s('text', { x: lw + j * cw + cw / 2, y: 70 + i * rh + rh / 2 + 4, 'text-anchor': 'middle', text: (v > 0 ? '+' : '') + v.toFixed(1), style: `font-size:11px;font-family:var(--mono);fill:${Math.abs(v) > .9 ? '#fff' : '#14274a'}` }, sv); }); });
       hm.append(h('div', { class: 'ai' }, '淡色欄＝沒有放進分群的欄位（仍顯示，方便事後解讀）。'));
       // PCA 投影
       const pc = h('div'); pc.append(h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginBottom: '6px' } }, `PCA 投影（只用來「看」）：橫軸≈身體功能越差；縱軸上方偏憂鬱孤立、下方偏用藥與門診多`));
@@ -149,9 +149,9 @@
       const W = 440, rh = 26, lw = 110, Hh = L.length * rh + 10, sv = U.svgBox(lb, W, Hh), x = U.scale(-.7, .7, lw, W - 50);
       U.s('line', { x1: x(0), x2: x(0), y1: 0, y2: Hh, stroke: C.ink, 'stroke-dasharray': '3 3' }, sv);
       const GC = { '身體': C.accent, '醫療使用': C.amber, '心理社會': '#7b3fa8' };
-      L.forEach((r, i) => { const y = 4 + i * rh; U.s('text', { x: lw - 8, y: y + 15, 'text-anchor': 'end', text: r.n, style: 'font-size:12px;fill:#1c2430' }, sv);
+      L.forEach((r, i) => { const y = 4 + i * rh; U.s('text', { x: lw - 8, y: y + 15, 'text-anchor': 'end', text: r.n, style: 'font-size:12px;fill:#14274a' }, sv);
         U.s('rect', { x: Math.min(x(0), x(r.v)), y: y + 4, width: Math.abs(x(r.v) - x(0)), height: rh - 10, fill: GC[r.grp], rx: 3, opacity: Math.abs(r.v) > .25 ? 1 : .35 }, sv);
-        U.s('text', { x: r.v > 0 ? x(r.v) + 4 : x(r.v) - 4, y: y + 15, 'text-anchor': r.v > 0 ? 'start' : 'end', text: r.v.toFixed(2), style: 'font-size:11px;font-family:var(--mono);fill:#5d6774' }, sv); });
+        U.s('text', { x: r.v > 0 ? x(r.v) + 4 : x(r.v) - 4, y: y + 15, 'text-anchor': r.v > 0 ? 'start' : 'end', text: r.v.toFixed(2), style: 'font-size:11px;font-family:var(--mono);fill:#4a5b75' }, sv); });
       lb.append(h('div', { class: 'row', style: { gap: '12px', fontSize: '12px', color: 'var(--muted)' } }, ...Object.entries(GC).map(([k, c]) => h('span', null, h('i', { style: { display: 'inline-block', width: '10px', height: '10px', background: c, borderRadius: '2px', marginRight: '4px' } }), k))));
       // 雙標圖
       const bp = h('div'); bp.append(h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginBottom: '6px' } }, '雙標圖：點＝長者，箭頭＝欄位的方向'));
@@ -194,7 +194,7 @@
       const svBar = U.hbars(bars, K.map((k, i) => ({ label: k[0], value: k[2], color: i === sel ? C.accent : '#b8c2cc' })), { w: 640, lw: 65, rowH: 28, max: 4300, fmt: v => fmt(v, 0) + '（' + (v / total * 100).toFixed(0) + '%）' });
       K.forEach((_, idx) => { const hit = U.s('rect', { x: 0, y: 4 + idx * 28, width: 640, height: 28, fill: 'transparent', style: 'cursor:pointer' }, svBar); hit.addEventListener('click', () => { sel = idx; draw(); }); });
       const [code, name, n, prof, desc, risk] = K[sel];
-      const pc = h('div', { class: 'g6-tabs', style: { marginTop: '8px' } }, ...V.map((v, i) => { const s = prof[i]; const c = s === '↑' || s === '＋' ? 'var(--bad-soft)' : s === '↓' ? 'var(--blue-soft)' : '#f1efe9'; return h('div', { style: { background: c, borderRadius: '8px', padding: '8px 6px', textAlign: 'center' } }, h('div', { style: { fontSize: '12px', color: 'var(--muted)' } }, v), h('div', { style: { fontSize: '20px', fontWeight: 700 } }, s)); }));
+      const pc = h('div', { class: 'g6-tabs', style: { marginTop: '8px' } }, ...V.map((v, i) => { const s = prof[i]; const c = s === '↑' || s === '＋' ? 'var(--bad-soft)' : s === '↓' ? 'var(--blue-soft)' : '#eef3fa'; return h('div', { style: { background: c, borderRadius: '8px', padding: '8px 6px', textAlign: 'center' } }, h('div', { style: { fontSize: '12px', color: 'var(--muted)' } }, v), h('div', { style: { fontSize: '20px', fontWeight: 700 } }, s)); }));
       res.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 14px', marginTop: '10px', background: '#fff' } }, h('b', null, `${code}　${name}（${fmt(n, 0)} 人）`), pc, h('div', { style: { fontSize: '14px', marginTop: '8px' } }, desc), h('span', { class: 'tag amber', style: { marginTop: '6px' } }, '追蹤結果：' + risk)));
       res.append(note(`演算法只給了編號；「${name}」這個名字，是研究者看了上面這排剖析（相對整體偏高 ↑、偏低 ↓）之後取的——就是本節「看群大小 → 看剖析 → 命名」的流程。這個研究在另外三個世代重跑得到相似的群，是很好的分群示範；但後續研究也發現，直接用診斷年齡、BMI 等連續變數預測病程，效果不輸分群（Dennis et al., 2019）。K-Means 一定會給你 K 群，群是不是「真的存在」，要靠外部資料與臨床結果來檢驗。`));
     }

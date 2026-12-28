@@ -76,7 +76,7 @@
       const rows = []; for (let j = 0; j < pts[p]; j++) rows.push(idx++);
       const sides = rows.map(i => st.isTest(p, i)); const mixed = sides.some(x => x) && sides.some(x => !x);
       if (mixed) { const bg = document.createElementNS(NS, 'rect'); Object.entries({ x: p * cw + 1, y: 4, width: cw - 2, height: 112, rx: 4, fill: '#fde8e6' }).forEach(([k, v]) => bg.setAttribute(k, v)); svg.append(bg); }
-      rows.forEach((i, j) => { const c = document.createElementNS(NS, 'circle'); Object.entries({ cx: p * cw + cw / 2, cy: 100 - j * 22, r: 7, fill: sides[j] ? '#d97706' : '#2b6cb0' }).forEach(([k, v]) => c.setAttribute(k, v)); svg.append(c); });
+      rows.forEach((i, j) => { const c = document.createElementNS(NS, 'circle'); Object.entries({ cx: p * cw + cw / 2, cy: 100 - j * 22, r: 7, fill: sides[j] ? '#d97706' : '#2c67b5' }).forEach(([k, v]) => c.setAttribute(k, v)); svg.append(c); });
     }
     return svg;
   }

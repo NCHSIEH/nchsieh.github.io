@@ -5,7 +5,7 @@
   'use strict';
   const { h, s, $, svgBox } = U;
   const C = U.C;
-  const COL = (window.M3 && window.M3.COL) || ['#0d6b67', '#b45309', '#2b6cb0', '#7c3aed', '#c0392b', '#2f7d4f'];
+  const COL = (window.M3 && window.M3.COL) || ['#0e7a84', '#c8561b', '#2c67b5', '#6b49a8', '#bc3838', '#2c7a4b'];
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
@@ -53,7 +53,7 @@
     const box = $('#w-flow10'); if (!box) return;
     const W = 860, H = 470, sv = svgBox(wrap(), W, H), sq = seq();
     const X0 = 16, X1 = 176, X2 = 516, CW = 330, RH = 62, Y0 = 46;
-    T(sv, X1 + CW / 2, 26, '監督式（M2：迴歸、分類）', { a: 'middle', fs: 13, w: 700, c: '#5d6774' });
+    T(sv, X1 + CW / 2, 26, '監督式（M2：迴歸、分類）', { a: 'middle', fs: 13, w: 700, c: '#4a5b75' });
     T(sv, X2 + CW / 2, 26, '非監督式（M3：分群、降維）', { a: 'middle', fs: 13, w: 700, c: C.accent });
     const rows = [
       ['① 清理與遺失值', ['以訓練集統計量補值', '（避免測試集資訊洩漏）'], ['同樣必做：檢驗值先補值', '單位先統一（mg/dL vs mmol/L）'], false],
@@ -62,14 +62,14 @@
       ['④ 評估與落地', ['指標明確：RMSE、R²、', 'AUC、F1、校準曲線'], ['指標只供參考', '看各群能否對應不同處置'], true]];
     const G = rows.map((r, i) => {
       const y = Y0 + i * RH, g0 = s('g', null, sv), g1 = s('g', { opacity: 0 }, sv), g2 = s('g', { opacity: 0 }, sv);
-      R(g0, X0, y, 150, RH - 10, { f: '#f4f1ea', st: 'none' }); T(g0, X0 + 10, y + 31, r[0], { fs: 13, w: 700 });
+      R(g0, X0, y, 150, RH - 10, { f: '#eef3fa', st: 'none' }); T(g0, X0 + 10, y + 31, r[0], { fs: 13, w: 700 });
       R(g1, X1, y, CW, RH - 10, { f: '#fff' }); T(g1, X1 + 12, y + 21, r[1][0], { fs: 12.5 }); T(g1, X1 + 12, y + 40, r[1][1], { fs: 12, c: 'var(--muted)' });
       R(g2, X2, y, CW, RH - 10, { f: r[3] ? '#fdf1e2' : C.soft, st: r[3] ? C.amber : C.accent, sw: r[3] ? 1.6 : 1 });
       T(g2, X2 + 12, y + 21, r[2][0], { fs: 12.5, w: 700, c: r[3] ? C.amber : C.accent }); T(g2, X2 + 12, y + 40, r[2][1], { fs: 12 });
       return [g1, g2];
     });
     const by = Y0 + 4 * RH + 8, gb = s('g', { opacity: 0 }, sv);
-    R(gb, X0, by, W - 2 * X0, 150, { f: '#fbfaf6' });
+    R(gb, X0, by, W - 2 * X0, 150, { f: '#f7faff' });
     T(gb, X0 + 12, by + 22, '指標漂亮，不代表分得對：WDBC 569 例、K = 2', { fs: 13, w: 700 });
     T(gb, X0 + 12, by + 42, '未縮放時 Silhouette 很漂亮，和診斷的一致率反而較低', { fs: 12, c: 'var(--muted)' });
     const bars = [['Silhouette', .70, .34, v => v.toFixed(2)], ['與診斷一致率', .854, .905, v => (v * 100).toFixed(1) + '%']];
@@ -81,7 +81,7 @@
       const t1 = T(gb, bx + 6, y0 + 13, '', { fs: 11.5 }), t2 = T(gb, bx + 6, y0 + bh + 17, '', { fs: 11.5, w: 700, c: C.accent });
       bEls.push([r1, r2, t1, t2, b]);
     });
-    T(gb, bx + bw + 20, by + 82, '灰＝未縮放', { fs: 12, c: '#5d6774' }); T(gb, bx + bw + 20, by + 102, '綠＝Z-Score 後', { fs: 12, c: C.accent, w: 700 });
+    T(gb, bx + bw + 20, by + 82, '灰＝未縮放', { fs: 12, c: '#4a5b75' }); T(gb, bx + bw + 20, by + 102, '綠＝Z-Score 後', { fs: 12, c: C.accent, w: 700 });
     const growBars = next => tween(1100, p => { const e = ease(p); bEls.forEach(([r1, r2, t1, t2, b]) => { const w1 = bw * b[1] * e, w2 = bw * b[2] * e; r1.setAttribute('width', w1); r2.setAttribute('width', w2); t1.setAttribute('x', bx + w1 + 6); t2.setAttribute('x', bx + w2 + 6); t1.textContent = b[3](b[1] * e); t2.textContent = b[3](b[2] * e); }); }, next);
     function play() {
       G.forEach(([a, b]) => { a.setAttribute('opacity', 0); b.setAttribute('opacity', 0); }); gb.setAttribute('opacity', 0);
@@ -108,7 +108,7 @@
     R(sv, 22, 20, 370, 300, { f: '#fff', rx: 0 });
     T(sv, 30, 36, '五個點（歐氏距離、平均連結）', { fs: 12, c: 'var(--muted)' });
     const hullG = s('g', null, sv), linkG = s('g', null, sv), ptG = s('g', null, sv);
-    const dots = PT.map((p, i) => { const c = CI(ptG, sx(p[0]), sy(p[1]), 7, { f: '#5d6774' }); const off = [[-12, 20], [10, -8], [-26, -8], [10, -8], [10, -8]][i]; T(ptG, sx(p[0]) + off[0], sy(p[1]) + off[1], N[i], { fs: 12, w: 700 }); return c; });
+    const dots = PT.map((p, i) => { const c = CI(ptG, sx(p[0]), sy(p[1]), 7, { f: '#4a5b75' }); const off = [[-12, 20], [10, -8], [-26, -8], [10, -8], [10, -8]][i]; T(ptG, sx(p[0]) + off[0], sy(p[1]) + off[1], N[i], { fs: 12, w: 700 }); return c; });
     /* 樹狀圖 */
     const DX0 = 470, DX1 = 830, maxH = 7.5, dy = v => 290 - v * (250 / maxH);
     [0, 2, 4, 6].forEach(t => { L(sv, DX0 - 6, dy(t), DX1, dy(t), { c: '#eee', w: 1 }); T(sv, DX0 - 12, dy(t) + 4, t, { a: 'end', fs: 11 }); });
@@ -128,7 +128,7 @@
       return s('ellipse', { cx: sx(cx), cy: sy(cy), rx: rr * k, ry: rr * k, fill: color, 'fill-opacity': .08, stroke: color, 'stroke-width': 1.6 }, hullG);
     }
     function play() {
-      hullG.innerHTML = ''; linkG.innerHTML = ''; dG.innerHTML = ''; cutG.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('fill', '#5d6774'));
+      hullG.innerHTML = ''; linkG.innerHTML = ''; dG.innerHTML = ''; cutG.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('fill', '#4a5b75'));
       const pp = {}; Object.keys(pos).forEach(key => pp[key] = { ...pos[key] });
       const steps = [next => { st1.textContent = '起點：每個點自成一群（5 群）'; next(); }, 700];
       M.forEach((mg, i) => {
@@ -194,8 +194,8 @@
     const dots = X.map(p => CI(ptG, sx(p[0]), sy(p[1]), 3.6, { f: '#c9ced4' }));
     const RX = 410;
     const st1 = T(sv, RX, 44, '', { fs: 14, w: 700 }), st2 = T(sv, RX, 68, '', { fs: 12.5 }), st3 = T(sv, RX, 90, '', { fs: 12.5, c: 'var(--muted)' });
-    const kp = [['核心點', 'core', C.ink], ['邊界點', 'border', '#5d6774'], ['雜訊點', 'noise', C.bad], ['群數', 'k', C.accent]];
-    const kv = {}; kp.forEach(([lb, key, col], i) => { const x = RX + i * 108; R(sv, x, 116, 98, 58, { f: '#fbfaf6' }); T(sv, x + 10, 136, lb, { fs: 12, c: 'var(--muted)' }); kv[key] = T(sv, x + 10, 162, '0', { fs: 20, w: 700, c: col }); });
+    const kp = [['核心點', 'core', C.ink], ['邊界點', 'border', '#4a5b75'], ['雜訊點', 'noise', C.bad], ['群數', 'k', C.accent]];
+    const kv = {}; kp.forEach(([lb, key, col], i) => { const x = RX + i * 108; R(sv, x, 116, 98, 58, { f: '#f7faff' }); T(sv, x + 10, 136, lb, { fs: 12, c: 'var(--muted)' }); kv[key] = T(sv, x + 10, 162, '0', { fs: 20, w: 700, c: col }); });
     T(sv, RX, 210, `參數：eps = ${EPS}、min_samples = ${MP}（含自己）`, { fs: 12.5, mono: true });
     const lg = s('g', null, sv);
     CI(lg, RX + 8, 240, 5, { f: COL[0], st: C.ink, sw: 1.4 }); T(lg, RX + 20, 244, '核心點：半徑內 ≥ 5 點，可以往外擴張', { fs: 12 });
@@ -253,7 +253,7 @@
     const OX = 210, OY = 215, k = 60;
     const px = (x, y) => [OX + x * k, OY - y * k];
     R(sv, 20, 20, 390, 340, { f: '#fff', rx: 0 });
-    L(sv, 30, OY, 400, OY, { c: '#d7d2c7', w: 1 }); L(sv, OX, 30, OX, 350, { c: '#d7d2c7', w: 1 });
+    L(sv, 30, OY, 400, OY, { c: '#cdd8e8', w: 1 }); L(sv, OX, 30, OX, 350, { c: '#cdd8e8', w: 1 });
     T(sv, 396, OY + 16, '特徵 1 →', { a: 'end', fs: 11, c: 'var(--muted)' }); T(sv, OX + 6, 40, '特徵 2 ↑', { fs: 11, c: 'var(--muted)' });
     const axG = s('g', null, sv), prG = s('g', null, sv), ptG = s('g', null, sv);
     const muDot = CI(sv, 0, 0, 5, { f: 'none', st: C.amber, sw: 2, op: 0 });
@@ -263,7 +263,7 @@
     /* 右側：步驟與一維結果 */
     const RX = 440;
     const stepT = [['① 原始資料', '兩個特徵高度相關，點呈斜向分布'], ['② 置中、找主成分方向', 'PC1＝投影後變異最大的方向；PC2 與它垂直'], ['③ 投影到 PC1', '每個點沿垂線落到 PC1 上，二維變一維']];
-    const stG = stepT.map((t, i) => { const g = s('g', { opacity: .3 }, sv); R(g, RX, 24 + i * 58, 400, 50, { f: '#fbfaf6' }); T(g, RX + 12, 45 + i * 58, t[0], { fs: 13.5, w: 700 }); T(g, RX + 12, 65 + i * 58, t[1], { fs: 12 }); return g; });
+    const stG = stepT.map((t, i) => { const g = s('g', { opacity: .3 }, sv); R(g, RX, 24 + i * 58, 400, 50, { f: '#f7faff' }); T(g, RX + 12, 45 + i * 58, t[0], { fs: 13.5, w: 700 }); T(g, RX + 12, 65 + i * 58, t[1], { fs: 12 }); return g; });
     const oneD = s('g', { opacity: 0 }, sv), ly = 230, lx0 = RX + 20, lx1 = RX + 380, lsc = v => (lx0 + lx1) / 2 + v * 80;
     L(oneD, lx0, ly, lx1, ly, { c: C.bad, w: 2 }); [-2, -1, 0, 1, 2].forEach(t => { L(oneD, lsc(t), ly - 4, lsc(t), ly + 4, { c: C.bad, w: 1 }); T(oneD, lsc(t), ly + 18, t, { a: 'middle', fs: 11 }); });
     T(oneD, lx1, ly - 12, 'PC1 分數 →', { a: 'end', fs: 11, c: C.bad });

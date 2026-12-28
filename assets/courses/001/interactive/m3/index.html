@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M3 非監督式學習：分群與降維 · 互動學習</title>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=db41fa6447">
 <style>@media(max-width:640px){[id^="w-"]>div{min-width:0;max-width:100%;overflow-x:auto} [id^="w-"] :is(.grid2,.grid3,.row)>*{min-width:0;overflow-wrap:anywhere} [id^="w-"] input{max-width:100%}}</style>
-<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/course.css?v=810cbd820b">
+<link rel="stylesheet" href="../assets/course2.css?v=ad41216964">
 </head>
 <body>
 <div class="topbar"><div class="in">
@@ -48,7 +49,7 @@
   </header>
 
   <section class="part" data-part-number="01" style="--chapter:#6b49a8" data-group="課堂必講・基礎" id="p01" data-t="非監督式學習 101">
-    <div class="ph"><span class="num">01</span><div><h2>非監督式學習 101</h2><div class="en">UNSUPERVISED LEARNING BASICS</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part01.webp)" aria-hidden="true"></div><span class="num">01</span><div><h2>非監督式學習 101</h2><div class="en">UNSUPERVISED LEARNING BASICS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 5–7 頁（PART 01）</p>
     <p class="ask">同一批病人，依照就醫頻率和依照疾病特徵分群，會得到相同的結果嗎？</p>
     <p class="one">監督式問「這一筆會怎樣」，非監督式問「這一堆裡面有什麼結構」。因為沒有答案可以對，最後一定要加上人的專業判斷。</p>
@@ -64,15 +65,15 @@
   </section>
 
   <section class="part" data-part-number="02" style="--chapter:#0e7a84" id="workflow" data-t="完整流程回顧">
-    <div class="ph"><span class="num">02</span><div><h2>完整流程回顧</h2><div class="en">THE FULL WORKFLOW</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part02.webp)" aria-hidden="true"></div><span class="num">02</span><div><h2>完整流程回顧</h2><div class="en">THE FULL WORKFLOW</div></div></div>
     <p class="ai">對應講義 M3：第 9–10 頁（PART 02）</p>
     <p class="ask">沒有答案欄可以對照，怎麼檢查分群結果是否可靠？</p>
     <div class="concept"><div><b>① 界定問題</b>先說明分群後要採取什麼行動，再決定一列代表誰。</div><div><b>② 準備資料</b>選擇特徵、處理缺值並縮放。若要評估新資料，只用訓練集估計參數。</div><div><b>③ 驗證與追蹤</b>換起點、抽樣重跑，檢查群組是否穩定。上線後持續追蹤群組變化。</div></div>
-    <div class="wd"><div class="wh"><h3>非監督式的流程差在哪：四個環節，三個改寫</h3><span class="tag blue">講義第 10 頁</span><span class="tag amber">動畫</span></div><p class="hint">監督式與非監督式並排走一遍；橘色是沒有答案欄之後要換做法的環節。</p><div id="w-flow10"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>非監督式的流程差在哪：四個環節，三個改寫</h3><span class="tag blue">講義第 10 頁</span><span class="tag amber">動畫</span></div><p class="hint">監督式與非監督式並排走一遍；橘色是沒有答案欄之後要換做法的環節。</p><div id="w-flow10"></div></div>
     <div class="wd"><div class="wh"><h3>沒有 y 可對答案：用穩定性檢驗取代測試集</h3><span class="tag blue">講義第 10 頁・瀏覽器即時執行</span></div><p class="hint">同一份資料跑 6 次 K-Means（換起點或抽 80% 子樣本），看分出來的群一不一致。再切到「其實沒有群」的資料試試。</p><div id="w-stab3"></div></div>
   </section>
   <section class="part" data-part-number="03" style="--chapter:#bf541d" id="p02" data-t="前處理：縮放是必要的">
-    <div class="ph"><span class="num">03</span><div><h2>前處理：縮放是必要的</h2><div class="en">SCALING IS NOT OPTIONAL</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part03.webp)" aria-hidden="true"></div><span class="num">03</span><div><h2>前處理：縮放是必要的</h2><div class="en">SCALING IS NOT OPTIONAL</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 12–13 頁（PART 03）</p>
     <p class="ask">把年收入從元換成萬元，哪些顧客會換群？</p>
     <p class="one">監督式學習要不要縮放，看演算法。非監督式的多數方法靠距離運作，不縮放，結果就只反映數字最大的那一欄。</p>
@@ -81,30 +82,30 @@
       <div><b>② 類別欄位怎麼處理</b>K-Means 只吃數值；二元用 0/1，多類別用 One-Hot（但會拉高維度）</div>
       <div><b>③ 用哪一種縮放</b>Z-Score 是預設；Min-Max 需要固定範圍時用，但離群值會壓縮其他點</div>
     </div>
-    <div class="wd"><div class="wh"><h3>縮放如何改變分群結果</h3><span class="tag amber">互動</span></div><p class="hint">作業一任務 4 的核心：比較未縮放與 Z-Score 後的 K-Means（K=3）。</p><div id="w-scale"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>縮放如何改變分群結果</h3><span class="tag amber">動畫</span></div><p class="hint">作業一任務 4 的核心：比較未縮放與 Z-Score 後的 K-Means（K=3）。</p><div id="w-scale"></div></div>
     <div class="wd"><div class="wh"><h3>分群前的三個前處理決策</h3><span class="tag blue">講義第 13 頁</span></div><div id="w-prep3"></div></div>
 
   </section>
 
   <section class="part" data-part-number="04" style="--chapter:#2c67b5" data-group="分群方法與解讀" id="p03" data-t="K-Means 手算">
-    <div class="ph"><span class="num">04</span><div><h2>K-Means：手算到收斂</h2><div class="en">K-MEANS · 指派 → 更新中心 → 重複</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part04.webp)" aria-hidden="true"></div><span class="num">04</span><div><h2>K-Means：手算到收斂</h2><div class="en">K-MEANS · 指派 → 更新中心 → 重複</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 15–18 頁（PART 04）</p>
     <p class="ask">六位病人分成兩群。更新中心後，誰會改變歸屬？</p>
     <p class="one">K-Means 只反覆做兩件事：每點歸給最近的中心、中心移到該群的平均位置。一定會停，但不一定停在最好的答案。</p>
-    <div class="wd"><div class="wh"><h3>六位病人、K = 2</h3><span class="tag amber">核心互動</span></div><p class="hint">按「下一步」逐步執行；也可以換起始中心，看結果會不會不同。</p><div id="w-hand"></div></div>
-    <div class="wd"><div class="wh"><h3>在 180 筆資料上一步步跑</h3><span class="tag amber">互動</span></div><div id="w-steps"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>六位病人、K = 2</h3><span class="tag amber">核心互動</span><span class="tag amber">動畫</span></div><p class="hint">按「播放」看完整過程，或按「下一步」逐步執行；也可以換起始中心，看結果會不會不同。</p><div id="w-hand"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>在 180 筆資料上一步步跑</h3><span class="tag amber">動畫</span></div><div id="w-steps"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=C1">C1 K-Means 分群</a>、<a href="../lab/exp.html?id=C10">C10 K-Medoids 分群</a>、<a href="../lab/exp.html?id=C11">C11 K-Means++ 與模糊分群 FCM</a></p>
     <!--/lab-sec-->
   </section>
 
   <section class="part" data-part-number="05" style="--chapter:#2c7a4b" id="p04" data-t="怎麼決定 K">
-    <div class="ph"><span class="num">05</span><div><h2>怎麼決定 K</h2><div class="en">ELBOW · SILHOUETTE · 實際用途</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part05.webp)" aria-hidden="true"></div><span class="num">05</span><div><h2>怎麼決定 K</h2><div class="en">ELBOW · SILHOUETTE · 實際用途</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 20–24 頁（PART 05）</p>
     <p class="ask">增加群數通常能讓組內平方和下降，為什麼不一直增加 K？</p>
     <p class="one">沒有唯一正確答案，但有三個判準：手肘看趨勢、Silhouette 看品質，最後看每一群用不用得上。</p>
     <div class="wd"><div class="wh"><h3>手肘法、Silhouette 與 Davies-Bouldin</h3><span class="tag amber">核心互動</span></div><p class="hint">點選 K，看分群結果與每一點的 Silhouette。</p><div id="w-k"></div></div>
-    <div class="wd"><div class="wh"><h3>手算一個點的 Silhouette</h3></div><div id="w-sil"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>手算一個點的 Silhouette</h3><span class="tag amber">動畫</span></div><div id="w-sil"></div></div>
     <div class="wd"><div class="wh"><h3>真實資料的手肘沒那麼明顯</h3><span class="tag blue">600 位社區長者資料集</span></div><p class="hint">9 個健康欄位、四種型態彼此重疊。從 K = 2 算到 8，看手肘法與 Silhouette 會不會給你明確答案。</p><div id="w-elbow"></div></div>
     <div id="q04"></div>
     <!--lab-sec-->
@@ -113,12 +114,12 @@
   </section>
 
   <section class="part" data-part-number="06" style="--chapter:#0e7a84" id="p05" data-t="階層式分群">
-    <div class="ph"><span class="num">06</span><div><h2>階層式分群</h2><div class="en">HIERARCHICAL CLUSTERING · 樹狀圖</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part06.webp)" aria-hidden="true"></div><span class="num">06</span><div><h2>階層式分群</h2><div class="en">HIERARCHICAL CLUSTERING · 樹狀圖</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 26–29 頁（PART 06）</p>
     <p class="ask">在樹狀圖的不同高度畫一條水平線，會切出幾群？</p>
     <p class="one">不必事先決定群數：它把每一種群數都算好，讓你事後再決定切在哪裡。合併距離突然變大的地方，就是最自然的切點。</p>
     <div class="wd"><div class="wh"><h3>五個點的樹狀圖</h3><span class="tag amber">核心互動</span></div><p class="hint">換連結方式看樹怎麼變；拖動切線決定群數。</p><div id="w-dendro"></div></div>
-    <div class="wd"><div class="wh"><h3>一步步合併，樹狀圖同步長高</h3><span class="tag blue">講義第 26–27 頁</span><span class="tag amber">動畫</span></div><p class="hint">左圖每合併一次，右邊就長出一根「門」；門的高度＝合併距離。</p><div id="w-agglo"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>一步步合併，樹狀圖同步長高</h3><span class="tag blue">講義第 26–27 頁</span><span class="tag amber">動畫</span></div><p class="hint">左圖每合併一次，右邊就長出一根「門」；門的高度＝合併距離。</p><div id="w-agglo"></div></div>
     <div class="wd"><div class="wh"><h3>「兩群有多遠」的三種定義，與合併順序的距離跳躍</h3><span class="tag blue">講義第 27–28 頁</span></div><p class="hint">切換三種連結方式，看用哪一對點的距離代表兩群；下方看合併距離在哪一步突然跳大。</p><div id="w-link"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=C2">C2 階層式分群</a></p>
@@ -126,12 +127,12 @@
   </section>
 
   <section class="part" data-part-number="07" style="--chapter:#6b49a8" id="p06" data-t="DBSCAN">
-    <div class="ph"><span class="num">07</span><div><h2>DBSCAN 密度式分群</h2><div class="en">DENSITY-BASED CLUSTERING · 核心點、邊界點、雜訊</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part07.webp)" aria-hidden="true"></div><span class="num">07</span><div><h2>DBSCAN 密度式分群</h2><div class="en">DENSITY-BASED CLUSTERING · 核心點、邊界點、雜訊</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 31–34 頁（PART 07）</p>
     <p class="ask">調大鄰域半徑，原本的雜訊點會在什麼時候加入群組？</p>
     <p class="one">前面兩種方法比較適合一團一團的群；DBSCAN 換一個問法：哪裡的點特別密集？不必指定群數，還會自動標出雜訊。</p>
     <div class="wd"><div class="wh"><h3>調 eps 與 min_samples</h3><span class="tag blue">講義第 33 頁</span><span class="tag amber">核心互動</span></div><p class="hint">預設是講義第 33 頁的資料：按三個 eps 按鈕，就能重現 57、13、1 個雜訊點。也可以切到練習資料自己試。</p><div id="w-db"></div></div>
-    <div class="wd"><div class="wh"><h3>DBSCAN 怎麼長出群：核心點 → 往外擴張 → 剩下的是雜訊</h3><span class="tag blue">講義第 31 頁</span><span class="tag amber">動畫</span></div><p class="hint">eps = 0.7、min_samples = 5。預設是講義第 31 頁的資料：核心 119、邊界 6、雜訊 7。</p><div id="w-dbgrow"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>DBSCAN 怎麼長出群：核心點 → 往外擴張 → 剩下的是雜訊</h3><span class="tag blue">講義第 31 頁</span><span class="tag amber">動畫</span></div><p class="hint">eps = 0.7、min_samples = 5。預設是講義第 31 頁的資料：核心 119、邊界 6、雜訊 7。</p><div id="w-dbgrow"></div></div>
     <div class="wd"><div class="wh"><h3>不再亂猜 eps：k-距離圖找膝點</h3><span class="tag blue">講義第 32 頁・瀏覽器即時執行</span></div><p class="hint">拖 eps 或直接點左圖曲線上的高度，右圖即時重跑 DBSCAN。按「設到膝點」看建議值。</p><div id="w-kdist"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=C3">C3 DBSCAN</a></p>
@@ -139,7 +140,7 @@
   </section>
 
   <section class="part" data-part-number="08" style="--chapter:#bc3838" id="p07" data-t="三種演算法的形狀能力">
-    <div class="ph"><span class="num">08</span><div><h2>三種演算法的形狀能力</h2><div class="en">SAME DATA, DIFFERENT RESULTS</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part08.webp)" aria-hidden="true"></div><span class="num">08</span><div><h2>三種演算法的形狀能力</h2><div class="en">SAME DATA, DIFFERENT RESULTS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 36–37 頁（PART 08）</p>
     <p class="ask">遇到兩個交錯的月牙形群組，哪種方法能沿著形狀分開它們？</p>
     <p class="one">形狀決定演算法。先畫散布圖看資料長什麼樣，再決定用誰。</p>
@@ -151,7 +152,7 @@
   </section>
 
   <section class="part" data-part-number="09" style="--chapter:#906212" id="p08" data-t="分群結果怎麼解讀">
-    <div class="ph"><span class="num">09</span><div><h2>分群結果怎麼解讀</h2><div class="en">CLUSTER PROFILING · 命名與行動</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part09.webp)" aria-hidden="true"></div><span class="num">09</span><div><h2>分群結果怎麼解讀</h2><div class="en">CLUSTER PROFILING · 命名與行動</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 39–44 頁（PART 09）</p>
     <p class="ask">如果兩群人需要完全相同的服務，還有必要分開嗎？</p>
     <p class="one">跑出群組只是一半的工作。還要說得出「每一群是誰」，以及「該為他們做什麼」。</p>
@@ -170,23 +171,23 @@
   </section>
 
   <section class="part" data-part-number="10" style="--chapter:#bc3838" data-group="異常偵測與降維" id="p09" data-t="異常偵測">
-    <div class="ph"><span class="num">10</span><div><h2>異常偵測</h2><div class="en">ANOMALY DETECTION · 統計、距離、Isolation Forest</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part10.webp)" aria-hidden="true"></div><span class="num">10</span><div><h2>異常偵測</h2><div class="en">ANOMALY DETECTION · 統計、距離、Isolation Forest</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 46–49 頁（PART 10）</p>
     <p class="ask">一筆紀錄遠離其他資料點，你會先查資料品質，還是把它列為特殊個案？</p>
     <p class="one">換一個問法：不是「這些點怎麼分群」，而是「哪些點不像其他人」。沒有標籤可對，驗證只能靠領域專家。</p>
     <div class="wd"><div class="wh"><h3>三種取徑標出的點</h3><span class="tag amber">互動</span></div><div id="w-anom"></div></div>
-    <div class="wd"><div class="wh"><h3>Isolation Forest：要切幾刀才孤立？</h3><span class="tag amber">互動</span></div><p class="hint">點任一個資料點，看隨機切幾刀能把它單獨隔離出來。</p><div id="w-iso"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>Isolation Forest：要切幾刀才孤立？</h3><span class="tag amber">動畫</span></div><p class="hint">點任一個資料點，看隨機切幾刀能把它單獨隔離出來。</p><div id="w-iso"></div></div>
     <div class="note warn"><b>醫療場域三個提醒：</b>① 異常 ≠ 錯誤——血壓 0 是錯誤，血壓 210 是真實的高危個案　② 污染比例設 5% 就會標出 5%，不管實際有幾個——要從領域知識設定　③ 標出前 20 名最異常的個案，請臨床人員判斷有幾個是真的。</div>
     <div class="wd"><div class="wh"><h3>異常偵測在醫療場域的三個提醒</h3><span class="tag blue">講義第 49 頁</span></div><div id="w-anom3"></div></div>
   </section>
 
   <section class="part" data-part-number="11" style="--chapter:#2c67b5" id="p10" data-t="降維與 PCA">
-    <div class="ph"><span class="num">11</span><div><h2>降維與主成分分析</h2><div class="en">DIMENSIONALITY REDUCTION · PCA</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part11.webp)" aria-hidden="true"></div><span class="num">11</span><div><h2>降維與主成分分析</h2><div class="en">DIMENSIONALITY REDUCTION · PCA</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 51–56 頁（PART 11 前段）</p>
     <p class="ask">把資料投影到一條直線上，哪個方向能保留最多變異？</p>
     <p class="one">PCA 不是「刪掉欄位」，而是「換一組座標軸」，再丟掉變異小的那些軸。為什麼要降維：欄位太多時畫不出來、內容重複、距離失去意義。</p>
     <div class="wd"><div class="wh"><h3>自己轉座標軸，找變異最大的方向</h3><span class="tag amber">核心互動</span></div><p class="hint">轉動投影方向，看投影後的變異多大；再按「PCA 最佳解」。</p><div id="w-pca"></div></div>
-    <div class="wd"><div class="wh"><h3>PCA 三步驟動畫：置中 → 找主成分 → 投影</h3><span class="tag blue">講義第 53 頁</span><span class="tag amber">動畫</span></div><p class="hint">講義第 53 頁的 8 個點：搬到原點、轉出 PC1、投影成一維。</p><div id="w-pcaanim"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>PCA 三步驟動畫：置中 → 找主成分 → 投影</h3><span class="tag blue">講義第 53 頁</span><span class="tag amber">動畫</span></div><p class="hint">講義第 53 頁的 8 個點：搬到原點、轉出 PC1、投影成一維。</p><div id="w-pcaanim"></div></div>
     <div class="wd"><div class="wh"><h3>PCA 手算五步：從共變異數矩陣到解釋變異</h3><span class="tag blue">講義第 54 頁</span></div><p class="hint">按「下一步」，看置中、共變異數、特徵值、特徵向量、投影一步步算出來。</p><div id="w-pcahand"></div></div>
     <div class="wd"><div class="wh"><h3>要保留幾個主成分</h3><span class="tag amber">互動</span></div><div id="w-scree"></div></div>
     <div class="wd"><div class="wh"><h3>讀懂主成分：載荷與雙標圖</h3><span class="tag blue">600 位社區長者資料集</span></div><p class="hint">主成分沒有名字——看它由哪些欄位組成，再替它取名。切換 PC1／PC2，再用「對答案」看四種型態落在哪裡。</p><div id="w-loading"></div></div>
@@ -198,7 +199,7 @@
   </section>
 
   <section class="part" data-part-number="11" style="--chapter:#2c67b5" id="p11" data-t="降維＋分群">
-    <div class="ph"><span class="num">11</span><div><h2>降維＋分群的實務組合</h2><div class="en">PCA · t-SNE · 先看見，再切開</div></div></div>
+    <div class="ph noart"><span class="num">11</span><div><h2>降維＋分群的實務組合</h2><div class="en">PCA · t-SNE · 先看見，再切開</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 57–58 頁（PART 11 後段）</p>
     <p class="ask">降到二維後看起來分開的群，在原始空間也分得開嗎？</p>
     <p class="one">降維是為了「看見」，分群才是「切開」。分群可在原始高維空間做，降維圖只是用來檢視。</p>
@@ -210,7 +211,7 @@
   </section>
 
   <section class="part" data-part-number="12" style="--chapter:#0e7a84" data-group="實作與作業" id="p12" data-t="AI Studio 實作">
-    <div class="ph"><span class="num">12</span><div><h2>AI Studio 實作</h2><div class="en">CUSTOMER CREDIT RISK · HR CHURN 降維</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part12.webp)" aria-hidden="true"></div><span class="num">12</span><div><h2>AI Studio 實作</h2><div class="en">CUSTOMER CREDIT RISK · HR CHURN 降維</div></div></div>
     <p><a href="../rmp.html?m=M3" class="btn">查詢 M3 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="./M3_AI_Studio.zip" download>下載 M3 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M3_Data.zip">下載 M3 實作資料（ZIP）</a></p>
     <p>　含 12 個流程檔與資料對照表。請解壓兩個 ZIP，依對照表設定資料讀取位置。</p>
@@ -221,7 +222,7 @@
   </section>
 
   <section class="part" data-part-number="13" style="--chapter:#bf541d" id="p13" data-t="作業一：顧客分群">
-    <div class="ph"><span class="num">13</span><div><h2>作業一：顧客分群分析</h2><div class="en">TAKE-HOME · 第 9 週上課前繳交 · 佔學期成績 15%</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part13.webp)" aria-hidden="true"></div><span class="num">13</span><div><h2>作業一：顧客分群分析</h2><div class="en">TAKE-HOME · 第 9 週上課前繳交 · 佔學期成績 15%</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 65–69 頁（PART 13）</p>
     <p class="ask">如果只能向行銷團隊展示一張圖，你會用什麼證據支持選定的群數？</p>
     <p class="one">Mall Customer Segmentation（Kaggle，200 筆）或你貫穿主線的資料（公開或模擬、欄位 ≥ 4）。PDF 報告 6–10 頁＋ .rmp。</p>
@@ -231,7 +232,7 @@
   </section>
 
   <section class="part" data-part-number="回顧" style="--chapter:#4a5b75" id="p14" data-t="術語、測驗與回顧">
-    <div class="ph"><span class="num">回顧</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
+    <div class="ph noart"><span class="num">回顧</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 70、76–81 頁（術語對照、自評回顧與參考文獻）</p>
     <p class="ask">先說出三種分群方法各適合的資料形狀，再翻卡自測。</p>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
@@ -240,9 +241,11 @@
   </section>
 </main>
 </div>
-<script src="../assets/common.js?v=m0rev2"></script>
-<script src="../assets/case.js"></script>
-<script src="../assets/ml.js"></script>
+<script src="../assets/common.js?v=766000d15b"></script>
+<script src="../assets/theme2027.js?v=6185462b9a"></script>
+<script src="../assets/motion.js?v=4872bc1a8b"></script>
+<script src="../assets/case.js?v=add8255ff8"></script>
+<script src="../assets/ml.js?v=2933267844"></script>
 <script>
 if(!U.Store.get('m3:workflow-v1')){
   const done=new Set(U.Store.get('m3:done',[]))
@@ -251,15 +254,16 @@ if(!U.Store.get('m3:workflow-v1')){
   U.Store.set('m3:workflow-v1',true)
 }
 </script>
-<script src="m3a.js?v=rev3-c72d14df58"></script>
-<script src="m3b.js?v=rev3-0435a9ba9b"></script>
-<script src="m3c.js?v=rev3-1aca24498a"></script>
+<script src="m3a.js?v=42948f587f"></script>
+<script src="m3b.js?v=2f3bf60dac"></script>
+<script src="m3c.js?v=3aba232f4c"></script>
 <script src="m3case.js?v=a573a1cf08"></script>
 <script src="m3f.js?v=988416e806"></script>
-<script src="m3e.js?v=rev3-c75dfd46d5"></script>
-<script src="m3g.js?v=c498e5b258"></script>
-<script src="m3h.js?v=dc1ff8b0c7"></script>
-<script src="../assets/course-nav.js"></script>
-<script src="cover.js"></script>
+<script src="m3e.js?v=58d5ad07b2"></script>
+<script src="m3g.js?v=225cd09e0d"></script>
+<script src="m3h.js?v=9235a796fa"></script>
+<script src="m3i.js?v=2ed632c92f"></script>
+<script src="../assets/course-nav.js?v=07c35d554f"></script>
+<script src="cover.js?v=cdf5f7c1d3"></script>
 </body>
 </html>

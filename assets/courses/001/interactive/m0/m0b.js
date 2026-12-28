@@ -1,7 +1,7 @@
 /* M0 互動頁 B */
 (function () {
   'use strict';
-  const cap = (el, px) => { el.style.maxWidth = px + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
+  const cap = (el, px) => { el.style.maxWidth = Math.round(px * 1.2) + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
   const { h, $, S, fmt, C, rng, randn, Store, seg, slider, check, sorter } = U;
 
   // ================= P07 六步驟 =================
@@ -16,31 +16,11 @@
   })();
 
   // ================= P07 補值與切分 =================
-  (function () {
-    const D = [['P01', 98, '訓練'], ['P02', 105, '訓練'], ['P03', 112, '訓練'], ['P04', null, '訓練'], ['P05', 120, '訓練'], ['P06', 101, '訓練'], ['P07', 130, '訓練'], ['P08', 180, '測試'], ['P09', null, '測試'], ['P10', 165, '測試']];
-    const orig = JSON.parse(JSON.stringify(D)); const out = h('div');
-    function draw() { out.innerHTML = '';
-      const known = D.filter(d => d[1] != null), tr = known.filter(d => d[2] === '訓練'), te = known.filter(d => d[2] === '測試');
-      const wrong = known.length ? S.mean(known.map(d => d[1])) : NaN;
-      const right = tr.length ? S.mean(tr.map(d => d[1])) : NaN;
-      const teMean = te.length ? S.mean(te.map(d => d[1])) : NaN;
-      const t = h('table', { class: 'dt' }, h('tr', null, ['病人', '血糖', '分組', '✗ 先補再切', '✓ 先切再補'].map(c => h('th', null, c))), D.map((d, i) => { const inp = h('input', { type: 'text', value: d[1] == null ? '' : d[1], placeholder: '?', style: { width: '60px' } }); inp.onchange = () => { const v = inp.value.trim(); D[i][1] = v === '' || isNaN(+v) ? null : +v; draw(); }; const gb = h('button', { class: 'btn sm' + (d[2] === '測試' ? ' on' : '') }, d[2]); gb.onclick = () => { D[i][2] = d[2] === '訓練' ? '測試' : '訓練'; draw(); }; return h('tr', null, h('td', null, d[0]), h('td', null, inp), h('td', null, gb), h('td', { class: d[1] == null ? 'hl num' : 'num' }, d[1] == null ? fmt(wrong, 1) : ''), h('td', { class: d[1] == null ? 'ok num' : 'num' }, d[1] == null ? fmt(right, 1) : '')); }));
-      const rs = h('button', { class: 'btn sm' }, '還原講義數字'); rs.onclick = () => { orig.forEach((o, i) => D[i] = o.slice()); draw(); };
-      const emptyWarn = !tr.length ? h('div', { class: 'note warn', style: { fontSize: '14px' } }, '訓練集目前沒有有值的資料，無法計算訓練平均。請至少保留 1 筆有值的「訓練」列。') : '';
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, rs), h('div', { class: 'grid2' }, h('div', { class: 'tscroll' }, t), h('div', null,
-        emptyWarn,
-        h('div', { class: 'note bad', style: { fontSize: '14px' } }, h('b', null, '✗ 先補值、再切分：'), known.length ? `用全部 ${known.length} 筆有值的平均 ${S.sum(known.map(d => d[1]))} ÷ ${known.length} = ${fmt(wrong, 1)}——偷用了測試集${te.length ? `（測試平均 ${fmt(teMean, 1)}）` : ''}的資訊。` : '目前沒有有效數值。'),
-        h('div', { class: 'note', style: { fontSize: '14px' } }, h('b', null, '✓ 先切分、再補值：'), tr.length ? `只用訓練集 ${tr.length} 筆：${S.sum(tr.map(d => d[1]))} ÷ ${tr.length} = ${fmt(right, 1)}；測試集的缺值也補這個數字。` : '需至少 1 筆訓練集數值。'),
-        h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '補值差異（偷看到的量）'), h('div', { class: 'v bad' }, tr.length && known.length ? fmt(Math.abs(wrong - right), 1) + ' mg/dL' : '—'))),
-        h('p', { class: 'ai' }, 'AI Studio：Replace Missing Values 的 pre 埠輸出補值模型，用 Apply Model 套到測試集（M1 實作）。'))));
-    }
-    $('#w-impute').append(out); draw();
-  })();
 
   // ================= P07 時間分配 =================
   (function () {
     const Y = [['2020', 45, 34], ['2022', 37.8, 26.4]]; const box = $('#w-time');
-    Y.forEach(([y, a, b]) => box.append(h('div', { style: { display: 'grid', gridTemplateColumns: '50px 1fr', gap: '10px', alignItems: 'center', margin: '6px 0' } }, h('b', null, y), h('div', { style: { display: 'flex', height: '28px', borderRadius: '6px', overflow: 'hidden', fontSize: '12.5px', color: '#fff' } }, h('div', { style: { width: a + '%', background: C.amber, display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `資料準備 ${a}%`), h('div', { style: { width: b + '%', background: C.accent, display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `模型相關 ${b}%`), h('div', { style: { flex: 1, background: '#c9cfd6', color: '#1c2430', display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `溝通與其他 ${fmt(100 - a - b, 1)}%`)))));
+    Y.forEach(([y, a, b]) => box.append(h('div', { style: { display: 'grid', gridTemplateColumns: '50px 1fr', gap: '10px', alignItems: 'center', margin: '6px 0' } }, h('b', null, y), h('div', { style: { display: 'flex', height: '28px', borderRadius: '6px', overflow: 'hidden', fontSize: '12.5px', color: '#fff' } }, h('div', { style: { width: a + '%', background: C.amber, display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `資料準備 ${a}%`), h('div', { style: { width: b + '%', background: C.accent, display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `模型相關 ${b}%`), h('div', { style: { flex: 1, background: '#c9cfd6', color: '#14274a', display: 'flex', alignItems: 'center', paddingLeft: '8px' } }, `溝通與其他 ${fmt(100 - a - b, 1)}%`)))));
     box.append(h('div', { class: 'kpi', style: { margin: '10px 0 6px' } },
       h('div', null, h('div', { class: 'k' }, '第 7 屆報告（2025/1）'), h('div', { class: 'v good' }, '67%'), h('div', { class: 'k' }, '已用 AI 輔助清理、繪圖與分析')),
       h('div', null, h('div', { class: 'k' }, '第 8 屆公開摘要'), h('div', { class: 'v bad' }, '78%'), h('div', { class: 'k' }, '組織缺乏策略性 AI 部署規劃'))));
@@ -81,42 +61,11 @@
   function ols(P) { const mx = S.mean(P.map(p => p.w)), my = S.mean(P.map(p => p.y)); let n = 0, d = 0; P.forEach(p => { n += (p.w - mx) * (p.y - my); d += (p.w - mx) ** 2; }); const b = n / d; return { a: my - b * mx, b }; }
   const rmse = (P, a, b) => Math.sqrt(S.mean(P.map(p => (p.y - (a + b * p.w)) ** 2)));
   const r2 = (P, a, b) => { const my = S.mean(P.map(p => p.y)); return 1 - S.sum(P.map(p => (p.y - (a + b * p.w)) ** 2)) / S.sum(P.map(p => (p.y - my) ** 2)); };
+  window.M0 = Object.assign(window.M0 || {}, { MPG, ols, rmse, r2 });
 
   // ================= P09 畫線 =================
-  (function () {
-    let a = 38, b = -4, showRes = false, showBest = false; const best = ols(MPG); const out = h('div');
-    function draw() { out.innerHTML = '';
-      const ch = h('div'); U.scatter(ch, MPG.map(p => ({ x: p.w, y: p.y, c: C.gray, r: 2.8 })), { w: 460, h: 320, xmin: 1.4, xmax: 5.3, ymin: 0, ymax: 45, xlabel: '車重（千磅）', ylabel: '每加侖里程 mpg',
-        under: [(sv, x, y) => { if (showRes) MPG.forEach(p => U.s('line', { x1: x(p.w), x2: x(p.w), y1: y(p.y), y2: y(a + b * p.w), stroke: C.amber, 'stroke-opacity': .5 }, sv)); }],
-        over: [(sv, x, y) => { U.s('line', { x1: x(1.4), y1: y(a + b * 1.4), x2: x(5.3), y2: y(a + b * 5.3), stroke: C.bad, 'stroke-width': 2.5 }, sv); if (showBest) U.s('line', { x1: x(1.4), y1: y(best.a + best.b * 1.4), x2: x(5.3), y2: y(best.a + best.b * 5.3), stroke: C.accent, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, sv); }] });
-      const my = rmse(MPG, a, b), bb = rmse(MPG, best.a, best.b), diff = my - bb;
-      const fit = h('button', { class: 'btn sm ' + (showBest ? 'on' : 'primary') }, showBest ? '隱藏最佳解' : '顯示最小平方法'); fit.onclick = () => { showBest = !showBest; draw(); };
-      const snap = h('button', { class: 'btn sm' }, '把我的線移到最佳解'); snap.onclick = () => { a = +best.a.toFixed(1); b = +best.b.toFixed(2); draw(); };
-      const rst = h('button', { class: 'btn sm' }, '↺ 重設'); rst.onclick = () => { a = 38; b = -4; showBest = false; draw(); };
-      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('截距', 25, 60, .1, () => a, v => a = v, draw, v => (+v).toFixed(1)), slider('斜率', -12, 0, .05, () => b, v => b = v, draw, v => (+v).toFixed(2)), check('顯示殘差', () => showRes, v => showRes = v, draw), fit, showBest ? snap : '', rst),
-        h('div', { class: 'grid2' }, cap(ch, 480), h('div', null,
-          h('div', { class: 'note', style: { fontSize: '15px', fontFamily: 'var(--mono)' } }, `我的模型：mpg = ${a.toFixed(1)} ${b < 0 ? '−' : '+'} ${Math.abs(b).toFixed(2)} × 車重`),
-          h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '我的 RMSE'), h('div', { class: 'v ' + (diff < .15 ? 'good' : '') }, fmt(my, 2))), h('div', null, h('div', { class: 'k' }, '我的 R²'), h('div', { class: 'v' }, fmt(r2(MPG, a, b), 3))), showBest ? h('div', null, h('div', { class: 'k' }, '最佳解 RMSE'), h('div', { class: 'v good' }, fmt(bb, 2))) : h('div', null, h('div', { class: 'k' }, '距最佳解差距'), h('div', { class: 'v ' + (diff < .15 ? 'good' : '') }, diff < .05 ? '幾乎完美！' : '+' + fmt(diff, 2)))),
-          showBest ? h('div', { class: 'note', style: { fontSize: '14px' } }, `最小平方法：mpg = ${best.a.toFixed(1)} − ${Math.abs(best.b).toFixed(2)} × 車重，R² = ${fmt(r2(MPG, best.a, best.b), 2)}。斜率的意思：車重每多 1 千磅，每加侖少跑約 ${Math.abs(best.b).toFixed(1)} 英里。Linear Regression 就是在找「殘差平方和最小」的那條線。`) : h('div', { class: 'note warn', style: { fontSize: '14px' } }, 'RMSE＝預測誤差的典型大小（單位同 mpg）。R²＝模型解釋了多少變異。試著把 RMSE 壓到 3 左右（越接近 0 差距代表越貼近最小平方法）。'),
-          h('p', { class: 'ai' }, '模擬 MPG 型態資料 200 筆（橫軸單位：千磅；下方有 392 筆真實 Auto MPG 完整資料）。本週先看懂 RMSE 與 R²，M2 才深入。')))); }
-    $('#w-fit').append(out); draw();
-  })();
 
   // ================= P09 切分評估 =================
-  (function () {
-    let ratio = .8, seed = 1, swap = false; const out = h('div');
-    function draw() { out.innerHTML = '';
-      const r = rng(seed * 97 + 5), idx = MPG.map((_, i) => [r(), i]).sort((x, y) => x[0] - y[0]).map(x => x[1]), n = Math.round(MPG.length * ratio);
-      let tr = idx.slice(0, n).map(i => MPG[i]), te = idx.slice(n).map(i => MPG[i]); if (swap) [tr, te] = [te, tr];
-      const m = ols(tr), pred = te.map(p => m.a + m.b * p.w), sc = S.r(pred, te.map(p => p.y)) ** 2, e = rmse(te, m.a, m.b);
-      const ch = h('div'); U.scatter(ch, te.map((p, i) => ({ x: p.y, y: pred[i], c: C.blue, r: 3 })), { w: 360, h: 280, xmin: 5, xmax: 45, ymin: 5, ymax: 45, xlabel: '實際 mpg', ylabel: '預測 mpg', under: [(sv, x, y) => U.s('line', { x1: x(5), y1: y(5), x2: x(45), y2: y(45), stroke: C.ink, 'stroke-dasharray': '4 3' }, sv)] });
-      const bt = h('button', { class: 'btn sm' }, '換一組隨機切分'); bt.onclick = () => { seed++; draw(); };
-      out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, slider('訓練比例', .5, .9, .05, () => ratio, v => ratio = v, draw, v => Math.round(v * 100) + '%'), bt, check('Split Data 兩個輸出接反', () => swap, v => swap = v, draw)),
-        h('div', { class: 'grid2' }, cap(ch, 400), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '訓練筆數'), h('div', { class: 'v' }, tr.length)), h('div', null, h('div', { class: 'k' }, '測試筆數'), h('div', { class: 'v' }, te.length)), h('div', null, h('div', { class: 'k' }, '測試 RMSE'), h('div', { class: 'v' }, fmt(e, 2))), h('div', null, h('div', { class: 'k' }, 'squared correlation'), h('div', { class: 'v' }, fmt(sc, 3)))),
-          h('div', { class: 'note ' + (swap ? 'warn' : ''), style: { fontSize: '14px' } }, swap ? `接反了：模型只用 ${tr.length} 筆訓練，卻在 ${te.length} 筆上測試。這組資料很單純所以影響不大，但在複雜資料上 RMSE 會明顯變差——RMSE 異常偏高時先檢查這裡。` : '理想狀態是所有點落在對角線上；偏離越遠預測越不準。換幾次隨機切分，看 RMSE 跳動多少——這就是為什麼 W5 會改用交叉驗證。'),
-          h('p', { class: 'ai' }, '講義預期：RMSE 約 2.5–4、squared correlation 約 0.7–0.85（測試集上不完全等於 R²）。')))); }
-    $('#w-split').append(out); draw();
-  })();
 
   // ================= P09 流程組裝 =================
   (function () {

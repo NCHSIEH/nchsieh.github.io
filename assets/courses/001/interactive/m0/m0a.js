@@ -3,7 +3,7 @@
   'use strict';
   const { h, $, S, fmt, C, rng, randn, quiz, seg, slider, check, sorter } = U;
   U.initModule('m0');
-  const cap = (el, px) => { el.style.maxWidth = px + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
+  const cap = (el, px) => { el.style.maxWidth = Math.round(px * 1.2) + 'px'; el.style.width = '100%'; el.style.margin = '0 auto'; return el; };
 
   // ================= P01 文氏圖 =================
   (function () {
@@ -21,7 +21,7 @@
         U.s('rect', { x: 0, y: 0, width: 400, height: 310, fill: z[0] === '危險區' ? C.bad : C.accent, 'fill-opacity': .55, mask: 'url(#vmask)' }, sv);
       }
       Object.entries(CIR).forEach(([k, [x, y, l]]) => { U.s('circle', { cx: x, cy: y, r: 95, fill: 'none', stroke: has[k] ? C.ink : C.gray, 'stroke-width': has[k] ? 2 : 1.2 }, sv); });
-      [[95, 92, '程式與工具'], [305, 92, '數學與統計'], [200, 285, '領域專業'], [200, 84, '機器學習'], [130, 195, '危險區'], [270, 195, '傳統研究'], [200, 152, '資料科學']].forEach(([x, y, t]) => U.s('text', { x, y, 'text-anchor': 'middle', text: t, style: `font-size:${t === '資料科學' ? 14 : 12}px;fill:#1c2430;font-weight:${t === z[0] ? 700 : 400}` }, sv));
+      [[95, 92, '程式與工具'], [305, 92, '數學與統計'], [200, 285, '領域專業'], [200, 84, '機器學習'], [130, 195, '危險區'], [270, 195, '傳統研究'], [200, 152, '資料科學']].forEach(([x, y, t]) => U.s('text', { x, y, 'text-anchor': 'middle', text: t, style: `font-size:${t === '資料科學' ? 14 : 12}px;fill:#14274a;font-weight:${t === z[0] ? 700 : 400}` }, sv));
       const cbs = [['tools', '我會用工具處理資料'], ['stats', '我懂統計與機率'], ['domain', '我有健康照護領域專業']].map(([k, l]) => check(l, () => has[k], v => has[k] = v, draw));
       out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, ...cbs), h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(sv.parentNode, 380), h('div', null, h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '你目前落在'), h('div', { class: 'v ' + (z[0] === '危險區' ? 'bad' : z[0] === '資料科學' ? 'good' : '') }, z[0]))), h('div', { class: 'note ' + (z[0] === '危險區' ? 'bad' : ''), style: { fontSize: '14px' } }, z[1]))));
     }
@@ -44,7 +44,7 @@
       if (L.d) U.s('polyline', { points: hist.map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: C.ink, 'stroke-width': 2.2 }, sv);
       let over = [];
       if (L.p) { const band = fc.map((v, i) => v + 6 + i * 2), low = fc.map((v, i) => v - 6 - i * 2); U.s('polygon', { points: [...band.map((v, i) => `${x(24 + i)},${y(v)}`), ...low.map((v, i) => `${x(24 + i)},${y(v)}`).reverse()].join(' '), fill: C.blue, 'fill-opacity': .15 }, sv); U.s('polyline', { points: [`${x(23)},${y(hist[23])}`, ...fc.map((v, i) => `${x(24 + i)},${y(v)}`)].join(' '), fill: 'none', stroke: C.blue, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, sv); }
-      if (L.a) { U.s('line', { x1: m.l, x2: W - m.r, y1: y(th), y2: y(th), stroke: C.bad, 'stroke-width': 1.8, 'stroke-dasharray': '5 3' }, sv); U.s('text', { x: W - m.r - 4, y: y(th) - 5, 'text-anchor': 'end', text: `行動門檻 ${th}`, style: 'fill:#c0392b;font-weight:600' }, sv);
+      if (L.a) { U.s('line', { x1: m.l, x2: W - m.r, y1: y(th), y2: y(th), stroke: C.bad, 'stroke-width': 1.8, 'stroke-dasharray': '5 3' }, sv); U.s('text', { x: W - m.r - 4, y: y(th) - 5, 'text-anchor': 'end', text: `行動門檻 ${th}`, style: 'fill:#bc3838;font-weight:600' }, sv);
         if (L.p) { over = fc.map((v, i) => [v, i]).filter(([v]) => v > th); over.forEach(([v, i]) => U.s('circle', { cx: x(24 + i), cy: y(v), r: 6, fill: C.bad }, sv)); } }
       const cbs = [['d', '① 描述性：過去發生了什麼'], ['p', '② 預測性：接下來會怎樣'], ['a', '③ 指示性：該怎麼做']].map(([k, l]) => check(l, () => L[k], v => L[k] = v, draw));
       let msg;
@@ -100,11 +100,11 @@
     function draw() {
       out.innerHTML = '';
       const d = DS[ctx];
-      const pts = P.map((p, i) => ({ x: p.x, y: p.y, c: mode === 'sup' ? (p.g ? C.amber : C.accent) : km ? (km[i] ? '#7c3aed' : C.blue) : C.gray }));
+      const pts = P.map((p, i) => ({ x: p.x, y: p.y, c: mode === 'sup' ? (p.g ? C.amber : C.accent) : km ? (km[i] ? '#6b49a8' : C.blue) : C.gray }));
       const ch = h('div'); U.scatter(ch, pts, { w: 380, h: 295, xmin: 0, xmax: 10, ymin: 0, ymax: 10, xlabel: d.xl, ylabel: d.yl, over: mode === 'sup' ? [(sv, x, y) => { const x1 = 1.5, x2 = 8.5; U.s('line', { x1: x(x1), y1: y(lineY(x1)), x2: x(x2), y2: y(lineY(x2)), stroke: C.ink, 'stroke-dasharray': '5 4', 'stroke-width': 1.6 }, sv); }] : [] });
       const leg = mode === 'sup'
         ? h('div', { class: 'legend', style: { marginTop: '4px' } }, h('span', null, h('i', { style: { background: C.amber } }), d.pos), h('span', null, h('i', { style: { background: C.accent } }), d.neg), h('span', null, '--- 學出的分界線'))
-        : km ? h('div', { class: 'legend', style: { marginTop: '4px' } }, h('span', null, h('i', { style: { background: '#7c3aed' } }), '群組 A'), h('span', null, h('i', { style: { background: C.blue } }), '群組 B'))
+        : km ? h('div', { class: 'legend', style: { marginTop: '4px' } }, h('span', null, h('i', { style: { background: '#6b49a8' } }), '群組 A'), h('span', null, h('i', { style: { background: C.blue } }), '群組 B'))
           : h('div', { class: 'legend', style: { marginTop: '4px' } }, h('span', null, h('i', { style: { background: C.gray } }), '無標籤資料點'));
       const bt = h('button', { class: 'btn sm' }, km ? '清除分群' : '讓演算法分群（K-Means, k=2）'); bt.onclick = () => { km = km ? null : kmeans(); draw(); };
       const tb = h('table', { class: 'dt' }, h('tr', null, d.cols.map(c => h('th', null, c)), mode === 'sup' ? h('th', { style: { background: 'var(--amber-soft)', color: 'var(--amber)' } }, d.yCol) : ''), d.rows.map(r => h('tr', null, r.slice(0, 4).map((v, j) => h('td', { class: j === 1 || j === 3 || (ctx === 'med' && j === 2) ? 'num' : '' }, v)), mode === 'sup' ? h('td', { class: 'hl' }, r[4]) : '')));
@@ -156,9 +156,9 @@
       out.innerHTML = '';
       const W = 680, H = 120, sv = U.svgBox(h('div'), W, H), xi = U.scale(0, E.length - 1, 24, W - 24), split = E.findIndex(e => e[3] === 'b') - .5, x = yr => { const i = E.findIndex(e => e[0] >= yr); return xi(i < 0 ? E.length - 1 : i); };
       U.s('rect', { x: 10, y: 50, width: xi(split) - 10, height: 8, fill: '#e3ded2' }, sv); U.s('rect', { x: xi(split), y: 50, width: W - 10 - xi(split), height: 8, fill: '#cde5e1' }, sv);
-      U.s('text', { x: xi(split / 2), y: 82, 'text-anchor': 'middle', text: '上篇：統計 → 資料探勘', style: 'font-size:11px;fill:#5d6774' }, sv); U.s('text', { x: xi((split + E.length - 1) / 2), y: 82, 'text-anchor': 'middle', text: '下篇：深度學習 → Agent', style: 'font-size:11px;fill:#08504d' }, sv);
+      U.s('text', { x: xi(split / 2), y: 82, 'text-anchor': 'middle', text: '上篇：統計 → 資料探勘', style: 'font-size:11px;fill:#4a5b75' }, sv); U.s('text', { x: xi((split + E.length - 1) / 2), y: 82, 'text-anchor': 'middle', text: '下篇：深度學習 → Agent', style: 'font-size:11px;fill:#08504d' }, sv);
       E.forEach(([yr], i) => U.s('text', { x: xi(i), y: 106, 'text-anchor': 'middle', text: "'" + String(yr).slice(2), style: 'font-size:10px' }, sv));
-      E.forEach(([yr, t, , e], i) => { const dim = era !== 'all' && era !== e; const g = U.s('g', { style: 'cursor:pointer', opacity: dim ? .25 : 1 }, sv); U.s('circle', { cx: xi(i), cy: 54, r: i === cur ? 8 : 5.5, fill: i === cur ? C.amber : (e === 'a' ? '#8a929c' : C.accent), stroke: '#fff', 'stroke-width': 1.5 }, g); if (i === cur) U.s('text', { x: xi(i), y: 34, 'text-anchor': 'middle', text: yr, style: 'font-size:12px;font-weight:700;fill:#b45309' }, g); g.addEventListener('click', () => { cur = i; draw(); }); });
+      E.forEach(([yr, t, , e], i) => { const dim = era !== 'all' && era !== e; const g = U.s('g', { style: 'cursor:pointer', opacity: dim ? .25 : 1 }, sv); U.s('circle', { cx: xi(i), cy: 54, r: i === cur ? 8 : 5.5, fill: i === cur ? C.amber : (e === 'a' ? '#8a929c' : C.accent), stroke: '#fff', 'stroke-width': 1.5 }, g); if (i === cur) U.s('text', { x: xi(i), y: 34, 'text-anchor': 'middle', text: yr, style: 'font-size:12px;font-weight:700;fill:#c8561b' }, g); g.addEventListener('click', () => { cur = i; draw(); }); });
       const [yr, t, d] = E[cur];
       const prev = h('button', { class: 'btn sm', disabled: cur === 0 }, '← 上一個'); prev.onclick = () => { cur--; draw(); };
       const next = h('button', { class: 'btn sm', disabled: cur === E.length - 1 }, '下一個 →'); next.onclick = () => { cur++; draw(); };
@@ -184,7 +184,7 @@
         U.s('path', { d: 'M0,1 L9,5 L0,9 Z', fill: col }, mk);
       });
       U.s('circle', { cx, cy, r: R, fill: 'none', stroke: C.line, 'stroke-width': 10 }, sv);
-      U.s('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', text: 'CRISP-DM', style: 'font-size:15px;font-weight:700;fill:#0d6b67' }, sv);
+      U.s('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', text: 'CRISP-DM', style: 'font-size:15px;font-weight:700;fill:#0e7a84' }, sv);
       const pos = N.map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
       if (step > 0) {
         const [a, b] = [PATH[step - 1][0], PATH[step][0]];
@@ -193,7 +193,7 @@
         U.s('line', { x1: pos[a][0] + dx / len * pad, y1: pos[a][1] + dy / len * pad, x2: pos[b][0] - dx / len * pad, y2: pos[b][1] - dy / len * pad, stroke: back ? C.bad : C.amber, 'stroke-width': 3, 'stroke-dasharray': back ? '6 4' : null, 'marker-end': `url(#${back ? 'arr-back' : 'arr-fwd'})` }, sv);
       }
       const active = step >= 0 ? PATH[step][0] : sel;
-      N.forEach(([t], i) => { const g = U.s('g', { style: 'cursor:pointer' }, sv); U.s('circle', { cx: pos[i][0], cy: pos[i][1], r: 34, fill: i === active ? C.accent : '#fff', stroke: C.accent, 'stroke-width': 2 }, g); U.s('text', { x: pos[i][0], y: pos[i][1] - 4, 'text-anchor': 'middle', text: i + 1, style: `font-size:13px;font-weight:700;fill:${i === active ? '#fff' : '#0d6b67'}` }, g); U.s('text', { x: pos[i][0], y: pos[i][1] + 12, 'text-anchor': 'middle', text: t, style: `font-size:11px;fill:${i === active ? '#fff' : '#1c2430'}` }, g); g.addEventListener('click', () => { stop(); sel = i; draw(); }); });
+      N.forEach(([t], i) => { const g = U.s('g', { style: 'cursor:pointer' }, sv); U.s('circle', { cx: pos[i][0], cy: pos[i][1], r: 34, fill: i === active ? C.accent : '#fff', stroke: C.accent, 'stroke-width': 2 }, g); U.s('text', { x: pos[i][0], y: pos[i][1] - 4, 'text-anchor': 'middle', text: i + 1, style: `font-size:13px;font-weight:700;fill:${i === active ? '#fff' : '#0e7a84'}` }, g); U.s('text', { x: pos[i][0], y: pos[i][1] + 12, 'text-anchor': 'middle', text: t, style: `font-size:11px;fill:${i === active ? '#fff' : '#14274a'}` }, g); g.addEventListener('click', () => { stop(); sel = i; draw(); }); });
       const bt = h('button', { class: 'btn sm primary' }, timer ? '■ 暫停' : (step >= PATH.length - 1 ? '↻ 重播模擬' : '▶ 模擬一個真實專案'));
       bt.onclick = () => { if (timer) { clearInterval(timer); timer = null; draw(); } else { if (step < 0 || step >= PATH.length - 1) step = 0; timer = setInterval(() => { step++; if (step >= PATH.length) { clearInterval(timer); timer = null; step = PATH.length - 1; } draw(); }, 1100); draw(); } };
       const bPrev = h('button', { class: 'btn sm', disabled: step <= 0 }, '← 上一步'); bPrev.onclick = () => { if (timer) { clearInterval(timer); timer = null; } step = Math.max(0, step - 1); draw(); };
@@ -241,22 +241,6 @@
   })();
 
   // ================= P04 漏斗 =================
-  (function () {
-    const L = [['原始資料', '機構裡實際存在的所有資料', null], ['可取得', '權限審查、法規限制、系統無法互通——擋掉最多', .4], ['可用', '遺失、錯誤值、單位不一致、重複', .7], ['有訊號', '多數欄位沒有預測力；還要扣掉洩漏欄位', .6], ['模型輸出', '指標選錯、門檻未校準', .85], ['實際決策', '不信任、看不懂、與流程不相容——流失往往最嚴重', .35]];
-    const out = h('div');
-    function draw() { out.innerHTML = ''; let v = 1; const rows = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '2px' } });
-      L.forEach((l, i) => {
-        if (i) v *= l[2];
-        const w = Math.max(3, v * 100), pct = (v * 100).toFixed(v < .1 ? 1 : 0) + '%', narrow = w < 18, col = i === 5 ? C.bad : C.accent;
-        const barWrap = h('div', { style: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '6px' } },
-          h('div', { style: { width: w + '%', minHeight: '26px', background: col, color: '#fff', borderRadius: '4px', padding: '3px 0', textAlign: 'center', fontFamily: 'var(--mono)', fontSize: '13px', fontWeight: 600, transition: 'width .25s' } }, narrow ? '' : pct),
-          narrow ? h('span', { class: 'mono', style: { fontSize: '13px', fontWeight: 700, color: col } }, pct) : '');
-        const center = h('div', null, barWrap, h('div', { style: { fontSize: '12px', color: 'var(--muted)', textAlign: 'center', marginTop: '2px' } }, l[1]));
-        rows.append(h('div', { class: 'funnel-row' }, h('b', { style: { fontSize: '14px' } }, l[0]), center, i ? slider('保留', .1, 1, .05, () => l[2], x => l[2] = x, draw, x => Math.round(x * 100) + '%') : h('span', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, '起點（100%）')));
-      });
-      out.append(rows, h('div', { class: 'note warn', style: { fontSize: '14px' } }, `最後真正改變第一線行動的只剩 ${(v * 100).toFixed(1)}%。多數 AI 專案的失敗不在「模型不準」，而在最上面兩層（拿不到可用資料）與最下面一層（做出來沒人用）。技術只佔中間三層，而那正是最容易的部分。`), h('p', { class: 'ai' }, '各層比例為示意，請試著調整看看哪一層的改善最有效。')); }
-    $('#w-funnel').append(out); draw();
-  })();
 
   // ================= P04 法規 =================
   (function () {
@@ -360,7 +344,7 @@
         const g = U.s('g', { style: 'cursor:pointer' }, sv);
         U.s('ellipse', { cx, cy, rx, ry, fill: f, stroke: hi ? C.amber : '#9ab', 'stroke-width': hi ? 3.2 : 1 }, g);
         const cnt = counts[k] ? ` (${counts[k]})` : '';
-        U.s('text', { x: i === 3 ? cx : cx - rx + 14, y: i === 3 ? cy + 4 : cy - ry + 20, 'text-anchor': i === 3 ? 'middle' : 'start', text: t + cnt, style: `font-size:${i === 3 ? 11 : 12}px;font-weight:${hi ? 700 : 600};fill:${i === 3 ? '#fff' : (hi ? '#b45309' : '#1c2430')}` }, g);
+        U.s('text', { x: i === 3 ? cx : cx - rx + 14, y: i === 3 ? cy + 4 : cy - ry + 20, 'text-anchor': i === 3 ? 'middle' : 'start', text: t + cnt, style: `font-size:${i === 3 ? 11 : 12}px;font-weight:${hi ? 700 : 600};fill:${i === 3 ? '#fff' : (hi ? '#c8561b' : '#14274a')}` }, g);
         g.addEventListener('click', () => { activeRing = k; info.textContent = `${t}：${desc}`; drawDiag(); });
       });
     }
