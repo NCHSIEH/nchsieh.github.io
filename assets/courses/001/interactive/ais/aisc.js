@@ -42,11 +42,11 @@
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
       const lt = h('div'); lt.append(sub('決策樹學到的規則（存活率＝這一群在訓練集裡活下來的比例）'));
       const names = use.map(k => F[k][1]), rs = rules(t, names).sort((a, b) => b[2] - a[2]).slice(0, 10);
-      rs.forEach(([cond, p, n]) => lt.append(h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 64px 44px', gap: '6px', alignItems: 'center', fontSize: '12.5px', padding: '3px 0', borderTop: '1px dashed var(--line)' } }, h('div', null, cond), h('div', { style: { background: '#efece5', borderRadius: '3px' } }, h('i', { style: { display: 'block', height: '10px', borderRadius: '3px', background: p >= .5 ? C.good : C.bad, width: p * 100 + '%' } })), h('div', { style: { fontFamily: 'var(--mono)' } }, Math.round(p * 100) + '%'))));
+      rs.forEach(([cond, p, n]) => lt.append(h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 64px 44px', gap: '6px', alignItems: 'center', fontSize: '12.5px', padding: '3px 0', borderTop: '1px dashed var(--line)' } }, h('div', null, cond), h('div', { style: { background: '#e6edf6', borderRadius: '3px' } }, h('i', { style: { display: 'block', height: '10px', borderRadius: '3px', background: p >= .5 ? C.good : C.bad, width: p * 100 + '%' } })), h('div', { style: { fontFamily: 'var(--mono)' } }, Math.round(p * 100) + '%'))));
       lt.append(h('div', { style: { fontSize: '12.5px', marginTop: '8px' } }, `混淆矩陣（測試集）：真死亡→判死亡 ${cm[0][0]}、判存活 ${cm[0][1]}；真存活→判死亡 ${cm[1][0]}、判存活 ${cm[1][1]}`));
       const py = h('div'); py.append(sub('同一個流程的 Python（scikit-learn）'));
       const cols = use.map(k => F[k][0]);
-      py.append(h('pre', { style: { fontSize: '12px', background: '#1c2430', color: '#e8e4da', padding: '10px 12px', borderRadius: '8px', overflowX: 'auto', margin: 0, lineHeight: 1.55 } },
+      py.append(h('pre', { style: { fontSize: '12px', background: '#14274a', color: '#dce8fb', padding: '10px 12px', borderRadius: '8px', overflowX: 'auto', margin: 0, lineHeight: 1.55 } },
         `import seaborn as sns\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\ndf = sns.load_dataset("titanic")              # Retrieve\ndf["sex"] = (df["sex"] == "female").astype(int)\n` +
         (use.includes(6) ? 'df["embarked"] = df["embarked"].map({"S":0,"C":1,"Q":2}).fillna(0)\n' : '') +
         (use.includes(2) ? (miss === 'median' ? 'df["age"] = df["age"].fillna(df["age"].median())   # Replace Missing Values\n' : 'df = df.dropna(subset=["age"])                 # Filter Examples\n') : '') +
@@ -87,7 +87,7 @@
       const hb = h('div'); g.append(h('div', null, sub(`深度 ${depth}：60 次不同的隨機切分，測試準確率的分布（虛線＝10 折交叉驗證平均）`), hb));
       U.hist(hb, [{ values: sp, color: C.gray }], { w: 440, h: 220, bins: 18, min: .7, max: .9, xfmt: v => Math.round(v * 100) + '%', marks: [{ x: S.mean(fd), color: C.accent, label: 'CV 平均' }] });
       const lc = h('div'); g.append(h('div', null, sub('10 折交叉驗證：不同深度的平均準確率（陰影＝±1 標準差）'), lc));
-      U.lc(lc, [{ pts: curve.map(z => [z[0], z[1]]), color: C.accent, w: 2.4, dots: true }], { w: 420, h: 220, xmin: 1, xmax: 10, ymin: .74, ymax: .86, xt: [1, 2, 4, 6, 8, 10], xl: '深度', yl: '準確率', yfmt: v => Math.round(v * 100) + '%', marks: [{ x: depth, color: C.bad }],
+      U.lc(lc, [{ pts: curve.map(z => [z[0], z[1]]), color: C.accent, w: 2.4, dots: true }], { w: 420, h: 220, xmin: 1, xmax: 10, ymin: .74, ymax: .86, xt: [1, 2, 4, 6, 8, 10], xl: '深度', yfmt: v => Math.round(v * 100) + '%', marks: [{ x: depth, color: C.bad }],
         under: [(sv, x, y) => U.s('polygon', { points: curve.map(z => `${x(z[0])},${y(Math.min(.86, z[1] + z[2]))}`).concat(curve.slice().reverse().map(z => `${x(z[0])},${y(Math.max(.74, z[1] - z[2]))}`)).join(' '), fill: C.accent, 'fill-opacity': .12 }, sv)] });
       out.append(g);
       out.append(note(`同一個模型、同一份資料，只是隨機切分不同，測試準確率就能從 ${pc(Math.min(...sp))} 跳到 ${pc(Math.max(...sp))}——如果你只切一次，剛好切到 ${pc(Math.max(...sp))}，就會以為模型很好。10 折交叉驗證讓每一筆資料都當過一次測試資料，給出平均 ${pc(S.mean(fd))} 和它的波動（± ${(S.sd(fd) * 100).toFixed(1)}）。用它來挑深度，比較不會被運氣影響。AI Studio 的 Cross Validation 運算子＝scikit-learn 的 cross_val_score(model, X, y, cv=10)。`));
@@ -108,7 +108,7 @@
       res.innerHTML = '';
       const lim = LIM[f][1], got = Math.min(rows, lim - 1), lost = rows - got, bars = h('div');
       res.append(lab(LIM[f][0] + '：收到 vs 實際匯入（第 1 列是欄位名稱）'), bars);
-      U.hbars(bars, [{ label: '收到', value: rows, color: '#9aa3ad' }, { label: '匯入', value: got, color: lost ? C.bad : C.good }], { w: 760, lw: 60, rowH: 30, max: rows * 1.05, fmt: v => nf(v) + ' 列' });
+      U.hbars(bars, [{ label: '收到', value: rows, color: '#93a3b8' }, { label: '匯入', value: got, color: lost ? C.bad : C.good }], { w: innerWidth < 620 ? 400 : 760, lw: innerWidth < 620 ? 44 : 60, rowH: 30, max: rows * 1.05, fmt: v => nf(v) + ' 列' });
       const found = lost > 0 && G.chk;
       res.append(h('div', { class: 'kpi', style: { margin: '10px 0' } }, kpi('被截掉', nf(lost) + ' 列', lost ? 'bad' : 'good'), kpi('有沒有人發現', lost === 0 ? '沒有遺漏' : found ? '當場發現' : '沒有', lost && !found ? 'bad' : 'good')));
       let msg;

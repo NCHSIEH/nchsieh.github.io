@@ -4,7 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>補充：Dify 實作手冊——九個範例與長照 3.0 專案 · 互動學習</title>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=db41fa6447">
+<link rel="stylesheet" href="../assets/course.css?v=810cbd820b">
+<link rel="stylesheet" href="../assets/course2.css?v=1ba4f1e805">
+<style>
+nav.side a{padding-block:5px}
+nav.side .n{min-width:28px;white-space:nowrap}
+.cover h1{font-size:clamp(32px,3.3vw,46px)}
+.cover h1 span{display:block;color:#97eade;font-size:.62em;margin-top:4px}
+.cover .intro{flex:1}
+.cover .demo{width:44%;padding:18px;min-width:320px}
+.demo .versions{gap:6px;margin:12px 0}
+.versions button{font:inherit;flex:1 1 auto;white-space:nowrap;background:transparent;color:white;border:1px solid #94afcf;border-radius:7px;padding:7px 8px;cursor:pointer}
+.versions button[aria-pressed=true]{background:#ffcd72;border-color:#ffcd72;color:#14274a}
+.versions button:focus-visible{outline:2px solid white;outline-offset:2px}
+.demo code{display:block;background:#07183a;color:#dce8fb;padding:8px 12px;border-radius:7px;font-size:14px}
+.demo .results{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.demo .results>div{display:block;background:#ffffff14;border-radius:8px;padding:7px 12px}
+.demo .results small{text-align:left}
+.demo .results b{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:#86ebe1}
+.demo .results b.miss{color:#ffaf96}.demo .results b.stop{color:#ffcd72}
+.demo .diagnosis{margin:10px 0 0;line-height:1.6;font-size:14px;min-height:4.8em;color:#f5f8ff}
+.demo .test-link{display:block;margin-top:6px;color:#95e9df;font-size:14px}
+.resources .lead{margin:0 12px 12px;font-size:15px;color:var(--muted)}
+.mhero>small{display:flex;gap:8px 18px;margin:12px 0;font-size:14px;flex-wrap:wrap}
+.part .seg:not(.mv-sp){display:inline-flex;flex-wrap:wrap;max-width:100%}
+#w-sep .dt td,#w-difyver .dt td{white-space:normal}
+#w-difyver .dt td:first-child,#w-difyver .dt td:nth-child(3){white-space:nowrap}
+@media(max-width:980px){.cover{flex-direction:column;align-items:stretch}.cover .demo{width:100%;min-width:0}}
+@media(max-width:760px){
+#w-difyver .dt tr:has(th){display:none}#w-difyver .dt tr:not(:has(th)){display:block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px}#w-difyver .dt td{display:inline;border:0;padding:0 8px 0 0}#w-difyver .dt td:last-child{display:block}#w-difyver .dt{background:none}
+#w-sep .dfx-set .dt tr:has(th){display:none}#w-sep .dfx-set .dt tr:not(:has(th)){display:block;border-top:1px solid var(--line);padding:6px 10px}#w-sep .dfx-set .dt td{display:block;border:0;padding:0}#w-sep .dfx-set .dt td:nth-child(2){color:var(--accent);font-weight:700!important}
+}
+@media(max-width:480px){.cover .demo{padding:12px}.versions button{font-size:13px;padding:7px 5px}.demo code{font-size:12.5px}.demo .results b{font-size:18px}.cover .actions a{padding:8px 10px}}
+section.part>.ph h2{text-wrap:balance}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="in">
@@ -15,11 +49,26 @@
 </div></div>
 
 <div class="layout">
-<nav class="side" id="side"><div class="mh">實作手冊 · 13 個段落</div></nav>
+<nav class="side" id="side"></nav>
 <main>
-  <header class="mhero">
-    <div class="code">SUPPLEMENT · M8 實作配套</div>
-    <h1>Dify 實作手冊：九個範例與長照 3.0 專案</h1>
+  <header class="mhero" id="overview">
+    <div class="cover">
+      <div class="intro">
+        <div class="code">SUPPLEMENT · M8 實作配套</div>
+        <h1>Dify 實作手冊<span>九個範例與長照 3.0 專案</span></h1>
+        <p>M8 講義教你為什麼這樣做，這份手冊帶你實際做一次。<br>流程跑得完，怎麼知道算出來的金額可以相信？</p>
+        <div class="actions"><a href="#p01">開始學習 →</a><a href="#p09">七節點模擬</a><a href="#p11">找出真實的失敗</a></div>
+      </div>
+      <div class="demo">
+        <div>LLM 這樣回答等級，程式會給多少額度？</div>
+        <div class="versions" role="group" aria-label="切換 LLM 的回答"><button>7</button><button>「第 7 級」</button><button>「重度」</button><button>被截斷</button></div>
+        <code id="dm-raw"></code>
+        <div class="results"><div><small>舊寫法</small><b id="dm-old"></b></div><div><small>修正版</small><b id="dm-new"></b></div></div>
+        <p class="diagnosis" aria-live="polite"></p>
+        <a class="test-link" href="#p05">看兩種程式差在哪裡 →</a>
+      </div>
+    </div>
+    <div class="resources"><details><summary>學習目標與進度指引</summary>
     <p class="lead">M8 講義教你為什麼這樣做，這份手冊帶你實際做一次。這一頁把手冊的操作細節做成可以動手試的模擬：免費額度夠不夠用、JSON 為什麼讀不進來、知識庫怎麼切、混合檢索怎麼算分，以及長照 3.0 的七個節點。最後有一份真實的失敗，要你親手找錯。觀念的部分，各節都附了 M8 連結。</p>
     <div class="chips"><span class="tag">搭配 M8 互動頁一起使用</span><span class="tag amber">本頁依 M8 原則修正了原 PDF 的幾處設計（見 P12）</span><span class="tag gray">模擬器為教學示意，非 Dify 實際執行；個案皆為虛構</span></div>
   <div class="note" id="outcomes"><b>學完這份手冊，你要能做到</b>
@@ -31,106 +80,108 @@
       <li>組出長照 3.0 的 Chatflow，並用三層防呆與六個檢查讓它可信　<a href="#p08">第 08 節</a>、<a href="#p09">第 09 節</a>、<a href="#p10">第 10 節</a>、<a href="#p11">第 11 節</a>、<a href="#p12">第 12 節</a></li>
     </ol>
   </div>
+  </details></div>
+    <small><a href="../../補充教材._Dify_實作手冊_-_九個範例與長照_3.0_專案/補充教材._Dify_實作手冊_-_九個範例與長照_3.0_專案.pdf" download>下載 Dify 實作手冊 PDF（61 頁）</a><a href="../downloads/M8_Data.zip" download>實作檔與知識庫素材（和 M8 同一份）</a></small>
   </header>
 
-  <section class="part" id="p01" data-t="環境與免費額度">
-    <div class="ph"><span class="num">01</span><div><h2>環境建置四件事與免費額度</h2><div class="en">DOCKER · DIFY · API KEY · EMBEDDING MODEL</div></div></div>
+  <section class="part" style="--chapter:#2c67b5" data-group="環境與五種型態" id="p01" data-t="環境與免費額度">
+    <div class="ph"><div class="art" style="background-image:url(img/part01.webp)" aria-hidden="true"></div><span class="num">01</span><div><h2>環境建置四件事與免費額度</h2><div class="en">DOCKER · DIFY · API KEY · EMBEDDING MODEL</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 15–16 頁（PART 01）、第 9 頁</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p04">觀念見 M8 第 4 節 →</a></div>
     <p class="one">多數卡關發生在這一步。免費額度最容易頂到的是每分鐘 Token（TPM）：長訪視逐字稿＋知識庫召回，可能一次就吃掉大半。</p>
     <div class="wd"><div class="wh"><h3>環境檢核</h3><span class="tag">可勾選進度</span></div><div id="w-env"></div></div>
-    <div class="wd"><div class="wh"><h3>免費額度試算（以 Groq 的 gpt-oss-120b 為例）</h3><span class="tag amber">核心互動</span></div><p class="hint">額度：每分鐘 10 次、每天 100 次、每分鐘 8,000 tokens、每天 200,000 tokens（2026/12/24 查核，以帳號的 Limits 頁為準）。中文約 0.6–1.5 token／字，這裡取 1.0。</p><div id="w-quota"></div></div>
+    <div class="wd" data-main><div class="wh"><h3>免費額度試算（以 Groq 的 gpt-oss-120b 為例）</h3><span class="tag amber">核心互動</span></div><p class="hint">額度：每分鐘 10 次、每天 100 次、每分鐘 8,000 tokens、每天 200,000 tokens（2026/12/24 查核，以帳號的 Limits 頁為準）。中文約 0.6–1.5 token／字，這裡取 1.0。</p><div id="w-quota"></div></div>
     <div class="wd"><div class="wh"><h3>六個一定要先懂的 Dify 概念</h3><span class="tag amber">互動</span></div><div id="w-concept6"></div></div>
   </section>
 
-  <section class="part" id="p02" data-t="Ex1–Ex5 五種型態">
-    <div class="ph"><span class="num">02</span><div><h2>Ex1–Ex5：同一個平台，五種做法</h2><div class="en">TEXT GENERATOR → CHATBOT → AGENT → WORKFLOW → CHATFLOW</div></div></div>
+  <section class="part" style="--chapter:#0e7a84" id="p02" data-t="Ex1–Ex5 五種型態">
+    <div class="ph"><div class="art" style="background-image:url(img/part02.webp)" aria-hidden="true"></div><span class="num">02</span><div><h2>Ex1–Ex5：同一個平台，五種做法</h2><div class="en">TEXT GENERATOR → CHATBOT → AGENT → WORKFLOW → CHATFLOW</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 18–20 頁（PART 02）</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p02">觀念見 M8 第 2 節 →</a></div>
     <p class="one">建議照順序跑：Ex1→Ex2 學會「對話與記憶」、Ex3 學會「工具」、Ex4→Ex5 學會「流程編排」，合起來就是長照專案。不要跳著做。</p>
-    <div class="wd"><div class="wh"><h3>五個範例：做完一個，驗證一個</h3><span class="tag">可勾選進度</span></div><div id="w-ex15"></div></div>
+    <div class="wd" data-keep><div class="wh"><h3>五個範例：做完一個，驗證一個</h3><span class="tag">可勾選進度</span></div><div id="w-ex15"></div></div>
     <div class="wd"><div class="wh"><h3>Workflow vs Agent：五維度對照</h3></div><div id="w-wfa"></div></div>
-    <div class="wd"><div class="wh"><h3>對話記憶：文字生成器 vs Chatbot</h3><span class="tag blue">手冊第 20 頁</span><span class="tag amber">動畫</span></div><p class="hint">同樣三句話，看第三句「我剛才說她幾歲？」誰答得出來。</p><div id="w-memory"></div></div>
+    <div class="wd" data-main data-motion="off"><div class="wh"><h3>對話記憶：文字生成器 vs Chatbot</h3><span class="tag blue">手冊第 20 頁</span><span class="tag amber">動畫</span></div><p class="hint">同樣三句話，看第三句「我剛才說她幾歲？」誰答得出來。</p><div id="w-memory"></div></div>
   </section>
 
-  <section class="part" id="p03" data-t="模型選型">
-    <div class="ph"><span class="num">03</span><div><h2>Ex6／Ex9 模型選型：不同節點用不同模型</h2><div class="en">MODEL AGNOSTIC</div></div></div>
+  <section class="part" style="--chapter:#bf541d" data-group="模型與輸出" id="p03" data-t="模型選型">
+    <div class="ph"><div class="art" style="background-image:url(img/part03.webp)" aria-hidden="true"></div><span class="num">03</span><div><h2>Ex6／Ex9 模型選型：不同節點用不同模型</h2><div class="en">MODEL AGNOSTIC</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 22、26–28 頁（PART 03–04）</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p04">觀念見 M8 第 4 節 →</a></div>
     <p class="one">意圖判斷用快的、法規分析用強的、格式輸出用穩的、練習用免費的。入口分流節點用高階模型是浪費，它只需要判斷「這是哪一類問題」。具體型號變動很快，原則不會變。</p>
     <div class="wd"><div class="wh"><h3>替每個節點挑一類模型</h3><span class="tag amber">互動</span></div><div id="w-model"></div></div>
     <div class="wd"><div class="wh"><h3>Tools 組件、參數處理、Function Calling 與 MCP</h3><span class="tag amber">互動</span></div><div id="w-tools3"></div></div>
-    <div class="wd"><div class="wh"><h3>工具參數誰來填：Workflow vs Agent</h3><span class="tag blue">手冊第 27 頁</span><span class="tag amber">動畫</span></div><p class="hint">同一個搜尋工具，看參數是事先寫好，還是執行時才決定。</p><div id="w-paramflow"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>工具參數誰來填：Workflow vs Agent</h3><span class="tag blue">手冊第 27 頁</span><span class="tag amber">動畫</span></div><p class="hint">同一個搜尋工具，看參數是事先寫好，還是執行時才決定。</p><div id="w-paramflow"></div></div>
   </section>
 
-  <section class="part" id="p04" data-t="Temperature 與 Max Tokens">
-    <div class="ph"><span class="num">04</span><div><h2>Ex7：兩個最重要的參數</h2><div class="en">TEMPERATURE · MAX TOKENS</div></div></div>
+  <section class="part" style="--chapter:#bf541d" id="p04" data-t="Temperature 與 Max Tokens">
+    <div class="ph"><div class="art" style="background-image:url(img/part03.webp)" aria-hidden="true"></div><span class="num">04</span><div><h2>Ex7：兩個最重要的參數</h2><div class="en">TEMPERATURE · MAX TOKENS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 23 頁</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p06">觀念見 M8 第 6 節 →</a></div>
     <p class="one">評估與判定類一律低溫（0–0.3）。Max Tokens 設太小，JSON 會被截斷成不合法的字串，後面的程式碼節點就解析失敗，這種錯很常見，但不容易查。</p>
     <div class="wd"><div class="wh"><h3>同一份逐字稿跑 5 次</h3><span class="tag amber">核心互動</span></div><p class="hint">等級變動幅度為示意模型。</p><div id="w-temp"></div></div>
   </section>
 
-  <section class="part" id="p05" data-t="JSON 模式兩個坑">
-    <div class="ph"><span class="num">05</span><div><h2>Ex8：JSON 模式的兩個坑，與程式碼節點的防呆</h2><div class="en">RESPONSE FORMAT · CLEAN · VALIDATE</div></div></div>
+  <section class="part" style="--chapter:#bf541d" id="p05" data-t="JSON 模式兩個坑">
+    <div class="ph"><div class="art" style="background-image:url(img/part03.webp)" aria-hidden="true"></div><span class="num">05</span><div><h2>Ex8：JSON 模式的兩個坑，與程式碼節點的防呆</h2><div class="en">RESPONSE FORMAT · CLEAN · VALIDATE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 24、55 頁</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p12">觀念見 M8 第 12 節 →</a></div>
     <p class="one">開啟 JSON 模式後，部分供應商要求提示詞裡必須出現「json」這個字；就算開了，模型仍可能加上 ```json 標記。只靠提示詞不夠，程式碼節點裡一定要清洗與驗證。</p>
     <div class="wd"><div class="wh"><h3>LLM 吐出這段文字，程式碼節點會怎樣？</h3><span class="tag amber">核心互動</span></div><p class="hint">左右對照：原 PDF 的寫法 vs 本頁修正版（依 M8：無法判定時不給金額、轉人工覆核）。</p><div id="w-json"></div></div>
   </section>
 
-  <section class="part" id="p06" data-t="分隔符切塊">
-    <div class="ph"><span class="num">06</span><div><h2>分段策略：為什麼要用分隔符而不是固定字數</h2><div class="en">ONE CRITERION = ONE CHUNK</div></div></div>
+  <section class="part" style="--chapter:#0e7a84" data-group="知識庫" id="p06" data-t="分隔符切塊">
+    <div class="ph"><div class="art" style="background-image:url(img/part05.webp)" aria-hidden="true"></div><span class="num">06</span><div><h2>分段策略：為什麼要用分隔符而不是固定字數</h2><div class="en">ONE CRITERION = ONE CHUNK</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 30 頁（PART 05）</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p07">觀念見 M8 第 7 節 →</a></div>
     <p class="one">目標：一個評估項目＝一個區塊。固定字數可能把一條判定標準切成兩半，檢索到前半段時看不到後半段。索引方式一定要選「高品質」才會做向量化，經濟模式只做關鍵字比對。</p>
-    <div class="wd"><div class="wh"><h3>同一份《CMS 評估標準》（示範文字，縮小比例）</h3><span class="tag amber">核心互動</span></div><div id="w-sep"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>同一份《CMS 評估標準》（示範文字，縮小比例）</h3><span class="tag amber">核心互動</span><span class="tag amber">動畫</span></div><div id="w-sep"></div></div>
   </section>
 
-  <section class="part" id="p07" data-t="三種檢索策略">
-    <div class="ph"><span class="num">07</span><div><h2>檢索策略：向量、全文與混合</h2><div class="en">VECTOR · FULL-TEXT · HYBRID</div></div></div>
+  <section class="part" style="--chapter:#0e7a84" id="p07" data-t="三種檢索策略">
+    <div class="ph"><div class="art" style="background-image:url(img/part05.webp)" aria-hidden="true"></div><span class="num">07</span><div><h2>檢索策略：向量、全文與混合</h2><div class="en">VECTOR · FULL-TEXT · HYBRID</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 31 頁</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p08">觀念見 M8 第 8 節 →</a></div>
     <p class="one">有專有名詞或代碼（BA07、CA07、人名）→ 務必開混合檢索，否則 AI 容易產生幻覺。混合檢索是兩條路各自給分、再依權重合併。權重要寫清楚，分數才看得懂。</p>
-    <div class="wd"><div class="wh"><h3>三個問題，三種找法</h3><span class="tag amber">核心互動</span></div><div id="w-hybrid"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>三個問題，三種找法</h3><span class="tag amber">核心互動</span><span class="tag amber">動畫</span></div><div id="w-hybrid"></div></div>
   </section>
 
-  <section class="part" id="p08" data-t="四層架構與知識庫">
-    <div class="ph"><span class="num">08</span><div><h2>長照 3.0 智慧評估系統：四層架構與三個知識庫</h2><div class="en">INPUT · DATA · LOGIC · OUTPUT</div></div></div>
+  <section class="part" style="--chapter:#2c7a4b" data-group="長照 3.0 專案" id="p08" data-t="四層架構與知識庫">
+    <div class="ph"><div class="art" style="background-image:url(img/part06.webp)" aria-hidden="true"></div><span class="num">08</span><div><h2>長照 3.0 智慧評估系統：四層架構與三個知識庫</h2><div class="en">INPUT · DATA · LOGIC · OUTPUT</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 33–34 頁（PART 06）</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p11">觀念見 M8 第 11 節 →</a></div>
     <p class="one">第 ③ 層三個節點各司其職：LLM 1 做「判斷」、程式碼做「計算」、LLM 2 做「媒合與排程」。額度上限這種絕對不能算錯的數字，從頭到尾沒有經過任何一個 LLM。</p>
     <div class="wd"><div class="wh"><h3>四層架構</h3><span class="tag amber">互動</span></div><div id="w-arch"></div></div>
   </section>
 
-  <section class="part" id="p09" data-t="七節點流程模擬">
-    <div class="ph"><span class="num">09</span><div><h2>七節點 Chatflow 模擬（修正版）</h2><div class="en">START → RETRIEVAL → LLM 1 → CODE → RETRIEVAL 2 → LLM 2 → TEMPLATE → ANSWER</div></div></div>
+  <section class="part" style="--chapter:#2c7a4b" id="p09" data-t="七節點流程模擬">
+    <div class="ph"><div class="art" style="background-image:url(img/part06.webp)" aria-hidden="true"></div><span class="num">09</span><div><h2>七節點 Chatflow 模擬（修正版）</h2><div class="en">START → RETRIEVAL → LLM 1 → CODE → RETRIEVAL 2 → LLM 2 → TEMPLATE → ANSWER</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 35–40、42–46 頁（PART 06–07）</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p11">觀念見 M8 第 11 節 →</a></div>
     <p class="one">能由人明確指定的，就不要交給模型猜：外籍看護與福利身分別做成表單選項。等級標為「預估」，正式核定是照管專員的事；流程輸出的只是草稿，要由照管專員核對後才能使用。知識檢索做兩次，第二次在圖上標為 2b。</p>
-    <div class="wd"><div class="wh"><h3>選測試情境，按「執行」</h3><span class="tag amber">核心互動</span></div><p class="hint">情境改編自手冊的測試逐字稿（虛構）。等級判斷為示意規則；服務代碼名稱依長照給付基準，各碼支付價格請以 KB2 查表，本頁不示範。</p><div id="w-flow"></div></div>
-    <div class="wd"><div class="wh"><h3>Code 節點的三層防呆：每一層擋一種錯</h3><span class="tag blue">手冊第 38–40 頁</span><span class="tag amber">動畫</span></div><p class="hint">選一種 LLM 輸出，看它在第幾層被擋下來。</p><div id="w-gates"></div></div>
-    <div class="wd"><div class="wh"><h3>模板節點：段落固定，內容由前面節點填入</h3><span class="tag blue">手冊第 43 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「需人工覆核」，看模板怎麼換掉第二段。</p><div id="w-template"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>選測試情境，按「執行」</h3><span class="tag amber">核心互動</span></div><p class="hint">情境改編自手冊的測試逐字稿（虛構）。等級判斷為示意規則；服務代碼名稱依長照給付基準，各碼支付價格請以 KB2 查表，本頁不示範。</p><div id="w-flow"></div></div>
+    <div class="wd" data-keep data-motion="off"><div class="wh"><h3>Code 節點的三層防呆：每一層擋一種錯</h3><span class="tag blue">手冊第 38–40 頁</span><span class="tag amber">動畫</span></div><p class="hint">選一種 LLM 輸出，看它在第幾層被擋下來。</p><div id="w-gates"></div></div>
+    <div class="wd" data-motion="off"><div class="wh"><h3>模板節點：段落固定，內容由前面節點填入</h3><span class="tag blue">手冊第 43 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「需人工覆核」，看模板怎麼換掉內容。</p><div id="w-template"></div></div>
   </section>
 
-  <section class="part" id="p10" data-t="外籍看護排他條款">
-    <div class="ph"><span class="num">10</span><div><h2>外籍看護排他條款：把法規寫成規則</h2><div class="en">THE IRON RULE</div></div></div>
+  <section class="part" style="--chapter:#2c7a4b" id="p10" data-t="外籍看護排他條款">
+    <div class="ph"><div class="art" style="background-image:url(img/part06.webp)" aria-hidden="true"></div><span class="num">10</span><div><h2>外籍看護排他條款：把法規寫成規則</h2><div class="en">THE IRON RULE</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 41 頁</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p06">觀念見 M8 第 6 節 →</a></div>
     <p class="one">法規上的排他條款不能靠 LLM「自己知道」：判斷依據（CSV 的 Foreign_Caregiver_Allowed 欄）與處理規則（剔除＋改推替代方案）都要明寫進 Prompt。不能只回「不行」，還要給替代方案。</p>
     <div class="wd"><div class="wh"><h3>家屬的要求 × 是否聘有外籍看護</h3><span class="tag amber">互動</span></div><p class="hint">依手冊規則示意；各服務是否適用，請以衛福部最新給付基準核對。</p><div id="w-iron"></div></div>
   </section>
 
-  <section class="part" id="p11" data-t="找出真實的失敗">
-    <div class="ph"><span class="num">11</span><div><h2>一個真實的失敗：你找得到幾個錯？</h2><div class="en">A DEMO THAT RUNS ≠ A SYSTEM YOU CAN TRUST</div></div></div>
+  <section class="part" style="--chapter:#94680c" data-group="測試與回顧" id="p11" data-t="找出真實的失敗">
+    <div class="ph"><div class="art" style="background-image:url(img/part07.webp)" aria-hidden="true"></div><span class="num">11</span><div><h2>一個真實的失敗：你找得到幾個錯？</h2><div class="en">A DEMO THAT RUNS ≠ A SYSTEM YOU CAN TRUST</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 47–48 頁（PART 07）</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p13">觀念見 M8 第 13 節 →</a></div>
     <p class="one">原教材記錄了一次未修正版的執行結果：流程確實跑完了，報告看起來很專業，但裡面有三個會造成實際傷害的錯。沒有逐項檢查，你根本不會發現。</p>
     <div class="wd"><div class="wh"><h3>點出你覺得有問題的地方</h3><span class="tag amber">核心互動</span></div><div id="w-fail"></div></div>
   </section>
 
-  <section class="part" id="p12" data-t="六個檢查與修正說明">
-    <div class="ph"><span class="num">12</span><div><h2>六個一定要自己補的檢查，與本頁的修正說明</h2><div class="en">FROM “IT RUNS” TO “I CAN SAY WHY IT'S CREDIBLE”</div></div></div>
+  <section class="part" style="--chapter:#94680c" id="p12" data-t="六個檢查與修正說明">
+    <div class="ph"><div class="art" style="background-image:url(img/part07.webp)" aria-hidden="true"></div><span class="num">12</span><div><h2>六個一定要自己補的檢查，與本頁的修正說明</h2><div class="en">FROM “IT RUNS” TO “I CAN SAY WHY IT'S CREDIBLE”</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 49–53 頁</p>
     <div style="font-size:13px;margin:-4px 0 6px"><a href="../m9/#p19">完整版見 M9 第 19 節發表前檢核清單 →</a></div>
     <p class="one">這六項就是 M9 檢核清單在這個專案上的具體化。做完這六項，你的專題就從「跑得動」變成「說得出可信度」。</p>
@@ -140,8 +191,8 @@
   <div class="wd"><div class="wh"><h3>自架版本檢查：從你的版本升到最新要注意什麼</h3><span class="tag blue">Dify Releases 2026</span></div><p class="hint">選你目前自架的 Dify 版本，列出到 v1.21（2026/12）之間的重要變更。對應講義 Dify 手冊第 50 頁。</p><div id="w-difyver"></div></div>
   </section>
 
-  <section class="part" id="p13" data-t="術語、測驗與回顧">
-    <div class="ph"><span class="num">13</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
+  <section class="part" style="--chapter:#4a5b75" id="p13" data-t="術語、測驗與回顧">
+    <div class="ph noart"><span class="num">13</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應手冊：第 54–60 頁（回顧、附錄、27 詞速查表與參考文獻）</p>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（10 題）</h3></div><div id="w-final"></div></div>
@@ -149,12 +200,16 @@
   </section>
 </main>
 </div>
-<script src="../assets/common.js"></script>
-<script src="../assets/case.js"></script>
-<script src="difya.js?v=04396ff0ca"></script>
-<script src="difyb.js?v=7b5da1c8d5"></script>
-<script src="difyc.js?v=774758edc8"></script>
+<script src="../assets/common.js?v=766000d15b"></script>
+<script src="../assets/theme2027.js?v=6185462b9a"></script>
+<script src="../assets/motion.js?v=95dd418440"></script>
+<script src="../assets/case.js?v=add8255ff8"></script>
+<script src="difya.js?v=5c75398048"></script>
+<script src="difyb.js?v=4c1cc11824"></script>
+<script src="difyc.js?v=90aa2eab2a"></script>
 <script src="difye.js?v=19e5672dc5"></script>
-<script src="difyh.js?v=8410bff48e"></script>
+<script src="difyh.js?v=b15461cf49"></script>
+<script src="difyi.js?v=b0413101e0"></script>
+<script src="../assets/course-nav.js?v=07c35d554f"></script>
 </body>
 </html>

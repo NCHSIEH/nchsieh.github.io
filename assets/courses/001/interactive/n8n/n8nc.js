@@ -37,7 +37,7 @@
       out.append(h('div', { class: 'kpi', style: { marginBottom: '10px' } }, kpi('成功', `${R.ok} / ${N}`, R.ok === N ? 'good' : 'bad'), kpi('最後仍失敗（沒寫回）', R.fail + ' 筆', R.fail ? 'bad' : 'good'), kpi('收到 429（太頻繁）', R.e429 + ' 次', R.e429 > N ? 'bad' : ''), kpi('全部跑完', dur(R.t)), kpi('額度上限：每分鐘約可跑', R.tpmCap + ' 份')));
       const ch = h('div'); out.append(sub(`累計成功筆數（每份評估約 7,000–8,000 tokens；${TIER[tier].n}）`), ch);
       const tm = Math.max(R.t, 60), unit = tm > 5400 ? 3600 : 60;
-      U.lc(ch, [{ pts: R.curve.map(([x, y]) => [x / unit, y]), color: C.accent, w: 2.4 }, { pts: [[0, N], [tm / unit, N]], color: C.gray, w: 1.2, dash: '4 4' }], { w: 660, h: 220, xmin: 0, xmax: tm / unit, ymin: 0, ymax: N * 1.05, xl: unit === 3600 ? '經過時間（小時）' : '經過時間（分鐘）', yl: '累計成功' });
+      U.lc(ch, [{ pts: R.curve.map(([x, y]) => [x / unit, y]), color: C.accent, w: 2.4 }, { pts: [[0, N], [tm / unit, N]], color: C.gray, w: 1.2, dash: '4 4' }], { w: innerWidth < 700 ? 350 : 660, h: 220, xmin: 0, xmax: tm / unit, ymin: 0, ymax: N * 1.05, xl: unit === 3600 ? '經過時間（小時）' : '經過時間（分鐘）', yl: '累計成功' });
       if (R.failIds.length) out.append(h('div', { style: { fontSize: '12.5px', color: C.bad, marginTop: '4px' } }, `失敗的個案編號（Google Sheet 上這幾列會是空的）：${R.failIds.slice(0, 30).join('、')}${R.failIds.length > 30 ? `…等 ${R.failIds.length} 筆` : ''}`));
       let msg;
       if (tier === 'free' && R.fail) msg = `免費額度每分鐘只有 8,000 tokens，一份評估就要約 7,500——一分鐘大概只能跑 1 份。Batch Size ${B}、間隔 ${W} 秒時，同一批的請求幾乎同時送出，除了第一筆，其餘都拿到 429；${tries > 1 ? `重試間隔 ${gap} 秒太短（n8n 最長只能設 5 秒），額度還沒回補就又被拒，試滿 3 次後` : '沒開重試，'}有 ${R.fail} 筆直接失敗，Sheet 上留下空白。`;

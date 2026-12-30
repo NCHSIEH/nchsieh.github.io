@@ -14,14 +14,14 @@
       for (let f = 0; f < k; f++) { const te = idx.filter((_, i) => i % k === f).map(i => DATA[i]), tr = idx.filter((_, i) => i % k !== f).map(i => DATA[i]); acc.push(fit(tr, te)); }
       const singles = [1, 2, 3, 4, 5].map(sd => { const r2 = rng(sd * 977 + P.seed), id2 = DATA.map((_, i) => i).sort(() => r2() - .5), n = Math.round(DATA.length * .7); return fit(id2.slice(0, n).map(i => DATA[i]), id2.slice(n).map(i => DATA[i])); });
       // 巢狀容器示意
-      const W = 720, H = Math.max(120, 44 + k * 16), sv = svgBox(h('div'), W, H);
-      s('rect', { x: 6, y: 6, width: 330, height: 104, rx: 10, fill: '#fdf7ec', stroke: '#b45309', 'stroke-width': 1.8 }, sv); s('text', { x: 18, y: 26, 'font-size': 13, 'font-weight': 700, text: `Cross Validation（k = ${k}）雙擊進入 ▾` }, sv);
-      s('rect', { x: 16, y: 38, width: 120, height: 62, rx: 8, fill: '#fff', stroke: '#2a7f78' }, sv); s('text', { x: 76, y: 56, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, text: 'Training' }, sv); s('text', { x: 76, y: 78, 'text-anchor': 'middle', 'font-size': 11.5, text: 'Decision Tree' }, sv);
-      s('rect', { x: 156, y: 38, width: 170, height: 62, rx: 8, fill: '#fff', stroke: '#2a7f78' }, sv); s('text', { x: 241, y: 56, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, text: 'Testing' }, sv); s('text', { x: 241, y: 78, 'text-anchor': 'middle', 'font-size': 11.5, text: 'Apply Model → Performance' }, sv);
-      s('line', { x1: 136, x2: 156, y1: 69, y2: 69, stroke: '#2a7f78', 'stroke-width': 2 }, sv);
-      const gx = 360, gw = 250, cw = gw / k;
-      s('text', { x: gx, y: 22, 'font-size': 12, style: 'fill:#6b675e', text: '每一折：深色＝測試、淺色＝訓練' }, sv);
-      acc.forEach((a, f) => { const y = 32 + f * 16; for (let j = 0; j < k; j++) s('rect', { x: gx + j * cw + 1, y, width: cw - 2, height: 12, rx: 2, fill: j === f ? '#2a7f78' : '#cfe3df' }, sv); s('text', { x: gx + gw + 8, y: y + 10, 'font-size': 11.5, style: 'font-family:var(--mono)', text: `第 ${f + 1} 折 ${(a * 100).toFixed(1)}%` }, sv); });
+      const NR = innerWidth < 620, W = NR ? 372 : 740, H = NR ? 160 + k * 18 : Math.max(120, 40 + k * 18), sv = svgBox(h('div'), W, H);
+      s('rect', { x: 6, y: 6, width: 348, height: 104, rx: 10, fill: '#fff7eb', stroke: '#c8561b', 'stroke-width': 1.8 }, sv); s('text', { x: 18, y: 26, 'font-size': 13, 'font-weight': 700, text: `Cross Validation（k = ${k}）雙擊進入 ▾` }, sv);
+      s('rect', { x: 16, y: 38, width: 120, height: 62, rx: 8, fill: '#fff', stroke: '#0e7a84' }, sv); s('text', { x: 76, y: 56, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, text: 'Training' }, sv); s('text', { x: 76, y: 78, 'text-anchor': 'middle', 'font-size': 11.5, text: 'Decision Tree' }, sv);
+      s('rect', { x: 156, y: 38, width: 188, height: 62, rx: 8, fill: '#fff', stroke: '#0e7a84' }, sv); s('text', { x: 250, y: 56, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, text: 'Testing' }, sv); s('text', { x: 250, y: 78, 'text-anchor': 'middle', 'font-size': 11.5, text: 'Apply Model → Performance' }, sv);
+      s('line', { x1: 136, x2: 156, y1: 69, y2: 69, stroke: '#0e7a84', 'stroke-width': 2 }, sv);
+      const gx = NR ? 8 : 366, gy = NR ? 122 : 0, gw = NR ? 236 : 250, cw = gw / k;
+      s('text', { x: gx, y: gy + 22, 'font-size': 12, style: 'fill:#4a5b75', text: '每一折：深色＝測試、淺色＝訓練' }, sv);
+      acc.forEach((a, f) => { const y = gy + 32 + f * 18; for (let j = 0; j < k; j++) s('rect', { x: gx + j * cw + 1, y, width: cw - 2, height: 12, rx: 2, fill: j === f ? '#0e7a84' : '#d3e6e8' }, sv); s('text', { x: gx + gw + 8, y: y + 11, 'font-size': 11.5, style: 'font-family:var(--mono)', text: `第 ${f + 1} 折 ${(a * 100).toFixed(1)}%` }, sv); });
       const m = S.mean(acc), sd = S.sd(acc);
       out.append(sv.parentNode, h('div', { class: 'grid2', style: { alignItems: 'start' } }, h('div', null, kpi([`${k} 折平均準確率`, (m * 100).toFixed(1) + '%', 'good'], ['各折標準差', (sd * 100).toFixed(1) + ' 點']), h('div', { style: { height: '8px' } }), lbl('只切一次 70/30（換 5 種亂數）：'), h('div', null, singles.map(a => tok((a * 100).toFixed(1) + '%', { mono: true }))), lbl(`單次切分的結果在 ${(Math.min(...singles) * 100).toFixed(1)}%–${(Math.max(...singles) * 100).toFixed(1)}% 之間跳動。`)),
         h('div', null, ttl('等價的 Python'), pre(`scores = cross_val_score(\n    DecisionTreeClassifier(max_depth=${P.depth}),\n    X, y, cv=${k})\nprint(scores.mean(), scores.std())`))),
@@ -36,7 +36,7 @@
     function draw() { out.innerHTML = ''; const [, nomOK, misOK] = OPS.find(o => o[0] === P.op);
       const cols = [['Sex', P.n2n ? 'numerical（Sex = female → 0/1）' : 'nominal'], ['Pclass', 'numerical'], ['Age', P.rmv ? 'numerical（缺值已補）' : 'numerical（含缺值）'], ['Survived', 'binominal・label']];
       const e1 = !nomOK && !P.n2n, e2 = !misOK && !P.rmv;
-      out.append(h('div', null, cols.map(([c, t]) => tok(`${c}：${t}`, { bg: (c === 'Sex' && e1) || (c === 'Age' && e2) ? 'var(--bad-soft)' : '#eef3f2' }))),
+      out.append(h('div', null, cols.map(([c, t]) => tok(`${c}：${t}`, { bg: (c === 'Sex' && e1) || (c === 'Age' && e2) ? 'var(--bad-soft)' : '#edf2f9' }))),
         e1 || e2 ? nt(h('span', null, e1 ? h('div', null, h('b', null, `✗ ${P.op}：Operator cannot handle nominal attributes`), '　→ 加 Nominal to Numerical 轉換') : '', e2 ? h('div', null, h('b', null, `✗ ${P.op}：Missing values are not allowed`), '　→ 加 Replace Missing Values 或 Filter Examples') : ''), 'bad') : nt(`✓ ${P.op} 可以接上。${nomOK && !P.n2n ? '它吃得下類別型資料，不一定要先轉數值。' : ''}`),
         lbl('很多「運算子灰掉不能連」的問題，都是型別不對。常用轉換：Nominal to Numerical、Numerical to Polynominal、Nominal to Text。（各運算子能力為教學示意，以 Help 面板為準）')); }
     $('#w-type').append(ctl, out); draw();
@@ -63,20 +63,20 @@
   // ================= P12 =================
   (function () {
     const E = [['core（核心）', 597, '內建運算子，例如 Retrieve、Apply Model、Performance', 0], ['Text Processing', 107, '斷詞、停用詞、TF-IDF、n-gram。M6 主力，14 個流程', 1], ['Concurrency', 100, 'Decision Tree、Cross Validation、k-Means 等平行版本。49 個流程', 0], ['Deep Learning', 94, 'DL4J 的各種層與網路。M5 主力，18 個流程', 1], ['Blending', 80, 'Set Role、Select Attributes 等欄位處理。40 個流程', 0], ['Image Handling', 21, '讀影像、縮放、轉灰階。M5 的 5 個影像流程', 2], ['Model Simulator', 18, 'One-Hot Encoding、群集視覺化等。14 個流程', 0], ['Python Scripting', 16, 'Execute Python。M5、M7–M10 和 Titanic，16 個流程（第 14 節）', 1], ['Web Mining', 14, '取出 HTML 裡的文字。M3、M6，8 個流程', 2], ['Operator Toolbox', 12, 'SMOTE、門檻最佳化、情緒分數等。10 個流程', 2], ['H2O', 10, '表格資料的 Deep Learning、GBT、Logistic Regression。7 個流程；多半已隨軟體內建', 1], ['ND4J', 10, 'Deep Learning 需要的後端，裝 Deep Learning 時會一起裝。6 個流程', 1], ['Time Series', 5, '滯後特徵、ARIMA。2 個流程', 2], ['Utility', 2, '建立小型資料表。2 個流程', 0], ['Weka', 1, '階層式分群。M3 的 1 個流程，而且已停用', 2]];
-    const KC = ['#b8bec6', '#0d6b67', '#b45309'], KN = ['隨軟體內建', '開課前先裝', '上到該模組再裝'];
+    const KC = ['#a9b6c8', '#0e7a84', '#c8561b'], KN = ['隨軟體內建', '開課前先裝', '上到該模組再裝'];
     let sel = 1; const out = h('div');
-    function draw() { out.innerHTML = ''; const W = 720, rh = 22, H = E.length * rh + 30, sv = svgBox(h('div', { class: 'mxh-sv' }), W, H), x0 = 150, xw = 470, L = v => v / 600 * xw;
-      [100, 200, 300, 400, 500, 600].forEach(t => { s('line', { x1: x0 + L(t), x2: x0 + L(t), y1: 4, y2: H - 22, class: 'grid' }, sv); s('text', { x: x0 + L(t), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, text: t.toLocaleString() }, sv); });
+    function draw() { out.innerHTML = ''; const NR = innerWidth < 620, W = NR ? 380 : 720, rh = 22, H = E.length * rh + 30, sv = svgBox(h('div'), W, H), x0 = NR ? 126 : 150, xw = NR ? 210 : 470, L = v => v / 600 * xw;
+      (NR ? [200, 400, 600] : [100, 200, 300, 400, 500, 600]).forEach(t => { s('line', { x1: x0 + L(t), x2: x0 + L(t), y1: 4, y2: H - 22, class: 'grid' }, sv); s('text', { x: x0 + L(t), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, text: t.toLocaleString() }, sv); });
       E.forEach(([n, v, d], i) => { const y = 6 + i * rh, kd = E[i][3], must = kd === 1, g = s('g', { style: 'cursor:pointer' }, sv);
         s('text', { x: x0 - 8, y: y + 14, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': must ? 700 : 400, text: n }, g);
-        s('rect', { x: x0, y: y + 2, width: L(v), height: rh - 6, rx: 3, fill: KC[kd], stroke: i === sel ? '#1c2430' : 'none', 'stroke-width': 2 }, g);
+        s('rect', { x: x0, y: y + 2, width: L(v), height: rh - 6, rx: 3, fill: KC[kd], stroke: i === sel ? '#14274a' : 'none', 'stroke-width': 2 }, g);
         s('text', { x: x0 + L(v) + 6, y: y + 14, 'font-size': 12, style: 'font-family:var(--mono)', text: v.toLocaleString() }, g); g.addEventListener('click', () => { sel = i; draw(); }); });
       out.append(cap(sv.parentNode, 720), nt(h('span', null, h('b', null, E[sel][0] + '：'), E[sel][2], `（${KN[E[sel][3]]}，出現 ${E[sel][1].toLocaleString()} 次）`)), h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '4px 16px', margin: '6px 0', fontSize: '13.5px' } }, KN.map((n, i) => h('span', null, h('i', { style: { display: 'inline-block', width: '12px', height: '12px', borderRadius: '3px', background: KC[i], marginRight: '6px' } }), n))), lbl('點長條看用途。118 個流程檔共 1,087 次；不計最外層 process，停用的 53 次也算在內，因為開檔時一樣要認得它。'), cover()); }
     /* 裝到哪裡，能完整打開幾個流程 */
     let step = 1;
     function cover() { const C3 = [[57, '只用內建', '沒裝任何擴充套件，也能完整打開 57 個。'], [93, '再裝四個', '加上 Text Processing、Deep Learning（含 ND4J）、H2O、Python Scripting，可以打開 93 個，約 79%。'], [115, '再裝三個', '加上 Image Handling、Web Mining、Operator Toolbox，可以打開 115 個，約 97%。'], [118, '全部', '最後 3 個要用 Time Series 或 Weka。']];
       const [n, , d] = C3[step], cells = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(12px,1fr))', gap: '3px', margin: '8px 0' } });
-      for (let i = 0; i < 118; i++) cells.append(h('i', { style: { height: '12px', borderRadius: '2px', background: i < n ? 'var(--accent)' : '#e3e0d8' } }));
+      for (let i = 0; i < 118; i++) cells.append(h('i', { style: { height: '12px', borderRadius: '2px', background: i < n ? 'var(--accent)' : '#dce5f1' } }));
       return h('div', { style: { borderTop: '1px solid var(--line)', marginTop: '14px', paddingTop: '12px' } }, ttl('裝到哪裡，能完整打開幾個流程？（一格＝一個流程檔）'), row(seg(C3.map((c, i) => [i, c[1]]), () => step, v => step = +v, draw)), cells, nt(h('span', null, h('b', null, `${n} / 118　`), d))); }
     $('#w-ext').append(out); draw();
   })();
@@ -105,7 +105,7 @@
     let k = 'bp'; const ctl = h('div'), out = h('div');
     ctl.append(row(seg(Object.keys(SN).map(x => [x, SN[x].t]), () => k, v => k = v, draw)));
     function draw() { out.innerHTML = ''; const sn = SN[k], OUT = IN.map(r => ({ ...r, ...sn.f(r, IN) }));
-      const strip = h('div', { style: { display: 'flex', gap: '4px', alignItems: 'center', flexWrap: 'wrap', margin: '4px 0 8px' } }, ['Retrieve', '前處理運算子', 'Execute Python', 'Decision Tree', 'Performance'].map((t, i) => [i ? h('span', { style: { color: 'var(--muted)' } }, '→') : '', tok(t, { bg: i === 2 ? 'var(--amber-soft)' : '#eef3f2', b: i === 2 })]).flat());
+      const strip = h('div', { style: { display: 'flex', gap: '4px', alignItems: 'center', flexWrap: 'wrap', margin: '4px 0 8px' } }, ['Retrieve', '前處理運算子', 'Execute Python', 'Decision Tree', 'Performance'].map((t, i) => [i ? h('span', { style: { color: 'var(--muted)' } }, '→') : '', tok(t, { bg: i === 2 ? 'var(--amber-soft)' : '#edf2f9', b: i === 2 })]).flat());
       const T = (rows, hl) => h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, Object.keys(rows[0]).map(c => h('th', { style: hl.includes(c) ? { background: 'var(--amber)', color: '#fff' } : {} }, c))), rows.map(r => h('tr', null, Object.entries(r).map(([c, v]) => h('td', { class: hl.includes(c) ? 'hl' : '', style: { fontSize: '13px' } }, v))))));
       out.append(strip, h('div', { class: 'grid2', style: { alignItems: 'start' } }, h('div', null, ttl('Execute Python 裡面'), pre(sn.code)), h('div', null, ttl('上游 ExampleSet → DataFrame'), T(IN, []), ttl('回傳 → ExampleSet 接給下游'), T(OUT, sn.add))), nt(sn.why, sn.ok ? '' : k === 'z' ? 'bad' : 'warn'),
         lbl('ExampleSet ⇄ DataFrame 的轉換，Execute Python 幫你做掉了。先在熟悉的流程裡插一小段 Python，比一開始就整個換成程式碼溫和得多。（資料為虛構）')); }

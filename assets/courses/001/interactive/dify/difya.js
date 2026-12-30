@@ -9,9 +9,9 @@
   const nt = (t, cls = '') => h('div', { class: 'note ' + cls, style: { fontSize: '14px' } }, t);
   const ttl = t => h('b', { style: { fontSize: '13.5px' } }, t);
   const kpi = (...a) => h('div', { class: 'kpi' }, ...a.map(([k, v, c]) => h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v))));
-  const tok = (t, o = {}) => h('span', { style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#eef3f2', fontWeight: o.b ? 700 : 400, color: o.c || 'inherit', fontFamily: o.mono ? 'var(--mono)' : 'inherit' } }, t);
+  const tok = (t, o = {}) => h('span', { style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#edf2f9', fontWeight: o.b ? 700 : 400, color: o.c || 'inherit', fontFamily: o.mono ? 'var(--mono)' : 'inherit' } }, t);
   const tbl = (head, rows) => h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, head.map(c => h('th', null, c))), rows.map(r => h('tr', null, r.map((v, j) => v instanceof Node ? h('td', null, v) : h('td', { class: typeof v === 'number' ? 'num' : '', style: { fontWeight: j ? 400 : 600 } }, v))))));
-  const pre = (t, o = {}) => h('pre', { style: { whiteSpace: 'pre-wrap', background: o.dark ? '#1f2a2b' : '#f6f5f1', color: o.dark ? '#d9e4e2' : 'inherit', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '12.8px', lineHeight: '1.6', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
+  const pre = (t, o = {}) => h('pre', { style: { whiteSpace: 'pre-wrap', background: o.dark ? '#14274a' : '#f3f7fd', color: o.dark ? '#dce8fb' : 'inherit', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '12.8px', lineHeight: '1.6', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
   const box = (title, body, o = {}) => h('div', { style: { border: '1px solid ' + (o.bd || 'var(--line)'), background: o.bg || '#fff', borderRadius: '10px', padding: '10px 12px', fontSize: '14px', ...(o.st || {}) } }, title ? h('div', { style: { fontWeight: 700, marginBottom: '4px', color: o.tc || 'inherit' } }, title) : '', body);
   const ul = items => h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, items.map(x => h('li', null, x)));
   const fmt = n => Math.round(n).toLocaleString('en-US');
@@ -64,7 +64,7 @@
     const pick = N.map(() => 'free'); const ctl = h('div'), out = h('div');
     N.forEach(([n], i) => ctl.append(row(h('b', { style: { width: '150px', fontSize: '14px' } }, n), seg(O, () => pick[i], v => pick[i] = v, draw))));
     function draw() { out.innerHTML = ''; const ok = N.map(([, r], i) => pick[i] === r), n = ok.filter(Boolean).length, waste = pick[0] === 'reason';
-      out.append(h('div', null, N.map(([nm, r, why], i) => tok((ok[i] ? '✓ ' : pick[i] === 'free' ? '◎ ' : '△ ') + nm + '：' + (ok[i] ? why : pick[i] === 'free' ? '練習階段可以，正式版再換' : '可以跑，但不是最適合'), { bg: ok[i] ? 'var(--good-soft)' : pick[i] === 'free' ? '#eef3f2' : 'var(--amber-soft)' }))),
+      out.append(h('div', null, N.map(([nm, r, why], i) => tok((ok[i] ? '✓ ' : pick[i] === 'free' ? '◎ ' : '△ ') + nm + '：' + (ok[i] ? why : pick[i] === 'free' ? '練習階段可以，正式版再換' : '可以跑，但不是最適合'), { bg: ok[i] ? 'var(--good-soft)' : pick[i] === 'free' ? '#edf2f9' : 'var(--amber-soft)' }))),
         nt(waste ? '入口分流節點用推理強的模型是浪費——它只需要判斷「這是哪一類問題」。' : n === 4 ? '依節點任務挑模型：意圖判斷用快的、法規分析用強的、長文用長上下文、格式輸出用穩的。' : '課堂練習可以全部用免費模型把流程跑通；確認邏輯正確後，再依節點任務換模型。', waste ? 'warn' : ''), lbl('具體型號變動很快，本頁刻意只寫類型。')); }
     $('#w-model').append(ctl, out); draw();
   })();

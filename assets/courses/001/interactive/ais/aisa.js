@@ -9,11 +9,11 @@
   const nt = (t, cls = '') => h('div', { class: 'note ' + cls, style: { fontSize: '14px' } }, t);
   const ttl = t => h('b', { style: { fontSize: '13.5px' } }, t);
   const kpi = (...a) => h('div', { class: 'kpi' }, ...a.map(([k, v, c]) => h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v))));
-  const tok = (t, o = {}) => h('span', { title: o.title || '', style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#eef3f2', border: '1px solid ' + (o.bd || 'transparent'), fontWeight: o.b ? 700 : 400, color: o.c || 'inherit', fontFamily: o.mono ? 'var(--mono)' : 'inherit' } }, t);
+  const tok = (t, o = {}) => h('span', { title: o.title || '', style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#edf2f9', border: '1px solid ' + (o.bd || 'transparent'), fontWeight: o.b ? 700 : 400, color: o.c || 'inherit', fontFamily: o.mono ? 'var(--mono)' : 'inherit' } }, t);
   const tbl = (head, rows, o = {}) => h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, head.map(c => h('th', null, c))), rows.map(r => h('tr', null, r.map((v, j) => v instanceof Node ? h('td', null, v) : h('td', { class: typeof v === 'number' ? 'num' : '', style: { fontWeight: j || o.plain ? 400 : 600, fontFamily: o.monoCol === j ? 'var(--mono)' : '' } }, v))))));
-  const pre = (t, o = {}) => h('pre', { style: { whiteSpace: 'pre-wrap', background: o.bg || '#f6f5f1', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '13px', lineHeight: '1.6', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
+  const pre = (t, o = {}) => h('pre', { style: { whiteSpace: 'pre-wrap', background: o.bg || '#f3f7fd', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '13px', lineHeight: '1.6', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
   const box = (title, body, o = {}) => h('div', { style: { border: '1px solid ' + (o.bd || 'var(--line)'), background: o.bg || '#fff', borderRadius: '10px', padding: '10px 12px', fontSize: '14px', ...(o.st || {}) } }, title ? h('div', { style: { fontWeight: 700, marginBottom: '4px', color: o.tc || 'inherit' } }, title) : '', body);
-  const code = t => h('code', { style: { fontFamily: 'var(--mono)', fontSize: '13px', background: '#f1efe9', padding: '1px 5px', borderRadius: '4px' } }, t);
+  const code = t => h('code', { style: { fontFamily: 'var(--mono)', fontSize: '13px', background: '#eef3fa', padding: '1px 5px', borderRadius: '4px' } }, t);
 
   /* 仿 Titanic 結構的模擬乘客（非真實資料） */
   const DATA = (function () { const R = rng(2027), D = [];
@@ -25,18 +25,6 @@
   const AIS = window.AIS = { cap, row, lbl, nt, ttl, kpi, tok, tbl, pre, box, code, DATA, FEAT, X, treeTxt };
 
   // ================= P01 =================
-  (function () {
-    const ST = [['讀取資料', 'Read CSV / Retrieve', 'pd.read_csv()', '從 Repository 取出資料，或讀 CSV 檔。'], ['檢視與清理', 'Statistics / Replace Missing Values', 'df.describe()　df.fillna()', '先看分布與缺值，再決定怎麼補。'], ['特徵工程', 'Nominal to Numerical / Normalize', 'pd.get_dummies()　StandardScaler()', '類別轉數值、縮放。'], ['設定目標欄', '★ Set Role（label）', "y = df['label']", '指定哪一欄是答案。AI Studio 是在欄位上標記，Python 是存成變數 y。'], ['切分資料', 'Split Data', 'train_test_split()', '分成兩條線：上面 par1 給訓練，下面 par2 留著測試。'], ['訓練模型', 'Decision Tree / Naive Bayes ⋯', 'model.fit(X_train, y_train)', '輸入訓練資料，輸出一個「模型」（不是預測值）。'], ['套用模型', '★ Apply Model', 'model.predict(X_test)', '把學好的模型套到測試資料上。要接兩條線：模型和測試資料。'], ['評估', 'Performance (Classification)', 'classification_report()', '輸入帶預測的資料，輸出準確率、混淆矩陣。'], ['交叉驗證', '★ Cross Validation（巢狀子流程）', 'cross_val_score()', '雙擊打開，左邊放訓練，右邊放 Apply Model 和 Performance。']];
-    const CODE = [[null, 'import pandas as pd'], [null, 'from sklearn.model_selection import train_test_split, cross_val_score'], [null, 'from sklearn.tree import DecisionTreeClassifier'], [null, 'from sklearn.metrics import classification_report'], [null, ''], [0, "df = pd.read_csv('titanic.csv')"], [1, 'print(df.describe()); print(df.isna().sum())'], [2, "X = pd.get_dummies(df.drop(columns=['Survived']))"], [3, "y = df['Survived']"], [4, 'X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3)'], [5, 'model = DecisionTreeClassifier().fit(X_tr, y_tr)'], [6, 'pred = model.predict(X_te)'], [7, 'print(classification_report(y_te, pred))'], [8, 'print(cross_val_score(DecisionTreeClassifier(), X, y, cv=10).mean())']];
-    const N = '①②③④⑤⑥⑦⑧⑨'; let k = 3; const out = h('div');
-    function draw() { out.innerHTML = ''; const left = h('div', { style: { display: 'grid', gap: '4px' } });
-      ST.forEach(([n, op, py], i) => { const on = i === k, b = h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 92px 1fr', gap: '6px', alignItems: 'center', cursor: 'pointer', border: '1.5px solid ' + (on ? 'var(--accent)' : 'var(--line)'), background: on ? 'var(--accent-soft)' : '#fff', borderRadius: '8px', padding: '5px 8px', fontSize: '13px' } }, h('span', { style: { fontFamily: 'var(--mono)', textAlign: 'right' } }, py), h('b', { style: { textAlign: 'center', color: 'var(--accent)' } }, `${N[i]} ${n}`), h('span', null, op)); b.onclick = () => { k = i; draw(); }; left.append(b); });
-      const cd = h('pre', { style: { background: '#1f2a2b', color: '#d9e4e2', borderRadius: '8px', padding: '10px 12px', fontSize: '12.5px', lineHeight: '1.7', margin: 0, fontFamily: 'var(--mono)', whiteSpace: 'pre-wrap' } }, CODE.map(([st, t]) => h('div', { style: st === k ? { background: '#3d5a57', color: '#fff', borderRadius: '3px', fontWeight: 700 } : { opacity: st == null ? .6 : 1 } }, st != null ? t + `    # ${N[st]}` : (t || ' '))));
-      out.append(h('div', { style: { display: 'grid', gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1fr)', gap: '12px' } }, h('div', null, h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 92px 1fr', gap: '6px', fontSize: '12px', color: 'var(--muted)', padding: '0 8px 4px' } }, h('span', { style: { textAlign: 'right' } }, 'Python（pandas＋scikit-learn）'), h('span', { style: { textAlign: 'center' } }, '九個步驟'), h('span', null, 'AI Studio（拖拉運算子）')), left), h('div', null, ttl('完整 Python 程式'), cd)),
-        nt(h('span', null, h('b', null, `${N[k]} ${ST[k][0]}：`), ST[k][3]), k === 3 || k === 6 || k === 8 ? 'warn' : ''));
-    }
-    $('#w-nine').append(out); draw();
-  })();
 
   // ================= P02 =================
   const OPS = [
@@ -85,7 +73,7 @@
       nt(h('span', null, h('b', null, `${Y[yi][0]}　${Y[yi][1]}：`), Y[yi][2])), nt('找資料時，用「RapidMiner」搜尋通常找到最多。本頁一律簡稱「AI Studio」。', 'warn')); }
     $('#w-name').append(out); draw();
   })();
-  $('#w-peers').append(h('div', { class: 'grid2' }, box('同類型的工具', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, 'KNIME——最接近的競品，也是視覺化流程'), h('li', null, 'Orange——教學導向，更輕量'), h('li', null, 'SAS Enterprise Miner——商業軟體'), h('li', null, 'Azure ML Designer／SageMaker Canvas——雲端版'), h('li', null, '共同點：用拉的組流程，少寫程式'))), box('AI Studio 的相對優勢', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, '學生可以免費使用完整功能'), h('li', null, '運算子數量多、每個都有說明與範例'), h('li', null, '有免費線上課程和認證'), h('li', null, '全球逾 4,000 所大學使用'), h('li', null, '可與 Python／R 混用，不是封閉系統'))), { bg: 'var(--accent-soft)' }));
+  $('#w-peers').append(h('div', { class: 'grid2' }, box('同類型的工具', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, 'KNIME——最接近的競品，也是視覺化流程'), h('li', null, 'Orange——教學導向，更輕量'), h('li', null, 'SAS Enterprise Miner——商業軟體'), h('li', null, 'Azure ML Designer／SageMaker Canvas——雲端版'), h('li', null, '共同點：用拉的組流程，少寫程式'))), box('AI Studio 的相對優勢', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, '學生可以免費使用完整功能'), h('li', null, '運算子數量多、每個都有說明與範例'), h('li', null, '有免費線上課程和認證'), h('li', null, '全球逾 4,000 所大學使用'), h('li', null, '可與 Python／R 混用，不是封閉系統')), { bg: 'var(--accent-soft)' })));
 
   // ================= P05 =================
   (function () {
@@ -126,15 +114,15 @@
       [5, '⑤ Parameters', 560, 50, 150, 170, '選中的運算子有哪些參數可調（例如 Split Data 的比例、Decision Tree 的最大深度）。'],
       [6, '⑥ Help', 560, 228, 150, 132, '點一個運算子，這裡就顯示說明、參數解釋和範例流程。'],
     ];
-    let sel = 4; const out = h('div');
-    function draw() { out.innerHTML = ''; const sv = svgBox(h('div'), 720, 370);
+    let sel = 4; const out = h('div'), NR = innerWidth < 620; if (NR) [[4, 4, 392, 32], [4, 42, 122, 150], [4, 198, 122, 184], [132, 42, 130, 340], [268, 42, 128, 176], [268, 224, 128, 158]].forEach((b, i) => A[i].splice(2, 4, ...b));
+    function draw() { out.innerHTML = ''; const sv = NR ? svgBox(h('div'), 400, 386) : svgBox(h('div'), 720, 370);
       A.forEach(([id, t, x, y, w, hh]) => { const daily = id === 4 || id === 6, on = id === sel, g = s('g', { style: 'cursor:pointer' }, sv);
-        s('rect', { x, y, width: w, height: hh, rx: 8, fill: on ? 'var(--accent-soft)' : daily ? '#fdf7ec' : '#fff', stroke: on ? 'var(--accent)' : '#b9b4a8', 'stroke-width': on ? 2.5 : 1.2 }, g);
+        s('rect', { x, y, width: w, height: hh, rx: 8, fill: on ? 'var(--accent-soft)' : daily ? '#fff7eb' : '#fff', stroke: on ? 'var(--accent)' : '#a9b6c8', 'stroke-width': on ? 2.5 : 1.2 }, g);
         s('text', { x: x + 10, y: y + 22, 'font-size': 13.5, 'font-weight': 700, text: t }, g);
-        if (daily) s('text', { x: x + w - 8, y: y + 22, 'text-anchor': 'end', 'font-size': 11.5, style: 'fill:#b45309', text: '每天用' }, g);
+        if (daily) s('text', { x: NR ? x + 10 : x + w - 8, y: y + (NR ? 42 : 22), 'text-anchor': NR ? 'start' : 'end', 'font-size': 11.5, style: 'fill:#c8561b', text: '每天用' }, g);
         g.addEventListener('click', () => { sel = id; draw(); }); });
-      ['Retrieve', 'Set Role', 'Split Data', 'Decision Tree'].forEach((t, i) => { const x = 184 + i * 92; s('rect', { x, y: 170, width: 80, height: 34, rx: 6, fill: '#fff', stroke: '#2a7f78' }, sv); s('text', { x: x + 40, y: 191, 'text-anchor': 'middle', 'font-size': 11.5, text: t }, sv); if (i < 3) s('line', { x1: x + 80, x2: x + 92, y1: 187, y2: 187, stroke: '#2a7f78', 'stroke-width': 2 }, sv); });
-      ['Data Access', 'Blending', 'Modeling', 'Validation', 'Scoring'].forEach((t, i) => s('text', { x: 24, y: 222 + i * 26, 'font-size': 12, style: 'fill:#6b675e', text: '▸ ' + t }, sv));
+      ['Retrieve', 'Set Role', 'Split Data', 'Decision Tree'].forEach((t, i) => { if (NR) { const y = 104 + i * 62; s('rect', { x: 146, y, width: 102, height: 36, rx: 6, fill: '#fff', stroke: '#0e7a84' }, sv); s('text', { x: 197, y: y + 23, 'text-anchor': 'middle', 'font-size': 12, text: t }, sv); if (i < 3) s('line', { x1: 197, x2: 197, y1: y + 36, y2: y + 62, stroke: '#0e7a84', 'stroke-width': 2 }, sv); return; } const x = 171 + i * 96; s('rect', { x, y: 170, width: 90, height: 34, rx: 6, fill: '#fff', stroke: '#0e7a84' }, sv); s('text', { x: x + 45, y: 191, 'text-anchor': 'middle', 'font-size': 11.5, text: t }, sv); if (i < 3) s('line', { x1: x + 90, x2: x + 96, y1: 187, y2: 187, stroke: '#0e7a84', 'stroke-width': 2 }, sv); });
+      ['Data Access', 'Blending', 'Modeling', 'Validation', 'Scoring'].forEach((t, i) => s('text', { x: NR ? 16 : 24, y: (NR ? 248 : 236) + i * 26, 'font-size': 12, style: 'fill:#4a5b75', text: '▸ ' + t }, sv));
       const a = A.find(r => r[0] === sel);
       out.append(cap(sv.parentNode, 720), nt(h('span', null, h('b', null, a[1] + '：'), a[6]), sel === 4 || sel === 6 ? 'warn' : '')); }
     $('#w-ui').append(out); draw();
@@ -147,7 +135,7 @@
     const COLS = [['id', '整數'], ['age', 'numerical'], ['sex', 'nominal'], ['bmi', 'numerical'], ['readmit', 'binominal']];
     const ROWS = [[1, 72, '男', 24.8, 'yes'], [2, 65, '女', 31.2, 'no'], [3, 81, '男', 22.1, 'yes'], [4, 58, '女', 27.5, 'no']];
     const role = { id: 'regular', age: 'regular', sex: 'regular', bmi: 'regular', readmit: 'regular' }; const out = h('div');
-    const RC = { regular: '#6b675e', label: '#c0392b', id: '#2a7f78', weight: '#7a6fb0' };
+    const RC = { regular: '#4a5b75', label: '#bc3838', id: '#0e7a84', weight: '#6b49a8' };
     function draw() { out.innerHTML = '';
       const t = h('table', { class: 'dt' }, h('tr', null, h('th', null, '角色 Role'), COLS.map(([c]) => { const sel = h('select', { style: { fontSize: '13px', color: RC[role[c]], fontWeight: 700 } }, ['regular', 'label', 'id', 'weight'].map(r => h('option', { value: r }, r))); sel.value = role[c]; sel.onchange = () => { role[c] = sel.value; draw(); }; return h('th', null, sel); })), h('tr', null, h('td', { style: { color: 'var(--muted)' } }, '型別'), COLS.map(([, ty]) => h('td', { style: { color: 'var(--muted)', fontSize: '13px' } }, ty))), h('tr', null, h('td', { style: { color: 'var(--muted)' } }, '欄名 Attribute'), COLS.map(([c]) => h('td', { style: { fontWeight: 700 } }, c))), ROWS.map((r, i) => h('tr', null, h('td', { style: { color: 'var(--muted)' } }, `Example ${i + 1}`), r.map((v, j) => h('td', { style: role[COLS[j][0]] === 'label' ? { background: 'var(--bad-soft)', fontWeight: 700 } : role[COLS[j][0]] === 'id' ? { color: 'var(--muted)' } : {} }, v)))));
       const labels = COLS.filter(([c]) => role[c] === 'label').map(([c]) => c), feats = COLS.filter(([c]) => role[c] === 'regular').map(([c]) => c), drop = COLS.filter(([c]) => role[c] !== 'regular').map(([c]) => `'${c}'`);
@@ -181,7 +169,7 @@
     }
     function draw() {
       out.innerHTML = ''; const r = run();
-      const W = 720, H = 175, sv = svgBox(h('div'), W, H), bw = 96, Y0 = 46, xs = [8, 128, 248, 374, 498, 616];
+      const NR = innerWidth < 620, W = NR ? 380 : 800, H = NR ? 262 : 178, sv = svgBox(h('div'), W, H), bw = 116, Y0 = 46, xs = NR ? [4, 132, 260, 260, 132, 4] : [2, 138, 274, 410, 546, 682], ys = NR ? [46, 46, 46, 190, 190, 190] : [46, 46, 46, 46, 46, 46];
       const NODES = [['① Retrieve', 'Titanic（模擬）'], ['② Set Role', 'Survived → label'], ['③ Split Data', `${P.ratio}% / ${100 - P.ratio}%`], ['④ Decision Tree', `深度 ≤ ${P.depth}`], ['⑤ Apply Model', 'mod ＋ unl'], ['⑥ Performance', '準確率・混淆矩陣']];
       const EDGES = [['e1', 0, 1, 'out', '資料'], ['e2', 1, 2, 'out', '帶 label 的資料'], ['e3', 2, 3, 'tra', '訓練資料'], ['e4', 3, 4, 'mod', '模型'], ['e5', 2, 4, 'tes', '測試資料'], ['e6', 4, 5, 'lab', '帶預測的資料']];
       const ok = i => !(r.err && ((i === 1 && !P.role) || (r.at === 4 && i === 3) || (r.at === 5 && i === 4)));
@@ -191,16 +179,17 @@
         if (id === 'e5') { y1 = Y0 + 40; y2 = Y0 + 34; d = `M${x1} ${y1} C ${x1 + 60} ${y1 + 70}, ${x2 - 60} ${y2 + 70}, ${x2} ${y2}`; }
         else if (id === 'e4') { y2 = Y0 + 14; d = `M${x1} ${y1} L${x2} ${y2}`; }
         else d = `M${x1} ${y1} L${x2} ${y2}`;
+        if (NR && a >= 2) d = id === 'e3' ? `M346 96 L346 190` : id === 'e4' ? `M260 206 L248 206` : id === 'e5' ? `M290 96 L290 150 L190 150 L190 190` : `M132 215 L120 215`;
         const wrong = (id === 'e4' && P.mod !== 'tree') || (id === 'e5' && P.unl !== 'test');
-        s('path', { d, fill: 'none', stroke: P.edge === id ? 'var(--accent)' : wrong ? 'var(--bad)' : '#7d9b97', 'stroke-width': P.edge === id ? 4 : 2.2, 'stroke-dasharray': wrong ? '6 4' : '' }, sv);
+        s('path', { d, fill: 'none', stroke: P.edge === id ? 'var(--accent)' : wrong ? 'var(--bad)' : '#8ba0bd', 'stroke-width': P.edge === id ? 4 : 2.2, 'stroke-dasharray': wrong ? '6 4' : '' }, sv);
         const hit = s('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 16, style: 'cursor:pointer' }, sv); hit.addEventListener('click', () => { P.edge = id; draw(); });
-        if (id === 'e5') s('text', { x: (x1 + x2) / 2, y: Y0 + 112, 'text-anchor': 'middle', 'font-size': 11.5, style: 'fill:' + (wrong ? '#c0392b' : '#5b7a76'), text: P.unl === 'test' ? '測試那條線 → Apply Model 第二個輸入' : P.unl === 'train' ? '⚠ 接到訓練那條線了' : '⚠ 接到全部資料了' }, sv); });
-      NODES.forEach(([t, sub], i) => { if (i === 1 && !P.role) { s('rect', { x: xs[i], y: Y0, width: bw, height: 50, rx: 8, fill: '#f4f2ec', stroke: '#ccc', 'stroke-dasharray': '4 3' }, sv); s('text', { x: xs[i] + bw / 2, y: Y0 + 30, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:#aaa', text: '（沒有 Set Role）' }, sv); return; }
+        if (id === 'e5') s('text', { x: NR ? 4 : (x1 + x2) / 2, y: NR ? 140 : Y0 + 120, 'text-anchor': NR ? 'start' : 'middle', 'font-size': 11.5, style: 'fill:' + (wrong ? '#bc3838' : '#4a5b75'), text: P.unl === 'test' ? '測試那條線 → Apply Model 第二個輸入' : P.unl === 'train' ? '⚠ 接到訓練那條線了' : '⚠ 接到全部資料了' }, sv); });
+      NODES.forEach(([t, sub], i) => { if (i === 1 && !P.role) { s('rect', { x: xs[i], y: ys[i], width: bw, height: 50, rx: 8, fill: '#f3f7fd', stroke: '#ccc', 'stroke-dasharray': '4 3' }, sv); s('text', { x: xs[i] + bw / 2, y: Y0 + 30, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:#aaa', text: '（沒有 Set Role）' }, sv); return; }
         const bad = r.err && r.at === i + 1 - 0 && false; const er = r.err && ((r.at === 4 && i === 3) || (r.at === 5 && i === 4));
-        s('rect', { x: xs[i], y: Y0, width: bw, height: 50, rx: 8, fill: er ? 'var(--bad-soft)' : '#fff', stroke: er ? 'var(--bad)' : '#2a7f78', 'stroke-width': er ? 2.2 : 1.5 }, sv);
-        s('text', { x: xs[i] + bw / 2, y: Y0 + 21, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, text: t }, sv); s('text', { x: xs[i] + bw / 2, y: Y0 + 39, 'text-anchor': 'middle', 'font-size': 11, style: 'fill:#6b675e', text: sub }, sv);
-        if (er) s('text', { x: xs[i] + bw - 4, y: Y0 - 6, 'text-anchor': 'end', 'font-size': 16, style: 'fill:#c0392b', text: '⚠' }, sv); });
-      s('text', { x: 8, y: 22, 'font-size': 12.5, style: 'fill:#6b675e', text: '點任一條連線＝滑鼠中鍵看中間結果' }, sv);
+        s('rect', { x: xs[i], y: ys[i], width: bw, height: 50, rx: 8, fill: er ? 'var(--bad-soft)' : '#fff', stroke: er ? 'var(--bad)' : '#0e7a84', 'stroke-width': er ? 2.2 : 1.5 }, sv);
+        s('text', { x: xs[i] + bw / 2, y: ys[i] + 21, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, text: t }, sv); s('text', { x: xs[i] + bw / 2, y: ys[i] + 40, 'text-anchor': 'middle', 'font-size': 11, style: 'fill:#4a5b75', text: sub }, sv);
+        if (er) s('text', { x: xs[i] + bw - 4, y: ys[i] - 6, 'text-anchor': 'end', 'font-size': 16, style: 'fill:#bc3838', text: '⚠' }, sv); });
+      s('text', { x: 8, y: 22, 'font-size': 12.5, style: 'fill:#4a5b75', text: '點任一條連線＝滑鼠中鍵看中間結果' }, sv);
       out.append(sv.parentNode);
       // 中間結果
       if (P.edge) { const roleNote = P.edge === 'e1' ? '（Survived 還只是一般欄位）' : '（Survived 的角色是 label）'; const sample = rows => tbl(['id', 'Sex', 'Pclass', 'Age', 'Survived'].concat(rows[0] && rows[0].p != null ? ['prediction', 'confidence(yes)'] : []), rows.slice(0, 5).map(x => { const d = x.d || x; return [d.id, d.sex ? 'female' : 'male', d.pclass, d.age, d.y ? 'yes' : 'no'].concat(x.p != null ? [x.yh ? 'yes' : 'no', x.p.toFixed(2)] : []); }), { plain: true });
@@ -210,7 +199,7 @@
         else if (P.edge === 'e5') body = h('div', null, lbl(`測試資料：${r.te.length} 列`), sample(r.te));
         else if (P.edge === 'e4') body = r.tree ? h('div', null, lbl('④ 輸出的是「模型」不是預測值：'), pre(treeTxt(r.tree))) : nt('上游出錯，沒有模型。', 'bad');
         else body = r.pr ? h('div', null, lbl('Apply Model 之後才出現 prediction 與 confidence 兩欄：'), sample(r.pr)) : nt('上游出錯，還沒有預測值。', 'bad');
-        out.append(box('🔍 中間結果：' + EDGES.find(e => e[0] === P.edge)[4], body, { bg: '#f7fbfa', st: { margin: '6px 0' } })); }
+        out.append(box('🔍 中間結果：' + EDGES.find(e => e[0] === P.edge)[4], body, { bg: '#f3f8fd', st: { margin: '6px 0' } })); }
       // 結果
       if (r.err) out.append(nt(h('span', null, h('b', null, `✗ ${NODES[r.at - 1][0]}：${r.err}`), h('br'), '解法：' + r.fix), 'bad'));
       else { const [[tn, fp], [fn, tp]] = r.cm;

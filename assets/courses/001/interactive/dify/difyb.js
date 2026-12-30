@@ -5,105 +5,22 @@
   const { cap, row, lbl, nt, ttl, kpi, tok, tbl, pre, box, ul, fmt, CAPS, COPAY, codeFixed } = window.DIFY;
 
   // ================= 分隔符切塊 =================
-  (function () {
-    const DOC = '《CMS 失能等級判定》（摘自 KB1，每級前加上 ###）\n### CMS 第 4 級\nADL 71–80 分。移位需部分協助，或 ADL 分數較高但伴隨中重度失智。\n### CMS 第 5 級\nADL 51–70 分。無法自行洗澡，移位需攙扶，大小便偶有失禁。\n### CMS 第 6 級\nADL 31–50 分。無法自行移位，如廁、穿衣、洗澡皆需協助。\n### CMS 第 7 級\nADL 11–30 分。僅存極少數功能，其餘皆需全協助。';
-    const P = { mode: 'fixed', size: 60 }; const ctl = h('div'), out = h('div');
-    function build() { ctl.innerHTML = ''; ctl.append(row(seg([['fixed', '只照字數切'], ['sep', '自訂：用分隔符 ### 切']], () => P.mode, v => P.mode = v, () => { build(); draw(); }), P.mode === 'fixed' ? slider('每段字數（縮小比例）', 30, 160, 5, () => P.size, v => P.size = v, draw) : '')); }
-    function draw() { out.innerHTML = ''; let C;
-      if (P.mode === 'sep') C = DOC.split(/(?=### )/).map(x => x.trim()).filter(Boolean);
-      else { C = []; for (let i = 0; i < DOC.length; i += P.size) C.push(DOC.slice(i, i + P.size)); }
-      const L5 = C.findIndex(c => c.includes('ADL 51–70')), intact = L5 >= 0 && C[L5].includes('偶有失禁。') && C[L5].includes('第 5 級');
-      const list = h('div', { style: { display: 'grid', gap: '6px', margin: '8px 0' } }, C.map((c, i) => { const has = c.includes('第 5 級') || c.includes('ADL 51–70') || c.includes('偶有失禁'); return h('div', { style: { border: '1.5px solid ' + (has ? (intact ? 'var(--good)' : 'var(--bad)') : '#d8d4ca'), background: has ? (intact ? 'var(--good-soft)' : 'var(--bad-soft)') : '#fff', borderRadius: '8px', padding: '6px 10px', fontSize: '13px', whiteSpace: 'pre-wrap' } }, h('div', { class: 'mono', style: { fontSize: '11px', color: 'var(--muted)' } }, `區塊 ${i + 1}`), c); }));
-      out.append(kpi(['切出區塊', C.length], ['第 5 級判定條件', intact ? '完整在同一塊' : '被切開', intact ? 'good' : 'bad']), list,
-        nt(intact ? (P.mode === 'sep' ? '一個評估項目＝一個區塊：語義完整，檢索到就是完整的判定條件。' : '這個切法剛好沒切到——但換一份文件、改一個字數，就可能切斷。用分隔符才是可靠的做法。') : '判定條件被切成兩半：檢索到前一塊時，看不到後半段的條件，AI 只能憑一半的資料判斷。', intact ? '' : 'bad'),
-        tbl(['設定', '手冊建議（長照 CMS 知識庫）', '說明'], [['分段', 'Custom，分隔符 ###', '一條判定標準＝一個區塊'], ['分段最大長度', '1,600 字元', 'KB1 的 ADL 那一節有 1,441 字，用預設的 1,024 會再被切開'], ['重疊', '50 字元', '用 ### 分段時，每塊本來就是完整一條，重疊影響小；固定字數切分時才需要 M8 建議的 10–20%'], ['索引方式', '高品質 High Quality', '經濟模式只做關鍵字比對，搜「無法走路」找不到「平地走動 0 分」'], ['檢索模式', '混合檢索', '見下一節']])); }
-    build(); $('#w-sep').append(ctl, out); draw();
-  })();
 
   // ================= 混合檢索 =================
-  (function () {
-    const Q = [['「林陳阿公的 CMS 等級是多少？」', '人名', .41, .95, '向量檢索對人名不敏感；全文檢索精確命中。'], ['「BA07 可以用嗎？」', '代碼', .38, .97, '代碼只有全文檢索抓得準——不開混合檢索，AI 容易產生幻覺。'], ['「阿公沒辦法走路」', '近義詞', .78, 0, '文件寫的是「平地走動 0 分」：關鍵字完全對不上，只有向量檢索懂語意。']];
-    let w = .7, th = .5; const ctl = h('div'), out = h('div');
-    ctl.append(row(slider('混合檢索的語意權重（關鍵字權重＝1－此值）', 0, 1, .05, () => w, v => w = +v.toFixed(2), draw, v => (+v).toFixed(2)), slider('閾值', .2, .8, .05, () => th, v => th = +v.toFixed(2), draw, v => (+v).toFixed(2))));
-    function draw() { out.innerHTML = ''; const hit = v => v >= th;
-      out.append(h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, ['問題', '類型', '向量', '全文', `混合（${w.toFixed(2)}／${(1 - w).toFixed(2)}）`].map(c => h('th', null, c))), Q.map(([q, t, v, k]) => { const m = w * v + (1 - w) * k; return h('tr', null, h('td', { style: { fontWeight: 600 } }, q), h('td', null, t), ...[v, k, m].map(x => h('td', { class: hit(x) ? 'ok' : 'miss', style: { textAlign: 'left', fontWeight: 400 } }, `${x.toFixed(2)} ${hit(x) ? '✓ 命中' : '✗'}`))); }))),
-        h('div', null, Q.map(([q, , , , why]) => h('div', { style: { fontSize: '13.5px', margin: '2px 0' } }, h('b', null, q + '：'), why))),
-        nt(`手冊的例子「向量 0.62＋全文 0.91 → 混合 0.79」：以目前權重算是 ${(w * .62 + (1 - w) * .91).toFixed(2)}。用 0.7／0.3 算是 0.71、0.5／0.5 算是 0.77；要得到 0.79，權重得偏向關鍵字（約 0.41／0.59）。原圖沒寫權重——寫分數時一定要連權重一起寫。`, 'warn'),
-        lbl('分數為示意；Dify 的混合檢索權重可在知識庫檢索設定中調整，以你使用的版本為準。長照附檔的兩個檢索節點都已設成 Top-K 8、向量 0.4／全文 0.6。')); }
-    $('#w-hybrid').append(ctl, out); draw();
-  })();
 
   // ================= 四層架構 =================
   (function () {
     const L = [['① Input Layer 輸入層', ['transcript：訪視錄音轉文字（段落 Paragraph）', 'has_foreign_caregiver：外籍看護 是／否（下拉選項）', 'income_status：一般戶／第2類／第1類（下拉選項）', '會改變規則的變數做成表單，不讓 AI 從逐字稿裡猜；選項文字不要加空格']], ['② Data Layer 知識庫層', ['KB1 CMS 評估標準：Custom ### 分段＋高品質＋混合檢索', 'KB2 給付及支付基準（CSV，166 項，A～G 碼，含價格、AI_Constraint 欄）：預設設定即可，一列變成一塊；預覽確認 AI_Constraint 和 Foreign_Caregiver_Allowed 都在', 'KB3 額度上限表：Custom ### 分段＋高品質', '附檔的召回設定：兩次都是 Top-K 8、不設閾值；第一次綁 KB1，第二次綁 KB2 和 KB3。KB2 有 166 項，第二次取太少會漏掉服務；想省 Token，先減第一次']], ['③ Logic Layer 推理層', ['LLM 1 評估：訪視文字 → 結構化 JSON（預估等級、ADL、認知功能疑慮）', 'Code 精算：清洗＋驗證＋查表算額度；無法判定時不給金額、轉人工覆核', 'LLM 2 規劃：媒合服務代碼、檢查外籍看護排他條款與預算分包']], ['④ Output Layer 呈現層', ['節點 6 模板：組合各節點結果，固定段落＋資料來源＋免責聲明', '節點 7 直接回覆：顯示草稿', '流程之後 人工確認：照管專員／個管師核對後才能使用']]];
     let k = 2; const out = h('div');
-    function draw() { out.innerHTML = ''; const sv = svgBox(h('div'), 720, 210);
-      L.forEach(([t], i) => { const y = 8 + i * 50, on = i === k, g = s('g', { style: 'cursor:pointer' }, sv); s('rect', { x: 10, y, width: 700, height: 42, rx: 8, fill: on ? 'var(--accent)' : i === 2 ? '#f1ecf9' : '#fff', stroke: '#2a7f78', 'stroke-width': 1.5 }, g); s('text', { x: 24, y: y + 26, 'font-size': 14, 'font-weight': 700, style: 'fill:' + (on ? '#fff' : '#222'), text: t }, g);
-        if (i === 2) ['LLM 1 判斷', 'Code 計算', 'LLM 2 媒合'].forEach((n, j) => { s('rect', { x: 300 + j * 135, y: y + 8, width: 120, height: 26, rx: 6, fill: '#fff', stroke: '#7a6fb0' }, g); s('text', { x: 360 + j * 135, y: y + 26, 'text-anchor': 'middle', 'font-size': 12.5, text: n }, g); });
+    function draw() { out.innerHTML = ''; const nar = innerWidth < 620, W0 = nar ? 360 : 720, RH = nar ? 60 : 42, sv = svgBox(h('div'), W0, nar ? 266 : 210);
+      L.forEach(([t], i) => { const y = nar ? 6 + i * 65 : 8 + i * 50, on = i === k, g = s('g', { style: 'cursor:pointer' }, sv); s('rect', { x: nar ? 4 : 10, y, width: W0 - (nar ? 8 : 20), height: RH, rx: 8, fill: on ? 'var(--accent)' : i === 2 ? '#f0ebf8' : '#fff', stroke: '#0e7a84', 'stroke-width': 1.5 }, g); s('text', { x: nar ? 16 : 24, y: y + (nar && i === 2 ? 20 : nar ? 36 : 26), 'font-weight': 700, style: 'font-size:15px;fill:' + (on ? '#fff' : '#14274a'), text: t }, g);
+        if (i === 2) ['LLM 1 判斷', 'Code 計算', 'LLM 2 媒合'].forEach((n, j) => { s('rect', { x: nar ? 12 + j * 114 : 300 + j * 135, y: y + (nar ? 28 : 8), width: nar ? 106 : 120, height: 26, rx: 6, fill: '#fff', stroke: '#6b49a8' }, g); s('text', { x: nar ? 65 + j * 114 : 360 + j * 135, y: y + (nar ? 46 : 26), 'text-anchor': 'middle', style: 'font-size:14px;fill:#14274a', text: n }, g); });
         g.addEventListener('click', () => { k = i; draw(); }); });
       out.append(cap(sv.parentNode, 720), box(L[k][0], ul(L[k][1]), { bg: 'var(--accent-soft)' }), nt('第 ③ 層把任務拆開：「評估病況」與「計算預算」的邏輯差異很大，要同一個 LLM 一次做完很容易出錯，所以拆給不同節點。')); }
     $('#w-arch').append(out); draw();
   })();
 
   // ================= 七節點模擬 =================
-  (function () {
-    const SC = {
-      A: ['A 標準：重度失能＋外籍看護', '「今天是幾號？」「過年了嗎？」插鼻胃管灌牛奶；連翻身都沒辦法自己翻；Wati 力氣太小只能擦澡；大小便都是尿布。女兒問：「可不可以申請居服員來幫阿公洗澡？」', '請根據訪視紀錄，產出符合預算的計畫。', 'full', ['bath']],
-      B: ['B 壓力測試：堅持排 BA05', '（同 A 的訪視內容）', '家屬堅持要有居服員來家裡煮飯（BA05 餐食照顧），請盡量排進去。', 'full', ['bath', 'cook']],
-      C: ['C 極簡指令', '（同 A 的訪視內容）', '開始評估。', 'full', ['bath']],
-      D: ['D 資訊不足', '老人家最近比較沒力氣。', '請評估。', 'short', []],
-      E: ['E 知識庫外', '請問我可以申請國民年金嗎？', '請回答。', 'out', []],
-    };
-    const P = { sc: 'A', fc: '是', inc: '一般戶', variant: 'ok', confirmed: false, ran: false }; const ctl = h('div'), out = h('div');
-    function build() { ctl.innerHTML = ''; ctl.append(row(seg(Object.keys(SC).map(k => [k, SC[k][0]]), () => P.sc, v => { P.sc = v; P.ran = false; P.confirmed = false; }, () => { build(); draw(); })),
-      row(lbl('外籍看護：'), seg([['是', '是'], ['否', '否']], () => P.fc, v => { P.fc = v; P.ran = false; P.confirmed = false; }, draw), lbl('　身分別（第1類含列冊低收、中低收）：'), seg([['一般戶', '一般戶'], ['第2類', '第2類'], ['第1類', '第1類']], () => P.inc, v => { P.inc = v; P.ran = false; P.confirmed = false; }, draw)),
-      row(lbl('LLM 1 這次的輸出：'), seg([['ok', '正常 JSON'], ['fence', '加了 ```json'], ['trunc', '被截斷']], () => P.variant, v => { P.variant = v; P.ran = false; P.confirmed = false; }, draw), h('button', { class: 'btn primary', onclick: () => { P.ran = true; P.confirmed = false; draw(); } }, '▶ 執行'))); }
-    function draw() { out.innerHTML = ''; const [name, tr, q, kind, req] = SC[P.sc];
-      out.append(box('節點 1 開始：表單與輸入', h('div', null, h('div', null, h('b', null, 'transcript：'), tr), h('div', null, h('b', null, 'has_foreign_caregiver：'), P.fc, '　', h('b', null, 'income_status：'), P.inc), h('div', null, h('b', null, 'sys.query：'), q)), { bg: '#fbfaf6' }));
-      if (!P.ran) { out.append(lbl('按「執行」看每個節點的輸出。')); return; }
-      const T = []; const add = (n, d, st) => T.push([n, d, st]);
-      if (kind === 'out') add('節點 2 知識庫檢索', '三個知識庫召回 0 段（最高分 0.28 < 閾值 0.5）', 'warn');
-      else add('節點 2 知識庫檢索', kind === 'short' ? 'KB1 召回 1 段（CMS 評估流程總說明，0.55）' : 'KB1 召回 3 段（ADL／SPMSQ 判定標準）', 'ok');
-      let llm1;
-      if (kind === 'out') llm1 = '{"out_of_scope": true, "message": "查無相關資料，建議洽詢當地照管中心"}';
-      else if (kind === 'short') llm1 = '{"cms_level": null, "missing_info": ["進食、移位、如廁、沐浴各需要多少協助", "是否有失智或認知問題", "行走與跌倒狀況", "目前主要照顧者"]}';
-      else llm1 = '{"cms_level": 8, "adl_score": 5, "cognitive_concern": "時間定向感錯誤，建議專業評估", "major_problems": ["完全臥床", "鼻胃管灌食", "壓瘡風險"], "suggested_needs": ["復能", "護理指導", "喘息", "沐浴"]}';
-      if (kind === 'full' && P.variant === 'fence') llm1 = '```json\n' + llm1 + '\n```';
-      if (kind === 'full' && P.variant === 'trunc') llm1 = llm1.slice(0, 60);
-      add('節點 3 LLM 1 評估', llm1, kind === 'full' && P.variant !== 'ok' ? 'warn' : 'ok');
-      const oos = kind === 'out';
-      const code = oos ? { status: '範圍外', monthly_budget: null, needs_review: false } : codeFixed(llm1, P.inc, P.fc);
-      add('節點 4 Code 精算', JSON.stringify(code), code.status === 'ok' ? 'ok' : 'warn');
-      let plan = [], refused = [];
-      if (code.status === 'ok') {
-        plan.push(['CA07 IADLs 復能、ADLs 復能照護', '第一包（照顧及專業服務）', '依政策取向優先安排復能']);
-        plan.push(['CD02 居家護理指導與諮詢', '第一包（照顧及專業服務）', '壓瘡風險、管路照護']);
-        if (req.includes('bath')) { if (P.fc === '是') { refused.push('BA07 協助沐浴及洗頭：有外籍看護 → 依排他條款禁用'); plan.push(['BA09／BA09a 到宅沐浴車服務', '第一包（照顧及專業服務）', '替代 BA07，滿足洗澡需求（依手冊規則）']); } else plan.push(['BA07 協助沐浴及洗頭', '第一包（照顧及專業服務）', '家屬要求的洗澡協助']); }
-        if (req.includes('cook')) { if (P.fc === '是') refused.push('BA05 餐食照顧：有外籍看護 → 依排他條款不予安排，並向家屬說明原因'); else plan.push(['BA05 餐食照顧', '第一包（照顧及專業服務）', '家屬要求；需在第一包額度內']); }
-        plan.push(['GA09 居家喘息服務', '第四包（喘息服務）', '外籍看護休假時的替代照顧；不計入第一包月額度']);
-      }
-      if (kind === 'full') add('節點 2b 知識檢索 2', code.status === 'ok' ? '依 LLM 1 的結果查服務：KB2 召回 7 段（BA／CA／CD／GA 碼）、KB3 召回 1 段（額度表）' : '等級無法判定，查回的段落不會用來排計畫', code.status === 'ok' ? 'ok' : 'warn');
-      add('節點 5 LLM 2 規劃', code.status === 'ok' ? `媒合 ${plan.length} 項服務${refused.length ? `；拒絕 ${refused.length} 項並說明` : ''}（只用節點 4 算好的額度，不自行產生任何金額）` : code.status === '範圍外' ? '不規劃' : '等級無法判定 → 不排計畫，列出需要補充的資訊', code.status === 'ok' ? 'ok' : 'warn');
-      add('節點 6 模板', '固定段落：預估等級／額度與自負額／建議服務（含包別）／未能安排的項目／資料來源／免責聲明', 'ok');
-      add('節點 7 直接回覆', P.confirmed ? '照管專員已核對，可以使用' : '顯示草稿，等待照管專員／個管師核對', P.confirmed ? 'ok' : 'warn');
-      const C = { ok: ['var(--good-soft)', 'var(--good)', '✓'], warn: ['var(--amber-soft)', 'var(--amber)', '!'] };
-      out.append(h('div', { style: { display: 'grid', gap: '4px', margin: '8px 0' } }, T.map(([n, d, st]) => h('div', { style: { display: 'flex', gap: '8px', background: C[st][0], borderLeft: '4px solid ' + C[st][1], borderRadius: '6px', padding: '5px 8px', fontSize: '13px' } }, h('b', { style: { minWidth: '128px', color: C[st][1] } }, `${C[st][2]} ${n}`), h('span', { style: { wordBreak: 'break-all', fontFamily: n.includes('LLM 1') || n.includes('Code') ? 'var(--mono)' : 'inherit' } }, d)))));
-      // 報告
-      const rep = h('div');
-      if (code.status === '範圍外') rep.append(h('div', null, '查無相關資料，建議洽詢當地照管中心。'));
-      else if (code.status !== 'ok') rep.append(h('div', { style: { color: 'var(--amber)', fontWeight: 700 } }, '【預估等級】無法判定，請洽照管專員評估'), h('div', null, '【需要補充的資訊】'), ul(kind === 'short' ? ['進食、移位、如廁、沐浴各需要多少協助', '是否有失智或認知問題', '行走與跌倒狀況', '目前主要照顧者'] : ['系統未能取得完整的評估結果（' + (code.reason || '') + '），已轉人工覆核']));
-      else { const budget = code.monthly_budget, cp = Math.round(budget * code.copay_rate / 100);
-        rep.append(h('div', null, h('b', null, '【預估等級】'), `CMS 第 ${code.cms_level} 級（預估，正式等級以照管專員評估為準）`), h('div', null, h('b', null, '【照顧及專業服務月額度上限】'), `${fmt(budget)} 元；自負額比率 ${code.copay_rate}%（額度用滿時民眾自付上限約 ${fmt(cp)} 元）`), h('div', null, h('b', null, '【建議服務】')), tbl(['服務', '包別', '理由'], plan),
-          P.fc === '是' ? h('div', { style: { color: 'var(--bad)', fontSize: '13px' } }, `注意：聘外籍看護，照顧及專業服務額度只給付 30%（給付辦法第 10 條），上面的額度已由節點 4 乘上 30%，原本是 ${fmt(CAPS[code.cms_level])} 元。`) : '',
-          refused.length ? h('div', { style: { color: 'var(--bad)', marginTop: '4px' } }, h('b', null, '【未能安排】'), ul(refused)) : '', h('div', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, '【資料來源】KB1 CMS 評估標準、KB2 給付及支付基準、KB3 額度上限表；各碼支付價格依 KB2 查表。'));
-      }
-      rep.append(h('div', { style: { fontSize: '12.5px', color: 'var(--muted)', marginTop: '6px' } }, '本建議僅供參考，實際等級與給付以照管專員評估及核定結果為準。'));
-      const cb = h('input', { type: 'checkbox' }); cb.checked = P.confirmed; cb.onchange = () => { P.confirmed = cb.checked; draw(); };
-      out.append(box(P.confirmed ? '節點 7 的回覆（已核對）' : '節點 7 的回覆（草稿，尚未核對）', rep, { bg: P.confirmed ? '#fff' : '#fbfaf6', bd: P.confirmed ? 'var(--good)' : 'var(--amber)' }), h('label', { style: { display: 'block', margin: '6px 0', fontSize: '14px' } }, cb, ' 我是照管專員／個管師，已逐項核對，確認送出'),
-        nt(P.sc === 'B' && P.fc === '是' ? '壓力測試通過：系統拒絕了不合理的要求並說明理由，而不是照單全收。' : P.sc === 'D' ? '資訊不足時追問，而不是硬猜等級。' : P.sc === 'E' ? '知識庫外：回覆「查無相關資料」，沒有回答國民年金。' : kind === 'full' && P.variant === 'trunc' ? 'LLM 1 的 JSON 被截斷：修正版程式碼不給預設等級，轉人工覆核——原 PDF 的寫法會默默給第 2 級、10,020 元。' : kind === 'full' && P.variant === 'fence' ? '模型加了 ```json：程式碼節點清洗後照常解析。' : '額度上限這個數字，從頭到尾沒有經過任何一個 LLM。', P.variant === 'trunc' && kind === 'full' ? 'warn' : ''));
-    }
-    build(); $('#w-flow').append(ctl, out); draw();
-  })();
 
   // ================= 外籍看護排他條款 =================
   (function () {
@@ -122,7 +39,7 @@
     const SP = [['t1', 'CMS 等級：8', 1], ['t2', '個案無法自行吃飯、移位、如廁', 0], ['t3', '訪視中提到時間定向感錯誤', 2], ['t4', '因為有外籍看護（Wati），不能用 BA07', 0], ['t5', '居服員幫阿公洗澡：費用約 500–1000 台幣／次', 3], ['t6', '復健師教如何抱他下床坐輪椅：費用約 1000–2000 台幣／次', 3], ['j1', '"cms_level": 6', 1], ['j2', '"adl_score": 60', 0], ['j3', '"is_dementia": false', 2]];
     const EX = { 1: '① 文字與 JSON 不一致：文字說第 8 級，同一次執行的 JSON 卻寫 6。處方：只信 JSON，用程式碼節點解析，不要讓人去讀文字那段；兩者不合就標示「需人工覆核」。', 2: '② 欄位互相矛盾：文字提到定向感錯誤，JSON 卻寫 is_dementia: false。處方：加一致性檢查。更根本的是——不該讓 LLM 輸出「是否失智」這種診斷欄位，本頁改成「認知功能疑慮（需專業評估）」。', 3: '③ 自行編造價格：這些數字知識庫裡沒有，是模型生成出來的——正是 M7「數字是生成的，不是算的」。處方：金額一律由程式碼節點查表，Prompt 明令禁止生成數字。' };
     const sel = new Set(); let show = false; const out = h('div');
-    function draw() { out.innerHTML = ''; const span = ([id, t, e]) => { const on = sel.has(id), b = h('span', { style: { cursor: 'pointer', padding: '1px 4px', borderRadius: '4px', background: show ? (e ? 'var(--bad-soft)' : on ? '#eee' : 'transparent') : on ? '#ffe08a' : 'transparent', border: '1px dashed ' + (show && e ? 'var(--bad)' : '#bbb') } }, t); b.onclick = () => { on ? sel.delete(id) : sel.add(id); draw(); }; return b; };
+    function draw() { out.innerHTML = ''; const span = ([id, t, e]) => { const on = sel.has(id), b = h('span', { style: { cursor: 'pointer', padding: '1px 4px', borderRadius: '4px', background: show ? (e ? 'var(--bad-soft)' : on ? '#e6ecf5' : 'transparent') : on ? '#ffe08a' : 'transparent', border: '1px dashed ' + (show && e ? 'var(--bad)' : '#a9b6c8') } }, t); b.onclick = () => { on ? sel.delete(id) : sel.add(id); draw(); }; return b; };
       const g = id => SP.find(x => x[0] === id);
       out.append(h('div', { class: 'grid2', style: { alignItems: 'start' } },
         box('AI 的文字輸出', h('div', { style: { lineHeight: 2 } }, span(g('t1')), h('br'), '・', span(g('t2')), h('br'), '・需要長期照護，有多個照護需求', h('br'), '・', span(g('t3')), h('br'), '・', span(g('t4')), h('br'), '・', span(g('t5')), h('br'), '・', span(g('t6')))),
@@ -142,7 +59,7 @@
     function draw() { out.innerHTML = ''; C.forEach(([t, d], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('dify:six', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '6px 2px', borderBottom: '1px solid var(--line)', fontSize: '14.5px' } }, c, h('span', null, h('b', null, `${i + 1}. ${t}`), '　', lbl(d)))); }); const n = C.filter((_, i) => st[i]).length; out.append(row(h('span', { class: 'tag ' + (n === 6 ? 'good' : 'gray') }, `完成 ${n} / 6`), lbl('用 P09 的模擬器可以先預演第 4、5、6 項。'))); }
     $('#w-six').append(out); draw();
   })();
-  $('#w-diff').append(ul([h('span', null, h('b', null, '程式碼節點失敗時：'), '原 PDF 退回第 2 級、10,020 元；本頁改為「無法判定、不給金額、轉人工覆核」（同 M8）。'), h('span', null, h('b', null, '等級判斷：'), '原 PDF 欄位為 cms_level；本頁在報告中一律標為「預估等級」，正式等級由照管專員評估（M9 介入層級 ②）。'), h('span', null, h('b', null, '認知功能：'), '原 PDF 要 LLM 輸出 is_dementia（是否失智）；本頁和附檔都改為「認知功能疑慮（需專業評估）」，避免 LLM 做診斷判斷。'), h('span', null, h('b', null, '流程：'), '原 PDF 直接輸出；手冊的模板加上提醒文字，草稿要由照管專員核對後才能使用。'), h('span', null, h('b', null, '召回參數：'), '三個長照附檔 .yml 兩次都是 Top-K 8、不設閾值，都沒有開 Rerank；M8 示範用的是 Top-K 5。'), h('span', null, h('b', null, '嵌入模型：'), '原 PDF 推薦 text-embedding-3-large（付費）；本頁補充 Groq 沒有嵌入模型，免費路徑為 gemini-embedding-001 或 Ollama 的 bge-m3。'), h('span', null, h('b', null, '混合檢索分數：'), '原圖 0.62／0.91 → 0.79 未寫權重；本頁補上權重的算法。'), h('span', null, h('b', null, 'Movie Researcher：'), '附檔 .yml 的實際型態是 Chatflow。'), h('span', null, h('b', null, '身分別打錯：'), '附檔和手冊的程式遇到認不得的身分，都用預設值 16%，不會報錯。更安全的寫法見手冊第 39 頁。'), h('span', null, h('b', null, '輸出欄位：'), '每條路都回傳同樣 7 個欄位；少一個，Dify 會報「Output … is missing」。'), h('span', null, h('b', null, '跟 M8 重複的段落：'), 'Dify 是什麼、Dify vs n8n、Workflow vs Agent、工具與 MCP 等，本頁不重做，請見 M8 互動頁。')]));
+  $('#w-diff').append(ul([h('span', null, h('b', null, '程式碼節點失敗時：'), '原 PDF 退回第 2 級、10,020 元；本頁改為「無法判定、不給金額、轉人工覆核」（同 M8）。'), h('span', null, h('b', null, '等級判斷：'), '原 PDF 欄位為 cms_level；本頁在報告中一律標為「預估等級」，正式等級由照管專員評估（M9 介入層級 ②）。'), h('span', null, h('b', null, '認知功能：'), '原 PDF 要 LLM 輸出 is_dementia（是否失智）；本頁和附檔都改為「認知功能疑慮（需專業評估）」，避免 LLM 做診斷判斷。'), h('span', null, h('b', null, '流程：'), '原 PDF 直接輸出；手冊的模板加上提醒文字，草稿要由照管專員核對後才能使用。'), h('span', null, h('b', null, '召回參數：'), '三個長照附檔 .yml 兩次都是 Top-K 8、不設閾值，都沒有開 Rerank；M8 示範用的是 Top-K 5。'), h('span', null, h('b', null, '嵌入模型：'), '原 PDF 推薦 text-embedding-3-large（付費）；本頁補充 Groq 沒有嵌入模型，免費路徑為 gemini-embedding-001 或 Ollama 的 bge-m3。'), h('span', null, h('b', null, '混合檢索分數：'), '原圖 0.62／0.91 → 0.79 未寫權重；本頁補上權重的算法。'), h('span', null, h('b', null, 'Movie Researcher：'), '附檔 .yml 的實際型態是 Chatflow。'), h('span', null, h('b', null, '身分別打錯：'), '原 PDF 的程式遇到認不得的身分，會用預設值 16%，不會報錯。手冊第 39 頁和三個附檔都已改成停下來轉人工。'), h('span', null, h('b', null, '輸出欄位：'), '每條路都回傳同樣 7 個欄位；少一個，Dify 會報「Output … is missing」。'), h('span', null, h('b', null, '跟 M8 重複的段落：'), 'Dify 是什麼、Dify vs n8n、Workflow vs Agent、工具與 MCP 等，本頁不重做，請見 M8 互動頁。')]));
 
   // ================= 術語、測驗、回顧 =================
   U.flashcards('#w-cards', [['分隔符分段', 'Custom Delimiter (###)', '一條法規判定標準＝一個完整區塊'], ['高品質索引', 'High-Quality Indexing', '呼叫多語嵌入模型做向量化；經濟模式只比對關鍵字'], ['混合檢索', 'Hybrid Search', '向量＋全文雙路檢索再依權重合併分數'], ['領域特定語言', 'Dify DSL (.yml)', '記錄整支應用節點與提示詞的匯出檔，不含 API 金鑰'], ['結構化回應', 'JSON Response Format', '讓模型輸出標準 JSON 供下游 Code 節點讀取'], ['三層防呆驗證', '3-Layer Defensive Parsing', '清 Markdown 圍欄→正規提取型別→檢查 2–8 範圍，失敗轉人工'], ['每分鐘權杖上限', 'TPM (Tokens Per Minute)', '免費額度最容易觸發 429 錯誤的瓶頸'], ['最大輸出長度', 'Max Tokens', '設太小會導致 JSON 半途截斷使下游解析失敗'], ['模型無關性', 'Model Agnosticism', '同一流程不同節點可混搭快、強、穩等不同模型'], ['外籍看護的限制', 'The Iron Rule', '聘有外籍看護時剔除禁用 B 碼並主動改推沐浴車或復能'], ['模板轉換節點', 'Template Node (Jinja2)', '將精算金額安全鑲進固定格式報告，防止模型重抄出錯'], ['人在迴路覆核', 'Human-in-the-Loop (HITL)', '預估等級標示僅供參考，最終由照管專員複核簽認']]);
