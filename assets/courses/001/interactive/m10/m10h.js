@@ -5,7 +5,7 @@
   'use strict';
   const { h, s, $, svgBox } = U;
   const C = U.C;
-  const COL = (window.M10 && window.M10.COL) || ['#0d6b67', '#b45309', '#2b6cb0', '#7c3aed', '#c0392b', '#2f7d4f'];
+  const COL = (window.M10 && window.M10.COL) || ['#0e7a84', '#c8561b', '#2c67b5', '#6b49a8', '#bc3838', '#2c7a4b'];
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
@@ -54,11 +54,11 @@
     const box = $('#w-agentanim'); if (!box) return;
     const W = 860, H = 400, sv = svgBox(wrap(), W, H), sq = seq();
     const LX = 20, RX = 440, PW = 400;
-    R(sv, LX, 14, PW, 300, { f: '#fbfaf6', st: C.line }); R(sv, RX, 14, PW, 300, { f: '#f7f9fb', st: C.line });
+    R(sv, LX, 14, PW, 300, { f: '#f7faff', st: C.line }); R(sv, RX, 14, PW, 300, { f: '#f7f9fb', st: C.line });
     T(sv, LX + 12, 36, '① Copilot 式（Level 1–2）：你寫一行，它補一段', { fs: 12.5, w: 700, c: C.blue });
     T(sv, RX + 12, 36, '② Agentic 式（Level 3–4）：你給目標，它跑整圈', { fs: 12.5, w: 700, c: C.amber });
     // 左：編輯器
-    R(sv, LX + 12, 50, PW - 24, 150, { f: '#1f2933', st: 'none', rx: 6 });
+    R(sv, LX + 12, 50, PW - 24, 150, { f: '#14274a', st: 'none', rx: 6 });
     const code = [T(sv, LX + 26, 74, '', { fs: 12, mono: true, c: '#9fb3c8' }), T(sv, LX + 26, 96, '', { fs: 12, mono: true, c: '#e6edf3' }), T(sv, LX + 26, 118, '', { fs: 12, mono: true, c: '#e6edf3' }), T(sv, LX + 26, 140, '', { fs: 12, mono: true, c: '#e6edf3' })];
     const tabHint = T(sv, LX + PW - 26, 190, '', { a: 'end', fs: 11, c: '#f5c26b', w: 700 });
     const lst = T(sv, LX + 12, 228, '', { fs: 12, w: 700 }), lst2 = T(sv, LX + 12, 250, '', { fs: 11.5, c: 'var(--muted)' });
@@ -79,14 +79,14 @@
       code.forEach(c => c.textContent = ''); code[1].style.opacity = 1; tabHint.textContent = ''; lst.textContent = lst2.textContent = '';
       st.forEach(r => { r.setAttribute('fill', '#fff'); r.setAttribute('stroke', C.line); }); fl.forEach(f => { f.r.setAttribute('fill', '#fff'); f.v.textContent = ''; }); tst.textContent = ''; rst.textContent = rst2.textContent = '';
       [bl, br].forEach(b => b.setAttribute('width', 0)); blT.textContent = brT.textContent = ''; foot.textContent = '';
-      const on = i => { st.forEach((r, k) => { r.setAttribute('fill', k === i ? '#fdf1e2' : k < i ? C.soft : '#fff'); r.setAttribute('stroke', k === i ? C.amber : C.line); }); };
+      const on = i => { st.forEach((r, k) => { r.setAttribute('fill', k === i ? '#fdf0e7' : k < i ? C.soft : '#fff'); r.setAttribute('stroke', k === i ? C.amber : C.line); }); };
       sq.run([
         typeIn(code[0], '# 第 4 級：查表取得每月額度', 700), 200,
         next => { [1, 2, 3].forEach(i => code[i].style.opacity = .45); code[1].textContent = 'const amount = RATES["4"];'; code[2].textContent = 'const copay = Math.round(amount * rate);'; tabHint.textContent = '灰字預覽 → 按 Tab 收下'; return tween(700, () => {}, next); }, 500,
         next => { [1, 2].forEach(i => code[i].style.opacity = 1); tabHint.textContent = '✓ 已收下 2 行'; lst.textContent = '只動到眼前這個檔案的 2 行'; lst2.textContent = '每一行你都當場看過，錯了立刻看得見'; return tween(600, p => { bl.setAttribute('width', 2 / 200 * 600 * p + 2); blT.setAttribute('x', 178 + 2 / 200 * 600 * p); blT.textContent = '2 行'; }, next); }, 400,
         next => { on(0); rst.textContent = '你：「依 @PRD.md 做長照試算器」'; return tween(600, () => {}, next); }, 300,
         next => { on(1); rst2.textContent = '它先讀整個專案，列出要改哪些檔案'; return tween(700, () => {}, next); }, 300,
-        next => { on(2); return tween(1200, p => fl.forEach((f, i) => { const q = Math.max(0, Math.min(1, p * 4 - i)); if (q > 0) { f.r.setAttribute('fill', '#fdf1e2'); f.v.textContent = '+' + Math.round(FILES[i][1] * q); } }), next); }, 300,
+        next => { on(2); return tween(1200, p => fl.forEach((f, i) => { const q = Math.max(0, Math.min(1, p * 4 - i)); if (q > 0) { f.r.setAttribute('fill', '#fdf0e7'); f.v.textContent = '+' + Math.round(FILES[i][1] * q); } }), next); }, 300,
         next => { on(3); tst.textContent = '測試：3 / 5 通過 ✘'; tst.style.fill = C.bad; rst2.textContent = '它自己看報錯、再改一次'; return tween(900, () => {}, next); }, 400,
         next => { tst.textContent = '測試：5 / 5 通過 ✓'; tst.style.fill = C.good; fl[1].v.textContent = '+45'; return tween(600, () => {}, next); }, 300,
         next => { on(4); const tot = 64 + 45 + 23 + 52; rst.textContent = `一次改了 4 個檔案、${tot} 行`; rst2.textContent = '測試全過 ≠ 邏輯正確：金額表、自付比率仍要你逐項核對';
@@ -109,16 +109,16 @@
     const TURNS = [['你', '做長照試算器（金額一律查表）', 'rule'], ['AI', '計畫：3 個檔案'], ['你', '加上第 1 類選項'], ['AI', '已修改 calc.js'], ['你', '按鈕改大一點'], ['AI', '已調整樣式'],
       ['你', '加列印功能'], ['AI', '已新增 print()'], ['你', '手機版跑版了'], ['AI', '已修 CSS'], ['你', '加第 8 級'], ['AI', '已加入，改用公式推算…', 'bad']];
     T(sv, 24, 26, '模型每次看得到的內容（上下文視窗，示意：只放得下 10 格）', { fs: 12.5, w: 700 });
-    const X0 = 24, BW = 74, BY = 44, BH = 64;
+    const X0 = 24, BW = 83, BY = 42, BH = 70;
     for (let i = 0; i < CAP; i++) R(sv, X0 + i * BW, BY, BW - 6, BH, { f: '#f4f5f7', st: '#e5e7eb', rx: 6, dash: '3 3' });
-    const pin = s('g', { opacity: 0 }, sv); R(pin, X0, BY, BW - 6, BH, { f: '#e7f2ef', st: C.good, sw: 2, rx: 6 }); T(pin, X0 + 34, BY + 24, 'AGENTS.md', { a: 'middle', fs: 10.5, w: 700, mono: true, c: C.good }); T(pin, X0 + 36, BY + 42, '金額一律查表', { a: 'middle', fs: 9.5, c: C.good }); T(pin, X0 + 36, BY + 56, '📌 每次都帶上', { a: 'middle', fs: 9, c: C.good });
+    const pin = s('g', { opacity: 0 }, sv); R(pin, X0, BY, BW - 6, BH, { f: '#e6f3eb', st: C.good, sw: 2, rx: 6 }); T(pin, X0 + 38, BY + 24, 'AGENTS.md', { a: 'middle', fs: 10.5, w: 700, mono: true, c: C.good }); T(pin, X0 + 38, BY + 42, '金額一律查表', { a: 'middle', fs: 9.5, c: C.good }); T(pin, X0 + 38, BY + 56, '📌 每次都帶上', { a: 'middle', fs: 9, c: C.good });
     const slots = s('g', null, sv);
     const out = s('g', null, sv); T(sv, 24, 142, '被擠出視窗、模型已經看不到的：', { fs: 11.5, c: 'var(--muted)' });
     const s1 = T(sv, 24, 316, '', { fs: 13.5, w: 700 }), s2 = T(sv, 24, 338, '', { fs: 12, c: 'var(--muted)' }), s3 = T(sv, 24, 360, '', { fs: 12, c: C.accent, w: 700 });
     const ans = s('g', { opacity: 0 }, sv); const ansR = R(ans, 24, 228, 812, 60, { f: '#fdecea', st: C.bad, sw: 1.5 }); const ansT = T(ans, 38, 252, '', { fs: 13, w: 700 }), ansS = T(ans, 38, 275, '', { fs: 11.5 });
     let mode = 'chat';
-    function drawBox(g, x, y, t) { const isU = t[0] === '你'; const r = R(g, x, y, BW - 6, BH, { f: t[2] === 'rule' ? '#fdf1e2' : isU ? '#fff' : '#eef4fb', st: t[2] === 'rule' ? C.amber : t[2] === 'bad' ? C.bad : C.line, sw: t[2] ? 2 : 1, rx: 6 });
-      T(g, x + 6, y + 16, t[0], { fs: 10, w: 700, c: isU ? C.amber : C.blue }); const words = t[1]; T(g, x + 6, y + 34, words.slice(0, 6), { fs: 10.5 }); T(g, x + 6, y + 50, words.slice(6, 12), { fs: 10.5 }); return r; }
+    function drawBox(g, x, y, t) { const isU = t[0] === '你'; const r = R(g, x, y, BW - 6, BH, { f: t[2] === 'rule' ? '#fdf0e7' : isU ? '#fff' : '#eef4fb', st: t[2] === 'rule' ? C.amber : t[2] === 'bad' ? C.bad : C.line, sw: t[2] ? 2 : 1, rx: 6 });
+      T(g, x + 6, y + 16, t[0], { fs: 10, w: 700, c: isU ? C.amber : C.blue }); const words = t[1]; const br = words.length > 6 ? words.lastIndexOf(' ', 6) : -1; (br > 0 ? [words.slice(0, br), words.slice(br + 1)] : [words.slice(0, 6), words.slice(6, 12), words.slice(12)]).forEach((q, k) => T(g, x + 6, y + 33 + k * 15, q, { fs: 11 })); return r; }
     function play() {
       slots.innerHTML = ''; out.innerHTML = ''; ans.setAttribute('opacity', 0); s1.textContent = s2.textContent = s3.textContent = '';
       const pinned = mode === 'rules'; pin.setAttribute('opacity', pinned ? 1 : 0);
@@ -163,7 +163,7 @@
     function play() {
       lit(-1); liveT.textContent = 'v1　a3f9c2　「修正第 1 類自付額」'; live.setAttribute('fill', C.soft); live.setAttribute('stroke', C.accent); log.forEach(l => { l.textContent = ''; l.style.fill = ''; }); s1.textContent = s2.textContent = ''; clk.textContent = '0 秒';
       const go = (i, secs, msg, sub) => next => { lit(i); s1.textContent = msg; s2.textContent = sub || ''; const x0 = i ? nx(i - 1) + 68 : nx(0) + 68, x1 = nx(i) + 68;
-        return tween(RM ? 1 : 700, p => { pk.setAttribute('cx', lerp(x0, x1, ease(p))); pk.setAttribute('cy', 90); clk.textContent = Math.round(lerp(secs[0], secs[1], p)) + ' 秒'; }, next); };
+        return tween(RM ? 1 : 700, p => { pk.setAttribute('cx', lerp(x0, x1, ease(p))); pk.setAttribute('cy', 60 + 30 * Math.sin(Math.PI * p) ** 2); clk.textContent = Math.round(lerp(secs[0], secs[1], p)) + ' 秒'; }, next); };
       const steps = [
         go(0, [0, 1], '① 你在本機改好並執行 git push', 'commit 訊息：「加入第 8 級」'), 300,
         go(1, [1, 3], '② GitHub 收到新的 commit，通知 Vercel', '連過一次 GitHub 之後，這一步全自動'), 300,
@@ -199,11 +199,11 @@
       { q: '我媽大概四級還五級吧？', trace: [[0], [1, 2], [5, '呼叫 lookup_ltc_payment("4或5", …)', 'error：invalid input'], [6], [1, 2], [3, 4, '回答：等級需由照管專員確認，請洽 1966；確認後可再幫你查表']] },
       { q: '幫我查所有縣市補助（工具一直失敗）', trace: [[0], ...[1, 2, 3, 4, 5].flatMap(k => [[1, 2], [5, `第 ${k} 輪：呼叫 search_subsidy(...)`, '{"error": "逾時"}'], [6]]), [7, '已達 MAX_TURNS = 5 → 停下來，轉人工覆核']] }];
     const W = 860, H = 380, sv = svgBox(wrap(), W, H), sq = seq();
-    R(sv, 16, 14, 520, 216, { f: '#1f2933', st: 'none', rx: 8 });
-    const hl = R(sv, 22, 0, 508, 22, { f: '#3b4a5a', st: 'none', rx: 3, op: 0 });
+    R(sv, 16, 14, 520, 216, { f: '#14274a', st: 'none', rx: 8 });
+    const hl = R(sv, 22, 0, 508, 22, { f: '#3a4d74', st: 'none', rx: 3, op: 0 });
     const lines = CODE.map(([t, who], i) => T(sv, 30, 38 + i * 25, t, { fs: 11.5, mono: true, c: who === 'you' ? '#f5c26b' : '#c9d4df' }));
     R(sv, 30, 238, 12, 12, { f: '#c9d4df', st: 'none', rx: 2 }); T(sv, 48, 248, '框架幫你寫好的迴圈', { fs: 11 }); R(sv, 190, 238, 12, 12, { f: '#f5c26b', st: 'none', rx: 2 }); T(sv, 208, 248, '你要自己寫：工具函式、MAX_TURNS 與失敗出口', { fs: 11 });
-    R(sv, 552, 14, 290, 236, { f: '#fbfaf6', st: C.line }); T(sv, 564, 34, '執行紀錄', { fs: 12, w: 700 });
+    R(sv, 552, 14, 290, 236, { f: '#f7faff', st: C.line }); T(sv, 564, 34, '執行紀錄', { fs: 12, w: 700 });
     const logs = Array.from({ length: 9 }, (_, i) => T(sv, 564, 58 + i * 21, '', { fs: 10.5 }));
     const turnT = T(sv, 830, 34, '', { a: 'end', fs: 11.5, w: 700, mono: true, c: C.amber });
     const qT = T(sv, 24, 284, '', { fs: 13.5, w: 700 }), aT = T(sv, 24, 312, '', { fs: 12.5, w: 700 }), aS = T(sv, 24, 336, '', { fs: 11.5, c: 'var(--muted)' });

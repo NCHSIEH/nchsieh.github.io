@@ -9,9 +9,9 @@
   const nt = (t, cls = '') => h('div', { class: 'note ' + cls, style: { fontSize: '14px' } }, t);
   const ttl = t => h('b', { style: { fontSize: '13.5px' } }, t);
   const kpi = (...a) => h('div', { class: 'kpi' }, ...a.map(([k, v, c]) => h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v))));
-  const tok = (t, o = {}) => h('span', { style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#eef3f2', fontWeight: o.b ? 700 : 400, color: o.c || 'inherit', fontFamily: o.mono ? 'var(--mono)' : 'inherit' } }, t);
+  const tok = (t, o = {}) => h('span', { style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#edf2f9', fontWeight: o.b ? 700 : 400, color: o.c || 'inherit', fontFamily: o.mono ? 'var(--mono)' : 'inherit' } }, t);
   const tbl = (head, rows) => h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, head.map(c => h('th', null, c))), rows.map(r => h('tr', null, r.map((v, j) => v instanceof Node ? h('td', null, v) : h('td', { style: { fontWeight: j ? 400 : 600 } }, v))))));
-  const pre = (t, o = {}) => h('pre', { style: { whiteSpace: 'pre-wrap', background: o.dark ? '#1f2a2b' : '#f6f5f1', color: o.dark ? '#d9e4e2' : 'inherit', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '13px', lineHeight: '1.6', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
+  const pre = (t, o = {}) => h('pre', { style: { whiteSpace: 'pre-wrap', background: o.dark ? '#14274a' : '#f3f7fd', color: o.dark ? '#d9e4e2' : 'inherit', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '13px', lineHeight: '1.6', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
   const box = (title, body, o = {}) => h('div', { style: { border: '1px solid ' + (o.bd || 'var(--line)'), background: o.bg || '#fff', borderRadius: '10px', padding: '10px 12px', fontSize: '14px', ...(o.st || {}) } }, title ? h('div', { style: { fontWeight: 700, marginBottom: '4px', color: o.tc || 'inherit' } }, title) : '', body);
   const copyBtn = getText => { const b = h('button', { class: 'btn sm' }, '複製'); b.onclick = () => { const t = getText(); try { navigator.clipboard.writeText(t).then(() => { b.textContent = '✓ 已複製'; setTimeout(() => b.textContent = '複製', 1500); }, () => { b.textContent = '請手動選取複製'; }); } catch (e) { b.textContent = '請手動選取複製'; } }; return b; };
   const ul = items => h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, items.map(x => h('li', null, x)));
@@ -22,12 +22,12 @@
     const E = [['1960s–70s', '結構化程式設計', ['GOTO → 結構化控制流', 'Fortran、COBOL、C', '抽象層級：機器 → 邏輯', '人要懂電腦怎麼運作']], ['1980s–90s', '物件導向', ['封裝、繼承、多型', 'C++、Java、Python', '抽象層級：邏輯 → 概念', '人用現實世界的比喻思考']], ['2000s–10s', '敏捷與 DevOps', ['快速迭代、持續整合', 'Scrum、Kanban、CI/CD', '抽象層級：程式 → 流程', '重點從寫得對變成交付得快']], ['2020s', 'AI 輔助開發', ['Copilot、ChatGPT、Cursor', '自然語言 → 程式碼', '抽象層級：概念 → 意圖', '人說要什麼，不必說怎麼做']]];
     let k = 3; const out = h('div');
     function draw() { out.innerHTML = ''; const W = 720, sv = svgBox(h('div'), W, 120);
-      E.forEach(([y, t], i) => { const x = 20 + i * 175, yy = 90 - i * 22, on = i === k, g = s('g', { style: 'cursor:pointer' }, sv);
-        s('rect', { x, y: yy - 30, width: 160, height: 44, rx: 8, fill: on ? 'var(--accent)' : '#fff', stroke: '#2a7f78', 'stroke-width': 1.5 }, g);
-        s('text', { x: x + 80, y: yy - 12, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:' + (on ? '#fff' : '#6b675e'), text: y }, g);
+      E.forEach(([y, t], i) => { const x = 20 + i * 175, yy = 98 - i * 22, on = i === k, g = s('g', { style: 'cursor:pointer' }, sv);
+        s('rect', { x, y: yy - 30, width: 160, height: 44, rx: 8, fill: on ? 'var(--accent)' : '#fff', stroke: '#0e7a84', 'stroke-width': 1.5 }, g);
+        s('text', { x: x + 80, y: yy - 12, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:' + (on ? '#fff' : '#4a5b75'), text: y }, g);
         s('text', { x: x + 80, y: yy + 6, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, style: 'fill:' + (on ? '#fff' : '#222'), text: t }, g);
         g.addEventListener('click', () => { k = i; draw(); }); });
-      s('text', { x: 700, y: 16, 'text-anchor': 'end', 'font-size': 12, style: 'fill:#b45309', text: '抽象層級 ↑' }, sv);
+      s('text', { x: 20, y: 16, 'font-size': 12, style: 'fill:#c8561b', text: '抽象層級 ↑' }, sv);
       out.append(cap(sv.parentNode, 720), box(`${E[k][0]}　${E[k][1]}`, ul(E[k][2]), { bg: 'var(--accent-soft)' }), nt('五十年來方向都一樣：人離機器的細節越來越遠，越來越接近「我要什麼」。Vibe Coding 是這條線最新的一段，不是突然冒出來的革命。')); }
     $('#w-era').append(out); draw();
   })();
@@ -38,7 +38,7 @@
     let lv = 2; const ctl = h('div'), out = h('div');
     ctl.append(row(slider('Level', 0, 4, 1, () => lv, v => lv = v, draw, v => 'Level ' + v)));
     function draw() { out.innerHTML = ''; const [n, d, rv, err, hu] = L[lv];
-      const bar = h('div', { style: { display: 'flex', height: '30px', borderRadius: '8px', overflow: 'hidden', margin: '6px 0', fontSize: '13px', fontWeight: 700 } }, h('div', { style: { width: hu + '%', background: '#7a6fb0', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, hu > 15 ? '你寫' : ''), h('div', { style: { width: (100 - hu) + '%', background: '#2a7f78', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, 100 - hu > 15 ? 'AI 寫' : ''));
+      const bar = h('div', { style: { display: 'flex', height: '30px', borderRadius: '8px', overflow: 'hidden', margin: '6px 0', fontSize: '13px', fontWeight: 700 } }, h('div', { style: { width: hu + '%', background: '#6b49a8', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, hu > 15 ? '你寫' : ''), h('div', { style: { width: (100 - hu) + '%', background: '#0e7a84', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, 100 - hu > 15 ? 'AI 寫' : ''));
       out.append(h('div', { style: { fontSize: '18px', fontWeight: 700 } }, `Level ${lv}　${n}`), bar, lbl('程式碼由誰寫的比例（示意）'), h('div', { class: 'grid3', style: { marginTop: '8px' } }, box('做法', d), box('你審查什麼', rv), box('出錯的規模', err)),
         nt(lv >= 3 ? 'Karpathy 說的 vibe coding 就在這裡。適合「不熟 × 低風險」的任務；算錯會影響別人的程式，請改用 Level 1–2，自己逐行看過。' : lv === 2 ? '多數人平常在 Level 2–3 之間，依任務的風險調整。' : '你比 AI 更快知道要什麼時，用補全型就夠了。', lv === 4 ? 'warn' : '')); }
     $('#w-level').append(ctl, out); draw();
@@ -78,10 +78,10 @@
     let k = 'dify'; const ctl = h('div'), out = h('div');
     const D = { dify: ['Dify Agent（W15）', ['① Thought：缺什麼資訊？', '② Call Tool：Wikipedia／搜尋／知識庫', '③ Observation：讀回工具結果', '④ 夠了嗎？不夠回到 ①'], '你替 Agent 掛上 Wikipedia、搜尋工具。'], mcp: ['編碼助理＋MCP（M10）', ['① 想：要改哪裡？', '② 呼叫工具：讀檔／改檔／跑測試／查資料庫', '③ 觀察：看測試結果與錯誤訊息', '④ 測試過了嗎？沒過回到 ①'], '你替編碼助理掛上檔案系統、資料庫、瀏覽器。'] };
     ctl.append(row(seg([['dify', '在 Dify 裡'], ['mcp', '在編碼工具裡']], () => k, v => k = v, draw)));
-    function draw() { out.innerHTML = ''; const [t, st, d] = D[k], sv = svgBox(h('div'), 720, 210), P = [[360, 30], [600, 105], [360, 180], [120, 105]];
-      P.forEach(([x, y], i) => { s('rect', { x: x - 115, y: y - 20, width: 230, height: 40, rx: 20, fill: i === 1 ? 'var(--accent-soft)' : '#fff', stroke: '#2a7f78', 'stroke-width': 1.5 }, sv); s('text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': 12.5, text: st[i] }, sv); });
+    function draw() { out.innerHTML = ''; const [t, st, d] = D[k], sv = svgBox(h('div'), 720, 210), P = [[360, 30], [588, 105], [360, 180], [132, 105]];
+      P.forEach(([x, y], i) => { s('rect', { x: x - 128, y: y - 20, width: 256, height: 40, rx: 20, fill: i === 1 ? 'var(--accent-soft)' : '#fff', stroke: '#0e7a84', 'stroke-width': 1.5 }, sv); s('text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': 12.5, text: st[i] }, sv); });
       [[0, 1], [1, 2], [2, 3], [3, 0]].forEach(([a, b]) => { const [x1, y1] = P[a], [x2, y2] = P[b]; s('path', { d: `M${x1 + (x2 - x1) * .35} ${y1 + (y2 - y1) * .35} L${x1 + (x2 - x1) * .65} ${y1 + (y2 - y1) * .65}`, stroke: '#888', 'stroke-width': 1.5, 'marker-end': '' }, sv); });
-      s('text', { x: 360, y: 110, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:#2a7f78', text: t }, sv);
+      s('text', { x: 360, y: 110, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:#0e7a84', text: t }, sv);
       out.append(cap(sv.parentNode, 720), nt(h('span', null, d, ' 迴圈完全相同——共同原則：', h('b', null, '工具描述要寫清楚，否則 AI 會在錯的時機調用它。'))), lbl('Lab 中的用途：接上檔案系統，讓 AI 直接讀你的資料集結構；接上瀏覽器，讓 AI 查最新的套件文件。MCP 生態變化快，可用連接器以官方文件為準。')); }
     $('#w-mcp').append(ctl, out); draw();
   })();
@@ -91,9 +91,9 @@
     const S6 = [['規劃與規格', '寫下目標、範圍、使用者、輸入輸出、不做什麼', '一份 PRD.md（一頁即可）', '跳過這步直接開始聊'], ['環境與骨架', '建立專案、Git 初始化、選定技術棧', '可運行的空專案＋第一次 commit', '沒有版本控制就開始改'], ['生成', '以 Prompt 描述單一功能，一次只做一件事', '一段可執行的程式碼', '一次要求太多功能'], ['執行與驗證', '實際跑起來看結果，補上測試', '執行結果＋測試通過', '看起來對就當成對'], ['審查與迭代', '閱讀 diff，判斷方向對不對，給出具體修正', '確認過的變更', '盲目接受 AI 的所有修改'], ['部署與交付', '部署到可存取的位置，設定自動化流程', '可分享的網址', '本機能跑就以為完成']];
     let k = 0; const out = h('div');
     function draw() { out.innerHTML = ''; const sv = svgBox(h('div'), 720, 300), cx = 360, cy = 150, R = 115;
-      s('circle', { cx, cy, r: R, fill: 'none', stroke: '#cfe3df', 'stroke-width': 10 }, sv); s('text', { x: cx, y: cy - 4, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, style: 'fill:#2a7f78', text: 'Vibe' }, sv); s('text', { x: cx, y: cy + 18, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, style: 'fill:#2a7f78', text: 'Loop' }, sv);
+      s('circle', { cx, cy, r: R, fill: 'none', stroke: '#d3e6e8', 'stroke-width': 10 }, sv); s('text', { x: cx, y: cy - 4, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, style: 'fill:#0e7a84', text: 'Vibe' }, sv); s('text', { x: cx, y: cy + 18, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, style: 'fill:#0e7a84', text: 'Loop' }, sv);
       S6.forEach(([t], i) => { const a = -Math.PI / 2 + i * Math.PI / 3, x = cx + R * Math.cos(a) * 1.55, y = cy + R * Math.sin(a) * 1.05, on = i === k, g = s('g', { style: 'cursor:pointer' }, sv);
-        s('rect', { x: x - 78, y: y - 20, width: 156, height: 40, rx: 10, fill: on ? 'var(--accent)' : '#fff', stroke: i === 0 ? '#b45309' : '#2a7f78', 'stroke-width': i === 0 ? 2.2 : 1.5 }, g);
+        s('rect', { x: x - 78, y: y - 20, width: 156, height: 40, rx: 10, fill: on ? 'var(--accent)' : '#fff', stroke: i === 0 ? '#c8561b' : '#0e7a84', 'stroke-width': i === 0 ? 2.2 : 1.5 }, g);
         s('text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, style: 'fill:' + (on ? '#fff' : '#222'), text: `${i + 1}　${t}` }, g); g.addEventListener('click', () => { k = i; draw(); }); });
       const [t, d, o, e] = S6[k];
       out.append(cap(sv.parentNode, 720), h('div', { class: 'grid3' }, box('做什麼', d), box('產出', o, { bg: 'var(--accent-soft)' }), box('最常見的錯', e, { bg: 'var(--bad-soft)' })), k === 0 ? nt('第 1 步最常被略過，也是失敗率最高的原因。', 'warn') : ''); }
@@ -152,8 +152,8 @@
   (function () {
     const ST = [['① 想清楚', 5, true], ['② 第一個指令', 1, false], ['③ 看懂資料夾', 3, true], ['④ 迭代修正', 10, false], ['⑤ 本機測試', 3, false], ['⑥ 推上 GitHub', 5, true], ['⑦ 雲端部署', 5, true]];
     const sv = svgBox(h('div'), 720, 120), bw = 720 / 32;
-    let x = 0; ST.forEach(([t, m, hard], i) => { const w = m * bw; s('rect', { x: x + 1, y: 20, width: w - 2, height: 40, rx: 4, fill: hard ? '#e0a34a' : '#7fb3ad' }, sv); s('text', { x: x + w / 2, y: 45, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, style: 'fill:#fff', text: m + ' 分' }, sv); s('text', { x: x + w / 2, y: 80 + (i % 2) * 16, 'text-anchor': 'middle', 'font-size': 12, text: t }, sv); x += w; });
-    s('text', { x: 0, y: 12, 'font-size': 11.5, style: 'fill:#b45309', text: '橘色＝初學者較容易卡住的階段（①③⑥⑦）' }, sv);
+    let x = 0; ST.forEach(([t, m, hard], i) => { const w = m * bw; s('rect', { x: x + 1, y: 20, width: w - 2, height: 40, rx: 4, fill: hard ? '#c96f1a' : '#3b8f98' }, sv); s('text', { x: x + w / 2, y: 45, 'text-anchor': 'middle', textLength: m === 1 ? w - 5 : null, lengthAdjust: 'spacingAndGlyphs', 'font-weight': 700, style: `font-size:${m === 1 ? 10.5 : 13}px;fill:#fff`, text: m + ' 分' }, sv); s('text', { x: x + w / 2, y: 80 + (i % 2) * 16, 'text-anchor': 'middle', 'font-size': 12, text: t }, sv); x += w; });
+    s('text', { x: 0, y: 12, 'font-size': 11.5, style: 'fill:#c8561b', text: '橘色＝初學者較容易卡住的階段（①③⑥⑦）' }, sv);
     $('#w-seven').append(cap(sv.parentNode, 720), nt('合計約 32 分鐘。① 想不清楚，指令就含糊，後面要多改好幾輪；③ 看不懂資料夾，只好一直叫 AI 重做；⑥⑦ 做不出來，東西只有自己看得到。'));
   })();
   (function () {

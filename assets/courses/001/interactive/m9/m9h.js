@@ -5,7 +5,7 @@
   'use strict';
   const { h, s, $, svgBox } = U;
   const C = U.C;
-  const COL = (window.M9 && window.M9.COL) || ['#0d6b67', '#b45309', '#2b6cb0', '#7c3aed', '#c0392b', '#2f7d4f'];
+  const COL = (window.M9 && window.M9.COL) || ['#0e7a84', '#c8561b', '#2c67b5', '#6b49a8', '#bc3838', '#2c7a4b'];
   const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const note = (m, cls) => h('div', { class: 'note' + (cls ? ' ' + cls : ''), style: { marginTop: '10px' } }, h('b', null, '看懂了什麼：'), m);
   const src = t => h('p', { class: 'ai', style: { marginTop: '8px' } }, t);
@@ -73,7 +73,7 @@
     function play() {
       cols.forEach(c => { [c.a, c.b].forEach(r => { r.setAttribute('height', 0); r.setAttribute('y', sy(0)); }); c.av.textContent = c.bv.textContent = ''; c.hd.setAttribute('fill', '#f4f5f7'); c.hd.setAttribute('stroke', C.line); });
       gapP.setAttribute('d', ''); s1.textContent = ''; s2.textContent = ''; const pts = [];
-      const steps = ST.map(([t1, , why, va, vb], i) => next => { const c = cols[i]; c.hd.setAttribute('fill', '#fdf1e2'); c.hd.setAttribute('stroke', C.amber);
+      const steps = ST.map(([t1, , why, va, vb], i) => next => { const c = cols[i]; c.hd.setAttribute('fill', '#fdf0e7'); c.hd.setAttribute('stroke', C.amber);
         if (i) { cols[i - 1].hd.setAttribute('fill', '#f4f5f7'); cols[i - 1].hd.setAttribute('stroke', C.line); }
         s1.textContent = `${t1}：A 群 ${va}%、B 群 ${vb}%，差距 ${va - vb} 個百分點`; s2.textContent = why;
         pts.push([X0 + i * CW + 79, sy(vb)]);
@@ -100,12 +100,12 @@
     const shareB = a => { const b = Math.max(0, NG * (1 - 1.2 / (a + 1))); return b / SLOT; };
     const W = 860, H = 360, sv = svgBox(wrap(), W, H), sq = seq();
     // 左：迴圈
-    const CX = 190, CY = 170, RR = 110, NODES = [['模型打分數', '依「花費」排序'], ['分配照護名額', '2,000 人選 800'], ['實際就醫紀錄', 'B 群沒拿到照護'], ['下一版訓練資料', 'B 群花費更低']];
+    const CX = 190, CY = 164, RR = 102, NODES = [['模型打分數', '依「花費」排序'], ['分配照護名額', '2,000 人選 800'], ['實際就醫紀錄', 'B 群沒拿到照護'], ['下一版訓練資料', 'B 群花費更低']];
     const pos = NODES.map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 2; return [CX + RR * Math.cos(a), CY + RR * Math.sin(a)]; });
     s('circle', { cx: CX, cy: CY, r: RR, fill: 'none', stroke: '#d5d9de', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, sv);
     const nd = NODES.map(([t1, t2], i) => { const [x, y] = pos[i]; const r = R(sv, x - 66, y - 24, 132, 48, { f: '#fff', st: C.line, sw: 1.4 }); T(sv, x, y - 4, t1, { a: 'middle', fs: 12, w: 700 }); const t = T(sv, x, y + 14, t2, { a: 'middle', fs: 10.5, c: 'var(--muted)' }); return { r, t }; });
     const rnd = T(sv, CX, CY + 5, '', { a: 'middle', fs: 15, w: 700, c: C.bad });
-    const pk = CI(sv, -20, -20, 7, { f: C.amber, st: '#fff', sw: 2 });
+    const pk = CI(sv, -20, -20, 7, { f: C.amber, st: '#fff', sw: 2 }); sv.insertBefore(pk, nd[0].r);
     // 右：B 群名額占比
     const X0 = 450, X1 = 830, Y0 = 50, Y1 = 270, sx = r => X0 + 30 + r * (X1 - X0 - 60) / 4, sy = v => Y1 - v / .6 * (Y1 - Y0);
     T(sv, X0, 30, 'B 群拿到的照護名額占比', { fs: 12.5, w: 700 });
@@ -152,7 +152,7 @@
     const W = 860, H = 420, sv = svgBox(wrap(), W, H), sq = seq();
     const X0 = 190, XW = 560, sx = v => X0 + (v - .3) / .6 * XW;
     [.3, .4, .5, .6, .7, .8, .9].forEach(v => { L(sv, sx(v), 40, sx(v), 330, { c: '#f0f1f3', w: 1 }); T(sv, sx(v), 346, v.toFixed(1), { a: 'middle', fs: 10.5, mono: true, c: 'var(--muted)' }); });
-    L(sv, sx(.357), 36, sx(.357), 330, { c: '#8a929c', w: 1.4, dash: '4 3' }); T(sv, sx(.357), 30, '基準 0.357', { a: 'middle', fs: 11, c: 'var(--muted)' });
+    L(sv, sx(.357), 36, sx(.357), 330, { c: '#8294ad', w: 1.4, dash: '4 3' }); T(sv, sx(.357), 30, '基準 0.357', { a: 'middle', fs: 11, c: 'var(--muted)' });
     L(sv, sx(.857), 36, sx(.857), 330, { c: C.bad, w: 1.4, dash: '4 3' }); T(sv, sx(.857), 30, '預測 0.857', { a: 'middle', fs: 11, c: C.bad, w: 700 });
     F.forEach(([t, c], i) => { R(sv, 400 + i * 100, 6, 12, 12, { f: c, st: 'none', rx: 2 }); T(sv, 416 + i * 100, 17, t, { fs: 11.5 }); });
     const rows = ORD.map((o, r) => { const y = 50 + r * 38; T(sv, 24, y + 17, `順序 ${r + 1}：` + o.map(f => F[f][0].split(' ')[0]).join('→'), { fs: 11.5 });
@@ -203,7 +203,7 @@
       steps.push(next => tween(RM ? 1 : 2600, p => { const m = Math.floor(p * NS + 1e-9); rows.forEach((r, i) => { while (r.g.childNodes.length < Math.min(m, NS)) { const k = r.g.childNodes.length, v = draws[i][k];
           CI(r.g, sx(v), r.y + ((k % 5) - 2) * 4, 4.5, { f: i === 0 ? COL[0] : i === 1 ? COL[2] : COL[1], op: .75 }); } }); }, next), 300);
       steps.push(next => { rows.forEach((r, i) => { const k = Math.round(TRUE * r.n), [lo, hi] = wilson(k, r.n), y = r.y + 18;
-          L(r.ci, sx(lo), y, sx(hi), y, { c: '#1c2430', w: 2.2 }); L(r.ci, sx(lo), y - 5, sx(lo), y + 5, { c: '#1c2430', w: 2 }); L(r.ci, sx(hi), y - 5, sx(hi), y + 5, { c: '#1c2430', w: 2 });
+          L(r.ci, sx(lo), y, sx(hi), y, { c: '#14274a', w: 2.2 }); L(r.ci, sx(lo), y - 5, sx(lo), y + 5, { c: '#14274a', w: 2 }); L(r.ci, sx(hi), y - 5, sx(hi), y + 5, { c: '#14274a', w: 2 });
           const lab = `${k}/${r.n} 的 95% 區間 [${lo.toFixed(2)}, ${hi.toFixed(2)}]`; if (hi > .8) T(r.ci, sx(lo) - 8, y + 4, lab, { a: 'end', fs: 10.5, mono: true, w: 700 }); else T(r.ci, sx(hi) + 8, y + 4, lab, { fs: 10.5, mono: true, w: 700 }); });
         s1.textContent = '陽性只有 3 人時，同一個模型可以「算出」0、0.33、0.67 或 1.00';
         s2.textContent = '所以子群體表看到最差的那組，先看樣本數與信賴區間，再決定是「真的差」還是「資料太少」';

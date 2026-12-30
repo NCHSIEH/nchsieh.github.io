@@ -17,13 +17,13 @@
     let r = 0, ask = 'good'; const out = h('div');
     function phone(v) {
       const fix1 = v >= 1, fix2 = v >= 2, fix3 = v >= 3, money = n => fix3 ? n.toLocaleString('en-US') : String(n);
-      const wrap = h('div', { style: { width: fix3 ? '260px' : '300px', maxWidth: '100%', boxSizing: 'border-box', border: '8px solid #1c2430', borderRadius: '22px', padding: '12px', background: '#fff', fontSize: fix3 ? '14px' : '12px', margin: '0 auto' } },
+      const wrap = h('div', { style: { width: fix3 ? '260px' : '300px', maxWidth: '100%', boxSizing: 'border-box', border: '8px solid #14274a', borderRadius: '22px', padding: '12px', background: '#fff', fontSize: fix3 ? '14px' : '12px', margin: '0 auto' } },
         h('div', { style: { fontWeight: 700, marginBottom: '6px' } }, '長照給付試算器'),
         h('div', { style: { display: 'flex', gap: '6px', marginBottom: '6px' } }, h('div', { style: { flex: 1, border: '1px solid #ccc', borderRadius: '4px', padding: fix3 ? '8px' : '2px 4px' } }, 'CMS 第 5 級 ▾'), h('div', { style: { flex: 1, border: '1px solid #ccc', borderRadius: '4px', padding: fix3 ? '8px' : '2px 4px' } }, '第 1 類 ▾')),
         h('div', null, '每月額度：', h('b', null, money(24100))),
         h('div', null, '自付額：', h('b', { style: { color: fix1 ? C.good : C.bad } }, fix1 ? '0' : money(3856)), fix1 ? '' : h('span', { style: { color: C.bad, fontSize: '11px' } }, '　← 錯')),
         fix2 ? h('div', { style: { marginTop: '6px', fontSize: '.92em' } }, h('b', null, '可申請服務：'), '照顧及專業服務、交通接送、輔具、喘息服務') : h('div', { style: { marginTop: '6px', color: '#bbb', fontSize: '.9em' } }, '（沒有服務類別）'),
-        h('div', { style: { marginTop: '8px', fontSize: '.8em', color: 'var(--muted)', border: fix3 ? '1px solid #d3ccbe' : 'none', borderRadius: '6px', padding: fix3 ? '6px' : '0' } }, '本試算僅供參考，實際給付額度以各縣市照管中心核定為準。'));
+        h('div', { style: { marginTop: '8px', fontSize: '.8em', color: 'var(--muted)', border: fix3 ? '1px solid #cdd8e8' : 'none', borderRadius: '6px', padding: fix3 ? '6px' : '0' } }, '本試算僅供參考，實際給付額度以各縣市照管中心核定為準。'));
       return wrap;
     }
     function draw() {

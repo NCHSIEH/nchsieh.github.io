@@ -9,9 +9,9 @@
   const nt = (t, cls = '') => h('div', { class: 'note ' + cls, style: { fontSize: '14px' } }, t);
   const ttl = t => h('b', { style: { fontSize: '13.5px' } }, t);
   const kpi = (...a) => h('div', { class: 'kpi' }, ...a.map(([k, v, c]) => h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v ' + (c || '') }, v))));
-  const tok = (t, o = {}) => h('span', { style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#eef3f2', fontWeight: o.b ? 700 : 400, color: o.c || 'inherit' } }, t);
+  const tok = (t, o = {}) => h('span', { style: { display: 'inline-block', margin: '2px', padding: '3px 7px', borderRadius: '6px', fontSize: '14px', background: o.bg || '#edf2f9', fontWeight: o.b ? 700 : 400, color: o.c || 'inherit' } }, t);
   const tbl = (head, rows) => h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, head.map(c => h('th', null, c))), rows.map(r => h('tr', null, r.map((v, j) => v instanceof Node ? h('td', null, v) : h('td', { class: typeof v === 'number' ? 'num' : '', style: { fontWeight: j ? 400 : 600 } }, v))))));
-  const pre = t => h('pre', { style: { whiteSpace: 'pre-wrap', background: '#f6f5f1', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '13px', lineHeight: '1.6', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
+  const pre = t => h('pre', { style: { whiteSpace: 'pre-wrap', background: '#f3f7fd', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 12px', fontSize: '13px', lineHeight: '1.6', margin: '6px 0', fontFamily: 'var(--mono)' } }, t);
   const box = (title, body, o = {}) => h('div', { style: { border: '1px solid ' + (o.bd || 'var(--line)'), background: o.bg || '#fff', borderRadius: '10px', padding: '10px 12px', fontSize: '14px', ...(o.st || {}) } }, title ? h('div', { style: { fontWeight: 700, marginBottom: '4px', color: o.tc || 'inherit' } }, title) : '', body);
   const ul = items => h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, items.map(x => h('li', null, x)));
   const pct = x => (x * 100).toFixed(1) + '%';
@@ -28,57 +28,8 @@
   ], ['學到錯的東西', '對某些人特別不準', '準確但不該用'], '共同點：分數都很好看，問題出在標籤、對象或用法。');
 
   // ================= P02 =================
-  (function () {
-    const P = { acc: .7, src: 'lec' }; const ctl = h('div'), sl = h('div'), out = h('div');
-    ctl.append(row(lbl('資料：'), seg([['lec', '講義資料（第 7 頁）'], ['sim', '自己調']], () => P.src, v => P.src = v, draw)), sl);
-    sl.append(row(slider('B 群就醫可近性（同樣的病，花費是 A 群的幾成）', .3, 1, .05, () => P.acc, v => P.acc = +v.toFixed(2), draw, v => (v * 100).toFixed(0) + '%')));
-    const R = rng(909), D = Array.from({ length: 2000 }, (_, i) => ({ g: R() < .3 ? 'B' : 'A', need: Math.exp(.6 * randn(R)), noise: Math.exp(.25 * randn(R)) }));
-    const LEC = { A: [28.5, 39.6, 50.1, 58.9, 67.1, 78.8, 88.7, 101.5, 115.0, 152.2], B: [21.6, 29.3, 35.9, 45.5, 49.3, 57.4, 65.6, 74.2, 86.0, 117.0], thr: 124.8 };   // readmission_fairness_audit_2000.csv：依健康需求分 10 組的平均年花費（千元）
-    function lec() {
-      const chart = h('div'), pts = a => a.map((v, i) => [i + 1, v]);
-      lc(chart, [{ pts: pts(LEC.A), color: '#2a7f78', w: 2.5, dots: true }, { pts: pts(LEC.B), color: '#c0392b', w: 2.5, dots: true }, { pts: [[1, LEC.thr], [10, LEC.thr]], color: '#b45309', w: 1.6 }], { w: 440, h: 240, xmin: 1, xmax: 10, ymin: 0, ymax: 160, xl: '健康需求（1＝最輕，10＝最重）', yl: '平均年花費（千元）', legend: [['都會區', '#2a7f78'], ['非都會區', '#c0392b'], ['前 200 名門檻 124.8', '#b45309']], yfmt: v => (+v).toFixed(0) });
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(chart, 460), h('div', null,
-        kpi(['非都會區占全體', '30% (600／2,000)'], ['依花費選前 200 名', '11% (22 位)', 'bad'], ['依需求選前 200 名', '29% (58 位)', 'good']), h('div', { style: { height: '8px' } }),
-        kpi(['需求最高 200 人中，都會區被選上', '80% (114／142)'], ['非都會區被選上', '36% (21／58)', 'bad']))),
-        nt('同樣的健康需求，非都會區的花費約少四分之一。所以就算模型完美預測花費，名單還是偏了：病得一樣重，非都會區被選上的機會不到一半。錯的是標籤，不是準確度。', 'bad'),
-        nt('選標籤時問自己：「這個指標，對哪一群人特別不準？為什麼？」', 'warn'));
-    }
-    function draw() {
-      out.innerHTML = ''; sl.style.display = P.src === 'lec' ? 'none' : '';
-      if (P.src === 'lec') { lec(); return; }
-      D.forEach(d => { d.cost = d.need * (d.g === 'B' ? P.acc : 1) * d.noise; });
-      const k = 200, byCost = D.slice().sort((a, b) => b.cost - a.cost).slice(0, k), byNeed = D.slice().sort((a, b) => b.need - a.need).slice(0, k);
-      const shB = arr => arr.filter(d => d.g === 'B').length / arr.length;
-      const sorted = D.slice().sort((a, b) => a.need - b.need), dec = i => sorted.slice(i * 200, i * 200 + 200);
-      const mean = (arr, f) => arr.length ? arr.reduce((a, d) => a + f(d), 0) / arr.length : NaN;
-      const lineFor = g => Array.from({ length: 10 }, (_, i) => [i + 1, mean(dec(i).filter(d => d.g === g), d => d.cost)]);
-      const chart = h('div'); lc(chart, [{ pts: lineFor('A'), color: '#2a7f78', w: 2.5, dots: true }, { pts: lineFor('B'), color: '#c0392b', w: 2.5, dots: true }], { w: 440, h: 240, xmin: 1, xmax: 10, ymin: 0, xl: '真實健康需求（十分位，1＝最輕 10＝最重）', yl: '模型風險分數（預測花費）', legend: [['A 群', '#2a7f78'], ['B 群', '#c0392b']], yfmt: v => (+v).toFixed(1) });
-      const gap = 1 - P.acc;
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(chart, 460), h('div', null,
-        kpi(['B 群占全體', '30%'], ['計畫名單中 B 群（依花費選）', pct(shB(byCost)), shB(byCost) < .25 ? 'bad' : ''], ['若依真實需求選', pct(shB(byNeed)), 'good']), h('div', { style: { height: '8px' } }),
-        kpi(['模型「預測花費」準不準', '完美（預測的就是花費）', 'good'], ['同樣需求下 B 群分數低', (gap * 100).toFixed(0) + '%', gap > .05 ? 'bad' : '']))),
-        nt(gap < .05 ? '兩群就醫可近性相同時，花費是需求的好代理，名單比例也接近 30%。' : `同樣病得那麼重，B 群的分數卻比較低，因為路遠、請不了假、付不起，花費本來就少。模型學到「花費少」，名單就把它當成「需求低」。B 群在計畫名單中只占 ${pct(shB(byCost))}，依真實需求應有 ${pct(shB(byNeed))}。`, gap < .05 ? '' : 'bad'),
-        nt('選標籤時問自己：「這個指標，對哪一群人特別不準？為什麼？」', 'warn'));
-    }
-    $('#w-label').append(ctl, out); draw();
-  })();
 
   // ================= P03 =================
-  (function () {
-    const P = { c: .93, cam: false }; const ctl = h('div'), out = h('div');
-    ctl.append(row(slider('原醫院：重症病人用攜帶式機器的比例（標記與重症的相關）', .5, .98, .01, () => P.c, v => P.c = +v.toFixed(2), draw, v => (v * 100).toFixed(0) + '%'), check('顯示 Grad-CAM 熱區', () => P.cam, v => P.cam = v, draw)));
-    function cxr(sv, x, hot) { s('rect', { x, y: 10, width: 170, height: 170, rx: 8, fill: '#1d1d1d' }, sv); s('ellipse', { cx: x + 55, cy: 95, rx: 32, ry: 62, fill: '#555' }, sv); s('ellipse', { cx: x + 115, cy: 95, rx: 32, ry: 62, fill: '#555' }, sv); s('text', { x: x + 140, y: 30, 'font-size': 12, 'font-weight': 700, style: 'fill:#eee', text: 'PORT' }, sv);
-      if (hot === 'lung') { s('circle', { cx: x + 118, cy: 125, r: 26, fill: 'rgba(255,60,30,.55)' }, sv); s('circle', { cx: x + 118, cy: 125, r: 14, fill: 'rgba(255,220,0,.6)' }, sv); }
-      if (hot === 'mark') { s('circle', { cx: x + 152, cy: 26, r: 24, fill: 'rgba(255,60,30,.55)' }, sv); s('circle', { cx: x + 152, cy: 26, r: 12, fill: 'rgba(255,220,0,.6)' }, sv); } }
-    function draw() { out.innerHTML = '';
-      const lungIn = .82, lungEx = .81, markIn = P.c, markEx = .5, chosen = markIn > lungIn ? 'mark' : 'lung';
-      const sv = svgBox(h('div'), 720, 200); cxr(sv, 20, P.cam ? 'lung' : null); cxr(sv, 270, P.cam ? 'mark' : null);
-      s('text', { x: 105, y: 196, 'text-anchor': 'middle', 'font-size': 12.5, text: '模型甲：學會看肺野' }, sv); s('text', { x: 355, y: 196, 'text-anchor': 'middle', 'font-size': 12.5, text: '模型乙：學會看標記' }, sv);
-      out.append(cap(sv.parentNode, 720), tbl(['', '原醫院內測準確率', '外院驗證準確率', '依內測分數會選誰？'], [['模型甲（看肺野）', pct(lungIn), pct(lungEx), chosen === 'lung' ? '◀ 選它' : ''], ['模型乙（看標記）', pct(markIn), pct(markEx), chosen === 'mark' ? '◀ 選它' : '']]),
-        nt(chosen === 'mark' ? `標記在原醫院跟重症的相關高達 ${(P.c * 100).toFixed(0)}%：看標記的模型內測分數反而比較高，會被選上；到了外院（標記與病情無關），準確率掉到 ${pct(markEx)}。院內的測試資料和訓練資料來自同一家醫院，標記一樣有用，所以院內測試看不出問題，要用外院資料才看得到。` : '標記的相關性不夠強時，看肺野的模型勝出。但你事先不會知道資料裡有沒有捷徑，所以一定要做外部驗證。', chosen === 'mark' ? 'bad' : ''),
-        P.cam ? '' : lbl('勾選「顯示 Grad-CAM 熱區」看兩個模型各在看哪裡。')); }
-    $('#w-shortcut').append(ctl, out); draw();
-  })();
 
   // ================= P04 =================
   (function () {
@@ -98,8 +49,8 @@
     function draw() { out.innerHTML = ''; const sv = svgBox(h('div'), 720, 120);
       S6.forEach(([t], i) => { const x = 6 + i * 119, on = i === k, g = s('g', { style: 'cursor:pointer' }, sv), lvl = (i + 1) / 6;
         s('rect', { x, y: 70 - lvl * 40, width: 108, height: 6 + lvl * 40, fill: `rgba(192,57,43,${.15 + lvl * .5})` }, g);
-        s('rect', { x, y: 78, width: 108, height: 34, rx: 8, fill: on ? 'var(--accent)' : '#fff', stroke: '#2a7f78' }, g); s('text', { x: x + 54, y: 100, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, style: 'fill:' + (on ? '#fff' : '#222'), text: t }, g); g.addEventListener('click', () => { k = i; draw(); }); });
-      s('text', { x: 6, y: 14, 'font-size': 12, style: 'fill:#c0392b', text: '紅色高度＝沿流程累積的偏誤（示意）：每一環都在前一環的基礎上再疊一層' }, sv);
+        s('rect', { x, y: 78, width: 108, height: 34, rx: 8, fill: on ? 'var(--accent)' : '#fff', stroke: '#0e7a84' }, g); s('text', { x: x + 54, y: 100, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, style: 'fill:' + (on ? '#fff' : '#222'), text: t }, g); g.addEventListener('click', () => { k = i; draw(); }); });
+      s('text', { x: 6, y: 14, 'font-size': 12, style: 'fill:#bc3838', text: '紅色高度＝沿流程累積的偏誤（示意）：每一環都在前一環的基礎上再疊一層' }, sv);
       out.append(cap(sv.parentNode, 720), box(S6[k][0] + '：' + S6[k][1], S6[k][2], { bg: 'var(--accent-soft)' })); }
     $('#w-six').append(out); draw();
   })();
@@ -127,30 +78,13 @@
       let tp = 0, tn = 0, P = 0, N = 0; D.forEach(d => { let l = 0; keys.forEach(k => { l += Math.log(((cnt[1][k + d[k]] || 0) + 1) / (n[1] + DIM[KEYS.indexOf(k)])) - Math.log(((cnt[0][k + d[k]] || 0) + 1) / (n[0] + DIM[KEYS.indexOf(k)])); }); const yh = l >= 0 ? 1 : 0; if (d.g) { P++; if (yh) tp++; } else { N++; if (!yh) tn++; } }); return (tp / P + tn / N) / 2; }
     function draw() { out.innerHTML = ''; const keys = Object.keys(on).filter(k => on[k]), ba = nb(keys);
       const single = Object.keys(FE).map(k => [FE[k][0], nb([k])]).sort((a, b) => b[1] - a[1]);
-      const bars = h('div'); U.hbars(bars, single.map(([n, v]) => ({ label: n, value: v, color: v > .85 ? '#c0392b' : v > .62 ? '#e0a34a' : '#2a7f78' })), { max: 1, lw: 130, fmt: v => v.toFixed(2) });
+      const bars = h('div'); U.hbars(bars, single.map(([n, v]) => ({ label: n, value: v, color: v > .85 ? '#bc3838' : v > .62 ? '#e0a34a' : '#0e7a84' })), { max: 1, lw: 130, fmt: v => v.toFixed(2) });
       out.append(h('div', { class: 'grid2', style: { alignItems: 'start' } }, h('div', null, kpi(['用勾選欄位預測「非都會區」的平衡準確率', ba.toFixed(2), ba > .85 ? 'bad' : ba > .62 ? '' : 'good']), nt(ba > .85 ? '代理很強：就算沒有「地區」欄位，也能從這些欄位猜出來。' : ba > .62 ? '有一定的代理能力。請拆到各群看表現差異，也可以拿掉可疑欄位重跑一次。' : '幾乎猜不出來：這些欄位對「地區」的代理能力很弱。', ba > .85 ? 'bad' : '')), h('div', null, ttl('單一欄位的代理強度'), bars)),
         nt('敏感欄位可以不放進模型，但要留著做稽核。試試看：院所層級單獨用是 0.74，加上保險別和年齡層還是 0.74，加欄位不一定猜得更準。', 'warn')); }
     $('#w-proxy').append(ctl, out); draw();
   })();
 
   // ================= P08 =================
-  (function () {
-    const G = { A: { P: 200, k: 1.386 }, B: { P: 100, k: 1.145 } }, NTOT = 1000;
-    const TP = (g, n) => Math.min(n, G[g].P * (1 - Math.exp(-G[g].k * n / G[g].P)));
-    const nForRecall = (g, r) => -G[g].P / G[g].k * Math.log(1 - r);
-    const nForPrec = (g, p) => { let lo = 1, hi = NTOT; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (TP(g, m) / m > p) lo = m; else hi = m; } return lo; };
-    const P = { mode: 'dp', nA: 200, nB: 200 }; const ctl = h('div'), out = h('div');
-    function build() { ctl.innerHTML = ''; ctl.append(row(seg([['dp', '① 人口平價（選出率相同）'], ['pp', '② 預測平價（精確率相同）'], ['eo', '③ 機會均等（召回率相同）'], ['free', '自己調']], () => P.mode, v => { P.mode = v; P.nA = 200; P.nB = v === 'dp' ? 200 : v === 'pp' ? Math.round(nForPrec('B', TP('A', 200) / 200)) : v === 'eo' ? Math.round(nForRecall('B', TP('A', 200) / 200)) : P.nB; }, () => { build(); draw(); })), P.mode === 'free' ? row(slider('A 群選出人數', 20, 600, 5, () => P.nA, v => P.nA = v, draw), slider('B 群選出人數', 20, 600, 5, () => P.nB, v => P.nB = v, draw)) : ''); }
-    function draw() { out.innerHTML = ''; const m = g => { const n = g === 'A' ? P.nA : P.nB, tp = Math.round(TP(g, n)); return { sel: n / NTOT, rec: tp / G[g].P, prec: tp / n, n, tp }; }, a = m('A'), b = m('B');
-      const W = 720, H = 230, sv = svgBox(h('div'), W, H), y = v => 190 - v * 160, M = [['選出率', 'sel'], ['召回率', 'rec'], ['精確率', 'prec']];
-      [0, .25, .5, .75, 1].forEach(t => { s('line', { x1: 40, x2: W - 10, y1: y(t), y2: y(t), class: 'grid' }, sv); s('text', { x: 34, y: y(t) + 4, 'text-anchor': 'end', 'font-size': 11, text: t.toFixed(2) }, sv); });
-      M.forEach(([n, k], i) => { const x0 = 70 + i * 220; [[a, '#2a7f78', 'A'], [b, '#c0392b', 'B']].forEach(([o, c, g], j) => { const v = o[k], x = x0 + j * 70; s('rect', { x, y: y(v), width: 56, height: 190 - y(v), fill: c, rx: 3 }, sv); s('text', { x: x + 28, y: y(v) - 5, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, text: v.toFixed(3) }, sv); s('text', { x: x + 28, y: 206, 'text-anchor': 'middle', 'font-size': 11.5, text: g + ' 群' }, sv); });
-        const eq = Math.abs(a[k] - b[k]) < .02; s('text', { x: x0 + 63, y: 224, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, style: 'fill:' + (eq ? '#2f7d4f' : '#c0392b'), text: `${n} ${eq ? '○ 相同' : '× 不同'}` }, sv); });
-      const msg = { dp: `兩群都選 ${a.n} 人，選出率相同。但 B 群精確率只有 ${b.prec.toFixed(3)}——被選中的人，超過一半不會再入院。`, pp: `兩群精確率都約 ${a.prec.toFixed(3)}。但 B 群召回率只有 ${b.rec.toFixed(3)}——會再入院的人，有較多被漏掉。`, eo: `兩群召回率都約 ${a.rec.toFixed(3)}：真正需要的人在每一群被抓到的比例一樣。代價是 B 群精確率 ${b.prec.toFixed(3)}、選出率也不同。`, free: '試著讓三根長條同時相等——盛行率不同時做不到。' }[P.mode];
-      out.append(cap(sv.parentNode, 720), tbl(['', '選出人數', '命中（真的會再入院）', '盛行率'], [['A 群', Math.round(a.n), Math.round(a.tp), '20%'], ['B 群', Math.round(b.n), Math.round(b.tp), '10%']]), nt(msg, P.mode === 'eo' ? '' : 'warn'),
-        nt('盛行率不同時，任兩項可以湊到一樣，三項一起就不行。所以不要說「我們的模型很公平」，要說「我們選擇以 ○○ 為準，因為……」，寫進模型卡，由負責的人簽核。')); }
-    build(); $('#w-fair').append(ctl, out); draw();
-  })();
   U.sorter('#w-fairpick', [
     ['癌症篩檢：漏掉一個真正生病的人代價最高', '機會均等', '各群召回率相同。篩檢最常優先考慮這一種。'],
     ['免費健檢名額要公平分給各區', '人口平價', '各群被選中的比例相同。'],
@@ -166,12 +100,12 @@
     function draw() { out.innerHTML = ''; const rows = D.filter(r => r[met] != null), all = D[0][met];
       const W = 720, H = 30 + rows.length * 28, sv = svgBox(h('div'), W, H), x0 = 110, xs = v => x0 + (v - .55) / .35 * 520;
       [.6, .7, .8, .9].forEach(t => { s('line', { x1: xs(t), x2: xs(t), y1: 8, y2: H - 18, class: 'grid' }, sv); s('text', { x: xs(t), y: H - 4, 'text-anchor': 'middle', 'font-size': 11, text: t.toFixed(1) }, sv); });
-      rows.forEach((r, i) => { const v = r[met], y = 12 + i * 28, bad = all - v > gap, c = i === 0 ? '#7a7a7a' : bad ? '#c0392b' : all - v > gap / 2 ? '#e0a34a' : '#2a7f78'; s('text', { x: x0 - 8, y: y + 14, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': bad ? 700 : 400, text: r[0] }, sv); s('rect', { x: xs(.55), y: y + 2, width: xs(v) - xs(.55), height: 18, rx: 3, fill: c }, sv); s('text', { x: xs(v) + 6, y: y + 15, 'font-size': 12, style: 'font-family:var(--mono)', text: v.toFixed(3) }, sv); });
-      s('line', { x1: xs(all), x2: xs(all), y1: 6, y2: H - 18, stroke: '#333', 'stroke-dasharray': '4 3' }, sv);
+      const all0 = s('line', { x1: xs(all), x2: xs(all), y1: 6, y2: H - 18, stroke: '#14274a', 'stroke-dasharray': '4 3' }, sv);
+      rows.forEach((r, i) => { const v = r[met], y = 12 + i * 28, bad = all - v > gap, c = i === 0 ? '#6b7d97' : bad ? '#bc3838' : all - v > gap / 2 ? '#e0a34a' : '#0e7a84'; s('text', { x: x0 - 8, y: y + 14, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': bad ? 700 : 400, text: r[0] }, sv); s('rect', { x: xs(.55), y: y + 2, width: xs(v) - xs(.55), height: 18, rx: 3, fill: c }, sv); s('text', { x: (xs(all) > xs(v) && xs(all) < xs(v) + 46 ? xs(all) : xs(v)) + 6, y: y + 15, 'font-size': 12, style: 'font-family:var(--mono);paint-order:stroke;stroke:#fff;stroke-width:5px', text: v.toFixed(3) }, sv); });
       const flagged = rows.slice(1).filter(r => all - r[met] > gap).map(r => r[0]);
-      out.append(cap(sv.parentNode, 720), tbl(['子群體', 'n', 'AUC', 'Recall', 'Precision', '實際陽性率'], D.filter(r => r[1]).map(r => [r[0], r[1].toLocaleString(), r[2].toFixed(3), r[3].toFixed(3), r[4].toFixed(3), r[5].toFixed(3)])),
+      out.append(cap(sv.parentNode, 720), lbl('虛線＝整體。紅色＝差距超過門檻，橘色＝超過門檻的一半，藍綠色＝差距小。'), tbl(['子群體', 'n', 'AUC', 'Recall', 'Precision', '實際陽性率'], D.filter(r => r[1]).map(r => [r[0], r[1].toLocaleString(), r[2].toFixed(3), r[3].toFixed(3), r[4].toFixed(3), r[5].toFixed(3)])),
         nt(flagged.length ? `超過門檻的子群體：${flagged.join('、')}。讀表時問三件事：① 差多少？② 是不是人太少（例如 1,100 對 3,900）？③ 是不是陽性率不同（例如 0.238 對 0.142）？陽性率不同，精確率本來就會不同。` : '目前門檻下沒有子群體被標記——試著把門檻調小，或切換指標。', flagged.length ? 'warn' : ''),
-        nt('發現落差之後：技術上補資料、加權、調整門檻；流程上，這兩群的預測一律請人覆核；文件上，把整張表放進模型卡和簡報。')); }
+        nt('發現落差之後：技術上補資料、加權、調整門檻；流程上，被標記群體的預測一律請人覆核；文件上，把整張表放進模型卡和簡報。')); }
     $('#w-audit').append(ctl, out); draw();
   })();
 

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { h, $, s, svgBox, seg, check, Store } = U;
-  const { cap, row, lbl, nt, ttl, kpi, tok, tbl, pre, box, copyBtn, ul } = window.M10;
+  const { cap, row, lbl, nt, ttl, kpi, tok, tbl, pre, box, copyBtn, ul } = window.M10, M10 = window.M10;
   const TABLE = { 2: 10020, 3: 15460, 4: 18580, 5: 24100, 6: 28070, 7: 32090, 8: 36180 }, RATE = { '一般戶': .16, '第 2 類': .05, '第 1 類': 0 }, IDS = ['一般戶', '第 2 類', '第 1 類'];
   const SVC = ['照顧及專業服務', '交通接送', '輔具及居家無障礙環境改善', '喘息服務'];
 
@@ -56,24 +56,22 @@
       buttons.forEach((button,index)=>button.onclick=()=>showTests(index));
       showTests(0);
     }
-    function build() { ctl.innerHTML = ''; ctl.append(row(lbl('版本：'), ...V.map((v, i) => h('button', { class: 'btn sm' + (i === vi ? ' on' : ''), onclick: () => { vi = i; res = null; test = null; build(); draw(); } }, v.n)), check('手機尺寸', () => mobile, x => mobile = x, draw), check('看 AI 寫的關鍵程式碼', () => showCode, x => showCode = x, draw)), V[vi].d ? nt(V[vi].d) : ''); }
+    function build() { ctl.innerHTML = ''; ctl.append(row(lbl('版本：'), ...V.map((v, i) => h('button', { class: 'btn sm' + (i === vi ? ' on' : ''), onclick: () => { vi = i; res = null; test = null; M10.sweepOff(); build(); draw(); } }, v.n)), check('手機尺寸', () => mobile, x => mobile = x, draw), check('看 AI 寫的關鍵程式碼', () => showCode, x => showCode = x, draw)), V[vi].d ? nt(V[vi].d) : ''); }
     function draw() {
       out.innerHTML = ''; const ver = V[vi];
-      const selL = h('select', { style: { fontSize: '15px', padding: '4px' } }, h('option', { value: '' }, '請選擇'), [2, 3, 4, 5, 6, 7, 8].map(n => h('option', { value: n }, `第 ${n} 級`))); selL.value = lv; selL.onchange = () => { lv = selL.value; };
-      const selI = h('select', { style: { fontSize: '15px', padding: '4px' } }, IDS.map(x => h('option', { value: x }, x))); selI.value = id; selI.onchange = () => { id = selI.value; };
-      const go = h('button', { class: 'btn primary' }, '試算'); go.onclick = () => { res = calc(ver, lv, id); res.L = lv; res.I = id; draw(); };
+      const selL = h('select', { style: { fontSize: '15px', padding: '4px' } }, h('option', { value: '' }, '請選擇'), [2, 3, 4, 5, 6, 7, 8].map(n => h('option', { value: n }, `第 ${n} 級`))); selL.value = lv; selL.onchange = () => { lv = selL.value; stale(); };
+      const selI = h('select', { style: { fontSize: '15px', padding: '4px' } }, IDS.map(x => h('option', { value: x }, x))); selI.value = id; selI.onchange = () => { id = selI.value; stale(); };
+      const stale = () => { res = null; app.querySelectorAll('.res').forEach(e => e.remove()); }; const go = h('button', { class: 'btn primary' }, '試算'); go.onclick = () => { res = calc(ver, lv, id); res.L = lv; res.I = id; draw(); };
       const app = h('div', { style: { border: '2px solid #555', borderRadius: mobile ? '22px' : '10px', padding: mobile ? '18px 12px' : '14px 16px', width: mobile ? '300px' : '100%', margin: '0 auto', background: '#fff', boxSizing: 'border-box', overflow: 'hidden' } },
         h('div', { style: { fontWeight: 700, fontSize: '17px', marginBottom: '8px' } }, '長照給付試算器'), h('div', { style: { display: 'flex', gap: '8px', flexWrap: ver.rwd ? 'wrap' : 'nowrap', alignItems: 'center' } }, lbl('CMS 等級'), selL, lbl('身分別'), selI, go));
-      if (res) { const r = res; const box2 = h('div', { style: { marginTop: '10px', display: 'flex', gap: ver.rwd ? '8px' : '2px', flexWrap: ver.rwd ? 'wrap' : 'nowrap', whiteSpace: 'nowrap', fontSize: mobile && !ver.rwd ? '17px' : '15px' } });
+      if (res) { const r = res; const box2 = h('div', { class: 'res', style: { marginTop: '10px', display: 'flex', gap: ver.rwd ? '8px' : '2px', flexWrap: ver.rwd ? 'wrap' : 'nowrap', whiteSpace: 'nowrap', fontSize: mobile && !ver.rwd ? '17px' : '15px' } });
         if (r.msg) box2.append(h('div', { style: { color: 'var(--bad)' } }, r.msg));
-        else box2.append(h('div', { style: { background: '#eef3f2', padding: '6px 10px', borderRadius: '6px' } }, '每月額度上限 ', h('b', null, money(ver, r.amount) + ' 元')), h('div', { style: { background: '#eef3f2', padding: '6px 10px', borderRadius: '6px' } }, '自付額 ', h('b', null, money(ver, r.copay) + ' 元'), Number.isNaN(r.copay) ? '' : `（${Math.round(r.rate * 100)}%）`));
-        app.append(box2); if (ver.svc && !r.msg && !Number.isNaN(r.amount)) app.append(h('div', { style: { marginTop: '8px', fontSize: '14px' } }, '服務類別示例（資格另核）：', SVC.map(x => tok(x)))); }
+        else box2.append(h('div', { style: { background: '#edf2f9', padding: '6px 10px', borderRadius: '6px' } }, '每月額度上限 ', h('b', null, money(ver, r.amount) + ' 元')), h('div', { style: { background: '#edf2f9', padding: '6px 10px', borderRadius: '6px' } }, '自付額 ', h('b', null, money(ver, r.copay) + ' 元'), Number.isNaN(r.copay) ? '' : `（${Math.round(r.rate * 100)}%）`));
+        app.append(box2); if (ver.svc && !r.msg && !Number.isNaN(r.amount)) app.append(h('div', { class: 'res', style: { marginTop: '8px', fontSize: '14px' } }, '服務類別示例（資格另核）：', SVC.map(x => tok(x)))); }
       app.append(h('div', { style: { marginTop: '10px', fontSize: '12px', color: 'var(--muted)' } }, '課堂練習採四捨五入。給付辦法附表五規定無條件捨去，21 格中有 5 格會少 1 元，請勿以此核定費用。'));
       const testBtn = h('button', { class: 'btn' }, '▶ 跑 21 種組合（對照講義額度表）'); testBtn.onclick = () => { test = runTests(ver); draw(); };
-      out.append(app, row(testBtn, lbl('邊界值、每一種組合、手機畫面、什麼都不選就按、免責聲明——五個一定要自己試的情境。')));
-      if (test) { const bad = test.filter(t => !t.ok);
-        out.append(h('div', { class: 'tscroll' }, h('table', { class: 'dt' }, h('tr', null, h('th', null, '等級'), IDS.map(I => h('th', null, I))), [2, 3, 4, 5, 6, 7, 8].map(L => h('tr', null, h('td', { style: { fontWeight: 600 } }, `第 ${L} 級`), IDS.map(I => { const t = test.find(x => x.L === L && x.I === I); return h('td', { class: t.ok ? 'ok' : 'miss', style: { fontSize: '12.5px', textAlign: 'left', fontWeight: 400 } }, t.ok ? '✓ ' + t.got : `✗ ${t.got}（應為 ${t.exp}）`); }))))),
-          kpi(['通過', `${21 - bad.length} / 21`, bad.length ? 'bad' : 'good']), nt(bad.length ? `${bad.length} 組錯誤${bad.some(t => t.L === 8) ? '：第 8 級全錯——典型的邊界錯誤（查表用 < 而不是 <=）' : ''}${bad.some(t => t.I === '第 1 類' && t.L !== 8) ? '；第 1 類的自付額不是 0' : ''}。把「現象」貼給 AI，不要直接叫它「改成 0」。` : '21 組全部正確。別忘了還有：手機畫面、什麼都不選就按、免責聲明。', bad.length ? 'bad' : '')); }
+      out.append(app, h('div', { style: { height: '10px' } }), row(testBtn, lbl('邊界值、每一種組合、手機畫面、什麼都不選就按、免責聲明——五個一定要自己試的情境。')));
+      if (test) out.append(M10.sweep(test));
       if (showCode) out.append(pre(`const TABLE = {2:10020, 3:15460, 4:18580, 5:24100, 6:28070, 7:32090, 8:36180};\nconst RATE = {'一般戶':0.16, '第 2 類':0.05, '第 1 類':${ver.low ? '0.16' : '0'}};${ver.low ? '   // ← 寫錯了' : ''}\nfunction calc(level, id) {\n${ver.val ? "  if (!level) return '請先選擇 CMS 等級';\n" : ''}  if (${ver.l8 ? 'level < 8' : 'level <= 8'}) {${ver.l8 ? '          // ← 邊界：第 8 級進不來' : ''}\n    const amount = TABLE[level];\n    return { amount, copay: Math.round(amount * RATE[id]) };\n  }\n  return '查無資料';\n}`));
       const ok = !ver.low && ver.svc && ver.fmt && ver.val && !ver.l8;
       if (ok && !test) out.append(nt('這一版看起來都對了——但「看起來」不算數：按一次 21 種組合測試確認。'));
@@ -102,30 +100,6 @@
   })();
 
   // ================= P13 =================
-  (function () {
-    const FILES = [['index.html', '', 0], ['src/App.jsx', '', 0], ['package.json', '', 0], ['node_modules/', '35,000 個檔案', 'size'], ['dist/', '建置成品', 'size'], ['.env', 'GEMINI_API_KEY=AIza…（示意）', 'key'], ['data/real_cases.csv', '真實個案資料', 'real']];
-    const st = { ign: { 'node_modules/': false, 'dist/': false, '.env': false, 'data/real_cases.csv': false }, staged: [], commits: [], remote: [], leaked: new Set(), msg: '初始版本：長照給付試算器', log: [] };
-    const out = h('div');
-    const reset = () => { st.staged = []; st.commits = []; st.remote = []; st.leaked = new Set(); st.log = []; Object.keys(st.ign).forEach(k => st.ign[k] = false); };
-    function draw() {
-      out.innerHTML = '';
-      const ign = h('div', null, ttl('.gitignore（勾選＝不追蹤）'), h('div', null, Object.keys(st.ign).map(k => { const c = h('input', { type: 'checkbox' }); c.checked = st.ign[k]; c.onchange = () => { st.ign[k] = c.checked; draw(); }; return h('label', { style: { display: 'inline-block', marginRight: '14px', fontSize: '14px', fontFamily: 'var(--mono)' } }, c, ' ' + k); })));
-      const msgIn = h('input', { type: 'text', value: st.msg, style: { width: '260px', padding: '4px 6px' } }); msgIn.oninput = () => { st.msg = msgIn.value; };
-      const b1 = h('button', { class: 'btn' }, 'git add .'), b2 = h('button', { class: 'btn' }, 'git commit -m'), b3 = h('button', { class: 'btn' }, 'git push');
-      b1.onclick = () => { st.staged = FILES.filter(f => !st.ign[f[0]]).map(f => f[0]); st.log.push(`$ git add .  → 暫存 ${st.staged.length} 項`); draw(); };
-      b2.onclick = () => { if (!st.staged.length) { st.log.push('$ git commit → nothing to commit（先 git add）'); draw(); return; } st.commits.push({ m: st.msg, f: st.staged.slice() }); st.log.push(`$ git commit -m "${st.msg}"${/^\s*(update|修改|改)\s*$/i.test(st.msg) ? '  ⚠ 訊息太模糊，之後找問題靠它' : ''}`); st.staged = []; draw(); };
-      b3.onclick = () => { if (!st.commits.length) { st.log.push('$ git push → 沒有新的 commit'); draw(); return; } st.commits.forEach(c => { st.remote.push(c); c.f.forEach(f => { const t = FILES.find(x => x[0] === f)[2]; if (t === 'key' || t === 'real') st.leaked.add(f); }); }); st.log.push(`$ git push → 推上 ${st.commits.length} 個 commit`); st.commits = []; draw(); };
-      const col = (t, items, o = {}) => box(t, items.length ? h('div', null, items.map(x => tok(x, { mono: true, bg: o.bad && o.bad(x) ? 'var(--bad-soft)' : '#eef3f2' }))) : lbl('（空）'), { st: { minHeight: '90px' } });
-      const remoteFiles = [...new Set(st.remote.flatMap(c => c.f))];
-      const sizeIssue = remoteFiles.includes('node_modules/');
-      const isBad = x => ['.env', 'data/real_cases.csv', 'node_modules/'].includes(x);
-      out.append(ign, row(b1, b2, msgIn, b3, h('button', { class: 'btn sm', onclick: () => { reset(); draw(); } }, '重來（新的儲存庫）')),
-        h('div', { class: 'g4-tabs', style: { gap: '6px' } }, col('你的電腦', FILES.map(f => f[0]), { bad: x => isBad(x) && !st.ign[x] }), col('暫存區（add 之後）', st.staged, { bad: isBad }), col('本機版本庫（未推送 commit）', st.commits.map(c => `"${c.m}"`)), col('GitHub（公開）', remoteFiles, { bad: isBad })),
-        st.log.length ? pre(st.log.slice(-6).join('\n'), { dark: true }) : '',
-        st.leaked.size ? nt(h('span', null, h('b', null, `✗ 已外洩：${[...st.leaked].join('、')}`), '——推上公開儲存庫就等於公開了；就算現在把檔案刪掉、加進 .gitignore，它還在歷史紀錄裡。金鑰要立刻作廢重發；真實個案資料是課程紅線。'), 'bad') : sizeIssue ? nt('⚠ node_modules 被推上去了：幾萬個檔案，應該在 .gitignore 排除。', 'warn') : remoteFiles.length ? nt('✓ 推上去了，而且沒有夾帶 node_modules、金鑰與真實資料。之後每次改完只要三行：add → commit → push。') : nt('正確做法：金鑰放 .env（只留在本機）→ .gitignore 排除它 → 部署平台的環境變數欄位填入。'));
-    }
-    $('#w-git').append(out); draw();
-  })();
 
   // ================= P14 =================
   (function () {
@@ -183,13 +157,7 @@
   })();
   (function () {
     const G = [['turns', '① 最大輪數與逾時', 'max_turns=5, timeout=30', 'Agent 一直覺得「還不夠」，同一個查詢重跑了 40 輪', '第 5 輪停下，轉給人處理'], ['white', '② 工具白名單與最小權限', 'tools=[lookup_ltc_payment, search_regulation]', 'Agent 判斷「清掉舊檔比較乾淨」，呼叫了刪除檔案工具', '刪除工具不在白名單；寫入／刪除一律要人工確認'], ['cost', '③ 成本上限與用量記錄', 'max_cost_per_run=0.20 USD', '一次對話用掉一整個月的 API 預算', '達單次上限即停止，並記錄 token 用量'], ['valid', '④ 輸出驗證與稽核軌跡', 'output_type=PaymentResult（Pydantic）', '輸出少了「資料來源」欄位，前端直接顯示一半', '格式不符即拒收重試；每輪思考與工具呼叫都記錄'], ['fallback', '⑤ 失敗回退', 'retry=2 → 備援來源 → 明確回報失敗', '法規檢索 API 掛了，Agent 改用記憶自己編', '重試兩次後改用備援並告知使用者'], ['pii', '⑥ 敏感資料過濾', 'deidentify(case) before LLM', '個案姓名與身分證字號原樣送進外部 LLM', '送出前去識別化；最敏感欄位交給本地模型']];
-    const on = {}; G.forEach(g => on[g[0]] = true); const ctl = h('div'), out = h('div');
-    ctl.append(row(...G.map(g => check(g[1], () => on[g[0]], v => on[g[0]] = v, draw))));
-    function draw() { out.innerHTML = ''; const off = G.filter(g => !on[g[0]]);
-      out.append(pre(`agent = Agent(\n    instructions = SYSTEM,\n${G.map(g => (on[g[0]] ? '    ' : '    # （拿掉了）') + g[2] + ',').join('\n')}\n)`, { dark: true }),
-        h('div', { style: { display: 'grid', gap: '6px' } }, G.map(([k, t, , bad, good]) => h('div', { style: { borderLeft: '4px solid ' + (on[k] ? 'var(--good)' : 'var(--bad)'), background: on[k] ? 'var(--good-soft)' : 'var(--bad-soft)', borderRadius: '6px', padding: '6px 10px', fontSize: '14px' } }, h('b', null, t + '：'), on[k] ? '✓ ' + good : '✗ ' + bad))),
-        nt(off.length ? `拿掉了 ${off.length} 道護欄。這六件事在 Dify 裡多半是介面上的設定欄位；換到程式碼，每一項都得自己寫——這是換路線的隱藏成本。` : '六道護欄都在。5 輪、30 秒、20 美分和範例檔 ltc_agent_skeleton.py 相同。', off.length ? 'bad' : ''), lbl('參數名稱為示意；例如 OpenAI Agents SDK 的 max_turns 是在執行時（Runner.run）設定，不是寫在 Agent 裡。')); }
-    $('#w-guard').append(ctl, out); draw();
+    M10.guard = G;
   })();
   U.sorter('#w-switch', [
     ['Dify 的節點表達不出你的邏輯（需要遞迴、複雜狀態機）', '換程式碼', '平台塞不下時才換。'],

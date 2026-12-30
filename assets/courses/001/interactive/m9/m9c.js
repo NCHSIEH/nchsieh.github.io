@@ -30,11 +30,12 @@
       out.append(h('div', { class: 'kpi', style: { marginBottom: '10px' } }, kpi('人數', `非裔 ${fmt(st.非裔.n, 0)}・白人 ${fmt(st.白人.n, 0)}`), kpi('兩年內真的再犯（盛行率）', `${pc(st.非裔.base)} vs ${pc(st.白人.base)}`), kpi('預測正確率 PPV（預測公平）', `${pc(st.非裔.ppv)} vs ${pc(st.白人.ppv)}`, Math.abs(st.非裔.ppv - st.白人.ppv) < .08 ? 'good' : ''), kpi('沒再犯卻被判高風險（FPR）', `${pc(st.非裔.fpr)} vs ${pc(st.白人.fpr)}`, 'bad'), kpi('有再犯卻被判低風險（FNR）', `${pc(st.非裔.fnr)} vs ${pc(st.白人.fnr)}`, 'bad')));
       const g = h('div', { class: 'grid2', style: { gap: '18px', alignItems: 'start' } });
       const cal = h('div'); cal.append(sub('校準圖：同一個分數，兩群真的再犯的比例（兩條線很接近＝分數有校準）'));
-      U.lc(cal, G.map(gr => ({ pts: T[gr].map((z, i) => [i + 1, z[1] / (z[0] + z[1])]), color: GC[gr], w: 2.4, dots: true })), { w: 440, h: 250, xmin: 1, xmax: 10, ymin: 0, ymax: 1, xl: 'COMPAS 風險分數', yl: '兩年內再犯比例', xt: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], yfmt: v => Math.round(v * 100) + '%', legend: G.map(gr => [gr, GC[gr]]), marks: [{ x: cut - .5, color: C.ink, label: '高風險門檻' }] });
+      U.lc(cal, G.map(gr => ({ pts: T[gr].map((z, i) => [i + 1, z[1] / (z[0] + z[1])]), color: GC[gr], w: 2.4, dots: true })), { w: 440, h: 250, xmin: 1, xmax: 10, ymin: 0, ymax: 1, xl: 'COMPAS 風險分數', yl: '兩年內再犯比例', ml: 64, xt: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], yfmt: v => Math.round(v * 100) + '%', legW: 60, legend: G.map(gr => [gr, GC[gr]]), marks: [{ x: cut - .5, color: C.ink, label: '高風險門檻' }] });
+      const sv0 = cal.querySelector('svg'); [...sv0.querySelectorAll('line')].filter(e => e.getAttribute('stroke') === C.ink).forEach(e => sv0.prepend(e)); sv0.querySelectorAll('text').forEach(e => { e.style.cssText += ';paint-order:stroke;stroke:#fff;stroke-width:4px'; });
       const ds = h('div'); ds.append(sub('分數分布：每一分有多少人（深色＝有再犯、淺色＝沒再犯）'));
       G.forEach(gr => { const t = T[gr], mx = Math.max(...Object.values(T).flatMap(z => z.map(q => q[0] + q[1]))); ds.append(h('div', { style: { fontSize: '12.5px', fontWeight: 600, color: GC[gr], margin: '4px 0 2px' } }, gr));
         const row = h('div', { style: { display: 'flex', alignItems: 'flex-end', gap: '3px', height: '80px' } });
-        t.forEach((z, i) => row.append(h('div', { title: `${i + 1} 分：沒再犯 ${z[0]}、有再犯 ${z[1]}`, style: { flex: '1', display: 'flex', flexDirection: 'column-reverse', opacity: i + 1 >= cut ? 1 : .45, outline: i + 1 === cut ? '1px dashed #1c2430' : 'none' } }, h('i', { style: { display: 'block', height: z[1] / mx * 78 + 'px', background: GC[gr] } }), h('i', { style: { display: 'block', height: z[0] / mx * 78 + 'px', background: GC[gr], opacity: .3 } }))));
+        t.forEach((z, i) => row.append(h('div', { title: `${i + 1} 分：沒再犯 ${z[0]}、有再犯 ${z[1]}`, style: { flex: '1', display: 'flex', flexDirection: 'column-reverse', opacity: i + 1 >= cut ? 1 : .45, outline: i + 1 === cut ? '1px dashed #14274a' : 'none' } }, h('i', { style: { display: 'block', height: z[1] / mx * 78 + 'px', background: GC[gr] } }), h('i', { style: { display: 'block', height: z[0] / mx * 78 + 'px', background: GC[gr], opacity: .3 } }))));
         ds.append(row); });
       ds.append(h('div', { style: { display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--muted)' } }, ...Array.from({ length: 10 }, (_, i) => h('span', null, i + 1))));
       g.append(cal, ds); out.append(g);
@@ -76,11 +77,11 @@
       const svg = U.svgBox(ch, W, H), lw = 130, x = U.scale(0, 1, lw, W - 70);
       [0, .25, .5, .75, 1].forEach(t => { U.s('line', { x1: x(t), x2: x(t), y1: 8, y2: H - 22, class: 'grid' }, svg); U.s('text', { x: x(t), y: H - 6, 'text-anchor': 'middle', text: Math.round(t * 100) + '%' }, svg); });
       U.s('line', { x1: x(all), x2: x(all), y1: 4, y2: H - 22, stroke: C.ink, 'stroke-dasharray': '4 3' }, svg);
-      groups.forEach((g, i) => { const y = 14 + i * rowH, col = g.out ? C.bad : g.target && unfair ? C.amber : C.accent;
-        U.s('text', { x: lw - 8, y: y + 4, 'text-anchor': 'end', text: g.name, style: `font-size:11.5px;fill:#1c2430;font-weight:${g.target ? 700 : 400}` }, svg);
+      groups.forEach((g, i) => { const y = 14 + i * rowH, col = g.out ? C.bad : g.target && unfair ? '#e08a2c' : C.accent;
+        U.s('text', { x: lw - 8, y: y + 4, 'text-anchor': 'end', text: g.name, style: `font-size:11.5px;fill:#14274a;font-weight:${g.target ? 700 : 400}` }, svg);
         U.s('line', { x1: x(g.ci[0]), x2: x(g.ci[1]), y1: y, y2: y, stroke: col, 'stroke-width': 2 }, svg);
         U.s('circle', { cx: x(g.est), cy: y, r: 3.6, fill: col }, svg);
-        U.s('text', { x: W - 64, y: y + 4, text: `n=${g.n}`, style: 'font-size:10.5px;fill:#5d6774;font-family:var(--mono)' }, svg); });
+        U.s('text', { x: W - 64, y: y + 4, text: `n=${g.n}`, style: 'font-size:10.5px;fill:#4a5b75;font-family:var(--mono)' }, svg); });
       const tg = groups.filter(g => g.target);
       let msg;
       if (!unfair) msg = `這批資料裡，模型對每一群的能力完全一樣（是我們設定的）。可是只看點估計，「${worst3.map(g => g.name).join('」「')}」的 Recall 只有 ${worst3.map(g => pc(g.est)).join('、')}，比整體的 ${pc(all)} 低一截——它們幾乎都是人數很少的組，信賴區間很寬。拆成 24 組、用 95% 信賴區間，平均本來就會有 1 組「看起來顯著」${flagged.length ? `（這次是 ${flagged.length} 組）` : '（這次剛好沒有）'}。按「換一批病人」，最差的組每次都不一樣。稽核表一定要附人數與信賴區間。`;
@@ -132,7 +133,7 @@
       const bb = h('div'); bb.append(sub('置換重要性：把這一欄在驗證集裡隨機打亂，AUC 掉多少（千分點）'));
       const items = F.map((n, j) => ({ n, j, v: M.imp[j] })).filter(z => z.v != null).sort((a, b) => b.v - a.v);
       const hb = h('div'); bb.append(hb);
-      U.hbars(hb, items.map(z => ({ label: z.n, value: Math.max(0, z.v * 1000), color: CAUSAL[z.j] ? C.accent : C.amber })), { w: 420, lw: 84, fmt: v => v.toFixed(1) });
+      U.hbars(hb, items.map(z => ({ label: z.n, value: Math.max(0, z.v * 1000), color: CAUSAL[z.j] ? C.good : '#e08a2c' })), { w: 420, lw: 84, fmt: v => v.toFixed(1) });
       bb.append(h('div', { style: { fontSize: '12px', color: 'var(--muted)' } }, '綠＝在產生資料的公式裡真的會影響再入院；橘＝公式裡沒有它（純粹是代理）'));
       const rt = h('div'); rt.append(sub('這份資料是怎麼產生的（真相）'));
       rt.append(h('div', { style: { fontSize: '13px', lineHeight: 1.75 } }, h('div', null, '• 再入院風險由年齡、前一年住院、住院天數、共病數、白蛋白（< 3.2 陡升）、eGFR（< 30 陡升）、護理之家、獨居×高齡決定'), h('div', null, '• ', h('b', { style: { color: C.amber } }, '用藥數'), '不在公式裡，它只是跟著共病數一起變多（相關約 0.6）'), h('div', null, '• ', h('b', { style: { color: C.amber } }, '前一年急診'), `也不在公式裡，它跟著前一年住院次數走（相關約 ${corr19.toFixed(2)}）`)));
@@ -161,7 +162,7 @@
       res.innerHTML = '';
       const [name, b, w] = D[co], mb = Math.round(n * b / 100), mw = Math.round(n * w / 100), bars = h('div');
       res.append(lab(name + '：讀數 92–96% 時，實際 SaO₂ < 88% 的比例'), bars);
-      U.hbars(bars, [{ label: '黑人病人', value: b, color: C.bad }, { label: '白人病人', value: w, color: '#9aa3ad' }], { w: 760, lw: 90, rowH: 32, max: 22, fmt: v => v.toFixed(1) + '%' });
+      U.hbars(bars, [{ label: '黑人病人', value: b, color: C.bad }, { label: '白人病人', value: w, color: '#93a3b8' }], { w: 760, lw: 90, rowH: 32, max: 22, fmt: v => v.toFixed(1) + '%' });
       res.append(h('div', { class: 'kpi', style: { margin: '10px 0' } }, kpi(`黑人病人 ${fmt(n, 0)} 位中被漏掉`, fmt(mb, 0), 'bad'), kpi(`白人病人 ${fmt(n, 0)} 位中被漏掉`, fmt(mw, 0)), kpi('倍數', (b / w).toFixed(1) + ' 倍')));
       res.append(note(`同樣顯示「正常」的讀數，每 ${fmt(n, 0)} 位黑人病人約有 ${mb} 位其實血氧已經偏低，白人約 ${mw} 位。如果你的預警模型或「是否需要給氧」的標籤用的是這個讀數，模型會在黑人病人身上系統性低估風險——整體準確度看不出來，要把誤差拆到各群體才看得到。這是測量偏誤：問題在輸入，不在演算法。FDA 於 2025 年 1 月發布指引草案，要求血氧計用更多元膚色的受試者驗證。`));
     }

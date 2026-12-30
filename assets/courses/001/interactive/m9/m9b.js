@@ -16,28 +16,13 @@
   ], ['① 本質可解釋', '② 全域解釋', '③ 局部解釋', '④ 黑箱'], 'SHAP 把分數分配給各特徵；LIME 在這一筆附近，用簡單模型去近似。');
 
   // ================= P12 =================
-  (function () {
-    const F = [['年齡 82 歲', .14], ['共病 5 項', .11], ['上次住院 30 天內', .09], ['獨居', .06], ['有規律回診', -.12]], BASE = .18;
-    const on = F.map(() => true); const ctl = h('div'), out = h('div');
-    ctl.append(row(...F.map((f, i) => check(f[0], () => on[i], v => on[i] = v, draw))));
-    function draw() { out.innerHTML = ''; const W = 720, act = F.filter((_, i) => on[i]), H = 60 + (act.length + 1) * 34, sv = svgBox(h('div'), W, H), x0 = 170, xs = v => x0 + v / .65 * 500;
-      [0, .2, .4, .6].forEach(t => { s('line', { x1: xs(t), x2: xs(t), y1: 6, y2: H - 30, class: 'grid' }, sv); s('text', { x: xs(t), y: H - 14, 'text-anchor': 'middle', 'font-size': 11, text: t.toFixed(1) }, sv); });
-      s('text', { x: x0 - 8, y: 26, 'text-anchor': 'end', 'font-size': 12.5, text: '基準值（族群平均風險）' }, sv); s('rect', { x: xs(0), y: 12, width: xs(BASE) - xs(0), height: 22, fill: '#a7a39a', rx: 3 }, sv); s('text', { x: xs(BASE) + 6, y: 28, 'font-size': 12, text: BASE.toFixed(2) }, sv);
-      let cur = BASE; act.forEach(([n, v], i) => { const y = 46 + i * 34, a = Math.min(cur, cur + v), b = Math.max(cur, cur + v); s('text', { x: x0 - 8, y: y + 15, 'text-anchor': 'end', 'font-size': 12.5, text: n }, sv); s('rect', { x: xs(a), y, width: xs(b) - xs(a), height: 22, fill: v > 0 ? '#c0392b' : '#2f7d4f', rx: 3 }, sv); s('text', { x: xs(b) + 6, y: y + 16, 'font-size': 12, style: 'font-family:var(--mono)', text: (v > 0 ? '+' : '') + v.toFixed(2) }, sv); cur += v; });
-      s('line', { x1: xs(cur), x2: xs(cur), y1: 10, y2: H - 30, stroke: '#333', 'stroke-width': 2 }, sv); s('text', { x: xs(cur) + 4, y: H - 34, 'font-size': 12.5, 'font-weight': 700, text: `${act.length===F.length?"模型預測":"勾選小計"} ${cur.toFixed(2)}` }, sv);
-      const up = act.filter(f => f[1] > 0).map(f => f[0]), dn = act.filter(f => f[1] < 0).map(f => f[0]);
-      out.append(cap(sv.parentNode, 720), box(act.length===F.length?'模型輸出說明':'部分貢獻加總', act.length!==F.length?'基準值加上勾選項目的小計，未重新執行模型。':`「系統判定這位個案再入院風險 ${(cur * 100).toFixed(0)}%${up.length ? '，主要因為：' + up.join('、') : ''}。${dn.length ? '拉低模型分數的欄位為' + dn.join('、') + '。' : ''}」`, { bg: 'var(--accent-soft)' }),
-        h('div', { class: 'grid3', style: { marginTop: '8px' } }, box('限制 ①', '說明的是模型分數，不是病人的真實風險'), box('限制 ②', '換一批病人當比較對象，數值會跟著變'), box('限制 ③', '不能推論「改變這個因素就會變好」')),
-        nt(on[3] ? '不能說「讓他不獨居，風險就會降低」。「獨居」推高的是模型分數；改變居住狀況有沒有用，要靠因果推論或臨床試驗才知道。' : '取消「獨居」只是在看這個模型對「沒有這個因素」的反應，不代表真實世界裡改變居住狀況就會降低風險。', 'warn')); }
-    $('#w-shap').append(ctl, out); draw();
-  })();
 
   // ================= P13 =================
   (function () {
     let seed = 1, ans = {}; const out = h('div');
     function draw() { out.innerHTML = ''; const R = rng(seed * 41), T = Array.from({ length: 8 }, () => R() < .35 ? 'mark' : 'lung');
       const g = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(160px,1fr))', gap: '8px' } });
-      T.forEach((t, i) => { const c = h('div'); const sv = svgBox(c, 150, 150); s('rect', { x: 0, y: 0, width: 150, height: 150, rx: 8, fill: '#1d1d1d' }, sv); s('ellipse', { cx: 48, cy: 80, rx: 28, ry: 54, fill: '#555' }, sv); s('ellipse', { cx: 102, cy: 80, rx: 28, ry: 54, fill: '#555' }, sv); s('text', { x: 118, y: 22, 'font-size': 11, 'font-weight': 700, style: 'fill:#eee', text: 'PORT' }, sv);
+      T.forEach((t, i) => { const c = h('div'); const sv = svgBox(c, 150, 150); s('rect', { x: 0, y: 0, width: 150, height: 150, rx: 8, fill: '#1d1d1d' }, sv); s('ellipse', { cx: 48, cy: 80, rx: 28, ry: 54, fill: '#555' }, sv); s('ellipse', { cx: 102, cy: 80, rx: 28, ry: 54, fill: '#555' }, sv); s('text', { x: 144, y: 22, 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, style: 'fill:#eee', text: 'PORT' }, sv);
         const hx = t === 'lung' ? (R() < .5 ? 48 : 102) + (R() - .5) * 16 : 132, hy = t === 'lung' ? 70 + R() * 40 : 18; s('circle', { cx: hx, cy: hy, r: 22, fill: 'rgba(255,60,30,.55)' }, sv); s('circle', { cx: hx, cy: hy, r: 11, fill: 'rgba(255,220,0,.6)' }, sv);
         const a = ans[i], btn = (v, l) => { const b = h('button', { class: 'btn sm' + (a === v ? ' on' : ''), style: { flex: 1 } }, l); b.onclick = () => { ans[i] = v; draw(); }; return b; };
         g.append(h('div', { style: { border: '1px solid ' + (a ? (a === t ? 'var(--good)' : 'var(--bad)') : 'var(--line)'), borderRadius: '10px', padding: '6px', background: '#fff' } }, lbl(`#${i + 1} 判陽性`), c, h('div', { style: { display: 'flex', gap: '4px', marginTop: '4px' } }, btn('lung', '在看肺野'), btn('mark', '在看標記')))); });
@@ -65,24 +50,13 @@
     ctl.append(row(slider('介入層級', 1, 4, 1, () => lv, v => lv = v, draw, v => L[v - 1][0])));
     function draw() { out.innerHTML = ''; const [n, d, ex, risk] = L[lv - 1];
       const who = [['系統', '人', '人', '人'], ['系統', '系統', '人', '人'], ['系統', '系統', '系統，人可推翻', '系統'], ['系統', '系統', '系統', '系統']][lv - 1];
-      out.append(h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '6px', margin: '6px 0' } }, ['整理資料', '提出建議', '做決定', '執行'].map((t, i) => { const hum = who[i] === '人'; return h('div', { style: { borderRadius: '8px', padding: '8px 4px', textAlign: 'center', fontSize: '13.5px', background: hum ? '#152238' : '#dce2ea', color: hum ? '#fff' : '#495d74', outline: i === 2 ? '2px solid #b45309' : 'none' } }, h('div', { style: { fontSize: '12px' } }, t), h('b', null, who[i])); })), lbl('橘框＝最關鍵的一步：最後由誰決定'),
+      out.append(h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '6px', margin: '6px 0' } }, ['整理資料', '提出建議', '做決定', '執行'].map((t, i) => { const hum = who[i] === '人'; return h('div', { style: { borderRadius: '8px', padding: '8px 4px', textAlign: 'center', fontSize: '13.5px', background: hum ? '#152238' : '#dce2ea', color: hum ? '#fff' : '#495d74', outline: i === 2 ? '3px solid #e08a2c' : 'none' } }, h('div', { style: { fontSize: '12px' } }, t), h('b', null, who[i])); })), lbl('橘框＝最關鍵的一步：最後由誰決定'),
         h('div', { class: 'grid3', style: { marginTop: '8px' } }, box(n, d, { bg: 'var(--accent-soft)' }), box('例子', ex), box('責任風險', risk, { bg: lv >= 3 ? 'var(--bad-soft)' : '#fff' })),
         nt(lv <= 2 ? '課程專題停在這裡。介面設計必須讓人「容易推翻它」。' : '越往右，人能推翻的空間越小；設計者要負的責任越大。課程專題一律停在 ① 或 ②。', lv <= 2 ? '' : 'bad')); }
     $('#w-level').append(ctl, out); draw();
   })();
 
   // ================= P16 =================
-  (function () {
-    const AMP = [['only', '只給一個分數'], ['red', '權威的紅色警示'], ['def', '預設值就是採納建議']], MIT = [['why', '同時顯示判斷依據'], ['unc', '顯示不確定性'], ['own', '要求先輸入自己的判斷'], ['easy', '「不採納」跟「採納」一樣容易']];
-    const on = { only: true, red: true, def: true, why: false, unc: false, own: false, easy: false }; const ctl = h('div'), out = h('div');
-    ctl.append(h('div', { class: 'grid2' }, box('放大自動化偏誤', h('div', null, AMP.map(([k, t]) => h('div', null, check(t, () => on[k], v => on[k] = v, draw)))), { bd: 'var(--bad)' }), box('減緩自動化偏誤', h('div', null, MIT.map(([k, t]) => h('div', null, check(t, () => on[k], v => on[k] = v, draw)))), { bd: 'var(--good)' })));
-    function draw() { out.innerHTML = ''; const a = AMP.filter(x => on[x[0]]).length, m = MIT.filter(x => on[x[0]]).length;
-      const wrong = Math.max(.05, Math.min(.92, .4 + .14 * a - .08 * m)), right = Math.max(.6, Math.min(.99, .9 + .03 * a - .02 * m)), acc = .9, adopt = acc * right + (1 - acc) * wrong;
-      out.append(kpi(['整體採納率', pct(adopt), adopt > .95 ? 'bad' : ''], ['AI 錯的時候仍照做', pct(wrong), wrong > .5 ? 'bad' : wrong < .25 ? 'good' : ''], ['假設 AI 準確率', '90%']),
-        nt(wrong > .5 ? `AI 錯的時候，仍有 ${pct(wrong)} 的人照做。越忙、越累、越沒把握的時候越容易發生——而臨床正是這種環境。` : `先填自己的判斷、附上依據、讓「不採納」一樣好按，AI 錯時照做的比例是 ${pct(wrong)}。`, wrong > .5 ? 'bad' : ''),
-        nt('上線後也要看：記錄有沒有採納；定期抽一批個案，比較「有系統」和「沒系統」時的決定品質。Dify 專題的聊天畫面，也適用這幾點。'), lbl('百分比為示意模型，用來呈現方向，不是研究數據。')); }
-    $('#w-auto').append(ctl, out); draw();
-  })();
 
   // ================= P17 =================
   U.sorter('#w-genai', [
