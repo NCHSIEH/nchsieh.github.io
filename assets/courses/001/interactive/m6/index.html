@@ -47,11 +47,11 @@ nav.side a{padding-block:4px}
     <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">手算例：四篇病歷 TF-IDF、Naive Bayes 垃圾信、Cohen's Kappa</span><span class="tag amber">隨堂 Lab：W12 上課前繳交（不另計分）</span><span class="tag gray">所有文本皆為虛構</span></div>
       <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
-        <li>說明 NLP 三個時代的取捨，並對照文字探勘七步流程與 M1 的差別　<a href="#p01">第 01 節</a>、<a href="#p02">第 02 節</a></li>
-        <li>用 jieba 斷詞，找出被切碎的醫護術語，並建立自訂詞典　<a href="#p03">第 03 節</a></li>
-        <li>解釋 DTM 與 TF-IDF，並做前處理對分類效果的對照實驗　<a href="#p04">第 04 節・DTM</a>、<a href="#p05">第 04 節・TF-IDF</a></li>
-        <li>手算 Naive Bayes，並用 NMF 找主題、說明主題數怎麼選　<a href="#p09">第 05 節</a>、<a href="#p11">第 06 節</a></li>
-        <li>辨認醫療文本的四種特殊挑戰，並說明去識別化為什麼要先做　<a href="#p13">第 07 節</a>、<a href="#p17">第 09 節</a></li>
+        <li>說明 NLP 三個時代的取捨，並對照文字探勘七步流程與 M1 的差別　<a href="#p01">PART 01</a>、<a href="#p02">PART 02</a></li>
+        <li>用 jieba 斷詞，找出被切碎的醫護術語，並建立自訂詞典　<a href="#p03">PART 03</a></li>
+        <li>解釋 DTM 與 TF-IDF，並做前處理對分類效果的對照實驗　<a href="#p04">PART 04・DTM</a>、<a href="#p05">PART 04・TF-IDF</a></li>
+        <li>手算 Naive Bayes，並用 NMF 找主題、說明主題數怎麼選　<a href="#p09">PART 05</a>、<a href="#p11">PART 06</a></li>
+        <li>辨認醫療文本的四種特殊挑戰，並說明去識別化為什麼要先做　<a href="#p13">PART 07</a>、<a href="#p17">PART 09</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M1 的資料清理與特徵工程、M2-2 的分類評估（Recall、F1）。</span>
     </div>
@@ -212,9 +212,9 @@ nav.side a{padding-block:4px}
   </section>
   <section class="part" data-part-number="08" style="--chapter:#94680c" id="p19" data-t="AI Studio 與作業">
     <div class="ph"><div class="art" style="background-image:url(img/part08.webp)" aria-hidden="true"></div><span class="num">08</span><div><h2>AI Studio 實作與隨堂 Lab</h2><div class="en">AMAZON ALEXA SENTIMENT · TAKE-HOME</div></div></div>
-    <p><a href="../rmp.html?m=M6" class="btn">查詢 M6 流程新舊檔名與所需資料</a></p><p>第 57 頁 Alexa 五折實驗使用 scikit-learn 1.6.1。第一折應有 578 筆，含 46 筆差評。不同版本可能重新分折。</p>
+    <p><a href="../rmp.html?m=M6" class="btn">查詢 M6 流程新舊檔名與所需資料</a></p><p>第 57 頁 Alexa 五折實驗使用 scikit-learn 1.6.1。第一折應有 578 筆，含 46 筆差評。版本不同時會重新分折，數字有小差異，但仍是 (b) 的 F1 最高（1.9.1 版實測）。</p>
     <p><a class="btn primary" download href="M6_AI_Studio.zip">下載 M6 AI Studio 範例</a> <a class="btn" download href="../downloads/M6_Data.zip">下載 M6 實作資料</a></p>
-    <p>解壓兩個 ZIP 後先讀 README。第 57 頁使用 Alexa.csv 共 3,150 筆，請以 verify_M6.py 重算。Case Study 1 使用另一份 3,089 筆的資料表，兩者的分數不可直接比較。</p>
+    <p>解壓兩個 ZIP 後先讀 README。第 57 頁使用 Alexa.csv 共 3,150 筆，請先執行 <code>pip install scikit-learn==1.6.1</code>，再跑 verify_M6.py。作業任務三找不到公開留言時，可用 satisfaction_demo.csv（虛構，1,200 則）和 topic_M6.py。M6_09 使用另一份 3,089 筆的資料表（去掉缺值後剩 2,994 筆），兩者的分數不可直接比較。</p>
     <details class="note"><summary>第 57 頁｜五折驗算與差評指標</summary><p>每折只用訓練集擬合 TF-IDF。文字轉小寫並整理空白後相同的評論分在同一折，差評為正類。下表合併五折的折外預測。</p>
     <div class="tscroll"><table class="dt"><thead><tr><th>設定</th><th>準確率</th><th>差評召回率</th><th>差評 F1</th><th>ROC AUC</th></tr></thead><tbody><tr><td>a 空白切分</td><td>91.1%</td><td>47.5%</td><td>0.465</td><td>0.901</td></tr><tr><td>b 小寫與斷詞</td><td>91.3%</td><td>63.0%</td><td>0.541</td><td>0.922</td></tr><tr><td>c 再去停用詞，保留否定</td><td>90.2%</td><td>65.8%</td><td>0.522</td><td>0.914</td></tr><tr><td>d 同 c 加小詞典</td><td>90.1%</td><td>63.0%</td><td>0.510</td><td>0.910</td></tr><tr><td>e 同 b 去一般停用詞</td><td>90.1%</td><td>63.4%</td><td>0.511</td><td>0.910</td></tr></tbody></table></div><p>多項式 NB 使用相同先驗與 α = 0.1。對照 <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">分組分層切分</a>及<a href="https://scikit-learn.org/stable/common_pitfalls.html">前處理與資料洩漏</a>。</p></details>
 
@@ -264,11 +264,11 @@ nav.side a{padding-block:4px}
 <script src="../assets/motion.js?v=95dd418440"></script>
 <script src="../assets/case.js?v=add8255ff8"></script>
 <script src="../assets/ml.js?v=2933267844"></script>
-<script src="m6a.js?v=f3b0cf6eff"></script>
-<script src="m6b.js?v=b64e5d0e60"></script>
-<script src="m6c.js?v=00b625b92c"></script>
-<script src="m6case.js?v=e22bbdcbdf"></script>
-<script src="m6e.js?v=cfed1fcf5f"></script>
+<script src="m6a.js?v=0cca508386"></script>
+<script src="m6b.js?v=926ac2d2a1"></script>
+<script src="m6c.js?v=05a0af4f6b"></script>
+<script src="m6case.js?v=304618180f"></script>
+<script src="m6e.js?v=26dfb71e25"></script>
 <script src="m6g.js?v=8beb194114"></script>
 <script src="m6h.js?v=965d8a368f"></script>
 <script src="m6i.js?v=9503de0de4"></script>

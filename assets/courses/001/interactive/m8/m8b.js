@@ -95,8 +95,20 @@
     function draw() { M8.flowDraw(0); }
     M8.flow = { P, hist, ctl }; run(1);
   })();
-  $('#w-steps').append(tbl(['設定欄位', '本例填入的值', '為什麼'], [['知識庫', 'KB1_CMS 評估標準、KB3_給付額度', '兩份文件性質不同，分開放才不會互相干擾'], ['檢索模式', '多路召回（同時查兩個知識庫）', '兩邊都查，再一起排序'], ['Top K', '5', '太少會漏資料；太多會有雜訊，費用也高'], ['Score 閾值', '0.5', '低於這個分數的段落不用'], ['Rerank 模型', '開啟（bge-reranker-v2-m3）', '先找 20 段，再仔細挑 5 段'], ['查詢變數', '{{#start.case_desc#}}', '把開始節點收到的文字，拿來當查詢內容']]),
-    nt('常見錯誤：想保險一點，把 Top K 設成 20。結果無關段落太多，答案反而變差。', 'warn'), ttl('Step 3 System Prompt（可直接複製）'), pre(SP), nt('交給下一步：在 LLM 節點開啟結構化輸出，加一個欄位 cms_level，內容只放「第 4 級」。程式碼節點綁 structured_output 底下的這一欄，不要綁整段文字（講義第 52 頁）。'),
+  $('#w-steps').append(tbl(['設定欄位', '本例填入的值', '為什麼'], [['知識庫', 'KB1_CMS 評估標準、KB3_給付額度', '兩份文件性質不同，分開放才不會互相干擾'], ['檢索模式', '多路召回（同時查兩個知識庫）', '兩邊都查，再一起排序'], ['Top K', '5', '太少會漏資料；太多會有雜訊，費用也高'], ['Score 閾值', '0.5', '低於這個分數的段落不用'], ['Rerank 模型', '開啟（bge-reranker-v2-m3）；沒有 Rerank 模型就選「權重設定」', '先找 20 段，再仔細挑 5 段'], ['查詢變數', '開始／case_desc（從選單選）', '把開始節點收到的文字，拿來當查詢內容']]),
+    nt('常見錯誤：想保險一點，把 Top K 設成 20。結果無關段落太多，答案反而變差。', 'warn'), ttl('Step 3 System Prompt（可直接複製）'), pre(SP), nt('交給下一步：在 LLM 節點開啟結構化輸出，設四個字串欄位：cms_level（只放「第 4 級」，沒寫等級就留空）、reason（判定理由；缺資料時寫還需要哪些資訊）、services（可申請服務）、sources（資料來源）。程式碼節點只綁 structured_output 底下的 cms_level，不要綁整段文字（講義第 52 頁）。'),
+    ttl('Step 4 條件分支與 Step 6 模板（可直接複製）'), pre('IF　開始／case_desc 包含「胸痛」或「呼吸困難」或「意識不清」 → 高風險分支：固定回覆「請儘速就醫，並通知護理師」\nELSE → 程式碼節點'),
+    pre(`{% if level == "無法判定" %}
+【判定等級】無法判定，請洽照管中心
+【還需要的資訊】{{ reason }}
+{% else %}
+【判定等級】{{ level }}
+【每月額度】{{ amount }} 元（教學查表）
+【判定理由】{{ reason }}
+【可申請服務】{{ services }}
+{% endif %}
+【資料來源】{{ sources }}
+本回覆僅供參考，實際給付以照管專員評估結果為準。`), nt('模板節點要先綁好輸入變數：level、amount 來自程式碼；reason、services、sources 來自 LLM 的結構化輸出。先看 level 再顯示金額，amount 是 0 代表沒查到。'),
     tbl(['寫法', '輸出樣態', '問題'], [['只寫「你是長照助理，請回答問題」', '說得很流暢，但混進舊制資訊，還會自己編金額', '沒有任何限制，最容易編造（教學 01）'], ['加上「# 限制：不要編造」', '編造變少，知識庫沒有的仍會「合理推論」', '只說不要做什麼，沒說該改做什麼'], ['四段式，加上「查不到時要說什麼」', '知識庫沒有的，多半會回「查無相關資料」', '格式較一致，也查得到依據（教學 02）']]));
 
   // ================= P12 =================
@@ -217,7 +229,7 @@
         g.append(box(`${n}（${w}%）　${sc.toFixed(1)} 分`, h('div', null, items.map((t, i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[gi + '-' + i]; c.onchange = () => { st[gi + '-' + i] = c.checked; Store.set('m8:rubric', st); draw(); }; return h('label', { style: { display: 'block', fontSize: '14px', padding: '2px 0' } }, c, ' ' + t); })), { bd: done === items.length ? 'var(--good)' : 'var(--line)' })); });
       const md = MED.filter((_, i) => st['m' + i]).length;
       out.append(g, box('醫療／教育場域必要項（不符即扣分）', h('div', null, MED.map((t, i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st['m' + i]; c.onchange = () => { st['m' + i] = c.checked; Store.set('m8:rubric', st); draw(); }; return h('label', { style: { display: 'inline-block', marginRight: '14px', fontSize: '14px' } }, c, ' ' + t); })), { bd: md === 4 ? 'var(--good)' : 'var(--bad)', st: { marginTop: '10px' } }),
-        kpi(['Demo 估分（滿分 100）', tot.toFixed(0), tot >= 80 ? 'good' : tot < 60 ? 'bad' : ''], ['換算學期成績（Demo 20%）', (tot * .2).toFixed(1) + ' / 20'], ['醫療必要項', `${md} / 4`, md === 4 ? 'good' : 'bad']),
+        kpi(['Demo 估分（滿分 100）', tot.toFixed(0), tot >= 80 ? 'good' : tot < 60 ? 'bad' : ''], ['換算學期成績（Demo＋報告 20%）', (tot * .2).toFixed(1) + ' / 20'], ['醫療必要項', `${md} / 4`, md === 4 ? 'good' : 'bad']),
         nt('這只是依自我檢核的粗估，實際以老師評分為準。用 Agent 卻說不出「為何非用 Agent 不可」，「自主規劃」那 30% 會被扣。', 'warn')); }
     $('#w-rubric').append(out); draw();
   })();
@@ -231,10 +243,10 @@
     $('#w-err').append(out); draw();
   })();
   (function () {
-    const L = [['W13', '教學 01（無約束）／教學 02（四段式）衛教問答', '★ 同一問題、兩種 Prompt 對照'], ['W13', 'AI Chatbot (healthcare)', '基礎 Chatbot＋知識庫'], ['W13', 'Slogan Generator-1 / -2', '變數、輸入欄位與輸出約束對照'], ['W13', 'Company Research', '結構化輸出'], ['W14', 'LTC3.0 Accessment：三個 Chatflow', '★ 同一應用三種模型版本'], ['W14', 'CMS Workflow - case assessment-01', '結構化判定＋知識庫檢索'], ['W14', '自建：長照給付試算 Chatflow（Step 1–7）', '三個測試個案 A/B/C＋重複 5 次'], ['W15', 'Marketing Plan Generator', 'Workflow 對照組：跑兩次比較 Tracing'], ['W15', 'Component-Agent-01 / -02', 'Agent 基礎元件：跑兩次比較 Tracing'], ['W15', '教學 03 健康主題查證 Agent', '★ 工具失敗處理與來源標註；最大迭代改 2'], ['W15', 'Movie Researcher (Wiki) / (Tavily)', '單工具 vs 多工具對照']];
+    const L = [['W13', '教學 01（無約束）／教學 02（四段式）衛教問答', '★ 同一問題、兩種 Prompt 對照'], ['W13', 'AI Chatbot (healthcare)', '基礎 Chatbot＋知識庫'], ['W13', 'Slogan Generator-1 / -2', '變數、輸入欄位與輸出約束對照'], ['W13', 'Company Research', '會用工具的 Agent（Wikipedia、Yahoo 財經）'], ['W14', 'LTC3.0 Accessment：三個 Chatflow', '★ 同一應用三種模型版本'], ['W14', 'CMS Workflow - case assessment-01', '查知識庫＋LLM 判定等級'], ['W14', '自建：長照給付試算 Chatflow（Step 1–7）', '三個測試個案 A/B/C＋重複 5 次'], ['W15', 'Marketing Plan Generator', 'Workflow 對照組：跑兩次比較 Tracing'], ['W15', 'Component-Agent-01 / -02', 'Agent 基礎元件：跑兩次比較 Tracing'], ['W15', '教學 03 健康主題查證 Agent', '★ 工具失敗處理與來源標註；最大迭代改 2'], ['W15', 'Movie Researcher (Wiki) / (Tavily)', 'Chatflow 對照組：先查再答，換搜尋工具']];
     const st = Store.get('m8:labs', {}); const out = h('div');
     function draw() { out.innerHTML = ''; L.forEach(([w, t, d], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m8:labs', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '5px 2px', borderBottom: '1px solid var(--line)', fontSize: '14px', alignItems: 'baseline' } }, c, h('span', { class: 'tag gray' }, w), h('span', null, h('b', null, t), '　', lbl(d)))); });
-      const n = L.filter((_, i) => st[i]).length; out.append(h('div', { class: 'row', style: { marginTop: '8px' } }, h('span', { class: 'tag ' + (n === L.length ? 'good' : 'gray') }, `完成 ${n} / ${L.length}`), lbl('全部位於「範例/Dify/M8. Dify 應用開發/」。'))); }
+      const n = L.filter((_, i) => st[i]).length; out.append(h('div', { class: 'row', style: { marginTop: '8px' } }, h('span', { class: 'tag ' + (n === L.length ? 'good' : 'gray') }, `完成 ${n} / ${L.length}`), lbl('都在上方「實作資料」下載包的 Dify範例 資料夾。'))); }
     $('#w-labs').append(out); draw();
   })();
 
@@ -258,10 +270,11 @@
     ['表單提交後 AI 摘要並存檔', 'n8n', 'Webhook＋Sheets 節點現成。'],
     ['多輪對話的個案評估助理', 'Dify', 'Chatflow 直接支援對話歷史；n8n 要自己管 session 狀態。'],
     ['每日讀試算表待處理個案 → 依長照法規判定 → 精確算金額 → 寫回並發 Slack', 'n8n＋Dify', 'n8n 負責觸發、取資料、寫回、通知；Dify 負責檢索、推理與精確計算，中間用 HTTP 呼叫 /v1/workflows/run 連起來。'],
+    ['把院內衛教手冊做成可對話的查詢助理，並標註出處', 'Dify', 'AI 就是整個應用；知識庫、切塊、召回都內建。'],
   ], ['Dify', 'n8n', 'n8n＋Dify'], 'Dify 的 API 金鑰存在 n8n 的 Credentials，不要寫死在流程節點裡。');
 
   // ================= P20 =================
-  U.flashcards('#w-cards', [['系統提示詞', 'System Prompt', '設定角色、步驟、限制與輸出格式的底層指令'], ['少樣本提示', 'Few-shot Prompting', '提示中給 2–3 個範例引導輸出格式'], ['幻覺', 'Hallucination', '看似合理但不正確的內容'], ['檢索增強生成', 'RAG', '先檢索文件再生成，可標註來源'], ['切塊', 'Chunking', '把長文件切成可檢索的小段落'], ['重疊', 'Overlap', '相鄰切塊重複的比例，避免切斷語意'], ['嵌入', 'Embedding', '把文字轉成向量'], ['Top-K', 'Top-K', '召回段落的數量上限'], ['相似度閾值', 'Score Threshold', '低於此分數不予召回'], ['重排序', 'Rerank', '對召回結果再精細排序'], ['混合檢索', 'Hybrid Search', '向量檢索＋全文檢索'], ['代理式檢索', 'Agentic RAG', 'Agent 自行判斷是否改寫查詢並重試'], ['代理', 'Agent', '自主規劃並調用工具完成任務'], ['工具調用', 'Tool Calling', '模型依需求呼叫外部功能'], ['最大迭代次數', 'Max Iterations', '限制 Agent 迴圈次數'], ['模型情境協定', 'MCP', '連接 AI 與外部工具的開放標準'], ['對話流', 'Chatflow', '含對話與條件分支的流程'], ['結構化輸出', 'Structured Output', '強制 LLM 依 JSON Schema 回傳欄位供程式節點讀取'], ['DSL 匯出檔', 'DSL (.yml)', 'Dify 應用的可攜設定檔，不含金鑰'], ['追蹤日誌', 'Tracing', '記錄每一步思考、調用與輸出'], ['備援', 'Fallback', '主要路徑失效時的替代方案'], ['人在迴路', 'Human-in-the-Loop', '關鍵決策點保留人為確認'], ['安全降級', 'Safe Degradation', '偵測到風險時走最保守路徑'], ['來源標註', 'Source Citation', '標明引用段落，供人核對']]);
+  U.flashcards('#w-cards', [['大型語言模型', 'Large Language Model, LLM', '讀過大量文字，會接著往下寫的模型'], ['提示詞', 'Prompt', '給模型的指令和資料'], ['系統提示詞', 'System Prompt', '設定角色、步驟、限制與格式的固定指令'], ['提示詞工程', 'Prompt Engineering', '設計指令，讓模型照你要的方式回答'], ['少樣本提示', 'Few-shot Prompting', '在提示中給 2–3 個範例，示範輸出格式'], ['零樣本提示', 'Zero-shot Prompting', '不給範例，直接下指令'], ['思維鏈', 'Chain of Thought, CoT', '請模型一步一步推理，再給結論'], ['幻覺', 'Hallucination', '看起來合理，其實不正確的內容'], ['Token', 'Token', '模型處理文字的單位；中文一字約 0.6–1.5 個'], ['上下文長度', 'Context Length / Window', '一次呼叫最多能放多少 token'], ['溫度', 'Temperature', '控制用詞的隨機程度；低則穩定，高則多變'], ['檢索增強生成', 'Retrieval-Augmented Generation, RAG', '先查文件再回答，可以附上來源'], ['切塊', 'Chunking', '把長文件切成可以檢索的小段'], ['重疊', 'Overlap', '相鄰兩塊共用的部分，避免句子被切斷'], ['嵌入', 'Embedding', '把文字變成一串數字（向量）'], ['向量資料庫', 'Vector Database', '存放向量，並能快速找出相近的'], ['召回', 'Retrieval', '依相似度找出最相關的段落'], ['Top-K', 'Top-K', '最多取幾段'], ['相似度閾值', 'Score Threshold', '低於這個分數的段落不用'], ['重排序', 'Rerank', '把找到的段落再仔細排一次'], ['混合檢索', 'Hybrid Search', '向量檢索和全文檢索一起用'], ['代理式檢索', 'Agentic RAG', '由 Agent 判斷資料夠不夠，不夠就換問法再查'], ['代理', 'Agent', '會自己決定步驟、使用工具的系統'], ['工具調用', 'Tool Calling / Function Calling', '模型依需要呼叫外部功能'], ['思考迴圈', 'Thought–Action–Observation Loop', '想、做、看結果，不斷重複'], ['最大迭代次數', 'Max Iterations', '最多跑幾輪，避免停不下來'], ['模型情境協定', 'Model Context Protocol, MCP', '連接 AI 與外部工具的開放標準'], ['工作流', 'Workflow', '步驟由你事先畫好，跑一次給一個結果'], ['對話流', 'Chatflow (advanced-chat)', '可以多輪對話，也有條件分支'], ['結構化輸出', 'Structured Output (JSON Schema)', '要求 LLM 依指定欄位輸出 JSON，方便程式讀取'], ['領域特定語言', 'DSL (.yml) 匯出檔', 'Dify 應用的設定檔，可匯出匯入；不含模型金鑰'], ['追蹤日誌', 'Tracing', '記錄每個節點的輸入、輸出、分數與耗時'], ['備援機制', 'Fallback / Error Branch', '工具失敗或查不到時，改走的另一條路'], ['人在迴路', 'Human-in-the-Loop, HITL', '送出前和重要決定，由專業人員確認'], ['安全降級', 'Safe Degradation', '出現警訊時，一律走最保守的建議'], ['來源標註', 'Source Citation', '標出答案引用的段落和版本，方便核對']]);
   U.finalQuiz('#w-final', [
     ['要做「把 200 份出院病摘轉成結構化表格」的工具，選哪種模式？', ['Chatbot', 'Workflow', 'Chatflow', 'Agent'], 1, '不需要對話、路徑固定、要能批次跑。', 'p02'],
     ['一次 RAG 對話中，哪個部分會隨 Top-K 線性放大？', ['System Prompt', '對話歷史', '召回的知識庫段落', '模型回答'], 2, '講義例子中召回段落佔 53%；Top-K 3 → 10 單次 Token 幾乎翻倍。', 'p04'],

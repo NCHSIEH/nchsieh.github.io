@@ -239,7 +239,7 @@
         ['Set Role › label', 'label'],
         ['Naive Bayes › laplace correction', p => p.laplace > 0 ? 'true' : 'false']
       ],
-      note: 'AI Studio 需先用 Process Documents 產生詞袋向量，再接 Naive Bayes 進行多類別文本分類。',
+      note: 'AI Studio 需先用 Process Documents 產生詞袋向量，再接 Naive Bayes 進行多類別文本分類。它對數值欄用常態分布，類別可以核對，信心值不會和這裡的多項式模型相同。',
       expect: (steps, rows, p) => {
         const R = runMNB(rows, p);
         return ['測試句預測類別：' + CLAB[R.pred] + '（' + LAB.pct(R.post[R.pred], 1) + '）'];

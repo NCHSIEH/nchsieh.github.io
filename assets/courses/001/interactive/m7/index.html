@@ -41,17 +41,17 @@ nav.side .n{white-space:nowrap}
     <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">手算例：月成本估算、餘弦相似度</span><span class="tag amber">隨堂 Lab：W13 上課前繳交（不另計分）</span><span class="tag gray">模型機率與向量皆為示意</span></div>
       <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
-        <li>說明生成式與判別式的差別，並判斷一個醫療場景該用哪一類模型　<a href="#p02">第 01 節</a></li>
-        <li>估算 token 數與月成本，說明 token 與上下文上限的關係　<a href="#p04">第 02 節</a></li>
-        <li>說明 Attention 的作用與代價，區分三種架構，並說明 RAG 為什麼要用兩種模型　<a href="#p05">第 03 節・注意力</a>、<a href="#p06">第 03 節・架構</a>、<a href="#p07">第 04 節</a></li>
-        <li>依成本與風險在提示詞、RAG、微調之間選擇，並用 Temperature 讓用詞更穩定　<a href="#p08">第 05 節</a>、<a href="#p09">第 06 節・參數</a>、<a href="#p10">第 06 節・幻覺</a></li>
-        <li>用 10 題測試集評測雲端與本地模型，並辨認醫療場域的四條紅線　<a href="#p12">第 08 節</a>、<a href="#p16">第 11 節</a>、<a href="#p17">隨堂 Lab</a></li>
+        <li>說明生成式與判別式的差別，並判斷一個醫療場景該用哪一類模型　<a href="#p02">PART 01</a></li>
+        <li>估算 token 數與月成本，說明 token 與上下文上限的關係　<a href="#p04">PART 02</a></li>
+        <li>說明 Attention 的作用與代價，區分三種架構，並說明 RAG 為什麼要用兩種模型　<a href="#p05">PART 03・注意力</a>、<a href="#p06">PART 03・架構</a>、<a href="#p07">PART 04</a></li>
+        <li>依成本與風險在提示詞、RAG、微調之間選擇，並用 Temperature 讓用詞更穩定　<a href="#p08">PART 05</a>、<a href="#p09">PART 06・參數</a>、<a href="#p10">PART 06・幻覺</a></li>
+        <li>用 10 題測試集評測雲端與本地模型，並辨認醫療場域的四條紅線　<a href="#p12">PART 08</a>、<a href="#p16">PART 11</a>、<a href="#p17">隨堂 Lab</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M6 的詞袋與 TF-IDF（對照 Embedding）、M0 的 AI 基本概念。</span>
     </div>
     </details><details><summary>演算法實驗室 · 7 個實驗</summary>
     <div class="note labbox"><b>演算法實驗室：這個單元有 7 個實驗可以一步一步跑</b>（按「下一步」看每個中間數字，可改資料、匯出 CSV 到 AI Studio 對答案）<span class="sec">核心：<a href="../lab/exp.html?id=H1">H1 BPE 斷詞</a>、<a href="../lab/exp.html?id=H2">H2 詞嵌入與位置編碼</a>、<a href="../lab/exp.html?id=H3">H3 Self-Attention</a>、<a href="../lab/exp.html?id=H5">H5 生成解碼</a></span><span class="sec adv">進階：<a href="../lab/exp.html?id=H4">H4 Transformer 一層</a>、<a href="../lab/exp.html?id=H7">H7 LoRA 微調</a>、<a href="../lab/exp.html?id=H9">H9 KV 快取、Rerank 與偏好對齊</a></span><span class="sec"><a href="../lab/">→ 看全部 86 個實驗</a></span></div>
-    </details></div><small>講義第 36 頁　圖中機率僅供示範。降低溫度不保證答案正確。<a href="#p09">到第 06 節抽樣 20 次 →</a></small>
+    </details></div><small>講義第 36 頁　圖中機率僅供示範。降低溫度不保證答案正確。<a href="#p09">到 PART 06 抽樣 20 次 →</a></small>
   </header>
 
   <section class="part" data-part-number="導讀" style="--chapter:#4a5b75" data-group="生成式 AI 基礎" id="p01" data-t="技術演進">
@@ -202,7 +202,7 @@ nav.side .n{white-space:nowrap}
     <p class="ask">選好模型後，怎麼用一組固定輸入檢查 AI Studio 流程的輸出？</p>
     <p class="one">在 Hugging Face 找模型，依序看三個地方：任務標籤、模型卡與授權、檔案大小。Ollama 用的是壓縮過的 GGUF 檔，所以一般筆電也能試跑。</p>
     <div class="wd"><div class="wh"><h3>課堂實作</h3><span class="tag">可勾選進度</span></div><p><a href="../rmp.html?m=M7" class="btn">查詢 M7 流程新舊檔名與所需資料</a></p>
-    <p><a class="btn primary" download href="M7_AI_Studio.zip">下載 M7 AI Studio 範例</a> <a class="btn" download href="../downloads/M7_Data.zip">下載 M7 實作資料</a></p><p>兩包解壓到同一個 M7 資料夾，先讀 README。小模型從頭訓練，不使用預訓練權重。餐廳練習用檢索和範本回答。</p><div id="w-labs"></div></div>
+    <p><a class="btn primary" download href="M7_AI_Studio.zip">下載 M7 AI Studio 範例</a> <a class="btn" download href="../downloads/M7_Data.zip">下載 M7 實作資料</a></p><p>範例包解壓到使用者家目錄，開啟流程就能執行；放在別處，要改腳本裡的 ROOT。bpe_m7.py 在實作資料包。小模型從頭訓練，不使用預訓練權重。餐廳練習用檢索和範本回答。</p><div id="w-labs"></div></div>
   </section>
 
   <section class="part" data-part-number="10" style="--chapter:#94680c" id="p14" data-t="提示詞四層次">
@@ -257,11 +257,11 @@ nav.side .n{white-space:nowrap}
 <script src="../assets/motion.js?v=95dd418440"></script>
 <script src="../assets/case.js?v=add8255ff8"></script>
 <script src="../assets/ml.js?v=2933267844"></script>
-<script src="m7a.js?v=e946b66573"></script>
-<script src="m7b.js?v=592f06a36a"></script>
-<script src="m7c.js?v=e85781a94a"></script>
+<script src="m7a.js?v=9acead5ebf"></script>
+<script src="m7b.js?v=7ae91406c1"></script>
+<script src="m7c.js?v=9fb4e94d89"></script>
 <script src="m7case.js?v=a4122e78b9"></script>
-<script src="m7e.js?v=65c707732c"></script>
+<script src="m7e.js?v=bcff196e97"></script>
 <script src="m7g.js?v=498a0d7bee"></script>
 <script src="m7h.js?v=d6d1b9c8ea"></script>
 <script src="m7i.js?v=b74f63773d"></script>

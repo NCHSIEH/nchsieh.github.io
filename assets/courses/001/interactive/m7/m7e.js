@@ -85,7 +85,7 @@
     ['[5] Liu et al. (TACL 2024) Lost in the Middle 長上下文實驗', 'https://arxiv.org/abs/2307.03172']]);
   CaseLinks('w-red', [
     ['[12] 衛生福利部（2026/05/29）：醫療機構應用生成式人工智慧指引', 'https://www.mohw.gov.tw/cp-18-86695-1.html'],
-    ['[7] Google DeepMind (2025) MedGemma 醫療多模態開放模型與安全規範卡', 'https://deepmind.google/models/gemma/medgemma/']]);
+    ['[7] Google (2026) MedGemma 2 模型卡', 'https://huggingface.co/google/medgemma-2-E4B-it']]);
 
   function addNote(id, title, bullets) {
     const b = document.getElementById(id); if (!b || !b.parentNode) return;

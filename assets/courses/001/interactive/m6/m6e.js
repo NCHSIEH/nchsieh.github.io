@@ -55,7 +55,7 @@
   CaseLinks('w-nursing', [
     ['[1] 工商時報：高雄榮總導入生成式 AI 輔助護理交班與病歷文書報導（2025/05/14）', 'https://www.ctee.com.tw/news/20250514701484-431207'],
     ['[8] 衛生福利部（2026/05/29）：醫療機構應用生成式人工智慧指引', 'https://www.mohw.gov.tw/cp-18-86695-1.html']],
-    '三家醫院共同原則：「AI 寫草稿、護理師確認修改並簽名後才寫回 HIS」；評估時必問遺漏率、幻覺錯誤率與去識別化部署位置。');
+    '三家醫院都讓 AI 寫草稿；正式紀錄要由護理師確認、修改並簽名後才寫回 HIS；評估時必問遺漏率、幻覺錯誤率與去識別化部署位置。');
   CaseLinks('w-seg', [
     ['[2] 中研院資訊所詞庫小組 CKIP Transformers 繁體中文斷詞／POS／NER 官方開源專案', 'https://github.com/ckiplab/ckip-transformers']]);
   CaseLinks('w-tfidf', [
@@ -109,8 +109,8 @@
     '只有一篇長文、沒有其他文件可以比較時，可考慮 TextRank 或 KeyBERT。'
   ]);
   addNote('w-taskmap', '用 Hugging Face 先試三件事（講義第 51 頁）', [
-    'zero-shot-classification：給類別名稱就能分。summarization：把長紀錄縮成幾句，要人確認。ner：找出人名、日期、機構。',
-    '要指定 model，否則會載入英文模型。中文可用 joeddav/xlm-roberta-large-xnli、ckiplab/bert-base-chinese-ner [2]。',
+    'zero-shot-classification：給類別名稱就能分。summarization：把長紀錄縮成幾句，要人確認。實體辨識：找出人名、日期、機構，用 CKIP 自己的套件 CkipNerChunker。',
+    '要指定 model，否則會載入英文模型。中文零樣本可用 joeddav/xlm-roberta-large-xnli。CKIP 的實體模型 [2] 不要接 pipeline(\'ner\')，「王小明」會被拆成「王小」和「明」。',
     'summarization 管線在 transformers 5 已移除，要用這個寫法請安裝 4.x 版。'
   ]);
   addNote('w-chal', '處理的順序（講義第 59 頁）', [

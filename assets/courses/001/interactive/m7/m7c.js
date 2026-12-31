@@ -198,7 +198,7 @@
     const kpi = (k, v, cls) => h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v' + (cls ? ' ' + cls : '') }, v));
     let view = 'tl'; const res = h('div');
     const TL = [['2024/4', 'TAIDE‑LX‑7B（底模 Llama 2）', '可商用；另有學研用 13B'], ['2024/4–5', 'Llama3‑TAIDE‑LX‑8B（底模 Llama 3）', 'Llama 3 釋出後 4 天完成訓練，表現勝過 Llama 2 底的 13B'], ['2025/2', 'TAIDE 8B（底模 Llama 3.1）', '可商用；研發肺癌、乳癌、大腸癌衛教詢答等應用'], ['2025/8', 'Gemma‑3‑TAIDE‑12b（底模 Gemma 3）', '參加 AIEC 第一次公布的評測；13B 以下的小型模型裡名列前茅'], ['2026/2', 'Gemma‑3‑TAIDE‑12b 更新版（2602）', '2026 年 12 月查 Hugging Face 時，最新的對話模型']];
-    const EV = [['台灣價值觀', 84], ['學測社會', 59], ['學測國文', 54]];
+    const EV = [['台灣價值觀', 80], ['學測社會', 60], ['學測國文', 50]];
     function draw() {
       res.innerHTML = '';
       if (view === 'tl') {
@@ -207,7 +207,7 @@
       } else {
         const bars = h('div'); res.append(lab('課堂練習｜三種題型的假設分數，非官方排名'), bars);
         U.hbars(bars, EV.map(([l, v], i) => ({ label: l, value: v, color: C.accent })), { w: 760, lw: 160, rowH: 30, max: 100, fmt: v => v + '%' });
-        res.append(note('同一個模型，換一種題目，分數可以差很多。所以要挑和你的專題最像的題目來測。AIEC 在 2025 年 10 月第一次公布結果，用 1,725 題測了 42 個模型；引用分數時，記下日期和模型版本。'));
+        res.append(note('同一個模型，換一種題目，分數可以差很多。所以要挑和你的專題最像的題目來測。AIEC 在 2025 年 10 月第一次公布結果，用 1,725 題測了 42 個模型；2026 年 9 月數位部公布時，已測 188 個模型，並計畫每月更新。引用分數時，記下日期和模型版本。'));
       }
     }
     box.append(h('div', { class: 'row' }, seg([['tl', 'TAIDE 怎麼換底模'], ['ev', 'AIEC 在地化評測']], () => view, v => view = v, draw)), res); draw();

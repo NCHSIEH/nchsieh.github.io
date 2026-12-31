@@ -28,7 +28,7 @@
   const markAns = (text, ans) => { const i = ans ? text.indexOf(ans) : -1; if (i < 0) return [span(text)]; return [span(text.slice(0, i)), span(ans, { background: '#fdebdc', fontWeight: 700, borderRadius: '2px' }), span(text.slice(i + ans.length))]; };
 
   /* ====================================================================
-     ① 第 05 節：切塊大小實驗——40 題、8 種切法
+     ① PART 05：切塊大小實驗——40 題、8 種切法
      ==================================================================== */
   (function chunkExp() {
     const box = $('#w-chunkexp'); if (!box) return;
@@ -74,7 +74,7 @@
   })();
 
   /* ====================================================================
-     ② 第 05 節：檢索評測台——40 題 × Top-K × 閾值 × 查詢改寫
+     ② PART 05：檢索評測台——40 題 × Top-K × 閾值 × 查詢改寫
      ==================================================================== */
   (function evalBench() {
     const box = $('#w-ragbench'); if (!box) return;
@@ -108,7 +108,7 @@
       let msg;
       if (empty >= 5) msg = `閾值 ${th.toFixed(2)} 太高：${empty} 題一段都拿不回來，Chatflow 會走到「查無資料」分支。看左下的分布圖，正確段落（綠）和其他段落（灰）的分數有一大段重疊，閾值切在哪都會誤傷。注意這裡的分數是字元 TF-IDF 餘弦，長段落配短問題數值普遍很低；換成 Dify 的向量模型，分數範圍完全不同——閾值不能抄別人的，要看自己資料的分布來設。`;
       else if (!rw) msg = `沒有改寫時，Recall@${K} 是 ${Math.round(rec * 100)}%。漏掉的多半是口語問法：「外勞」「車資」「喘口氣」「幾成」在手冊裡寫成「外籍家庭看護工」「交通接送」「喘息服務」「部分負擔」，字面對不上。打開「查詢改寫」會變成 ${Math.round(rec0 * 100)}%。`;
-      else msg = `查詢改寫把 Recall@${K} 從 ${Math.round(rec0 * 100)}% 拉到 ${Math.round(rec * 100)}%——這就是第 05 節 Agentic RAG 先改寫再檢索的價值（真實系統由 LLM 改寫，這裡用對照表模擬）。${E.filter(x => !x.rk).length ? `還沒找到的 ${E.filter(x => !x.rk).map(x => '第 ' + (E.indexOf(x) + 1) + ' 題').join('、')}，點開看是哪一段搶走了位置。` : ''}`;
+      else msg = `查詢改寫把 Recall@${K} 從 ${Math.round(rec0 * 100)}% 拉到 ${Math.round(rec * 100)}%——這就是PART 05 Agentic RAG 先改寫再檢索的價值（真實系統由 LLM 改寫，這裡用對照表模擬）。${E.filter(x => !x.rk).length ? `還沒找到的 ${E.filter(x => !x.rk).map(x => '第 ' + (E.indexOf(x) + 1) + ' 題').join('、')}，點開看是哪一段搶走了位置。` : ''}`;
       msg += K >= 6 ? ` K=${K} 時 Recall 雖然高，但每題平均塞進 ${avgN.toFixed(1)} 段，多的都是雜訊——這時該加 Rerank，而不是一直加大 K。` : '';
       out.append(note(msg, empty >= 5 ? 'warn' : ''));
     }
@@ -116,7 +116,7 @@
   })();
 
   /* ====================================================================
-     ③ 第 08 節：一個月 600 則居服員 ISBAR 通報——AI 分流 × 主管複核量
+     ③ PART 08：一個月 600 則居服員 ISBAR 通報——AI 分流 × 主管複核量
      ==================================================================== */
   (function triage() {
     const box = $('#w-triage'); if (!box) return;
@@ -172,7 +172,7 @@
     box.append(out); draw();
   })();
   /* ====================================================================
-     第 06 節：Air Canada 聊天機器人判決（Moffatt v. Air Canada, 2024 BCCRT 149）（2026-11-09 新增）
+     PART 06：Air Canada 聊天機器人判決（Moffatt v. Air Canada, 2024 BCCRT 149）（2026-11-09 新增）
      ==================================================================== */
   (function aircan() {
     const box = $('#w-aircan'); if (!box) return;
@@ -196,7 +196,7 @@
     box.append(opts, res); draw();
   })();
 
-  /* 第 03 節：模型下架，換模型重測（2026-11 新增，虛構示意） */
+  /* PART 03：模型下架，換模型重測（2026-11 新增，虛構示意） */
   (function swap() {
     const box = $('#w-swap'); if (!box) return;
     let model = 'old'; const G = { rerun: false, cmp: false, fab: false, prompt: false };
@@ -223,7 +223,7 @@
     box.append(sw, out, h('div', { style: { marginTop: '8px' } }, opts), res); draw();
   })();
 
-  /* 第 06 節：UpDoc 正面案例，數字由鎖定的演算法算（2026-11 新增，數字為示意） */
+  /* PART 06：UpDoc 正面案例，數字由鎖定的演算法算（2026-11 新增，數字為示意） */
   (function updoc() {
     const box = $('#w-updoc'); if (!box) return;
     let mode = 'llm'; let runs = [];

@@ -259,7 +259,7 @@
     explain(steps, rows, p) {
       return [
         'NLP 管線依技術演進分為「傳統 TF-IDF／BM25」、「Word2Vec 詞向量」與「現代 LLM＋RAG」三條路線。',
-        '傳統路線對應 E1–E5（斷詞、TF-IDF、Naive Bayes、Word2Vec、LDA、N-gram/BM25）；現代路線對應 H1–H9（BPE、位置編碼、Attention、解碼、RAG、LoRA、Agent、KV Cache/Rerank/DPO）。',
+        '傳統路線對應 E1–E6（斷詞、TF-IDF、Naive Bayes、Word2Vec、LDA、N-gram/BM25、實體與否定）；現代路線對應 H1–H9（BPE、位置編碼、Attention、解碼、RAG、LoRA、Agent、KV Cache/Rerank/DPO）。',
         '實務建議先用 TF-IDF / BM25 建立快速基準，若需跨詞彙語意理解或生成問答再升級至 LLM＋RAG＋Reranker。'
       ];
     },

@@ -41,14 +41,14 @@ nav.side .n{white-space:nowrap}
     <div class="demo"><div>Chatflow 路徑預覽 <output></output></div>
     <div class="cases" role="group" aria-label="選擇測試個案"></div>
     <section aria-live="polite"><p class="sample"></p><div class="route"></div><small></small></section></div></div>
-    <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">實例：長照給付試算 Chatflow（七步）</span><span class="tag amber">期末專題：構想書 W14（10%）＋ Demo W16（20%）</span><span class="tag gray">模擬器為教學示意，非 Dify 實際執行</span></div>
+    <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">實例：長照給付試算 Chatflow（七步）</span><span class="tag amber">期末專題：構想書 W14（10%）＋ Demo W16＋報告 W18（合占 20%）</span><span class="tag gray">模擬器為教學示意，非 Dify 實際執行</span></div>
       <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
-        <li>依「流程由誰決定」，在 Chatbot、Workflow、Chatflow、Agent 之間選擇　<a href="#p02">第 02 節</a></li>
-        <li>寫出四段式 System Prompt，並用四個手法減少幻覺　<a href="#p05">第 04 節・四段式</a>、<a href="#p06">第 04 節・限制</a></li>
-        <li>設定切塊與召回參數，並從 Tracing 看出 RAG 是哪一種失效　<a href="#p07">第 05 節・切塊</a>、<a href="#p08">第 05 節・召回</a>、<a href="#p10">第 05 節・失效</a>、<a href="#p13">第 06 節・除錯</a></li>
-        <li>做出「檢索＋LLM＋程式碼」的流程：數字用查的，並用三個個案測試　<a href="#p11">第 06 節・流程</a>、<a href="#p12">第 06 節・程式碼</a></li>
-        <li>替 Agent 設工具、迭代上限和失敗分支，並把人工確認寫進流程　<a href="#p14">第 07 節</a>、<a href="#p15">第 08 節・備援</a>、<a href="#p16">第 08 節・人工確認</a>、<a href="#p17">第 09 節</a></li>
+        <li>依「流程由誰決定」，在 Chatbot、Workflow、Chatflow、Agent 之間選擇　<a href="#p02">PART 02</a></li>
+        <li>寫出四段式 System Prompt，並用四個手法減少幻覺　<a href="#p05">PART 04・四段式</a>、<a href="#p06">PART 04・限制</a></li>
+        <li>設定切塊與召回參數，並從 Tracing 看出 RAG 是哪一種失效　<a href="#p07">PART 05・切塊</a>、<a href="#p08">PART 05・召回</a>、<a href="#p10">PART 05・失效</a>、<a href="#p13">PART 06・除錯</a></li>
+        <li>做出「檢索＋LLM＋程式碼」的流程：數字用查的，並用三個個案測試　<a href="#p11">PART 06・流程</a>、<a href="#p12">PART 06・程式碼</a></li>
+        <li>替 Agent 設工具、迭代上限和失敗分支，並把人工確認寫進流程　<a href="#p14">PART 07</a>、<a href="#p15">PART 08・備援</a>、<a href="#p16">PART 08・人工確認</a>、<a href="#p17">PART 09</a></li>
       </ol>
       <div style="font-size:13px;color:var(--muted)">需要先會：M7 的 Embedding 與 RAG 概念、提示詞四層次與四條紅線。</div></div>
     </details><details><summary>演算法實驗室 · 3 個實驗</summary>
@@ -122,7 +122,7 @@ nav.side .n{white-space:nowrap}
     <p class="one">LLM 只看得到第 ③ 步找回來的那幾段。答錯時，先看找到了什麼、分數多少，再去改提示詞。</p>
     <div class="wd" data-motion="off"><div class="wh"><h3>RAG 四步一次走完：先建索引，再回答問題</h3><span class="tag blue">講義第 37–38 頁</span><span class="tag amber">動畫</span></div><p class="hint">上半部是事前做一次的索引；下半部每問一次就跑一遍。換三種問題看召回與拒答。</p><div id="w-ragpipe"></div></div>
     <div class="wd" data-keep data-motion="off"><div class="wh"><h3>切塊模擬器：「CMS 第 4 級每月給付額度是多少？」</h3><span class="tag amber">核心互動</span><span class="tag amber">動畫</span></div><p class="hint">示範文件為依講義數字編寫的簡短給付基準（以衛福部最新公告為準）；字數按比例縮小。</p><div id="w-chunk"></div></div>
-    <div class="wd"><div class="wh"><h3>切塊實驗：8 種切法 × 40 題測試問題</h3><span class="tag blue">講義第 40、91 頁</span></div><p class="hint">依長照 2.0 給付基準編寫的簡化手冊（教學用，實際以主管機關公告為準）。每種切法都真的用 BM25 檢索 Top-3，檢查拿回的段落裡有沒有完整答案。</p><div id="w-chunkexp"></div></div>
+    <div class="wd"><div class="wh"><h3>切塊實驗：8 種切法 × 40 題測試問題</h3><span class="tag blue">講義第 40、91 頁</span></div><p class="hint">依長照 2.0 舊制編寫的簡化手冊，只用來比較切法。部分內容已改，例如交通接送現在第 2 級起就能用。每種切法都真的用 BM25 檢索 Top-3，檢查拿回的段落裡有沒有完整答案。</p><div id="w-chunkexp"></div></div>
     <!--lab-sec-->
     <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=H6">H6 RAG 檢索</a></p>
     <!--/lab-sec-->
@@ -212,7 +212,7 @@ nav.side .n{white-space:nowrap}
   </section>
 
   <section class="part" data-part-number="09" style="--chapter:#0e7a84" id="p17" data-t="期末專題">
-    <div class="ph"><div class="art" style="background-image:url(img/part09.webp)" aria-hidden="true"></div><span class="num">09</span><div><h2>期末專題：Dify Agent</h2><div class="en">PROPOSAL W14（10%）· DEMO W16（20%）</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part09.webp)" aria-hidden="true"></div><span class="num">09</span><div><h2>期末專題：Dify Agent</h2><div class="en">PROPOSAL W14（10%）· DEMO W16 ＋ REPORT W18（20%）</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">大綱 16　·　M8 講義第 79–86 頁</p>
     <p class="ask">期末展示時，哪一段執行紀錄最能證明 Agent 有正確使用工具？</p>
     <p class="one">構想書要交系統架構圖，標出六樣東西：節點、工具、知識庫、分支、Fallback（備援）、人為確認點。每條路最後都要走到「人為確認」。</p>
@@ -228,7 +228,7 @@ nav.side .n{white-space:nowrap}
     <p class="ai" style="margin:-2px 0 8px">大綱 16　·　M8 講義第 87–91 頁</p>
     <p class="ask">只改了一句提示詞，怎麼找出原本能通過、現在卻失敗的測試題？</p>
     <div class="wd"><div class="wh"><h3>我的專題已經避開了嗎？</h3><span class="tag">可勾選</span></div><div id="w-err"></div></div>
-    <div class="wd"><div class="wh"><h3>本模組 Dify 範例與實作清單</h3><span class="tag">可勾選進度</span></div><h4>重跑講義第 91 頁的實驗</h4><p>兩包解壓到同一個 M8 資料夾。用 AI Studio 依序開啟 M8_01_文件切塊、M8_02_檢索評估、M8_03_回答防護三個流程。資料包另附 16 個可匯入 Dify 的 .yml 範例、6 份知識庫素材，以及可貼到程式碼節點的 Python 函式。</p><p><a href="../rmp.html?m=M8" class="btn">查詢 M8 流程新舊檔名與所需資料</a></p>
+    <div class="wd"><div class="wh"><h3>本模組 Dify 範例與實作清單</h3><span class="tag">可勾選進度</span></div><h4>重跑講義第 91 頁的實驗</h4><p>AI Studio 範例解壓到家目錄，每個流程資料夾已附自己的資料。用 AI Studio 依序開啟 M8_01_文件切塊、M8_02_檢索評估、M8_03_回答防護三個流程。另一包「實作資料」有 16 個可匯入 Dify 的 .yml 範例、6 份知識庫素材，以及可貼到程式碼節點的 Python 函式。</p><p><a href="../rmp.html?m=M8" class="btn">查詢 M8 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" download href="M8_AI_Studio.zip">AI Studio 範例</a> <a class="btn" download href="../downloads/M8_Data.zip">實作資料與 Dify 程式碼</a></p><div id="w-labs"></div></div>
   </section>
 
@@ -259,11 +259,11 @@ nav.side .n{white-space:nowrap}
 <script src="../assets/motion.js?v=95dd418440"></script>
 <script src="../assets/case.js?v=add8255ff8"></script>
 <script src="../assets/ml.js?v=2933267844"></script>
-<script src="m8a.js?v=1886a279fb"></script>
-<script src="m8b.js?v=ceee0613f7"></script>
+<script src="m8a.js?v=4e8f14e012"></script>
+<script src="m8b.js?v=496ce05f36"></script>
 <script src="m8kb.js?v=31fdc38938"></script>
-<script src="m8c.js?v=3d1340bd85"></script>
-<script src="m8e.js?v=4eac1fbb54"></script>
+<script src="m8c.js?v=86eeb82a47"></script>
+<script src="m8e.js?v=61bc472500"></script>
 <script src="m8g.js?v=e48565b527"></script>
 <script src="m8h.js?v=c756d33703"></script>
 <script src="m8i.js?v=bfc1339c53"></script>
