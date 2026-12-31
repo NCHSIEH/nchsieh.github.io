@@ -5,21 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vibe Coding 專班 · 互動學習站</title>
 <link rel="stylesheet" href="../assets/style.css">
-<style>
-  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
-  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 6px}
-  .week div{border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;background:#fff;font-size:13px}
-  .week div b{display:block;color:var(--accent);font-family:var(--mono)}
-  @media (max-width:800px){.week{grid-template-columns:repeat(4,1fr)}}
-  .vc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:14px}
-  .vc{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;display:flex;flex-direction:column}
-  .vc .c{font-family:var(--mono);font-weight:700;color:var(--accent)}
-  .vc h3{margin:4px 0 2px;font-size:17px}
-  .vc .meta{font-size:12.5px;color:var(--muted)}
-  .vc ul{margin:8px 0;padding-left:18px;font-size:14px}
-  .vc .acts{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:8px}
-  .vc.opt{background:#fbfaf6}
-</style>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/course2.css">
+<link rel="stylesheet" href="../assets/home2027.css">
+<link rel="stylesheet" href="../assets/pages2027.css?v=1">
 </head>
 <body>
 <div class="topbar"><div class="in">
@@ -27,23 +16,29 @@
   <span class="meta">/ Vibe Coding 專班</span>
 </div></div>
 
-<div class="wrap">
-  <header class="mhero">
-    <div class="code">六週短期課 · 混合程度班（A 軌零基礎／B 軌本機工具，第 4 週起合流）</div>
+<main class="home">
+  <header class="cover">
+    <div class="intro"><div class="code">VIBE CODING　/　六週短期課</div>
     <h1>Vibe Coding 專班</h1>
-    <p class="lead">六週，從一句話做到一個別人打得開、接得下去的小工具。貫穿全程的實例是長照給付試算器：W1 寫出規格、W2 修好三個錯、W3 驗證它是對的、W4 推上 GitHub 並上線、W5 處理資料、金鑰與成本、W6 交接與發表。</p>
-    <div class="chips"><span class="tag">講義 PDF 已可下載</span><span class="tag gray">各週互動版建置中</span><span class="tag amber">先看主課程 M10 的互動頁可以預習大部分內容</span></div>
+    <p>六週，從一句話做到一個別人打得開、接得下去的小工具。貫穿全程的實例是長照給付試算器。</p>
+    <p style="font-size:15px;margin-top:10px">混合程度班：A 軌零基礎、B 軌本機工具，第 4 週起合流。</p>
+    <div class="actions"><a href="#weeks">各週講義</a><a href="../m10/">先用 M10 互動頁預習　→</a></div></div>
+    <div class="demo" id="grow"></div>
   </header>
 
-  <div class="week" id="week"></div>
-  <div class="note" style="font-size:14px">全課程只問一個問題的四種說法：你到底要什麼（W1）→ 它為什麼壞（W2）→ 你怎麼知道它是對的（W3）→ 別人用得到、接得下去嗎（W4–W6）。</div>
+  <div class="q4" aria-label="全課程的四個問題">
+    <div style="--c:#2c67b5"><small>W1</small>你到底要什麼</div>
+    <div style="--c:#bf541d"><small>W2</small>它為什麼壞</div>
+    <div style="--c:#2c7a4b"><small>W3</small>你怎麼知道它是對的</div>
+    <div style="--c:#6b49a8"><small>W4–W6</small>別人用得到、接得下去嗎</div>
+  </div>
 
-  <h2 style="margin-top:26px">各週單元</h2>
-  <div class="vc-cards" id="cards"></div>
-
-  <h2 style="margin-top:26px">相關的互動頁（已上線）</h2>
-  <div class="vc-cards" id="related"></div>
-</div>
+  <div class="sect-h" id="weeks"><h2>各週單元與選修</h2><small>PDF 講義都能下載；各週互動版建置中，先用 M10 對應的小節練習</small></div>
+  <div class="mods" id="vc"></div>
+  <div class="sect-h"><h2>相關的互動頁</h2><small>已上線</small></div>
+  <div class="mods" id="related"></div>
+  <p class="foot">教學用網站 · 給付上限與部分負擔比率取自專班講義（2026/11 查證）</p>
+</main>
 
 <script src="../assets/common.js"></script>
 <script>
@@ -64,12 +59,56 @@
     ['選修', '用 Vibe Coding 做 Agent', '選修延伸模組 · 33 頁 · 建議在六週正課之後', ['一個程式碼版的 Agent：跟 M8 在 Dify 做的是同一套邏輯', '一份護欄清單：最大輪數、逾時、最小權限、人在迴路……', '一份 Agent 評測集：20–30 題，四類題目（正常／邊界／範圍外／誘導）'], '補充教材._用_Vibe_Coding_做_Agent', '補充教材._用_Vibe_Coding_做_Agent.pdf'],
     ['樣張', '圖解樣張', '4 頁 · 取自 W2 除錯、W3 驗證、W4 版本控制', ['你以為測完了：21 種組合，你實際測了幾種', 'AI 把東西改壞了，三種退路差在哪（revert／reset／checkout）', '全部為 PowerPoint 原生圖形，可直接編輯'], '圖解樣張._Vibe_Coding_專班', '圖解樣張._Vibe_Coding_專班.pdf'],
   ];
-  $('#week').append(...[['VC0', '開課前'], ['W1', '規格'], ['W2', '除錯'], ['W3', '驗證'], ['W4', '上線'], ['W5', '資料與成本'], ['W6', '交接發表']].map(([a, b]) => h('div', null, h('b', null, a), b)));
-  const card = ([c, t, m, items, d, f], opt) => h('article', { class: 'vc' + (opt ? ' opt' : '') }, h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, h('span', { class: 'c' }, c), h('span', { class: 'tag gray' }, '互動版建置中')), h('h3', null, t), h('div', { class: 'meta' }, m), h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginTop: '8px' } }, '這一份結束時，你手上會多出：'), h('ul', null, items.map(x => h('li', null, x))), h('div', { class: 'acts' }, h('a', { class: 'btn primary', href: pdf(d, f), target: '_blank', rel: 'noopener' }, 'PDF 講義'), h('button', { class: 'btn', disabled: true }, '互動版建置中')));
-  U7.forEach(u => $('#cards').append(card(u)));
-  OPT.forEach(u => $('#cards').append(card(u, true)));
+  /* 檔案大小、卡片插圖、顏色、M10 對應小節 */
+  const SIZE = {"VC0._開課前補強_-_網頁、檔案與部署是什麼.pdf": "876 KB", "VC1._從一句話到第一個能跑的東西_-_需求規格.pdf": "1.8 MB", "VC2._迭代與除錯_-_讀懂錯誤訊息.pdf": "2.1 MB", "VC3._驗證_-_怎麼知道_AI_寫的是對的.pdf": "1.9 MB", "VC4._版本控制與上線_-_GitHub_與部署.pdf": "1.9 MB", "VC5._資料、風險與成本_-_真的要拿來用的時候.pdf": "1.8 MB", "VC6._專題發表與交接_-_讓別人接得下去.pdf": "1.3 MB", "補充教材._用_Vibe_Coding_做_Agent.pdf": "1.5 MB", "圖解樣張._Vibe_Coding_專班.pdf": "364 KB"};
+  const LOOK = {
+    VC0: ['01', '#4a6fa8', 'p12', '看懂專案資料夾'], VC1: ['02', '#2c67b5', 'p10', '五行規格產生器'], VC2: ['08', '#bf541d', 'p11', '找出試算器的錯'], VC3: ['06', '#2c7a4b', 'p11', '21 種組合測試'],
+    VC4: ['07', '#0e7a84', 'p13', 'Git 模擬器'], VC5: ['03', '#94680c', 'p15', '品質與風險'], VC6: ['10', '#6b49a8', 'p18', '自學紀錄'], '選修': ['09', '#6b49a8', 'p16', '護欄模擬'], '樣張': ['04', '#4a5b75'],
+    M10: ['../m10/img/part01.webp', '#0e7a84'], M8: ['../m8/img/part05.webp', '#0e7a84'], M9: ['../m9/img/part03.webp', '#6b49a8'],
+  };
+  const top = (c, when, url) => { const L = LOOK[c], t = h('a', { class: 'hc-top', href: url, tabindex: '-1', 'aria-hidden': 'true' }, h('b', null, c), h('small', null, when), h('i')); t.lastChild.style.backgroundImage = `url("${L[0].length > 2 ? L[0] : '../m10/img/part' + L[0] + '.webp'}")`; return t; };
+  const box = (c, ...k) => { const a = h('article', { class: 'hc' + (c === 'VC3' ? ' main' : ''), id: c }, ...k); a.style.setProperty('--chapter', LOOK[c][1]); return a; };
+  const card = ([c, t, m, items, d, f]) => {
+    const L = LOOK[c], u = pdf(d, f), a = h('div', { class: 'acts' }, h('a', { class: 'btn primary', href: u, target: '_blank', rel: 'noopener' }, 'PDF 講義', h('small', null, SIZE[f])));
+    if (L[2]) a.append(h('a', { class: 'btn', href: '../m10/#' + L[2] }, 'M10 練習：' + L[3]));
+    return box(c, top(c, m.split(' · ')[0], u), h('div', { class: 'hc-b' }, h('h3', null, t), h('div', { class: 'en' }, m), h('div', { class: 'out' }, '這一份結束時，你手上會多出：'), h('ul', null, items.map(x => h('li', null, x))), a));
+  };
+  U7.forEach(u => $('#vc').append(card(u)));
+  OPT.forEach(u => $('#vc').append(card(u)));
   const REL = [['M10', 'Vibe Coding：AI 驅動的軟體開發', '五行規格產生器、藏錯的長照給付試算器＋21 種組合測試、Git 推送模擬、部署平台決策樹、Agent 護欄模擬', '../m10/'], ['M8', 'Dify 應用開發：從 Chatbot 到 Agent', '長照給付試算 Chatflow、程式碼節點與變數綁定、Agent 思考迴圈', '../m8/'], ['M9', '醫療 AI 的倫理、偏誤與可解釋性', '自動化偏誤介面模擬、模型卡產生器、發表前檢核清單', '../m9/']];
-  REL.forEach(([c, t, d, u]) => $('#related').append(h('article', { class: 'vc' }, h('span', { class: 'c' }, c), h('h3', null, t), h('div', { class: 'meta', style: { fontSize: '13.5px' } }, d), h('div', { class: 'acts' }, h('a', { class: 'btn primary', href: u }, '進入互動頁 →')))));
+  REL.forEach(([c, t, d, u]) => $('#related').append(box(c, top(c, '主課程單元', u), h('div', { class: 'hc-b' }, h('h3', null, t), h('p', { class: 'desc', style: { display: 'block' } }, d), h('div', { class: 'acts' }, h('a', { class: 'btn primary', href: u }, '進入互動頁 →'))))));
+
+  /* 封面：試算器一週一週長大。數字取自專班講義 VC2、VC3 */
+  const CAP = { 2: 10020, 3: 15460, 4: 18580, 5: 24100, 6: 28070, 7: 32090, 8: 36180 }, RATE = { '一般戶': .16, '第 2 類': .05, '第 1 類': 0 }, n = x => x.toLocaleString('en-US');
+  const right = (L, k) => Math.round(CAP[L] * RATE[k]), bad = (L, k) => Math.round(CAP[Math.min(L, 7)] * (k === '第 1 類' ? .05 : RATE[k]));
+  const ST = [['VC0', '開課前'], ['W1', '規格'], ['W2', '除錯'], ['W3', '驗證'], ['W4', '上線'], ['W5', '資料'], ['W6', '交接']];
+  const NOTE = ['先弄懂網頁、資料夾和部署，再開始做。', '先寫五行規格和驗收條件，AI 才知道你要什麼。', '沒有紅字，不代表算得對。點紅色的格子看錯在哪。', '21 種組合都對過，加上驗收條件和邊界值，共 29 項測試。', '推上 GitHub 並部署，別人用手機也打得開。', '加上最近 10 筆紀錄；金鑰放進 .env，不放進程式。', '寫好 README，讓另一個人照著跑起來。'];
+  let w = 2, fixed = false, pick = ['5', '第 1 類'];
+  const W = h('div', { class: 'vw', role: 'group', 'aria-label': '選一週' }), V = h('div', { class: 'win' }), N = h('p', { class: 'vw-n', 'aria-live': 'polite' });
+  ST.forEach(([a, b], i) => W.append(h('button', { onclick: () => { w = i; fixed = false; pick = i === 2 ? ['5', '第 1 類'] : ['8', '一般戶']; draw(); } }, a, h('small', null, b))));
+  const li = a => h('ul', null, a.map(x => h('li', null, x)));
+  function grid(broken) {
+    const g = h('div', { class: 'g21' }, h('span'), ...Object.keys(CAP).map(L => h('span', null, L + ' 級')));
+    Object.keys(RATE).forEach(k => { g.append(h('span', { class: 'r' }, k)); Object.keys(CAP).forEach(L => { const ok = !broken || right(L, k) === bad(L, k), on = pick[0] === L && pick[1] === k;
+      g.append(h('button', { class: (ok ? 'ok' : 'no') + (on ? ' on' : ''), 'aria-label': `第 ${L} 級、${k}，${ok ? '正確' : '算錯'}`, 'aria-pressed': String(on), onclick: () => { pick = [L, k]; draw(); $('.g21 .on').focus(); } }, ok ? '✓' : '✗')); }); });
+    const [L, k] = pick, r = right(L, k), b = bad(L, k), why = [];
+    if (broken && k === '第 1 類') why.push('第 1 類免部分負擔，程式卻用了 5%'); if (broken && L === '8') why.push('第 8 級用到第 7 級的上限');
+    return [g, h('p', { class: 'say' }, `第 ${L} 級 × ${k}：`, broken && b !== r ? `顯示 ${n(b)} 元，應該是 ${n(r)} 元。${why.join('；')}。` : `上限 ${n(CAP[L])} 元 × ${RATE[k] * 100}%，自負額 ${n(r)} 元。`)];
+  }
+  function draw() {
+    [...W.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === w)));
+    const T = ['我的專案/', '五行規格 ＋ 驗收條件', fixed ? '試算器 v0.2' : '練習版本（有三個錯）', '試算器 v0.3 · test.html', '試算器 v1.0 · 公開網址', '試算器 v1.1', 'README.md'][w];
+    const B = h('div', { class: 'win-b' });
+    if (w === 0) B.append(li([h('span', null, h('code', null, 'index.html'), ' 畫面上有什麼'), h('span', null, h('code', null, 'calculator.js'), ' 按下去怎麼算'), h('span', null, h('code', null, '.gitignore'), ' 哪些檔案不要上傳')]), h('p', { class: 'say' }, '部署，就是把這個資料夾放到一台永遠開著的電腦。'));
+    if (w === 1) B.append(li(['做什麼：算長照給付的自負額', '給誰用', '輸入：CMS 等級、長照身分別', '輸出：給付上限、自負額', '技術限制']), h('p', { class: 'say' }, '驗收條件：一般戶第 5 級，自負額 3,856 元。'));
+    if (w === 2) { B.append(...grid(!fixed)); B.append(h('p', { style: { margin: '4px 0 0' } }, fixed ? '三個錯都修好了，21 格全對。' : `21 格有 9 格算錯。`, h('button', { class: 'fix', onclick: () => { fixed = !fixed; draw(); $('.fix').focus(); } }, fixed ? '回到修好前' : '修好三個錯'))); if (!fixed) B.append(h('p', { style: { margin: '6px 0 0', fontSize: '13px', color: '#cfe0f8' } }, '第三個錯格子裡看不到：沒選身分別就按計算，畫面沒反應，要按 F12 才找得到。')); }
+    if (w === 3) B.append(...grid(false));
+    if (w === 4) B.append(li(['公開網址：手機點進去就能用', 'GitHub 儲存庫：完整的修改歷史', '一次 revert：改壞了，退得回去']), h('p', { class: 'say' }, '金鑰不能推上去，先寫好 ', h('code', null, '.gitignore'), '。'));
+    if (w === 5) B.append(h('b', null, '最近的試算紀錄（示意）'), li([`第 5 級 · 一般戶 · ${n(right(5, '一般戶'))} 元`, `第 8 級 · 第 2 類 · ${n(right(8, '第 2 類'))} 元`, `第 2 級 · 第 1 類 · ${right(2, '第 1 類')} 元`]), h('p', { class: 'say' }, '紀錄只存在使用者自己的瀏覽器，重新整理後還在。'));
+    if (w === 6) B.append(li(['這是什麼', '怎麼跑起來', '資料從哪來', '已知的限制']), h('p', { class: 'say' }, '發表 8 分鐘：問題、做了什麼、怎麼驗證、還有什麼不確定。'));
+    V.replaceChildren(h('div', { class: 'win-h' }, h('i'), h('i'), h('i'), h('span', null, T)), B); N.textContent = NOTE[w];
+  }
+  $('#grow').append(h('div', { class: 'rt-h' }, '試算器怎麼一週一週長大', h('small', null, '點一週看看')), W, V, N); draw();
 })();
 </script>
 </body>
