@@ -13,7 +13,7 @@
 
   CaseW($('#w-tooltypes'), { tabs: [
     { id: 't', label: '四種 Tool', cards: [
-      ['內建服務 Tool', 'Wikipedia、SerpAPI（搜尋）、Calculator 等現成工具；免設定或只需簡單憑證，先用它建立信心。', '最快上手'],
+      ['內建服務 Tool', 'Wikipedia、Calculator 等現成工具；免設定或只需簡單憑證，先用它建立信心。', '最快上手'],
       ['HTTP Request Tool', '把任何有公開 API 的服務包成 Agent 能呼叫的工具；查天氣、查藥品、查法規都靠它。', '最泛用'],
       ['Code Tool', '自己寫 JavaScript／Python 當工具；需要複雜運算或特殊資料處理時。', ''],
       ['Call n8n Workflow Tool', '把另一個完整 workflow 包成一個工具；背後是十幾個節點，Agent 只看到「一個工具」。', '']],

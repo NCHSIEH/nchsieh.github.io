@@ -36,7 +36,7 @@
     const st = Store.get('n8n:install', {}); const out = h('div'), total = G.reduce((a, g) => a + g[1].length, 0);
     function draw() { out.innerHTML = ''; let n = 0; const g = h('div', { class: 'grid2' });
       G.forEach(([t, items], gi) => g.append(box(t, h('div', null, items.map((x, i) => { const k = gi + '-' + i, c = h('input', { type: 'checkbox' }); c.checked = !!st[k]; if (st[k]) n++; c.onchange = () => { st[k] = c.checked; Store.set('n8n:install', st); draw(); }; return h('label', { style: { display: 'block', fontSize: '14px', padding: '2px 0' } }, c, ' ' + x); })))));
-      out.append(g, row(h('span', { class: 'tag ' + (n === total ? 'good' : 'gray') }, `完成 ${n} / ${total}`), lbl('不想打指令也可以：Docker Desktop 搜尋 n8nio/n8n → Pull → Run，在 Optional settings 填一樣的三個欄位。'))); }
+      out.append(g, row(h('span', { class: 'tag ' + (n === total ? 'good' : 'gray') }, `完成 ${n} / ${total}`), lbl('不想打指令也可以：Docker Desktop 搜尋 n8nio/n8n → Pull → Run，在 Optional settings 填講義第 15 頁的四個地方。'))); }
     $('#w-install').append(out); draw();
   })();
   (function () {
@@ -52,7 +52,7 @@
 
   // ================= P03 =================
   U.sorter('#w-fix', [
-    ['wsl --install 顯示找不到命令', 'Windows Update', 'Windows 版本太舊：更新到 22H2 以上再重試。'],
+    ['wsl --install 顯示找不到命令', 'Windows Update', 'Windows 版本太舊：Windows 10 更新到 22H2、Windows 11 更新到 23H2 以上再試。'],
     ['Docker 啟動後一直轉圈、報 WSL 錯誤', 'wsl --update 後重開機', 'WSL2 沒裝好或沒重開機。'],
     ['安裝時提示虛擬化未啟用', '進 BIOS 開虛擬化', '找 Intel VT-x 或 SVM Mode 並啟用。'],
     ['localhost:5678 打不開', '檢查容器／換埠號', 'Docker Desktop 看容器是否 Running；或把 -p 改成 5679:5678。'],

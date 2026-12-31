@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vibe Coding 專班 · 互動學習站</title>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/course.css">
-<link rel="stylesheet" href="../assets/course2.css">
-<link rel="stylesheet" href="../assets/home2027.css">
-<link rel="stylesheet" href="../assets/pages2027.css?v=1">
+<link rel="stylesheet" href="../assets/style.css?v=db41fa6447">
+<link rel="stylesheet" href="../assets/course.css?v=810cbd820b">
+<link rel="stylesheet" href="../assets/course2.css?v=1ba4f1e805">
+<link rel="stylesheet" href="../assets/home2027.css?v=56fae33bef">
+<link rel="stylesheet" href="../assets/pages2027.css?v=81bf5c69f9">
 </head>
 <body>
 <div class="topbar"><div class="in">
@@ -22,7 +22,7 @@
     <h1>Vibe Coding 專班</h1>
     <p>六週，從一句話做到一個別人打得開、接得下去的小工具。貫穿全程的實例是長照給付試算器。</p>
     <p style="font-size:15px;margin-top:10px">混合程度班：A 軌零基礎、B 軌本機工具，第 4 週起合流。</p>
-    <div class="actions"><a href="#weeks">各週講義</a><a href="../m10/">先用 M10 互動頁預習　→</a></div></div>
+    <div class="actions"><a href="#weeks">各週講義</a><a href="../downloads/VC_Examples.zip" download>下載六版試算器範例（ZIP · 45 KB）</a><a href="../m10/">先用 M10 互動頁預習　→</a></div></div>
     <div class="demo" id="grow"></div>
   </header>
 
@@ -40,7 +40,7 @@
   <p class="foot">教學用網站 · 給付上限與部分負擔比率取自專班講義（2026/11 查證）</p>
 </main>
 
-<script src="../assets/common.js"></script>
+<script src="../assets/common.js?v=766000d15b"></script>
 <script>
 (function () {
   const { h, $ } = U;
@@ -60,7 +60,7 @@
     ['樣張', '圖解樣張', '4 頁 · 取自 W2 除錯、W3 驗證、W4 版本控制', ['你以為測完了：21 種組合，你實際測了幾種', 'AI 把東西改壞了，三種退路差在哪（revert／reset／checkout）', '全部為 PowerPoint 原生圖形，可直接編輯'], '圖解樣張._Vibe_Coding_專班', '圖解樣張._Vibe_Coding_專班.pdf'],
   ];
   /* 檔案大小、卡片插圖、顏色、M10 對應小節 */
-  const SIZE = {"VC0._開課前補強_-_網頁、檔案與部署是什麼.pdf": "876 KB", "VC1._從一句話到第一個能跑的東西_-_需求規格.pdf": "1.8 MB", "VC2._迭代與除錯_-_讀懂錯誤訊息.pdf": "2.1 MB", "VC3._驗證_-_怎麼知道_AI_寫的是對的.pdf": "1.9 MB", "VC4._版本控制與上線_-_GitHub_與部署.pdf": "1.9 MB", "VC5._資料、風險與成本_-_真的要拿來用的時候.pdf": "1.8 MB", "VC6._專題發表與交接_-_讓別人接得下去.pdf": "1.3 MB", "補充教材._用_Vibe_Coding_做_Agent.pdf": "1.5 MB", "圖解樣張._Vibe_Coding_專班.pdf": "364 KB"};
+  const SIZE = {"VC0._開課前補強_-_網頁、檔案與部署是什麼.pdf": "690 KB", "VC1._從一句話到第一個能跑的東西_-_需求規格.pdf": "1.3 MB", "VC2._迭代與除錯_-_讀懂錯誤訊息.pdf": "1.3 MB", "VC3._驗證_-_怎麼知道_AI_寫的是對的.pdf": "1.3 MB", "VC4._版本控制與上線_-_GitHub_與部署.pdf": "1.3 MB", "VC5._資料、風險與成本_-_真的要拿來用的時候.pdf": "1.3 MB", "VC6._專題發表與交接_-_讓別人接得下去.pdf": "922 KB", "補充教材._用_Vibe_Coding_做_Agent.pdf": "1.0 MB", "圖解樣張._Vibe_Coding_專班.pdf": "358 KB"};
   const LOOK = {
     VC0: ['01', '#4a6fa8', 'p12', '看懂專案資料夾'], VC1: ['02', '#2c67b5', 'p10', '五行規格產生器'], VC2: ['08', '#bf541d', 'p11', '找出試算器的錯'], VC3: ['06', '#2c7a4b', 'p11', '21 種組合測試'],
     VC4: ['07', '#0e7a84', 'p13', 'Git 模擬器'], VC5: ['03', '#94680c', 'p15', '品質與風險'], VC6: ['10', '#6b49a8', 'p18', '自學紀錄'], '選修': ['09', '#6b49a8', 'p16', '護欄模擬'], '樣張': ['04', '#4a5b75'],

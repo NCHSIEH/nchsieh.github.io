@@ -10,7 +10,7 @@
 
   (function rate() {
     const box = $('#w-rate'); if (!box) return;
-    const TIER = { free: { n: '免費額度（每分鐘 8,000 tokens、10 次，每份呼叫 2 次）', tpm: 8000, rpm: 5 }, paid: { n: '付費方案（示意：每分鐘 200,000 tokens、500 次）', tpm: 200000, rpm: 500 } };
+    const TIER = { free: { n: 'Groq 免費額度（每分鐘 8,000 tokens、10 次，每份呼叫 2 次）', tpm: 8000, rpm: 5 }, paid: { n: '付費方案（示意：每分鐘 200,000 tokens、500 次）', tpm: 200000, rpm: 500 } };
     let N = 500, B = 10, W = 0, tries = 3, gap = 1, tier = 'free'; // tries＝Max Tries（含第一次）；n8n 的間隔上限 5 秒
     function sim() {
       const T = TIER[tier], r = U.rng(500 + N), need = Array.from({ length: N }, () => Math.round(7000 + r() * 1000)), lat = Array.from({ length: N }, () => 4 + r() * 5);
@@ -43,7 +43,7 @@
       if (tier === 'free' && R.fail) msg = `免費額度每分鐘只有 8,000 tokens，一份評估就要約 7,500——一分鐘大概只能跑 1 份。Batch Size ${B}、間隔 ${W} 秒時，同一批的請求幾乎同時送出，除了第一筆，其餘都拿到 429；${tries > 1 ? `重試間隔 ${gap} 秒太短（n8n 最長只能設 5 秒），額度還沒回補就又被拒，試滿 3 次後` : '沒開重試，'}有 ${R.fail} 筆直接失敗，Sheet 上留下空白。`;
       else if (tier === 'free') msg = `全部成功了，但花了 ${dur(R.t)}：免費額度一分鐘只夠約 1 份，${N} 份就是 ${N} 分鐘起跳。批次本身沒有錯，錯在用免費額度跑批次。另外，免費版每天只有 200,000 tokens，約 26 份，這個模擬沒有算進去。實務做法：①排程在夜間跑（Schedule Trigger）②改付費方案 ③降低每份的 token（縮短逐字稿、Top-K 調小）。`;
       else msg = R.fail ? `付費方案的額度大很多，但 Batch Size ${B} 一次送太多仍會撞到每分鐘次數上限，有 ${R.fail} 筆失敗。` : `付費方案下 ${N} 份在 ${dur(R.t)} 內跑完、沒有失敗。即使如此，仍建議保留 Retry On Fail，並把失敗的列標記出來，讓督導知道哪些個案要重跑。`;
-      msg += ' 主要靠 Batch Size 1 加上 Wait 放慢速度：Wait 秒數 ≈ 60 × 每筆 tokens ÷ 每分鐘上限（7,500 ÷ 8,000 → 約 60 秒）。講義第 88 頁的表用每分鐘 18,000 tokens 計算，所以數字不同。';
+      msg += ' 主要靠 Batch Size 1 加上 Wait 放慢速度：Wait 秒數 ≈ 60 × 每筆 tokens ÷ 每分鐘上限（7,500 ÷ 8,000 → 約 60 秒）。講義第 88 頁的表用每分鐘 18,000 tokens 計算，所以數字不同。模型額度用完時，n8n 看到的常是 Dify 回的 400，訊息裡有 Run failed，不一定是 429。';
       out.append(note(msg, R.fail ? 'warn' : ''));
     }
     box.append(out); draw();
@@ -61,11 +61,12 @@
       res.innerHTML = '';
       let lvl, cls, msg;
       if (v === 'old') { lvl = G.pub ? '緊急' : '高'; cls = 'bad'; msg = '1.121.0 以前的自架版本有 Ni8mare（CVE-2026-21858）：不用登入，透過對外的 Form／Webhook 就能接管。' + (G.pub ? '你的入口對外開放，等於門沒鎖——今天就更新，並先把對外連線關掉。' : '沒有對外開放降低了被掃到的機會，但同一台機器上的其他人或程式仍可能利用，還是要更新。'); }
-      else if (v === 'v1') { lvl = '中'; cls = ''; msg = 'Ni8mare 已修，但同期還有 CVE-2026-21877、CVE-2025-68613 等高分漏洞在後續小版本才修。1.x 只支援到 2027/1/31，請照講義改用 3.x。'; }
-      else { lvl = G.pub ? '中' : '低'; cls = G.pub ? '' : 'good'; msg = '上述漏洞都已修。' + (v === 'v3' ? '3.x 自架只支援 Docker、移除 Function 等舊節點，舊教學步驟可能失效；2026/12/1 起 3.x 已是正式版（首個為 3.4.1），2.x 的安全修補至少到 2027/12/1。' : '') + (G.pub ? '對外開放時仍要加帳號保護、限制來源，並訂閱安全公告。' : ''); }
+      else if (v === 'v1') { lvl = '中'; cls = ''; msg = 'Ni8mare 已修，但同期還有 CVE-2026-21877、CVE-2025-68613 等高分漏洞在後續小版本才修，1.x 到 2026/12/23 的修補版是 1.123.112。1.x 只支援到 2027/1/31，請照講義改用 3.x。'; }
+      else if (v === 'v2') { lvl = G.pub ? '高' : '中'; cls = G.pub ? 'bad' : ''; msg = 'Ni8mare 已修，但 n8n 之後又公布多個高風險漏洞。2026/12/23 的公告有五個高風險，其中有的能讓登入的成員在主機上執行程式。2.x 要更新到 2.50.19 以上，3.x 要更新到 3.7.5 以上。'; }
+      else { lvl = G.pub ? '中' : '低'; cls = G.pub ? '' : 'good'; msg = '2026/12/23 公告以前的漏洞都已修；之後有新公告要再更新。' + (v === 'v3' ? '3.x 自架只支援 Docker、移除 Function 等舊節點，舊教學步驟可能失效；2026/12/1 起 3.x 已是正式版（首個為 3.4.1），2.x 的安全修補至少到 2027/12/1。' : '') + (G.pub ? '對外開放時仍要加帳號保護、限制來源，並訂閱安全公告。' : ''); }
       res.append(h('div', { class: 'kpi', style: { margin: '10px 0' } }, kpi('風險等級', lvl, cls), kpi('被接管時外洩', G.cred ? '所有 API 金鑰' : '流程與資料', G.cred ? 'bad' : '')));
       res.append(note(msg + (G.cred ? ' Credentials 裡存著你串接的所有服務金鑰，被接管就要全部作廢重發。' : '')));
     }
-    box.append(seg([['old', '1.120 以前'], ['v1', '1.121 以後的 1.x'], ['v2', '2.x'], ['v3', '3.x']], () => v, x => v = x, draw), ck('Webhook／Form／Chat 連結可以從網際網路連到', () => G.pub, x => G.pub = x), ck('Credentials 存了 OpenAI、Gemini、Google 等金鑰', () => G.cred, x => G.cred = x), res); draw();
+    box.append(seg([['old', '1.120 以前'], ['v1', '1.121 以後的 1.x'], ['v2', '2.x、3.x 舊版'], ['v3', '2.50.19／3.7.5 以後']], () => v, x => v = x, draw), ck('Webhook／Form／Chat 連結可以從網際網路連到', () => G.pub, x => G.pub = x), ck('Credentials 存了 OpenAI、Gemini、Google 等金鑰', () => G.cred, x => G.cred = x), res); draw();
   })();
 })();

@@ -1,50 +1,37 @@
-"""Dify Code node teaching example. Historical course table, not current policy.
-Bind llm_result_str, income_status and has_foreign_caregiver in the node's input panel.
-Route status='review' to human review; never continue with a default CMS level.
-Declare outputs: status/string, reason/string, cms_level/number,
-monthly_budget/number, copay_rate/number. -1 means unavailable, never an amount.
+"""長照 3.0 Chatflow 節點 4 的程式（和手冊第 38–39 頁、附檔 Flash 版與 Groq 版 .yml 相同）。
+輸入：llm_result_str ← LLM／text；income_status、has_foreign_caregiver ← 開始。
+輸出 7 個：status、cms_level、monthly_budget、copay_rate、bag3_cap、needs_review、reason。
+只供教學，等級由照管專員評估。
 """
-import json
-import re
+import json, re
+CAPS = {2: 10020, 3: 15460, 4: 18580, 5: 24100,
+        6: 28070, 7: 32090, 8: 36180}   # 一般區每月額度（元）
+COPAY = {'第1類': 0, '第2類': 5, '一般戶': 16}   # 自負額 %
 
+def result(status, lv, cap, rate, why):
+    return {'status': status, 'cms_level': lv, 'monthly_budget': cap,
+            'copay_rate': rate, 'bag3_cap': 40000,
+            'needs_review': status != 'ok', 'reason': why}
 
-def main(llm_result_str: str, income_status: str,
-         has_foreign_caregiver: str) -> dict:
-    try:
-        clean = re.sub(r"^```(?:json)?\s*", "", llm_result_str.strip(), flags=re.I)
-        clean = re.sub(r"\s*```$", "", clean)
-        data = json.loads(clean)
-        if not isinstance(data, dict):
-            raise ValueError("Expected an object")
-        level = data.get("cms_level")
-        if isinstance(level, str) and re.fullmatch(r"[2-8]", level):
-            level = int(level)
-        if type(level) is not int or not 2 <= level <= 8:
-            raise ValueError("cms_level must be an integer from 2 to 8")
-        score = data.get("adl_score")
-        if type(score) not in (int, float) or not 0 <= score <= 100:
-            raise ValueError("Invalid adl_score")
-        if type(data.get("is_dementia")) is not bool:
-            raise ValueError("Invalid is_dementia")
-        for key in ("major_problems", "suggested_needs"):
-            value = data.get(key)
-            if not isinstance(value, list) or not value or any(
-                not isinstance(item, str) or not item.strip() for item in value
-            ):
-                raise ValueError("Invalid " + key)
-        caps = {2: 10020, 3: 15460, 4: 18580, 5: 24100,
-                6: 28070, 7: 32090, 8: 36180}
-        rates = {"第1類": 0, "第2類": 5, "一般戶": 16}
-        if income_status not in rates:
-            raise ValueError("Unknown income_status")
-        if has_foreign_caregiver not in ("是", "否"):
-            raise ValueError("Unknown has_foreign_caregiver")
-        cap = caps[level]
-        if has_foreign_caregiver == "是":  # 給付辦法第 10 條
-            cap = cap * 30 // 100
-        return {"status": "ok", "reason": "Course example only; human review required",
-                "cms_level": level, "monthly_budget": cap,
-                "copay_rate": rates[income_status]}
-    except (ValueError, TypeError, AttributeError) as exc:
-        return {"status": "review", "reason": str(exc), "cms_level": -1,
-                "monthly_budget": -1, "copay_rate": -1}
+def main(llm_result_str, income_status, has_foreign_caregiver):
+    fail = lambda why: result('無法判定', None, None, None, why)
+    try:  # 防呆一：只取 { } 裡的 JSON，丟掉標記和其他文字
+        s = re.search(r'\{.*\}', llm_result_str, re.S).group()
+        lv = json.loads(s).get('cms_level')
+    except Exception:
+        return fail('JSON 解析失敗')
+    # 防呆二：「6」「第 6 級」「CMS 6」都轉成整數 6
+    if isinstance(lv, str):
+        m = re.fullmatch(r'\s*(?:CMS\s*)?第?\s*([2-8])\s*級?\s*', lv)
+        lv = int(m.group(1)) if m else None
+    # 防呆三：等級、身分別、外籍看護，有一項不確定就停
+    if type(lv) is not int or not 2 <= lv <= 8:
+        return fail('等級不在 2–8')
+    if income_status not in COPAY:
+        return fail('身分別不在清單')
+    if has_foreign_caregiver not in ('是', '否'):
+        return fail('外籍看護要填「是」或「否」')
+    cap, note = CAPS[lv], ''
+    if has_foreign_caregiver == '是':   # 給付辦法第 10 條
+        cap, note = cap * 30 // 100, '聘外籍看護，額度 × 30%'
+    return result('ok', lv, cap, COPAY[income_status], note)

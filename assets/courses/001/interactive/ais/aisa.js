@@ -28,9 +28,9 @@
 
   // ================= P02 =================
   const OPS = [
-    ['資料處理', '讀取資料', 'Retrieve / Read CSV / Read Excel', 'pd.read_csv() / pd.read_excel()'], ['資料處理', '查看統計', 'Statistics（結果頁）', 'df.describe() / df.info()'], ['資料處理', '篩選列', 'Filter Examples', "df[df['age'] > 65]"], ['資料處理', '選擇欄', 'Select Attributes', "df[['age','bmi','sex']]"], ['資料處理', '新增計算欄', 'Generate Attributes', "df['bmi'] = df['w'] / df['h']**2"], ['資料處理', '缺值處理', 'Replace Missing Values', 'df.fillna() / SimpleImputer()'],
+    ['資料處理', '讀取資料', 'Retrieve / Read CSV / Read Excel', 'pd.read_csv() / pd.read_excel()'], ['資料處理', '查看統計', 'Statistics（結果頁）', 'df.describe() / df.info()'], ['資料處理', '篩選列', 'Filter Examples', "df[df['age'] > 65]"], ['資料處理', '選擇欄', 'Select Attributes', "df[['age','bmi','sex']]"], ['資料處理', '新增計算欄', 'Generate Attributes', "df['bmi'] = df['w'] / (df['h']/100)**2"], ['資料處理', '缺值處理', 'Replace Missing Values', 'df.fillna() / SimpleImputer()'],
     ['特徵與切分', '類別轉數值', 'Nominal to Numerical', 'pd.get_dummies() / OneHotEncoder()'], ['特徵與切分', '標準化', 'Normalize', 'StandardScaler()'], ['特徵與切分', '★ 指定目標欄', '★ Set Role（label）', "★ y = df['label']"], ['特徵與切分', '合併資料', 'Join', 'pd.merge()'], ['特徵與切分', '群組彙總', 'Aggregate', 'df.groupby().agg()'], ['特徵與切分', '切分訓練測試', 'Split Data', 'train_test_split()'],
-    ['建模', '決策樹', 'Decision Tree', 'DecisionTreeClassifier()'], ['建模', '隨機森林', 'Random Forest', 'RandomForestClassifier()'], ['建模', '樸素貝氏', 'Naive Bayes', 'GaussianNB() / MultinomialNB()'], ['建模', 'k 近鄰', 'k-NN', 'KNeighborsClassifier()'], ['建模', '線性迴歸', 'Linear Regression', 'LinearRegression()'], ['建模', '邏輯斯迴歸', 'Logistic Regression（H2O）', 'LogisticRegression()'], ['建模', 'k-Means 分群', 'k-Means', 'KMeans()'], ['建模', '主成分分析', 'PCA', 'PCA()'],
+    ['建模', '決策樹', 'Decision Tree', 'DecisionTreeClassifier()'], ['建模', '隨機森林', 'Random Forest', 'RandomForestClassifier()'], ['建模', '樸素貝氏', 'Naive Bayes', 'GaussianNB() / CategoricalNB()'], ['建模', 'k 近鄰', 'k-NN', 'KNeighborsClassifier()'], ['建模', '線性迴歸', 'Linear Regression', 'LinearRegression()'], ['建模', '邏輯斯迴歸', 'Logistic Regression（H2O）', 'LogisticRegression()'], ['建模', 'k-Means 分群', 'k-Means', 'KMeans()'], ['建模', '主成分分析', 'PCA', 'PCA()'],
     ['套用與評估', '★ 套用模型', '★ Apply Model', '★ model.predict()'], ['套用與評估', '評估分類', 'Performance (Classification)', 'classification_report()'], ['套用與評估', '評估迴歸', 'Performance (Regression)', 'mean_squared_error() / r2_score()'], ['套用與評估', '★ 交叉驗證', '★ Cross Validation（子流程）', '★ cross_val_score()'], ['套用與評估', '參數最佳化', 'Optimize Parameters (Grid)', 'GridSearchCV()'], ['套用與評估', '特徵重要性', 'Weight by ⋯ / 模型輸出', 'model.feature_importances_'],
   ];
   AIS.OPS = OPS;
@@ -67,22 +67,22 @@
 
   // ================= P04 =================
   (function () {
-    const Y = [['2001–2007', 'YALE', '德國多特蒙德工業大學的研究專案（Yet Another Learning Environment）。'], ['2007–2022', 'RapidMiner Studio', '最多人知道的名字，很多書籍和影片仍這樣叫。'], ['2022–2024', 'RapidMiner（Altair 收購）', 'Altair 買下 RapidMiner。'], ['2024–2025', 'Altair AI Studio', 'Altair 時期的名稱，不少教材停在這個名字。'], ['2025–', 'RapidMiner AI Studio', 'Siemens 買下 Altair 後改用的名稱。課程流程以 2026.1.1 為準；官網最新版是 2609.0.2（2026/10）。']];
+    const Y = [['2001–2007', 'YALE', '德國多特蒙德工業大學的研究專案（Yet Another Learning Environment）。'], ['2007–2022', 'RapidMiner Studio', '最多人知道的名字，很多書籍和影片仍這樣叫。'], ['2022–2024', 'RapidMiner（Altair 收購）', 'Altair 買下 RapidMiner。'], ['2024–2026', 'Altair AI Studio', 'Altair 時期的名稱，不少教材停在這個名字。'], ['2026–', 'RapidMiner AI Studio', 'Siemens 買下 Altair，2026/6 公布的新名稱。課程流程以 2026.1.1 為準；官網最新版是 2609.0.2（2026/10）。']];
     let yi = 4; const out = h('div');
     function draw() { out.innerHTML = ''; out.append(h('div', { style: { display: 'flex', gap: '4px', flexWrap: 'wrap', marginBottom: '10px' } }, Y.map(([y, t], i) => { const b = h('button', { class: 'btn' + (i === yi ? ' on' : ''), style: { flex: '1 0 120px', flexDirection: 'column', alignItems: 'flex-start', display: 'flex' } }, h('b', null, y), h('span', { style: { fontSize: '12px' } }, t)); b.onclick = () => { yi = i; draw(); }; return b; })),
       nt(h('span', null, h('b', null, `${Y[yi][0]}　${Y[yi][1]}：`), Y[yi][2])), nt('找資料時，用「RapidMiner」搜尋通常找到最多。本頁一律簡稱「AI Studio」。', 'warn')); }
     $('#w-name').append(out); draw();
   })();
-  $('#w-peers').append(h('div', { class: 'grid2' }, box('同類型的工具', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, 'KNIME——最接近的競品，也是視覺化流程'), h('li', null, 'Orange——教學導向，更輕量'), h('li', null, 'SAS Enterprise Miner——商業軟體'), h('li', null, 'Azure ML Designer／SageMaker Canvas——雲端版'), h('li', null, '共同點：用拉的組流程，少寫程式'))), box('AI Studio 的相對優勢', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, '學生可以免費使用完整功能'), h('li', null, '運算子數量多、每個都有說明與範例'), h('li', null, '有免費線上課程和認證'), h('li', null, '全球逾 4,000 所大學使用'), h('li', null, '可與 Python／R 混用，不是封閉系統')), { bg: 'var(--accent-soft)' })));
+  $('#w-peers').append(h('div', { class: 'grid2' }, box('同類型的工具', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, 'KNIME——最接近的競品，也是視覺化流程'), h('li', null, 'Orange——教學導向，更輕量'), h('li', null, 'SAS Enterprise Miner——商業軟體'), h('li', null, 'Azure ML Designer／SageMaker Canvas——雲端版'), h('li', null, '共同點：用拉的組流程，少寫程式'))), box('AI Studio 的相對優勢', h('ul', { style: { margin: '4px 0', paddingLeft: '18px' } }, h('li', null, '學生可以免費使用完整功能'), h('li', null, '運算子數量多、每個都有說明與範例'), h('li', null, '有官方線上課程和認證'), h('li', null, '全球逾 4,000 所大學使用'), h('li', null, '可與 Python／R 混用，不是封閉系統')), { bg: 'var(--accent-soft)' })));
 
   // ================= P05 =================
   (function () {
     let who = 'stu', mail = 'school'; const ctl = h('div'), out = h('div');
     ctl.append(row(lbl('我是：'), seg([['stu', '學生'], ['tea', '教師'], ['ind', '一般使用者']], () => who, v => who = v, draw), lbl('　註冊用：'), seg([['school', '學校 email'], ['private', '私人信箱']], () => mail, v => mail = v, draw)));
-    const P = { stu: ['路徑 A　學生版（Altair Student Edition）', ['搜尋 Altair Student Edition，用學校 email（@ntunhs.edu.tw）註冊 Altair One', '收信驗證，等身分審核（可能要 1–3 天）', '到 Marketplace 的 Student Edition License 領授權碼（Get License）', '下載、安裝；第一次啟動選 Units License，用 Altair One 帳號登入'], '效期一年，到期可免費續約。修這門課請走這條。'], tea: ['路徑 C　教師（Academic Hub）', ['到 Academic Hub 教師頁面', '申請課程用授權', '取得 8 模組 Course Kit', '可申請課堂批次授權'], '附現成的教學投影片和題庫。'], ind: ['路徑 B　個人版（RapidMiner Personal Edition）', ['到 my.rapidminer.com 註冊', '免費取得 Educational／Personal 授權', '下載 AI Studio 安裝', '第一次啟動選 RapidMiner License，再貼上授權'], '效期一年；過期沒續，會降成最多 1 萬列的免費版。'] };
+    const P = { stu: ['路徑 A　學生版（Altair Student Edition）', ['搜尋 Altair Student Edition，用學校 email（@ntunhs.edu.tw）註冊 Altair One', '收信驗證，等身分審核（可能要 1–3 天）', '到 Marketplace 的 Student Edition License 領授權碼（Get License）', '登出再登入，下載、安裝；第一次啟動選 Units License，用 Altair One 帳號登入'], '效期一年，到期可免費續約。修這門課請走這條。上課前先裝好；裝不起來，帶電腦來課堂處理。學生版正移轉到 Siemens，畫面不同時以官網為準（2026/12/31 查）。'], tea: ['路徑 C　教師（Academic Hub）', ['到 Academic Hub 教師頁面', '申請課程用授權', '取得 8 模組 Course Kit', '可申請課堂批次授權'], '附現成的教學投影片和題庫。'], ind: ['路徑 B　個人版（RapidMiner Personal Edition）', ['到 my.rapidminer.com 註冊', '免費取得 Educational／Personal 授權', '下載 AI Studio 安裝', '第一次啟動選 RapidMiner License，再貼上授權'], '效期一年；過期沒續，會降成最多 1 萬列的免費版。'] };
     function draw() { out.innerHTML = ''; const [t, st, d] = P[who], bad = mail === 'private' && who !== 'ind';
       out.append(box(t, h('div', null, h('ol', { style: { margin: '4px 0', paddingLeft: '20px' } }, st.map(x => h('li', null, x))), h('div', null, d)), { bg: bad ? 'var(--bad-soft)' : 'var(--accent-soft)', bd: bad ? 'var(--bad)' : 'var(--accent)' }),
-        bad ? nt('✗ 用私人信箱註冊會被帶到付費頁面，請改用學校 email。', 'bad') : nt('有兩套授權系統，啟用失敗多半是選錯類型。顯示「找不到授權」時：Help → Manage Licenses，貼上授權碼。', 'warn')); }
+        bad ? nt('✗ 用私人信箱註冊會被帶到付費頁面，請改用學校 email。', 'bad') : nt('有兩套授權系統，啟用失敗多半是選錯類型。顯示「找不到授權」時：Settings → Manage Licenses，貼上授權碼。', 'warn')); }
     $('#w-license').append(ctl, out); draw();
   })();
   (function () {
@@ -98,7 +98,7 @@
   U.sorter('#w-setupfix', [
     ['註冊時被導向付費頁面', '改用學校 email', '學生版要用學校 email 註冊。'],
     ['啟動後顯示「授權過期」', '重新登入續約', '授權效期一年，到期可免費續約。'],
-    ['找不到授權／啟用失敗', '手動貼授權碼', '授權類型選錯了：Help → Manage Licenses，貼上授權碼。'],
+    ['找不到授權／啟用失敗', '手動貼授權碼', '授權類型選錯了：Settings → Manage Licenses，貼上授權碼。'],
     ['開啟範例檔出現紅色驚嘆號', '補裝擴充套件', 'Extensions → Marketplace 補裝，再重開軟體。118 個課程流程中，有 61 個要另外裝擴充套件。'],
     ['軟體啟動很慢或當掉', '調高記憶體', '關掉其他程式；或在設定中調整 JVM 記憶體上限。'],
     ['讀檔失敗，資料放在「D:\\課程資料\\第一週\\」', '改純英文路徑', '讀不到檔案時，先把資料移到純英文路徑（如 D:\\data\\）。'],
@@ -204,7 +204,7 @@
       if (r.err) out.append(nt(h('span', null, h('b', null, `✗ ${NODES[r.at - 1][0]}：${r.err}`), h('br'), '解法：' + r.fix), 'bad'));
       else { const [[tn, fp], [fn, tp]] = r.cm;
         out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, kpi(['⑥ 準確率', (r.acc * 100).toFixed(1) + '%', P.unl === 'test' ? 'good' : 'bad'], ['評估列數', r.ev.length], ['真正的測試準確率', (r.accTest * 100).toFixed(1) + '%']), tbl(['', '預測 no', '預測 yes'], [['實際 no', tn, fp], ['實際 yes', fn, tp]])),
-          nt(P.unl === 'test' ? (P.depth >= 7 ? '深度很大：樹開始記住訓練資料的細節，測試準確率不一定更好——到 P10 用交叉驗證比較更可靠。' : '接對了：模型從 ④ 來、資料從 ③ 的測試那條線來。第一次上課就自己拉一遍這六個，拉完你就懂了一半。') : `⚠ 用${P.unl === 'train' ? '訓練資料' : '包含訓練資料的全部資料'}評估＝自己考自己：準確率 ${(r.acc * 100).toFixed(1)}% 比真正的測試準確率 ${(r.accTest * 100).toFixed(1)}% 樂觀。`, P.unl === 'test' ? '' : 'warn')); }
+          nt(P.unl === 'test' ? (P.depth >= 7 ? '深度很大：樹開始記住訓練資料的細節，測試準確率不一定更好——到第 09 節用交叉驗證比較更可靠。' : '接對了：模型從 ④ 來、資料從 ③ 的測試那條線來。第一次上課就自己拉一遍這六個，拉完你就懂了一半。') : `⚠ 用${P.unl === 'train' ? '訓練資料' : '包含訓練資料的全部資料'}評估＝自己考自己：準確率 ${(r.acc * 100).toFixed(1)}% 比真正的測試準確率 ${(r.accTest * 100).toFixed(1)}% 樂觀。`, P.unl === 'test' ? '' : 'warn')); }
       out.append(h('details', { style: { marginTop: '6px' } }, h('summary', { style: { cursor: 'pointer', fontSize: '14px' } }, '看等價的 Python'), pre(`df = pd.read_csv('titanic.csv')                       # ① Retrieve\ny = df['Survived']; X = df[['Sex','Pclass','Age']]    # ② Set Role\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, train_size=${(P.ratio / 100).toFixed(2)})  # ③\nmodel = DecisionTreeClassifier(max_depth=${P.depth}).fit(X_tr, y_tr)   # ④ 輸出模型\npred = model.predict(${P.unl === 'test' ? 'X_te' : P.unl === 'train' ? 'X_tr' : 'X'})                          # ⑤ Apply Model\nprint(accuracy_score(${P.unl === 'test' ? 'y_te' : P.unl === 'train' ? 'y_tr' : 'y'}, pred))                    # ⑥ Performance`)));
     }
     build(); $('#w-flow').append(ctl, out); draw();

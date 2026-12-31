@@ -47,7 +47,7 @@
 
   LAB.register({
     id: 'S7', group: 'S', title: '關聯規則探勘流程',
-    module: { name: 'M4 關聯規則', url: '../m4/#p12' },
+    module: { name: 'M4 PART 05', url: '../m4/#p12' },
     goal: '透過全寬動畫流程圖比較「Apriori 逐層剪枝 (D1)」、「FP-Growth 前綴樹 (D2)」與「PrefixSpan 序列探勘 (D3)」3 條管線，並結合 D4 零不變指標 Kulczynski 與負關聯規則過濾假關聯。',
     data: {
       name: 'assoc_flow',

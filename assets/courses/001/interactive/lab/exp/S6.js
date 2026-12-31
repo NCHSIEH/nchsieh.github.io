@@ -31,7 +31,7 @@
 
   LAB.register({
     id: 'S6', group: 'S', title: '時間序列預測流程',
-    module: { name: 'M4 時間序列', url: '../m4/#p15' },
+    module: { name: 'M4 PART 06', url: '../m4/#p15' },
     goal: '透過全寬動畫流程圖對照「統計 ARIMA／指數平滑」、「滯後特徵機器學習」與「LSTM 序列模型」3 條時間序列管線，並強調嚴禁隨機打亂切分。',
     data: {
       name: 'ts_flow',

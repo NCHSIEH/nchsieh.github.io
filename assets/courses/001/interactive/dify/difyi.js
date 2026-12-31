@@ -97,9 +97,9 @@
 
   // ================= 封面：同一個回答，兩種程式 =================
   (function () {
-    const V = [['7', '{"cms_level": 7}', '數字 7，兩種程式都查得到額度。'], ['「第 7 級」', '{"cms_level": "第 7 級"}', '舊寫法看不懂中文，直接給預設值，每月少 22,070 元，畫面上沒有錯誤訊息。'], ['「重度」', '{"cms_level": "重度"}', '沒有等級數字。舊寫法照樣給一個金額；修正版停下來，交給人判斷。'], ['被截斷', '{"cms_level": 7, "adl_sc', 'JSON 少了結尾。舊寫法給預設值；修正版不猜，轉人工。']];
+    const V = [['7', '{"cms_level": 7}', '數字 7，兩種程式都查得到額度。'], ['「第 7 級」', '{"cms_level": "第 7 級"}', '舊寫法看不懂中文，直接給預設值，每月少 22,070 元，畫面上沒有錯誤訊息。'], ['「重度」', '{"cms_level": "重度"}', '沒有等級數字。舊寫法照樣給一個金額；修正版停下來，交給人判斷。'], ['被截斷', '{"cms_level": 7, "adl_sc', 'JSON 少了結尾。舊寫法整個流程中斷，沒有結果；修正版不猜，轉人工。']];
     const bs = [...document.querySelectorAll('.demo .versions button')], raw = $('#dm-raw'), o1 = $('#dm-old'), o2 = $('#dm-new'), dx = $('.demo .diagnosis');
-    const show = i => { const [, t, d] = V[i], a = codeOriginal(t, '一般戶'), b = codeFixed(t, '一般戶', '否'), good = b.status === 'ok'; bs.forEach((q, k) => q.setAttribute('aria-pressed', k === i)); raw.textContent = t; o1.textContent = fmt(a.monthly_budget) + ' 元'; o1.className = good && a.monthly_budget === b.monthly_budget ? '' : 'miss'; o2.textContent = good ? fmt(b.monthly_budget) + ' 元' : '轉人工覆核'; o2.className = good ? '' : 'stop'; dx.textContent = d; };
+    const show = i => { const [, t, d] = V[i], a = codeOriginal(t, '一般戶'), b = codeFixed(t, '一般戶', '否'), good = b.status === 'ok'; bs.forEach((q, k) => q.setAttribute('aria-pressed', k === i)); raw.textContent = t; o1.textContent = a.crash ? '流程中斷' : fmt(a.monthly_budget) + ' 元'; o1.className = good && a.monthly_budget === b.monthly_budget ? '' : 'miss'; o2.textContent = good ? fmt(b.monthly_budget) + ' 元' : '轉人工覆核'; o2.className = good ? '' : 'stop'; dx.textContent = d; };
     bs.forEach((b, i) => b.onclick = () => show(i)); show(1);
   })();
 
@@ -223,11 +223,11 @@
     const nd = NM.map(([n, t]) => { const p = h('p'), e = h('div', null, h('b', null, h('i', null, n), t), p); fl.append(e); return { e, p }; });
     function calcu() {
       const [, , , kind, req] = SC[P.sc], T = [['節點 1 開始', '收到逐字稿、外籍看護、身分別，和使用者的指令', 'ok']], add = (n, d, st) => T.push([n, d, st]);
-      if (kind === 'out') add('節點 2 知識庫檢索', 'KB1 沒有相關段落（最高分只有 0.28）', 'warn'); else add('節點 2 知識庫檢索', kind === 'short' ? 'KB1 召回 1 段（CMS 評估流程總說明，0.55）' : 'KB1 召回 3 段（ADL／SPMSQ 判定標準）', 'ok');
-      let llm1 = kind === 'out' ? '{"out_of_scope": true, "message": "查無相關資料，建議洽詢當地照管中心"}' : kind === 'short' ? '{"cms_level": null, "missing_info": ["進食、移位、如廁、沐浴各需要多少協助", "是否有失智或認知問題", "行走與跌倒狀況", "目前主要照顧者"]}' : '{"cms_level": 8, "adl_score": 5, "cognitive_concern": "時間定向感錯誤，建議專業評估", "major_problems": ["完全臥床", "鼻胃管灌食", "壓瘡風險"], "suggested_needs": ["復能", "護理指導", "喘息", "沐浴"]}';
+      add('節點 2 知識庫檢索', 'KB1 召回 5 段（Top-K 8、不設閾值，KB1 只有 5 塊，全部查回）' + (kind === 'out' ? '，和國民年金都無關' : ''), kind === 'out' ? 'warn' : 'ok');
+      let llm1 = kind === 'out' ? '{"cms_level": 0, "adl_score": 0, "cognitive_concern": false, "major_problems": [], "suggested_needs": []}' : kind === 'short' ? '{"cms_level": 0, "adl_score": 0, "cognitive_concern": false, "major_problems": ["最近比較沒力氣"], "suggested_needs": []}' : '{"cms_level": 8, "adl_score": 5, "cognitive_concern": true, "major_problems": ["完全臥床", "鼻胃管灌食", "壓瘡風險"], "suggested_needs": ["復能", "護理指導", "喘息", "沐浴"]}';
       if (kind === 'full' && P.variant === 'fence') llm1 = '```json\n' + llm1 + '\n```'; if (kind === 'full' && P.variant === 'trunc') llm1 = llm1.slice(0, 60);
       add('節點 3 LLM 1 評估', llm1, kind === 'full' && P.variant !== 'ok' ? 'warn' : 'ok');
-      const code = kind === 'out' ? { status: '範圍外', monthly_budget: null, needs_review: false } : codeFixed(llm1, P.inc, P.fc), ok = code.status === 'ok'; add('節點 4 Code 精算', JSON.stringify(code), ok ? 'ok' : 'warn');
+      const code = codeFixed(llm1, P.inc, P.fc), ok = code.status === 'ok'; add('節點 4 Code 精算', JSON.stringify(code), ok ? 'ok' : 'warn');
       const plan = [], refused = [], fc = P.fc === '是';
       if (ok) {
         plan.push(['CA07 IADLs 復能、ADLs 復能照護', '第一包（照顧及專業服務）', '依政策取向優先安排復能'], ['CD02 居家護理指導與諮詢', '第一包（照顧及專業服務）', '壓瘡風險、管路照護']);
@@ -235,35 +235,34 @@
         if (req.includes('cook')) { if (fc) refused.push('BA05 餐食照顧：有外籍看護 → 依排他條款不予安排，並向家屬說明原因'); else plan.push(['BA05 餐食照顧', '第一包（照顧及專業服務）', '家屬要求；需在第一包額度內']); }
         plan.push(['GA09 居家喘息服務', '第四包（喘息服務）', (fc ? '外籍看護休假時的替代照顧' : '主要照顧者需要休息時的替代照顧') + '；不計入第一包月額度']);
       }
-      add('節點 2b 知識檢索 2', ok ? '依 LLM 1 的結果查服務：KB2 召回 7 段（BA／CA／CD／GA 碼）、KB3 召回 1 段（額度表）' : kind === 'out' ? '問題不在範圍內，查回的段落不會用到' : '等級無法判定，查回的段落不會用來排計畫', ok ? 'ok' : 'warn');
-      add('節點 5 LLM 2 規劃', ok ? `媒合 ${plan.length} 項服務${refused.length ? `；拒絕 ${refused.length} 項並說明` : ''}（只用節點 4 算好的額度，不自行產生任何金額）` : kind === 'out' ? '不規劃' : '等級無法判定 → 不排計畫，列出需要補充的資訊', ok ? 'ok' : 'warn');
-      add('節點 6 模板', '固定段落：預估等級／額度與自負額／建議服務（含包別）／未能安排的項目／資料來源／免責聲明', 'ok'); add('節點 7 直接回覆', '', 'warn');
+      add('節點 2b 知識檢索 2', ok ? '依 LLM 1 的結果查服務：KB2 召回 7 段（BA／CA／CD／GA 碼）、KB3 召回 1 段（額度表）' : '等級無法判定，查回的段落不會用來排計畫', ok ? 'ok' : 'warn');
+      add('節點 5 LLM 2 規劃', ok ? `媒合 ${plan.length} 項服務${refused.length ? `；拒絕 ${refused.length} 項並說明` : ''}（額度用節點 4 算好的，單價抄 KB2）` : '每月可用額度是空白 → 只回「需人工覆核」', ok ? 'ok' : 'warn');
+      add('節點 6 模板', ok ? '固定段落：預估等級、額度、自負額比率、照顧計畫草稿、提醒文字' : 'needs_review 是 True：只顯示「無法判定，需人工覆核」、原因和提醒文字', 'ok'); add('節點 7 直接回覆', '', 'warn');
       const cut = kind === 'full' && P.variant === 'trunc', cp = ok ? CAPS[code.cms_level] : 0;
-      D = { T, code, ok, plan, refused, kind, cut, fc, S: ['三個變數＋指令', kind === 'out' ? '沒有相關段落' : kind === 'short' ? 'KB1 查到 1 段' : 'KB1 查到 3 段', kind === 'out' ? '回報不在範圍內' : kind === 'short' ? '等級留空，缺 4 項' : cut ? 'JSON 寫到一半斷掉' : P.variant === 'fence' ? '第 8 級，多了 ```' : '第 8 級（預估）', ok ? `額度 ${fmt(code.monthly_budget)} 元，自負額 ${code.copay_rate}%` : kind === 'out' ? '不給金額' : '無法判定，不給金額', ok ? 'KB2 7 段、KB3 1 段' : '查回的不使用', ok ? `排 ${plan.length} 項${refused.length ? `，拒絕 ${refused.length} 項` : ''}` : '不排計畫', '套進固定段落', ''],
+      D = { T, code, ok, plan, refused, kind, cut, fc, S: ['三個變數＋指令', 'KB1 查到 5 段' + (kind === 'out' ? '，都無關' : ''), kind !== 'full' ? '等級填 0，不猜' : cut ? 'JSON 寫到一半斷掉' : P.variant === 'fence' ? '第 8 級，多了 ```' : '第 8 級（預估）', ok ? `額度 ${fmt(code.monthly_budget)} 元，自負額 ${code.copay_rate}%` : '無法判定，不給金額', ok ? 'KB2 7 段、KB3 1 段' : '查回的不使用', ok ? `排 ${plan.length} 項${refused.length ? `，拒絕 ${refused.length} 項` : ''}` : '不排計畫', '套進固定段落', ''],
         X: [['節點 1 開始：收下表單', `外籍看護「${P.fc}」和身分別「${P.inc}」由人選，不讓模型從逐字稿猜。`, kind === 'full' && !fc ? '逐字稿提到外籍看護 Wati，表單卻選「否」：節點 4 只看表單的值。' : ''],
-          ['節點 2：拿逐字稿去查評估標準', kind === 'out' ? '國民年金不在這三個知識庫裡，查不到能用的內容。' : kind === 'short' ? '逐字稿只有一句話，只對到一段總說明。' : '查的是 KB1，找出 ADL 和認知功能的判定標準。'],
-          ['節點 3：LLM 1 讀逐字稿，輸出 JSON', kind === 'out' ? '它不硬答，只說明不在範圍內。' : kind === 'short' ? '資訊不夠，等級留空，並列出還缺哪四項。' : cut ? '輸出太長，寫到一半就停了，後面沒寫完，括號也沒收。' : P.variant === 'fence' ? '等級是對的，但前後多了 ```json 標記。' : '只做判斷：預估第 8 級。這裡沒有任何金額。'],
-          ['節點 4：程式檢查 JSON，再查表算額度', ok ? m(`第 ${code.cms_level} 級 ${fmt(cp)} 元${fc ? ` × 30% ＝ ${fmt(code.monthly_budget)} 元（聘外籍看護）` : ''}`) : kind === 'out' ? '沒有等級可以查，不給金額。' : `停在這裡：${code.reason}。不給預設等級，也不給金額。`, ok && P.variant === 'fence' ? '```json 標記已先清掉。' : ''],
+          ['節點 2：拿逐字稿去查評估標準', kind === 'out' ? '沒有設閾值，所以照樣查回 KB1，但國民年金不在裡面。' : kind === 'short' ? '標準查得到，但逐字稿只有一句話，沒有東西可以對照。' : '查的是 KB1，找出 ADL 和認知功能的判定標準。'],
+          ['節點 3：LLM 1 讀逐字稿，輸出 JSON', kind === 'out' ? '提示詞規定：和長照評估無關，等級就填 0。' : kind === 'short' ? '提示詞規定：看不出要不要人協助，等級就填 0，不要猜。' : cut ? '輸出太長，寫到一半就停了，後面沒寫完，括號也沒收。' : P.variant === 'fence' ? '等級是對的，但前後多了 ```json 標記。' : '只做判斷：預估第 8 級。這裡沒有任何金額。'],
+          ['節點 4：程式檢查 JSON，再查表算額度', ok ? m(`第 ${code.cms_level} 級 ${fmt(cp)} 元${fc ? ` × 30% ＝ ${fmt(code.monthly_budget)} 元（聘外籍看護）` : ''}`) : `停在這裡：${code.reason}。不給預設等級，也不給金額。`, ok && P.variant === 'fence' ? '```json 標記已先清掉。' : ''],
           ['節點 2b：再查一次，這次找服務', ok ? '用 LLM 1 列出的需求去查 KB2（服務代碼）和 KB3（額度表）。' : '流程照固定路線走，這個節點仍會執行，但結果用不到。'],
           ['節點 5：LLM 2 依規定挑服務', ok ? `排進 ${plan.length} 項${refused.length ? `，拒絕 ${refused.length} 項。${P.sc === 'B' ? '家屬堅持的 BA05 也在拒絕名單裡。' : '家屬要的 BA07 改推到宅沐浴車。'}` : '。沒有外籍看護，不必檢查排他欄位。'}` : '沒有額度，就不排計畫。', ok ? '金額直接用節點 4 的數字，自己不算。' : ''],
           ['節點 6：模板組合', '標題、順序和提醒文字都寫死在模板裡，把前面的結果放進來。下方出現草稿。'], ['節點 7：顯示草稿', '流程到這裡結束，但還不能用。照管專員逐項核對後，勾選下方的確認。']] };
       put(inp, box('節點 1 開始：表單與輸入', h('div', null, h('div', null, B('transcript：'), SC[P.sc][1]), h('div', null, B('has_foreign_caregiver：'), P.fc, '　', B('income_status：'), P.inc), h('div', null, B('sys.query：'), SC[P.sc][2])), { bg: '#f3f7fd' }));
-      put(foot, nt(cut ? 'LLM 1 的 JSON 被截斷：修正版程式碼不給預設等級，轉人工覆核——原 PDF 的寫法會默默給第 2 級、10,020 元。' : P.sc === 'B' && fc ? '壓力測試通過：系統拒絕了不合理的要求並說明理由，而不是照單全收。' : P.sc === 'D' ? '資訊不足時追問，而不是硬猜等級。' : P.sc === 'E' ? '知識庫外：回覆「查無相關資料」，沒有回答國民年金。' : kind === 'full' && P.variant === 'fence' ? '模型加了 ```json：程式碼節點清洗後照常解析。' : '額度上限這個數字，從頭到尾沒有經過任何一個 LLM。', cut ? 'warn' : ''));
+      put(foot, nt(cut ? 'LLM 1 的 JSON 被截斷：修正版程式碼不給預設等級，轉人工覆核——舊寫法會整個流程中斷，看不到任何結果。' : P.sc === 'B' && fc ? '壓力測試通過：系統拒絕了不合理的要求並說明理由，而不是照單全收。' : P.sc === 'D' ? '資訊不足：等級填 0，程式轉人工，沒有硬猜。想讓系統列出「還缺什麼」，可以在 LLM 1 的 JSON 多加一個欄位。' : P.sc === 'E' ? '和長照評估無關：等級填 0，程式轉人工，沒有硬答國民年金。' : kind === 'full' && P.variant === 'fence' ? '模型加了 ```json：程式碼節點清洗後照常解析。' : '額度上限這個數字，從頭到尾沒有經過任何一個 LLM。', cut ? 'warn' : ''));
     }
     const cb = h('input', { type: 'checkbox' }); cb.onchange = () => { P.confirmed = cb.checked; show(); }; const cl = h('label', { style: { display: 'block', margin: '8px 0', fontSize: '14px' } }, cb, ' 我是照管專員／個管師，已逐項核對，確認送出');
     function report() {
       const { code, plan, refused, kind } = D, r = h('div');
-      if (code.status === '範圍外') r.append(h('div', null, '查無相關資料，建議洽詢當地照管中心。'));
-      else if (!D.ok) r.append(h('div', { style: { color: 'var(--amber)', fontWeight: 700 } }, '【預估等級】無法判定，請洽照管專員評估'), h('div', null, '【需要補充的資訊】'), ul(kind === 'short' ? NEED : ['系統未能取得完整的評估結果（' + (code.reason || '') + '），已轉人工覆核']));
+      if (!D.ok) r.append(h('div', { style: { color: 'var(--amber)', fontWeight: 700 } }, '無法判定，需人工覆核：' + code.reason), kind === 'short' ? h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginTop: '6px' } }, '附檔只顯示上面這一句。照管專員接手時可以先問：', ul(NEED)) : '');
       else { const b = code.monthly_budget, cp = Math.round(b * code.copay_rate / 100);
         r.append(h('div', null, B('【預估等級】'), `CMS 第 ${code.cms_level} 級（預估，正式等級以照管專員評估為準）`), h('div', null, B('【照顧及專業服務月額度上限】'), `${fmt(b)} 元；自負額比率 ${code.copay_rate}%（額度用滿時民眾自付上限約 ${fmt(cp)} 元）`), h('div', null, B('【建議服務】')), tbl(['服務', '包別', '理由'], plan),
           D.fc ? h('div', { style: { color: 'var(--bad)', fontSize: '13px' } }, `注意：聘外籍看護，照顧及專業服務額度只給付 30%（給付辦法第 10 條），上面的額度已由節點 4 乘上 30%，原本是 ${fmt(CAPS[code.cms_level])} 元。`) : '',
           refused.length ? h('div', { style: { color: 'var(--bad)', marginTop: '4px' } }, B('【未能安排】'), ul(refused)) : '', h('div', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, '【資料來源】KB1 CMS 評估標準、KB2 給付及支付基準、KB3 額度上限表；各碼支付價格依 KB2 查表。')); }
-      r.append(h('div', { style: { fontSize: '12.5px', color: 'var(--muted)', marginTop: '6px' } }, '本建議僅供參考，實際等級與給付以照管專員評估及核定結果為準。')); return r;
+      r.append(h('div', { style: { fontSize: '12.5px', color: 'var(--muted)', marginTop: '6px' } }, '本草稿僅供參考，以照管專員評估為準。')); return r;
     }
     const CO = { ok: ['var(--good-soft)', C.good, '✓'], warn: ['var(--amber-soft)', '#b84c14', '!'] };
     function show() {
-      const end = fi === N - 1, ok7 = P.confirmed, okT = D.ok ? ['已核對，可以使用', '照管專員已核對，可以使用', '這份建議可以使用。'] : D.kind === 'out' ? ['已核對：不在範圍內', '照管專員已核對：不在範圍內，轉介照管中心', '這一筆不在範圍內，轉介照管中心處理。'] : ['已核對：由人接手', '照管專員已核對：沒有可用的建議，由人接手評估', '這一筆沒有可用的建議，由照管專員接手評估。']; D.S[7] = ok7 ? okT[0] : '草稿，等人核對'; D.T[7][1] = ok7 ? okT[1] : '顯示草稿，等待照管專員／個管師核對'; D.T[7][2] = ok7 ? 'ok' : 'warn';
+      const end = fi === N - 1, ok7 = P.confirmed, okT = D.ok ? ['已核對，可以使用', '照管專員已核對，可以使用', '這份建議可以使用。'] : ['已核對：由人接手', '照管專員已核對：沒有可用的建議，由人接手評估', '這一筆沒有可用的建議，由照管專員接手評估。']; D.S[7] = ok7 ? okT[0] : '草稿，等人核對'; D.T[7][1] = ok7 ? okT[1] : '顯示草稿，等待照管專員／個管師核對'; D.T[7][2] = ok7 ? 'ok' : 'warn';
       nd.forEach((n, i) => { const on = i <= fi; n.e.className = (on ? D.T[i][2] : 'off') + (i === fi ? ' cur' : ''); n.p.textContent = on ? D.S[i] : ''; });
       put(tr, D.T.slice(1).map(([n, d, st], j) => { const i = j + 1; return h('div', { class: (i > fi ? 'off' : i === fi ? 'cur' : ''), style: { background: CO[st][0], borderLeftColor: CO[st][1] } }, h('b', { style: { color: CO[st][1] } }, `${CO[st][2]} ${n}`), h('span', { class: /LLM 1|Code/.test(n) ? 'mono' : '' }, d)); }));
       const [t, ...x] = end && ok7 ? ['節點 7：已由照管專員核對', okT[2] + '改任何一個設定，都要重新執行、重新核對。'] : D.X[fi]; lines(calc, B(t), ...x);
@@ -280,7 +279,7 @@
 
   // ================= P09 三層防呆 =================
   (function () {
-    const CASES = [['```json\n{"cms_level": "6"}\n```', '多包了 ```json'], ['{"cms_level": "第 7 級"}', '寫成「第 7 級」'], ['{"cms_level": "重度"}', '沒有等級數字'], ['{"cms_level": 9}', '超出 2–8'], ['{"cms_level": "4-5"}', '寫成區間'], ['我認為是第 5 級。', '根本不是 JSON']];
+    const CASES = [['```json\n{"cms_level": "6"}\n```', '多包了 ```json'], ['{"cms_level": "第 7 級"}', '寫成「第 7 級」'], ['{"cms_level": "重度"}', '沒有等級數字'], ['{"cms_level": 9}', '超出 2–8'], ['{"cms_level": "4-5"}', '寫成區間'], ['我認為是第 5 級。', '根本不是 JSON'], ['{"cms_level": 0}', '資料不足填 0']];
     function run(raw) { let s0 = raw.replace(/```json/g, '').replace(/```/g, '').trim(), d; const log = [];
       try { d = JSON.parse(s0); log.push(['ok', raw.includes('```') ? '清掉 ``` 後解析成功' : '解析成功']); } catch (e) { log.push(['fail', 'JSON 解析失敗']); return { log, at: 0 }; }
       let lv = d.cms_level; const v0 = lv; if (typeof lv === 'string') { const q = lv.match(/^\s*(?:CMS\s*)?第?\s*([2-8])\s*級?\s*$/); lv = q ? +q[1] : null; log.push([lv ? 'ok' : 'warn', lv ? `「${v0}」→ ${lv}` : `「${v0}」不是單一等級`]); } else log.push(['ok', `已是整數 ${lv}`]);
@@ -294,7 +293,7 @@
       G.forEach((x, i) => { const L = r.log[i], on = i <= k && L; let c = '', t = ''; if (on) { c = L[0]; t = L[1]; } if (i === 3 && end && ok) { c = 'ok'; t = `CAPS[${r.lv}] = ${yuan(CAPS[r.lv])}`; } if (end && !ok && i >= r.log.length) { c = 'dead'; t = '沒有執行'; } x.e.className = c + (i === k && !end || (i === 3 && end && ok) ? ' cur' : ''); x.p.textContent = t || '\u00a0'; });
       res.className = 'dfx-r' + (end ? '' : ' dfx-hide'); old.className = 'dfx-r' + (end && !ok ? '' : ' dfx-hide'); res.style.borderColor = ok ? C.accent : C.bad; res.style.background = ok ? 'var(--accent-soft)' : 'var(--bad-soft)'; if (!ok) res.style.background = '#fff';
       put(res, B(ok ? `✓ 第 ${r.lv} 級，每月額度上限 ${yuan(CAPS[r.lv])} 元` : '✘ 無法判定：不給等級、不給金額，needs_review = True'), ok ? '金額從查表來，從頭到尾沒有經過任何一個 LLM。' : '模板改顯示「需人工覆核」，交給照管專員。');
-      put(old, B(r.at === 0 ? '原手冊寫法：解析失敗就退回第 2 級' : `原手冊寫法：表裡查不到「${r.v0}」，就用預設值`), '等於悄悄給出 10,020 元。看起來很合理，使用者看不出是錯的。');
+      put(old, B(r.at === 0 ? '舊寫法：json.loads() 報錯，整個流程中斷' : `舊寫法：表裡查不到「${r.v0}」，就用預設值`), r.at === 0 ? '後面的節點都不執行，使用者看不到任何結果。' : '等於悄悄給出 10,020 元。看起來很合理，使用者看不出是錯的。');
       if (!fi) lines(calc, B(`輸入：${CASES[ci][1]}`), '看它在哪一層被改好，或在哪一層被擋下來。');
       else if (!end) { const L = r.log[k]; lines(calc, B(`${GN[k]}`), WHY[k], h('span', { style: { color: L[0] === 'ok' ? '#8fe3b0' : '#ffb3a6' } }, (L[0] === 'ok' ? '✓ ' : '✗ ') + L[1])); }
       else lines(calc, B(ok ? '三層都過了，才會去查表' : `在第 ${r.at + 1} 層就停下來`), ok ? `用整數 ${r.lv} 去額度表找，得到 ${yuan(CAPS[r.lv])} 元。` : '後面的步驟不執行，也不會去查金額。');
