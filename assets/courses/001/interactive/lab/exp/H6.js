@@ -100,7 +100,7 @@
 
   LAB.register({
     id: 'H6', group: 'H', title: 'RAG 檢索',
-    module: { name: 'M8 第 07 節', url: '../m8/#p07' },
+    module: { name: 'M8 PART 05', url: '../m8/#p07' },
     goal: '看懂 RAG 知識庫如何先切塊，再用關鍵字 BM25、向量相似度或 RRF 混合檢索挑出前 K 段，組裝提示詞。前 K 名可能缺少答案，請逐段核對證據，再與 M8 第 08 節的 40 題比較。',
     data: {
       name: 'rag_ltc',

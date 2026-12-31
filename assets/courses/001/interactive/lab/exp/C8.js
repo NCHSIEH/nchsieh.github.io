@@ -78,7 +78,7 @@
 
   LAB.register({
     id: 'C8', group: 'C', title: 'Isolation Forest',
-    module: { name: 'M4 第 11 節', url: '../m4/#p11' },
+    module: { name: 'M4 PART 03', url: '../m4/#p11' },
     goal: '看懂 Isolation Forest 為什麼「不建正常模型」，而是隨機挑特徵與切點亂切，越快被單獨切出來的點就是異常。',
     data: {
       name: 'clinic_iforest',

@@ -105,7 +105,7 @@
 
   LAB.register({
     id: 'I2', group: 'I', title: 'LIME、PDP 與反事實解釋',
-    module: { name: 'M9 第 11 節', url: '../m9/#p11' },
+    module: { name: 'M9 PART 03', url: '../m9/#p12' },
     goal: '比較 LIME、PDP、ICE 與反事實。沿固定路徑試算模型輸入，結果不代表全域最小改變或治療效果。',
     data: {
       name: 'clinic_xai2',

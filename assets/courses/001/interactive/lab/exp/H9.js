@@ -84,7 +84,7 @@
 
   LAB.register({
     id: 'H9', group: 'H', title: 'KV 快取、Rerank 與偏好對齊',
-    module: { name: 'M7 第 09 節', url: '../m7/#p09' },
+    module: { name: 'M7 PART 06', url: '../m7/#p09' },
     goal: '看懂現代 LLM 上線必備三大工程關鍵：KV Cache 如何將自回歸生成複雜度從 O(T³) 降為 O(T²)、Cross-Encoder Reranker 如何精準重排 RAG 段落，以及 DPO 偏好對齊如何拉開安全回答與幻覺回答的機率差距。',
     data: {
       name: 'llm_opt',

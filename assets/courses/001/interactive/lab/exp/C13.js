@@ -144,7 +144,7 @@
 
   LAB.register({
     id: 'C13', group: 'C', title: 'UMAP 流形降維',
-    module: { name: 'M3 非線性降維', url: '../m3/#p11' },
+    module: { name: 'M3 PART 11', url: '../m3/#p11' },
     goal: '看懂現代生醫高維視覺化首選 UMAP 如何建構局部模糊鄰域圖、以模糊聯集計算對稱連邊權重，並透過引力／斥力交叉熵在保留局部群聚的同時兼顧全域結構。',
     data: {
       name: 'clinic_umap',

@@ -75,7 +75,7 @@
 
   LAB.register({
     id: 'A1', group: 'A', title: '遺失值補值',
-    module: { name: 'M1 第 06 節', url: '../m1/#p06' },
+    module: { name: 'M1 PART 06', url: '../m1/#p06' },
     goal: '看懂平均數、中位數與 k-NN 三種補值法如何算出缺格數值，並比較它們對欄位平均與標準差的影響。',
     data: {
       name: 'clinic',

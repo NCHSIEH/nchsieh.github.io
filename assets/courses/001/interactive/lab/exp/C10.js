@@ -74,7 +74,7 @@
 
   LAB.register({
     id: 'C10', group: 'C', title: 'K-Medoids 分群',
-    module: { name: 'M3 第 03 節', url: '../m3/#p03' },
+    module: { name: 'M3 PART 04', url: '../m3/#p03' },
     goal: '不同於 K-Means 用「可能不存在的幾何平均點」當中心，K-Medoids (PAM) 規定群中心必須是「真實病人」，從而在含極端離群點 #12 時保持穩健不被拉偏。',
     data: {
       name: 'clinic_kmedoids',

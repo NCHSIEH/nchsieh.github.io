@@ -56,7 +56,7 @@
 
   LAB.register({
     id: 'C12', group: 'C', title: '馬氏距離與橢圓異常偵測',
-    module: { name: 'M4 第 10 節', url: '../m4/#p10' },
+    module: { name: 'M4 PART 03', url: '../m4/#p10' },
     goal: '看懂為什麼當兩個特徵正相關時，歐氏距離圓圈會漏抓「違背相關規律」的異常點 (#12)，而考慮共變異數逆矩陣 Σ⁻¹ 的馬氏距離（橢圓包絡）能精準揪出它。',
     data: {
       name: 'clinic_mahal',

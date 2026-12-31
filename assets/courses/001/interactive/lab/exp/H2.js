@@ -34,7 +34,7 @@
 
   LAB.register({
     id: 'H2', group: 'H', title: '詞嵌入與位置編碼',
-    module: { name: 'M7 第 07 節', url: '../m7/#p07' },
+    module: { name: 'M7 PART 04', url: '../m7/#p07' },
     goal: '看懂 Transformer 如何把每個詞查表變成詞向量，再加上正弦／餘弦位置編碼，讓「詞序對調」時輸入矩陣能分辨差異。',
     data: {
       name: 'llm_pe',

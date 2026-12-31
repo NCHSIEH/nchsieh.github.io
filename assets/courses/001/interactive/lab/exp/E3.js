@@ -125,7 +125,7 @@
 
   LAB.register({
     id: 'E3', group: 'E', title: 'Word2Vec',
-    module: { name: 'M6 第 20 節', url: '../m6/#p20' },
+    module: { name: 'M6 PART 10', url: '../m6/#p20' },
     goal: '看懂 Skip-gram＋負抽樣如何從語料滑動視窗產生詞對，透過「拉近共現詞、推開隨機負樣本」學出二維詞向量。',
     data: {
       name: 'notes_w2v',

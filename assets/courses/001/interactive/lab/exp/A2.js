@@ -51,7 +51,7 @@
 
   LAB.register({
     id: 'A2', group: 'A', title: '標準化與正規化',
-    module: { name: 'M1 第 10 節', url: '../m1/#p10' },
+    module: { name: 'M1 PART 10', url: '../m1/#p10' },
     goal: '看懂 Z 分數標準化與 Min-Max 正規化如何拉平特徵尺度，並觀察換算前後兩位病人的距離與最近鄰是否改變。',
     data: {
       name: 'clinic',

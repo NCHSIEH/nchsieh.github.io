@@ -54,7 +54,7 @@
 
   LAB.register({
     id: 'A4', group: 'A', title: '類別編碼',
-    module: { name: 'M1 第 11 節', url: '../m1/#p11' },
+    module: { name: 'M1 PART 11', url: '../m1/#p11' },
     goal: '看懂 One-hot、Dummy 與目標編碼如何把文字類別轉成數字欄位，並理解共線性與資料洩漏的差異。',
     data: {
       name: 'readmit_dept',

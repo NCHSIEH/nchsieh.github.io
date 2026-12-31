@@ -52,7 +52,7 @@
 
   LAB.register({
     id: 'B9', group: 'B', title: '梯度提升 GBDT',
-    module: { name: 'M4 第 06 節', url: '../m4/#p06' },
+    module: { name: 'M4 PART 02', url: '../m4/#p06' },
     goal: '看懂 GBDT 如何從平均值出發，每一輪用一棵淺決策樹去擬合上一輪剩下的殘差，讓階梯預測線逐步貼近資料。',
     data: {
       name: 'clinic_gbdt',

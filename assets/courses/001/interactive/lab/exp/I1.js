@@ -97,7 +97,7 @@
 
   LAB.register({
     id: 'I1', group: 'I', title: 'SHAP 與排列重要度',
-    module: { name: 'M9 第 12 節', url: '../m9/#p12' },
+    module: { name: 'M9 PART 03', url: '../m9/#p12' },
     goal: '看懂 SHAP 如何枚舉三個特徵的所有 6 種加入順序，把每個特徵對「單一病人預測機率」的貢獻依平均邊際貢獻分配，並對比全域的排列重要度。固定模型與背景的歸因不能推論介入效果。',
     data: {
       name: 'clinic_shap',

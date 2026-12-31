@@ -79,7 +79,7 @@
 
   LAB.register({
     id: 'H5', group: 'H', title: '生成解碼',
-    module: { name: 'M7 第 09 節', url: '../m7/#p09' },
+    module: { name: 'M7 PART 06', url: '../m7/#p09' },
     goal: '看懂 LLM 如何把輸出 logits 經由 Temperature 縮放、Softmax、Top-k 與 Top-p 過濾，取得候選分布。選最高機率詞是貪婪解碼，按分布抽樣則可能選到其他詞。',
     data: {
       name: 'llm_decode',

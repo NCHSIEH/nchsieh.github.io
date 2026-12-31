@@ -66,7 +66,7 @@
 
   LAB.register({
     id: 'C4', group: 'C', title: '高斯混合模型 GMM',
-    module: { name: 'M3 第 07 節', url: '../m3/#p07' },
+    module: { name: 'M3 PART 08', url: '../m3/#p07' },
     goal: '看懂 GMM 如何用多個常態分布混合描述資料，透過 E 步算歸屬機率（責任值）與 M 步加權更新參數，讓對數概似逐步上升。',
     data: {
       name: 'clinic_gmm',

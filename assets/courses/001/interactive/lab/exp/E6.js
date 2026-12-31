@@ -103,7 +103,7 @@
 
   LAB.register({
     id: 'E6', group: 'E', title: '臨床實體 NER 與否定偵測',
-    module: { name: 'M6 臨床資訊抽取', url: '../m6/#p09' },
+    module: { name: 'M6 PART 07', url: '../m6/#p13' },
     goal: '解決醫療病歷最致命的 NLP 陷阱（「否認胸痛、無發燒」）：示範 BIO 序列標註如何抽取症狀／藥物／劑量，並以 NegEx 否定視窗與轉折終止詞消除關鍵字誤報。',
     data: {
       name: 'notes_ner',

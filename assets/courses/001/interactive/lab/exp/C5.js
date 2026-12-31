@@ -84,7 +84,7 @@
 
   LAB.register({
     id: 'C5', group: 'C', title: '主成分分析 PCA',
-    module: { name: 'M3 第 10 節', url: '../m3/#p10' },
+    module: { name: 'M3 PART 11', url: '../m3/#p10' },
     goal: '看懂 PCA 如何從標準化資料計算共變異矩陣、求特徵向量當主成分新軸，並把資料投影降維與衡量重建誤差。',
     data: {
       name: 'clinic_pca',

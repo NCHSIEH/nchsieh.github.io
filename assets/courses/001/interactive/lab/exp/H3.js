@@ -46,7 +46,7 @@
 
   LAB.register({
     id: 'H3', group: 'H', title: 'Self-Attention',
-    module: { name: 'M7 第 05 節', url: '../m7/#p05' },
+    module: { name: 'M7 PART 03', url: '../m7/#p05' },
     goal: '看懂 Self-Attention 如何為每個詞算出 Query、Key、Value，計算縮放點積相似度並經 Softmax 轉為每列總和為 1 的權重（講義第 19 頁的矩陣是轉換前的示意分數）來加權融合句中資訊。',
     data: {
       name: 'llm_attn',

@@ -117,7 +117,7 @@
 
   LAB.register({
     id: 'A9', group: 'A', title: '衍生特徵與共線性 VIF',
-    module: { name: 'M1 第 09 節', url: '../m1/#p09' },
+    module: { name: 'M1 PART 09', url: '../m1/#p09' },
     goal: '看懂如何從身高、體重建構非線性衍生特徵（BMI 與交互項）提升預測力，並用變異數膨脹因子 VIF = 1/(1−R²) 診斷與剔除多重共線性欄位。',
     data: {
       name: 'clinic_vif',

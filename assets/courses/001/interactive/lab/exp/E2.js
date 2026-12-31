@@ -80,7 +80,7 @@
 
   LAB.register({
     id: 'E2', group: 'E', title: '文本分類：詞袋 Naive Bayes',
-    module: { name: 'M6 第 09 節', url: '../m6/#p09' },
+    module: { name: 'M6 PART 05', url: '../m6/#p09' },
     goal: '第 35 頁以出現與否計分。本實驗看懂多項式 Naive Bayes 如何統計各類詞頻並做 Laplace 平滑，把測試句每個詞的條件機率取對數累加來分類護理紀錄。',
     data: {
       name: 'notes_nb',

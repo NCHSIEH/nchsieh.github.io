@@ -206,7 +206,7 @@
     <div class="wd"><div class="wh"><h3>10 維資料：PCA 降到 2 維看分群</h3><span class="tag amber">互動</span></div><div id="w-combo"></div></div>
     <div class="wd"><div class="wh"><h3>PCA 與 t-SNE 的差別</h3><span class="tag blue">講義第 57 頁</span></div><div id="w-tsne"></div></div>
     <!--lab-sec-->
-    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=C6">C6 t-SNE</a></p>
+    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=C6">C6 t-SNE</a><a href="../lab/exp.html?id=C13">C13 UMAP 流形降維</a></p>
     <!--/lab-sec-->
   </section>
 
@@ -215,6 +215,7 @@
     <p><a href="../rmp.html?m=M3" class="btn">查詢 M3 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="./M3_AI_Studio.zip" download>下載 M3 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M3_Data.zip">下載 M3 實作資料（ZIP）</a></p>
     <p>　含 12 個流程檔與資料對照表。請解壓兩個 ZIP，依對照表設定資料讀取位置。</p>
+    <p class="ai">M3_01、M3_06 的 k-Means 用 BregmanDivergences（平方歐氏距離），和講義第 18 頁的 NumericalMeasures（歐氏距離）分群結果相同。</p>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 60–63 頁（PART 12：含接線圖與信用卡／精釀啤酒實證對照）</p>
     <p class="ask">比較信用卡客群與精釀啤酒案例。哪一個要分群，哪一個要減少欄位？</p>
     <p class="one">先用 Customer Credit Risk 資料夾練分群，再練降維。請用 2026 版資料夾。</p>
@@ -226,6 +227,8 @@
     <p class="ai" style="margin:-2px 0 8px">對應講義 M3：第 65–69 頁（PART 13）</p>
     <p class="ask">如果只能向行銷團隊展示一張圖，你會用什麼證據支持選定的群數？</p>
     <p class="one">Mall Customer Segmentation（Kaggle，200 筆）或你貫穿主線的資料（公開或模擬、欄位 ≥ 4）。PDF 報告 6–10 頁＋ .rmp。</p>
+    <p><a class="btn primary" href="../downloads/Mall_Customers.csv" download>下載作業資料 Mall_Customers.csv（200 筆、5 欄）</a></p>
+    <p class="ai">資料來源：Kaggle「Mall Customer Segmentation Data」（vjchoudhary7），供教學練習使用。全班用同一份，數字才能對照。</p>
     <div class="wd"><div class="wh"><h3>決定 K 紀錄表</h3><span class="tag amber">可填寫、可下載</span></div><p class="hint">把 AI Studio 跑出的 Davies-Bouldin（必做）與 Silhouette（選做）填進來，自動畫折線並標出建議 K。</p><div id="w-ktable"></div></div>
     <div class="wd"><div class="wh"><h3>七個必做任務</h3></div><div id="w-tasks"></div></div>
     <div class="wd"><div class="wh"><h3>必答思考題（寫入報告）</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think3"></div></div>
@@ -255,11 +258,11 @@ if(!U.Store.get('m3:workflow-v1')){
 }
 </script>
 <script src="m3a.js?v=42948f587f"></script>
-<script src="m3b.js?v=2f3bf60dac"></script>
+<script src="m3b.js?v=6f603daa28"></script>
 <script src="m3c.js?v=3aba232f4c"></script>
 <script src="m3case.js?v=a573a1cf08"></script>
 <script src="m3f.js?v=988416e806"></script>
-<script src="m3e.js?v=58d5ad07b2"></script>
+<script src="m3e.js?v=1f3a901900"></script>
 <script src="m3g.js?v=225cd09e0d"></script>
 <script src="m3h.js?v=9235a796fa"></script>
 <script src="m3i.js?v=2ed632c92f"></script>

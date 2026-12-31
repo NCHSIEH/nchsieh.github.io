@@ -119,7 +119,7 @@
 
   LAB.register({
     id: 'A6', group: 'A', title: '特徵選擇',
-    module: { name: 'M1 第 09 節', url: '../m1/#p09' },
+    module: { name: 'M1 PART 09', url: '../m1/#p09' },
     goal: '比較過濾法（相關係數、資訊增益）與包裹法（向前選擇＋LOO 驗證）如何挑出最有用的特徵子集。',
     data: {
       name: 'clinic_fs',

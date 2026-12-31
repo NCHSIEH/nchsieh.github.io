@@ -123,7 +123,7 @@
 
   LAB.register({
     id: 'C6', group: 'C', title: 't-SNE',
-    module: { name: 'M3 第 11 節', url: '../m3/#p11' },
+    module: { name: 'M3 PART 11', url: '../m3/#p11' },
     goal: '看懂 t-SNE 如何用高斯相似度（依 Perplexity 調整 σ）記錄高維鄰居關係 P，再在低維以 t 分布 Q 透過 KL 散度拉近鄰居。',
     data: {
       name: 'clinic_tsne',

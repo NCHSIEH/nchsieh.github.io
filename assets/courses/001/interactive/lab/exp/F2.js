@@ -61,7 +61,7 @@
 
   LAB.register({
     id: 'F2', group: 'F', title: '優化器比較',
-    module: { name: 'M5 第 05 節', url: '../m5/#p05' },
+    module: { name: 'M5 PART 02', url: '../m5/#p05' },
     goal: '看懂在狹長山谷損失曲面上，SGD 為什麼會左右震盪，以及 Momentum（動量）與 Adam（自適應學習率）如何加速走到谷底。',
     data: {
       name: 'opt_valley',

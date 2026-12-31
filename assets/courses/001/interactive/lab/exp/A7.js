@@ -64,7 +64,7 @@
 
   LAB.register({
     id: 'A7', group: 'A', title: 'IQR 離群值與縮尾',
-    module: { name: 'M1 第 07 節', url: '../m1/#p07' },
+    module: { name: 'M1 PART 07', url: '../m1/#p07' },
     goal: '用四分位距 (Q1, Q3, IQR) 找出超過上下圍籬 (Fence) 的極端血壓，比較「直接刪除 (Drop)」與「縮尾截斷 (Winsorizing)」對迴歸斜率的搶救效果。',
     data: {
       name: 'clinic_outlier',

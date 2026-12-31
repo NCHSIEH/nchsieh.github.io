@@ -79,7 +79,7 @@
 
   LAB.register({
     id: 'C11', group: 'C', title: 'K-Means++ 與模糊分群 FCM',
-    module: { name: 'M3 第 03 節', url: '../m3/#p03' },
+    module: { name: 'M3 PART 04', url: '../m3/#p03' },
     goal: '看懂 K-Means++ 如何用距離平方 D(x)² 抽樣把初始中心拉開（避開 C1 壞起點），並搭配模糊 C-Means (FCM) 算出邊界病人的軟隸屬度 u_ik。',
     data: {
       name: 'clinic_fcm',

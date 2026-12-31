@@ -56,7 +56,7 @@
 
   LAB.register({
     id: 'F3', group: 'F', title: 'CNN：卷積與池化',
-    module: { name: 'M5 第 13 節', url: '../m5/#p13' },
+    module: { name: 'M5 PART 05', url: '../m5/#p13' },
     goal: '看懂 3×3 卷積核如何滑過影像算出特徵圖，再經 ReLU 去負值與 2×2 池化濃縮空間尺寸。',
     data: {
       name: 'img_cnn',

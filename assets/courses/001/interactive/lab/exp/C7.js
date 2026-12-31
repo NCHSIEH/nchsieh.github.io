@@ -57,7 +57,7 @@
 
   LAB.register({
     id: 'C7', group: 'C', title: 'LOF 局部離群因子',
-    module: { name: 'M4 第 10 節', url: '../m4/#p10' },
+    module: { name: 'M4 PART 03', url: '../m4/#p10' },
     goal: '看懂 LOF 如何透過「k 距離」、「可達距離」與「局部可達密度 lrd」，把每個點的密度和鄰居比，找出局部稀疏的異常點。',
     data: {
       name: 'clinic_lof',

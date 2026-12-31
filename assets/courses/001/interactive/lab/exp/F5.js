@@ -85,7 +85,7 @@
 
   LAB.register({
     id: 'F5', group: 'F', title: 'Autoencoder',
-    module: { name: 'M5 第 17 節', url: '../m5/#p17' },
+    module: { name: 'M5 PART 07', url: '../m5/#p17' },
     goal: '看懂 3-1-3 自編碼器如何把三個指標壓縮成一維瓶頸再還原，並用「重建誤差」抓出與主群結構不符的異常病人。',
     data: {
       name: 'clinic_ae',

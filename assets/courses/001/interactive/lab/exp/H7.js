@@ -87,7 +87,7 @@
 
   LAB.register({
     id: 'H7', group: 'H', title: 'LoRA 微調',
-    module: { name: 'M7 生成式 AI', url: '../m7/' },
+    module: { name: 'M7 PART 05', url: '../m7/#p08' },
     goal: '看懂 LoRA 為什麼能凍結龐大的原權重 W，只在旁邊訓練兩個低秩小矩陣 B×A（秩夠低才會節省參數），就能微調模型行為。',
     data: {
       name: 'llm_lora',

@@ -58,7 +58,7 @@
 
   LAB.register({
     id: 'H4', group: 'H', title: 'Transformer 一層',
-    module: { name: 'M7 第 06 節', url: '../m7/#p06' },
+    module: { name: 'M7 PART 03', url: '../m7/#p06' },
     goal: '看懂完整一層 Transformer Encoder 如何串起「Self-Attention → 殘差與 LayerNorm → 前饋網路 FFN → 殘差與 LayerNorm」。',
     data: {
       name: 'llm_block',

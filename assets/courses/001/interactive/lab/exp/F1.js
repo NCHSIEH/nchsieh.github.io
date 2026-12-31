@@ -40,7 +40,7 @@
 
   LAB.register({
     id: 'F1', group: 'F', title: '神經網路：前向與反向傳播',
-    module: { name: 'M5 第 03 節', url: '../m5/#p03' },
+    module: { name: 'M5 PART 02', url: '../m5/#p03' },
     goal: '看懂一個 2-2-1 的小網路怎麼算出預測（前向），再怎麼把誤差一層層往回傳、算出每個權重該調多少（反向）。',
     data: {
       name: 'clinic', scenario: '門診健檢：用 BMI 與空腹血糖預測是否有糖尿病',

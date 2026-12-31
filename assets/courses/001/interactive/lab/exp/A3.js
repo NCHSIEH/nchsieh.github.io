@@ -84,7 +84,7 @@
 
   LAB.register({
     id: 'A3', group: 'A', title: '離散化',
-    module: { name: 'M1 第 11 節', url: '../m1/#p11' },
+    module: { name: 'M1 PART 11', url: '../m1/#p11' },
     goal: '看懂等寬、等頻與依熵三種離散化如何決定切點，並比較切出來的各區間筆數與陽性比例。',
     data: {
       name: 'clinic',

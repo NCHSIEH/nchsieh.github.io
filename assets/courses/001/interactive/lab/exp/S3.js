@@ -78,7 +78,7 @@
 
   LAB.register({
     id: 'S3', group: 'S', title: '非監督式學習流程',
-    module: { name: 'M3 非監督式學習', url: '../m3/' },
+    module: { name: 'M3 PART 01–02', url: '../m3/#p01' },
     goal: '透過全寬動畫流程圖對照「分群探索」、「異常偵測」與「高維降維壓縮」3 條無標籤管線，標註各步可用的 C1–C12 演算法。',
     data: {
       name: 'unsup_flow',

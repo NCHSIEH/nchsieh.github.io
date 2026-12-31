@@ -94,7 +94,7 @@
   LAB.register({
     id: 'H8', group: 'H', title: 'AI Agent：ReAct 工具呼叫',
     wideMain: true,
-    module: { name: 'M8 AI Agent', url: '../m8/' },
+    module: { name: 'M8 PART 07', url: '../m8/#p14' },
     goal: '看懂 AI Agent 如何在每一輪對候選工具計算 Softmax 選擇機率，透過 Thought → Action → Observation 把模擬回傳寫入上下文。M10 實作請把上限改為 2，觀察流程如何停止。分數只作教學示意。',
     data: {
       name: 'react_agent',

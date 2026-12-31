@@ -82,7 +82,7 @@
 
   LAB.register({
     id: 'B8', group: 'B', title: 'AdaBoost',
-    module: { name: 'M4 第 05 節', url: '../m4/#p05' },
+    module: { name: 'M4 PART 02', url: '../m4/#p05' },
     goal: '看懂 AdaBoost 如何在每一輪找出加權錯誤率最小的決策樹樁，放大答錯病人的權重，最後把多棵樹樁加權投票。',
     data: {
       name: 'clinic_ada',

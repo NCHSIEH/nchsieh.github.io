@@ -71,7 +71,7 @@
 
   LAB.register({
     id: 'C3', group: 'C', title: 'DBSCAN',
-    module: { name: 'M3 第 06 節', url: '../m3/#p06' },
+    module: { name: 'M3 PART 07', url: '../m3/#p06' },
     goal: '看懂 DBSCAN 如何依半徑 ε 與門檻 minPts 區分核心點、邊界點與雜訊，並從核心點逐一擴張成任意形狀的群。',
     data: {
       name: 'clinic_dbscan',

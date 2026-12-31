@@ -28,7 +28,7 @@
 
   LAB.register({
     id: 'C1', group: 'C', title: 'K-Means 分群',
-    module: { name: 'M3 第 03 節', url: '../m3/#p03' },
+    module: { name: 'M3 PART 04', url: '../m3/#p03' },
     goal: '看懂 K-Means 只有兩個動作反覆做：每個點找最近的中心、每個中心移到成員的平均位置；並看到起始中心不同，結果可能不同。',
     data: {
       name: 'clinic', scenario: '門診健檢：依 BMI 與空腹血糖把病人分成 K 群（沒有標準答案）',

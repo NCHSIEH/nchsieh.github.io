@@ -60,7 +60,7 @@
 
   LAB.register({
     id: 'A8', group: 'A', title: '偏態轉換與穩健縮放',
-    module: { name: 'M1 第 10 節', url: '../m1/#p10' },
+    module: { name: 'M1 PART 10', url: '../m1/#p10' },
     goal: '看懂右偏臨床數據（如發炎指數 CRP、醫療費用）為何會拉偏平均數與 Z 分數，並比較對數轉換 ln(1+x)、平方根 √x 與 RobustScaler 如何校正偏態或抵抗離群值。',
     data: {
       name: 'clinic_skew',

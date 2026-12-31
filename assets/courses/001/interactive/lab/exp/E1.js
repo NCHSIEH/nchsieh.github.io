@@ -69,7 +69,7 @@
 
   LAB.register({
     id: 'E1', group: 'E', title: '斷詞與 TF-IDF',
-    module: { name: 'M6 第 05 節', url: '../m6/#p05' },
+    module: { name: 'M6 PART 04', url: '../m6/#p05' },
     goal: '看懂中文正向最大匹配斷詞、去停用詞，以及如何透過 TF、IDF 與 L2 正規化算出文件與查詢句的餘弦相似度。',
     data: {
       name: 'notes_tfidf',

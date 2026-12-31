@@ -63,7 +63,7 @@
 
   LAB.register({
     id: 'C9', group: 'C', title: '手肘法與輪廓係數',
-    module: { name: 'M3 第 04 節', url: '../m3/#p04' },
+    module: { name: 'M3 PART 05', url: '../m3/#p04' },
     goal: '對 K = 2 到 5 的分群結果計算群內誤差平方和 (SSE) 與每個點的輪廓係數 (Silhouette Score)，回答「K-Means 該選幾群」這個最核心的問題。',
     data: {
       name: 'clinic_kselect',

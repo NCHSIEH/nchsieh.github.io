@@ -78,7 +78,7 @@
 
   LAB.register({
     id: 'C2', group: 'C', title: '階層式分群',
-    module: { name: 'M3 第 05 節', url: '../m3/#p05' },
+    module: { name: 'M3 PART 06', url: '../m3/#p05' },
     goal: '看懂凝聚式階層分群如何從距離矩陣挑出最近的兩群合併、依連結法更新距離、長出樹狀圖，並在指定群數切開。',
     data: {
       name: 'clinic_hc',
