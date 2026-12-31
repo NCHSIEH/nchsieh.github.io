@@ -41,17 +41,17 @@ nav.side .n{white-space:nowrap}
     <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">手算例：三特徵前向傳播、5×5 卷積</span><span class="tag amber">作業二：深度學習分類器設計（15%，W12 繳交）</span><span class="tag gray">圖表為教學用模擬資料</span></div>
     <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
-        <li>手算前向傳播，說明激活函數與梯度下降各在做什麼　<a href="#p03">第 02 節・手算</a>、<a href="#p04">第 02 節・激活</a>、<a href="#p05">第 02 節・梯度</a></li>
-        <li>依任務設定輸出層；從 Loss 曲線判斷過擬合並依順序處理　<a href="#p06">第 03 節・輸出層</a>、<a href="#p10">第 04 節・損失</a>、<a href="#p11">第 04 節・過擬合</a></li>
-        <li>手算卷積並算輸出尺寸，說明 CNN 為什麼比全連接省參數　<a href="#p13">第 05 節・卷積</a>、<a href="#p14">第 05 節・池化</a></li>
-        <li>說明遷移學習與 Fine-tune，並依參數量與用途比較經典架構　<a href="#p15">第 06 節・遷移</a>、<a href="#p16">第 07 節・架構</a>、<a href="#p17">第 07 節・ResNet</a></li>
-        <li>判斷何時不該用深度學習：表格小資料先建基準，影像要外部驗證　<a href="#p18">第 08 節・選型</a>、<a href="#p19">第 09 節・醫學影像</a></li>
+        <li>手算前向傳播，說明激活函數與梯度下降各在做什麼　<a href="#p03">PART 02・手算</a>、<a href="#p04">PART 02・激活</a>、<a href="#p05">PART 02・梯度</a></li>
+        <li>依任務設定輸出層；從 Loss 曲線判斷過擬合並依順序處理　<a href="#p06">PART 03・輸出層</a>、<a href="#p10">PART 04・損失</a>、<a href="#p11">PART 04・過擬合</a></li>
+        <li>手算卷積並算輸出尺寸，說明 CNN 為什麼比全連接省參數　<a href="#p13">PART 05・卷積</a>、<a href="#p14">PART 05・池化</a></li>
+        <li>說明遷移學習與 Fine-tune，並依參數量與用途比較經典架構　<a href="#p15">PART 06・遷移</a>、<a href="#p16">PART 07・架構</a>、<a href="#p17">PART 07・ResNet</a></li>
+        <li>判斷何時不該用深度學習：表格小資料先建基準，影像要外部驗證　<a href="#p18">PART 08・選型</a>、<a href="#p19">PART 09・醫學影像</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M2-2 的 Logistic 迴歸與交叉驗證、M4 的梯度提升樹基準線。</span>
     </div>
     </details><details><summary>演算法實驗室 · 8 個實驗</summary>
     <div class="note labbox"><b>演算法實驗室：這個單元有 8 個實驗可以一步一步跑</b>（按「下一步」看每個中間數字，可改資料、匯出 CSV 到 AI Studio 對答案）<span class="sec">核心：<a href="../lab/exp.html?id=S4">S4 深度學習流程</a>、<a href="../lab/exp.html?id=F1">F1 神經網路：前向與反向傳播</a>、<a href="../lab/exp.html?id=F2">F2 優化器比較</a>、<a href="../lab/exp.html?id=F3">F3 CNN：卷積與池化</a></span><span class="sec adv">進階：<a href="../lab/exp.html?id=F4">F4 RNN 與 LSTM</a>、<a href="../lab/exp.html?id=F5">F5 Autoencoder</a>、<a href="../lab/exp.html?id=F6">F6 激活函數、BN 與 Dropout</a>、<a href="../lab/exp.html?id=F7">F7 殘差連接與遷移學習</a></span><span class="sec"><a href="../lab/">→ 看全部 86 個實驗</a></span></div>
-    </details></div><small>講義第 36 頁　橘框是輸入範圍，綠框是對應的輸出。<a href="#p13">到第 05 節逐格手算 →</a></small>
+    </details></div><small>講義第 36 頁　橘框是輸入範圍，綠框是對應的輸出。<a href="#p13">到 PART 05 逐格手算 →</a></small>
   </header>
 
   <section class="part" data-part-number="01" style="--chapter:#2c67b5" data-group="第 8 週・神經網路" id="p01" data-t="誰決定特徵">
@@ -137,9 +137,6 @@ nav.side .n{white-space:nowrap}
     <div class="wd"><div class="wh"><h3>One-Hot 距離 vs 嵌入距離</h3><span class="tag amber">互動</span></div><p class="hint">點兩個診斷碼比較距離。嵌入位置為示意（講義的例子是 16 維，由模型學出來；這裡畫成 2 維）。</p><div id="w-emb"></div></div>
     <div class="wd"><div class="wh"><h3>嵌入層真的學出來：24 個診斷碼自己分群</h3><span class="tag blue">3,000 次住院 × 24 個診斷碼</span></div><p class="hint">模型只看每個碼的病人「30 天再入院」與「住院超過 14 天」，在瀏覽器裡即時訓練 2 維嵌入。顏色（器官系統）是事後上的，模型不知道。</p><div id="w-embreal"></div></div>
     <div class="wd"><div class="wh"><h3>表格資料上，深度學習什麼時候真的有機會</h3><span class="tag blue">講義第 26 頁</span></div><div id="w-tabdl"></div></div>
-    <!--lab-sec-->
-    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=F6">F6 激活函數、BN 與 Dropout</a></p>
-    <!--/lab-sec-->
   </section>
 
   <section class="part" data-part-number="04" style="--chapter:#bf541d" data-group="第 8 週・訓練與驗證" id="p09" data-t="Epoch、Batch、Iteration">
@@ -175,6 +172,9 @@ nav.side .n{white-space:nowrap}
       <div><b>⑤ 增加資料</b>多收資料或做資料增強，最有效也最貴。胸部 X 光不要左右翻轉</div>
       <div><b>⑥ 批次正規化 BN</b>把每層輸出調成相近的尺度，主要讓訓練變穩</div>
     </div>
+    <!--lab-sec-->
+    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=F6">F6 激活函數、BN 與 Dropout</a></p>
+    <!--/lab-sec-->
   </section>
 
   <section class="part" data-part-number="04" style="--chapter:#bf541d" id="p12" data-t="H2O 與 AI Studio">
@@ -234,7 +234,7 @@ nav.side .n{white-space:nowrap}
     <div class="wd"><div class="wh"><h3>四大架構家族、選用對照與自編碼器</h3><span class="tag blue">講義第 55–57 頁</span></div><div id="w-families"></div></div>
     <div class="wd" data-motion="off"><div class="wh"><h3>自編碼器：重建誤差抓出「沒見過」的樣態</h3><span class="tag blue">講義第 57 頁</span><span class="tag amber">動畫</span></div><p class="hint">正常病人重建得很像；有異常峰值的病人重建不出來，誤差超過門檻。</p><div id="w-ae"></div></div>
     <!--lab-sec-->
-    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=F5">F5 Autoencoder</a></p>
+    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=F7">F7 殘差連接與遷移學習</a>、<a href="../lab/exp.html?id=F4">F4 RNN 與 LSTM</a>、<a href="../lab/exp.html?id=F5">F5 Autoencoder</a></p>
     <!--/lab-sec-->
   </section>
 
@@ -244,7 +244,7 @@ nav.side .n{white-space:nowrap}
     <p class="ask">只有幾千筆表格資料時，先用哪些模型建立比較基準？</p>
     <p class="one">深度學習是處理影像、語音、長文本的專門工具，不是全面升級版。在表格上輸給 XGBoost，往往不是調參不夠好，而是工具和資料不合。</p>
     <div class="wd"><div class="wh"><h3>四道關卡</h3><span class="tag amber">核心互動</span></div><div id="w-gate"></div></div>
-    <div class="wd"><div class="wh"><h3>同一個問題，該用什麼工具</h3><span class="tag amber">練習</span></div><div id="w-cases"></div></div>
+    <div class="wd"><div class="wh"><h3>不同任務，各該用什麼工具</h3><span class="tag amber">練習</span></div><div id="w-cases"></div></div>
   </section>
 
   <section class="part" data-part-number="09" style="--chapter:#6b49a8" id="p19" data-t="醫學影像的挑戰">
@@ -273,7 +273,15 @@ nav.side .n{white-space:nowrap}
     <div class="ph noart"><span class="num">實作</span><div><h2>AI Studio 實作與作業二</h2><div class="en">HANDS-ON LABS · WIRING &amp; BENCHMARKS · ASSIGNMENT 2（15%）</div></div></div>
     <p><a href="../rmp.html?m=M5" class="btn">查詢 M5 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="./M5_AI_Studio.zip" download>下載 M5 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M5_Data.zip">下載 M5 實作資料（ZIP）</a></p>
-    <p> 含流程、驗算程式與說明。請解壓兩個 ZIP，設定影像路徑。使用預訓練模型時，請另備權重。</p>
+    <div class="note"><b>檔案怎麼放</b>
+      <ul style="margin:6px 0 0;padding-left:18px;overflow-wrap:anywhere">
+        <li>範例 ZIP：17 個流程各有一個資料夾，裡面已附該流程要讀的資料。Iris 多半用 AI Studio 內建的 Samples。先看 M5_實作與驗算.md，裡面寫了每個流程對應講義第幾頁。</li>
+        <li>資料 ZIP：作業二任務一的 pima-indians-diabetes.csv（最後一欄 Outcome 是標籤，C1＝有糖尿病）、驗算程式 verify_pima.py，以及 MNIST_2027 影像。</li>
+        <li>MNIST_2027 就是作業二的 MNIST mini，共 600 張：train 480 張、test 120 張，底下各有 0–9 十個子資料夾。</li>
+        <li>tiny_train（20 張）、tiny_test（10 張）給 M5_08 用；four_train（192 張）、four_test（48 張）只有數字 0–3，給 M5_16 用。這兩組都從前面 600 張抽出來，準確率不能放在一起比。</li>
+        <li>影像流程若找不到路徑，在兩個讀取影像的算子分別重選訓練與測試資料夾。</li>
+        <li>M5_08 要用 VGG16 的 ImageNet 權重，請先確認環境裡能載入。</li>
+      </ul></div>
     <p class="ai" style="margin:-2px 0 8px">大綱 25　·　M5 講義 第 33、44、54、71、76–80 頁（實作、接線實證與作業二）</p>
     <p class="ask">固定分層五折的切法，比較基準模型和五組網路。網路變大時，驗證表現也變好了嗎？</p>
     <p class="one">作業二：深度學習分類器設計。W8 發布、W12 繳交。任務一占 40%、任務二 35%、任務三 25%。不得使用任何真實醫療影像或病歷資料。</p>
@@ -297,11 +305,11 @@ nav.side .n{white-space:nowrap}
 <script src="../assets/motion.js?v=95dd418440"></script>
 <script src="../assets/case.js?v=add8255ff8"></script>
 <script src="../assets/ml.js?v=2933267844"></script>
-<script src="m5a.js?v=3ad7e8a6e9"></script>
-<script src="m5b.js?v=1b6ff1f23f"></script>
-<script src="m5c.js?v=bde71495e2"></script>
+<script src="m5a.js?v=d7e1ae461b"></script>
+<script src="m5b.js?v=249995f7e9"></script>
+<script src="m5c.js?v=b13099e5e6"></script>
 <script src="m5case.js?v=d25ef72001"></script>
-<script src="m5e.js?v=8393a8cb1b"></script>
+<script src="m5e.js?v=6277795b15"></script>
 <script src="m5g.js?v=81daff898e"></script>
 <script src="m5h.js?v=1203860a67"></script>
 <script src="m5i.js?v=331de954f5"></script>

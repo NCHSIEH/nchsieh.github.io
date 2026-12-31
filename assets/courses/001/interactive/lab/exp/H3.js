@@ -197,7 +197,7 @@
     aistudio: {
       operators: ['Execute Python'],
       params: [['mask', p => String(p.mask)], ['heads', p => p.heads]],
-      note: 'AI Studio 無原生 Self-Attention 運算子；可對照 M7 第 05 節互動圖解。',
+      note: 'AI Studio 無原生 Self-Attention 運算子；可對照 M7 PART 03 互動圖解。',
       expect: (steps, rows, p) => {
         const R = runSA(rows, p);
         const curH = R.useH1 ? R.h1 : R.h0;

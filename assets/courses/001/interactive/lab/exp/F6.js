@@ -89,7 +89,7 @@
 
   LAB.register({
     id: 'F6', group: 'F', title: '激活函數、BN 與 Dropout',
-    module: { name: 'M5 PART 03', url: '../m5/#p08' },
+    module: { name: 'M5 PART 04', url: '../m5/#p11' },
     goal: '看懂深度神經網路三大核心組件：ReLU / Leaky ReLU 如何減緩梯度衰減、Batch Normalization 如何用批次統計量調整尺度，以及 Inverted Dropout 如何隨機遮罩神經元防止過擬合。',
     data: {
       name: 'clinic_regnn',

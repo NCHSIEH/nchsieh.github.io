@@ -160,9 +160,6 @@
     <p class="one">沒有永遠的冠軍，只有適不適合你的場域。實務流程：Logistic 建基準 → 樹看結構 → 森林／提升拚效能 → 依可解釋性需求決定部署。</p>
     <div class="wd"><div class="wh"><h3>你的情況適合誰？</h3><span class="tag amber">互動</span></div><p class="hint">勾選你的需求，看哪些模型同時符合。</p><div id="w-pick"></div></div>
     <div class="wd"><div class="wh"><h3>四個模型同場比較</h3><span class="tag blue">2,000 次出院資料集</span></div><p class="hint">勾選模型，瀏覽器會用同一份訓練集真的訓練一次，再在同一份測試集上比 ROC、AUC 與實務指標。</p><div id="w-arena"></div></div>
-    <!--lab-sec-->
-    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B10">B10 支持向量機 SVM</a></p>
-    <!--/lab-sec-->
     <div class="wd"><div class="wh"><h3>四種模型，四種邊界：同一份資料並排看</h3><span class="tag blue">講義第 70–71 頁・瀏覽器即時訓練</span></div><p class="hint">同一份資料分別用 Logistic、決策樹、k-NN、隨機森林訓練，比較底色的判定區域與訓練／測試準確率。</p><div id="w-bound4"></div></div>
   </section>
   <section class="part" data-part-number="10" style="--chapter:#0e7a84" id="practice" data-t="AI Studio 實作">
@@ -194,7 +191,7 @@
     <p class="one">它假設特徵彼此獨立——明知是錯的。但這個假設讓它快得離譜，而且只要「哪一類分數較高」的排序對了就夠用。</p>
     <div class="wd"><div class="wh"><h3>手算：發燒＋咳嗽，是流感嗎？</h3><span class="tag amber">互動</span></div><p class="hint">調整先驗與條件機率，看後驗怎麼變；試試把先驗調高到 30%。</p><div id="w-nb"></div></div>
     <!--lab-sec-->
-    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B5">B5 Naive Bayes</a>、<a href="../lab/exp.html?id=B17">B17 高斯貝氏與線性判別 LDA</a></p>
+    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B5">B5 Naive Bayes</a>、<a href="../lab/exp.html?id=B17">B17 高斯貝氏與線性判別 LDA</a>、<a href="../lab/exp.html?id=B10">B10 支持向量機 SVM</a></p>
     <!--/lab-sec-->
     <div class="wd"><div class="wh"><h3>其他分類器速覽</h3></div><div id="w-others"></div></div>
     <div class="wd" data-motion="off"><div class="wh"><h3>SVM：在所有分得開的直線裡，找間隔最寬的那條</h3><span class="tag blue">講義第 95 頁</span><span class="tag amber">動畫</span></div><p class="hint">按播放讓直線旋轉一圈，右圖記錄每個方向能撐出的間隔寬度，最寬的就是 SVM 的答案。</p><div id="w-svm"></div></div>

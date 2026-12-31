@@ -46,12 +46,12 @@
     { id: 'B4', group: 'B', title: 'k-NN：找最像的 K 位病人投票', brief: '算距離、排序、取前 K 名、投票，四個動作看完。', module: m('M2-2 PART 11', '../m2-2/#p03'), status: 'live' },
     { id: 'B5', group: 'B', title: 'Naive Bayes', brief: '先驗機率、條件機率、Laplace 平滑，最後連乘比大小。', module: m('M2-2 PART 12', '../m2-2/#p05'), status: 'live' },
     { id: 'B6', group: 'B', title: '決策樹', brief: '每個節點列出所有候選切點的不純度，樹一層層長出來。', module: m('M2-2 PART 08', '../m2-2/#p11'), status: 'live' },
-    { id: 'B10', group: 'B', title: '支持向量機 SVM', brief: '找出間隔最寬的那條線，誰是支持向量。', module: m('M2-2 PART 09', '../m2-2/#p13'), status: 'live' },
+    { id: 'B10', group: 'B', title: '支持向量機 SVM', brief: '找出間隔最寬的那條線，誰是支持向量。', module: m('M2-2 PART 12', '../m2-2/#p05'), status: 'live' },
     { id: 'B7', group: 'B', title: '隨機森林', brief: '重複抽樣、隨機挑特徵、多棵樹投票，以及袋外誤差。', module: m('M2-2 PART 14', '../m2-2/#p12'), status: 'live' },
     { id: 'B13', group: 'B', title: '交叉驗證與網格搜尋', brief: '輪流以 K 折當驗證集，掃描超參數網格熱圖挑出最佳組合。', module: m('M2-2 PART 13', '../m2-2/#p10'), status: 'live' },
     { id: 'B8', group: 'B', title: 'AdaBoost', brief: '答錯的樣本權重變大，下一棵樹專心處理它們。', module: m('M4 PART 02', '../m4/#p05'), status: 'live', tier: 'adv' },
     { id: 'B9', group: 'B', title: '梯度提升 GBDT', brief: '每棵新樹都去擬合上一輪剩下的殘差。', module: m('M4 PART 02', '../m4/#p06'), status: 'live', tier: 'adv' },
-    { id: 'B12', group: 'B', title: 'Voting 與 Stacking 集成', brief: '結合 Logistic、決策樹與 k-NN，比較投票與 Meta-Learner 堆疊。', module: m('M4 PART 02', '../m4/#p04'), status: 'live', tier: 'adv' },
+    { id: 'B12', group: 'B', title: 'Voting 與 Stacking 集成', brief: '結合 Logistic、決策樹與 k-NN，比較投票與 Meta-Learner 堆疊。', module: m('M4 PART 02', '../m4/#p07'), status: 'live', tier: 'adv' },
     { id: 'B14', group: 'B', title: '迴歸決策樹', brief: '以誤差平方和 SSE 下降量挑切點，葉節點輸出平均值階梯線。', module: m('M2-2 PART 08', '../m2-2/#p11'), status: 'live', tier: 'adv' },
     { id: 'B15', group: 'B', title: 'Rule Induction 規則歸納', brief: '透過循序覆蓋學出條列式 IF–THEN 臨床規則清單。', module: m('M2-2 PART 08', '../m2-2/#p11'), status: 'live', tier: 'adv' },
     { id: 'B16', group: 'B', title: 'ROC 與 PR 曲線', brief: '門檻由 1 降到 0 描繪 TPR/FPR 與 Precision–Recall 曲線及 AUC。', module: m('M2-2 PART 06', '../m2-2/#p08'), status: 'live', tier: 'adv' },
@@ -82,7 +82,7 @@
     { id: 'E2', group: 'E', title: '文本分類：詞袋 Naive Bayes', brief: '一句護理紀錄，逐詞乘上機率判斷類別。', module: m('M6 PART 05', '../m6/#p09'), status: 'live' },
     { id: 'E3', group: 'E', title: 'Word2Vec', brief: '滑動視窗產生詞對，詞向量一步步靠近它的鄰居。', module: m('M6 PART 10', '../m6/#p20'), status: 'live', tier: 'adv' },
     { id: 'E4', group: 'E', title: '主題模型 LDA', brief: '每個詞反覆重抽主題，主題慢慢成形。', module: m('M6 PART 06', '../m6/#p11'), status: 'live', tier: 'adv' },
-    { id: 'E5', group: 'E', title: 'N-gram 詞組與 BM25 檢索', brief: '建立相鄰雙連詞 Bigram 保留詞序，並用 BM25 詞頻飽和與長度正規化比較 TF-IDF。', module: m('M6 PART 04', '../m6/#p05'), status: 'live', tier: 'adv' },
+    { id: 'E5', group: 'E', title: 'N-gram 詞組與 BM25 檢索', brief: '建立相鄰雙連詞 Bigram 保留詞序，並用 BM25 詞頻飽和與長度正規化比較 TF-IDF。', module: m('M6 PART 04', '../m6/#p07'), status: 'live', tier: 'adv' },
     { id: 'E6', group: 'E', title: '臨床實體 NER 與否定偵測', brief: '以 BIO 序列標註抽取症狀／藥物／劑量，搭配 NegEx 否定視窗消除「否認胸痛」誤報。', module: m('M6 PART 07', '../m6/#p13'), status: 'live', tier: 'adv' },
 
     { id: 'F1', group: 'F', title: '神經網路：前向與反向傳播', brief: '2-2-1 網路，每個權重的梯度怎麼算、怎麼更新。', module: m('M5 PART 02', '../m5/#p03'), status: 'live' },
@@ -90,12 +90,12 @@
     { id: 'F3', group: 'F', title: 'CNN：卷積與池化', brief: '卷積核一格一格滑過影像，再經 ReLU 與池化。', module: m('M5 PART 05', '../m5/#p13'), status: 'live' },
     { id: 'F4', group: 'F', title: 'RNN 與 LSTM', brief: '沿時間展開，遺忘閘、輸入閘、輸出閘各算出什麼。', module: m('M5 深度學習', '../m5/'), status: 'live', tier: 'adv' },
     { id: 'F5', group: 'F', title: 'Autoencoder', brief: '壓縮再還原，用重建誤差篩選待覆核樣本。', module: m('M5 PART 07', '../m5/#p17'), status: 'live', tier: 'adv' },
-    { id: 'F6', group: 'F', title: '激活函數、BN 與 Dropout', brief: '對比 Sigmoid 梯度消失與 ReLU，透視 BatchNorm 穩定分布與 Inverted Dropout 抗過擬合。', module: m('M5 PART 03', '../m5/#p08'), status: 'live', tier: 'adv' },
-    { id: 'F7', group: 'F', title: '殘差連接與遷移學習', brief: '透視 ResNet 捷徑 y=F(x)+x 打通深層梯度，並對照小樣本醫療資料的 Scratch、凍結骨幹與微調策略。', module: m('M5 深度架構與遷移', '../m5/#p17'), status: 'live', tier: 'adv' },
+    { id: 'F6', group: 'F', title: '激活函數、BN 與 Dropout', brief: '對比 Sigmoid 梯度消失與 ReLU，透視 BatchNorm 穩定分布與 Inverted Dropout 抗過擬合。', module: m('M5 PART 04', '../m5/#p11'), status: 'live', tier: 'adv' },
+    { id: 'F7', group: 'F', title: '殘差連接與遷移學習', brief: '透視 ResNet 捷徑 y=F(x)+x 打通深層梯度，並對照小樣本醫療資料的 Scratch、凍結骨幹與微調策略。', module: m('M5 PART 07', '../m5/#p17'), status: 'live', tier: 'adv' },
 
     { id: 'G1', group: 'G', title: '指數平滑', brief: '簡單、Holt、Holt-Winters 逐期更新水準、趨勢與季節。', module: m('M4 PART 06', '../m4/#p15'), status: 'live' },
     { id: 'G2', group: 'G', title: 'ARIMA', brief: '差分、自相關，到用過去幾期預測下一期。', module: m('M4 PART 06', '../m4/#p15'), status: 'live' },
-    { id: 'G3', group: 'G', title: '滑動視窗驗證', brief: '依時間軸滾動訓練與前瞻驗證，杜絕未來資料洩漏。', module: m('M4 PART 06', '../m4/#p15'), status: 'live', tier: 'adv' },
+    { id: 'G3', group: 'G', title: '滑動視窗驗證', brief: '依時間軸滾動訓練與前瞻驗證，杜絕未來資料洩漏。', module: m('M4 PART 06', '../m4/#p14'), status: 'live', tier: 'adv' },
     { id: 'G4', group: 'G', title: '季節分解 STL 與滯後特徵工程', brief: '將序列拆解為趨勢、季節與殘差異常，並用 Windowing 轉成 Lag 表格交給迴歸預測。', module: m('M4 PART 06', '../m4/#p15'), status: 'live', tier: 'adv' },
 
     { id: 'H1', group: 'H', title: 'BPE 斷詞', brief: '最常相鄰的兩個符號合併成一個，詞表就這樣長出來。', module: m('M7 PART 02', '../m7/#p04'), status: 'live' },
@@ -109,7 +109,7 @@
     { id: 'H9', group: 'H', title: 'KV 快取、Rerank 與偏好對齊', brief: '解析 KV Cache 內積次數、Cross-Encoder 二階段精排與 DPO 臨床偏好對齊。', module: m('M7 PART 06', '../m7/#p09'), status: 'live', tier: 'adv' },
 
     { id: 'I1', group: 'I', title: 'SHAP 與排列重要度', brief: '三個特徵的所有加入順序，精確算出每個特徵的貢獻。', module: m('M9 PART 03', '../m9/#p12'), status: 'live' },
-    { id: 'I2', group: 'I', title: 'LIME、PDP 與反事實解釋', brief: '局部微擾線性代理模型、部分依賴曲線，以及沿固定路徑比較模型分數的反事實試算。', module: m('M9 PART 03', '../m9/#p12'), status: 'live', tier: 'adv' },
+    { id: 'I2', group: 'I', title: 'LIME、PDP 與反事實解釋', brief: '局部微擾線性代理模型、部分依賴曲線，以及沿固定路徑比較模型分數的反事實試算。', module: m('M9 PART 03', '../m9/#p11'), status: 'live', tier: 'adv' },
     { id: 'J1', group: 'J', title: 'Q-learning', brief: '病房送藥路線：走一步、拿獎勵、更新 Q 表。', module: m('延伸參考', ''), status: 'live', tier: 'adv' },
     { id: 'J2', group: 'J', title: '多臂老虎機：UCB 與適應性試驗', brief: '在臨床適應性試驗中比較 ε-Greedy 與 UCB 信賴上界，平衡探索與利用並降低病患遺憾。', module: m('延伸參考', ''), status: 'live', tier: 'adv' }
   ];

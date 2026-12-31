@@ -146,7 +146,7 @@
 
   LAB.register({
     id: 'F7', group: 'F', title: '殘差連接與遷移學習',
-    module: { name: 'M5 深度架構與遷移', url: '../m5/#p13' },
+    module: { name: 'M5 PART 07', url: '../m5/#p17' },
     goal: '看懂 ResNet 殘差捷徑 y = F(x) + x 如何靠恆等路徑「+1」打通深層反向梯度，以及在醫療小樣本下如何透過遷移學習（凍結骨幹／小學習率微調）超越從零訓練。',
     data: {
       name: 'clinic_resnet',

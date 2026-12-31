@@ -117,7 +117,7 @@
 
   LAB.register({
     id: 'B12', group: 'B', title: 'Voting 與 Stacking 集成',
-    module: { name: 'M4 PART 02', url: '../m4/#p04' },
+    module: { name: 'M4 PART 02', url: '../m4/#p07' },
     goal: '結合 Logistic 迴歸、決策樹與 k-NN 三種不同原理的模型，比較多數決 Voting 與再用第二層 Meta-Learner 學習權重的 Stacking 集成效果。',
     data: {
       name: 'clinic_ensemble',

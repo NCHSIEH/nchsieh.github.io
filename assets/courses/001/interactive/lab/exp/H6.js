@@ -101,7 +101,7 @@
   LAB.register({
     id: 'H6', group: 'H', title: 'RAG 檢索',
     module: { name: 'M8 PART 05', url: '../m8/#p07' },
-    goal: '看懂 RAG 知識庫如何先切塊，再用關鍵字 BM25、向量相似度或 RRF 混合檢索挑出前 K 段，組裝提示詞。前 K 名可能缺少答案，請逐段核對證據，再與 M8 第 08 節的 40 題比較。',
+    goal: '看懂 RAG 知識庫如何先切塊，再用關鍵字 BM25、向量相似度或 RRF 混合檢索挑出前 K 段，組裝提示詞。前 K 名可能缺少答案，請逐段核對證據，再與 M8 PART 05 的 40 題比較。',
     data: {
       name: 'rag_ltc',
       scenario: '長照 3.0 衛教短文：對問題「請外籍看護可以申請居家照顧或輔具嗎？」做檢索（以 TF-IDF 代替嵌入模型）',
@@ -256,7 +256,7 @@
     aistudio: {
       operators: ['Execute Python'],
       params: [['chunk', p => p.chunk], ['top_k', p => String(p.top_k)], ['method', p => p.method]],
-      note: '可對照 M8 第 07 節與 Dify 知識庫的混合檢索、Top K 設定。',
+      note: '可對照 M8 PART 05 與 Dify 知識庫的混合檢索、Top K 設定。',
       expect: (steps, rows, p) => {
         const R = runRAG(rows, p);
         return ['取回段落：' + R.topOrder.map(x => 'C' + (x.i + 1)).join(', ')];

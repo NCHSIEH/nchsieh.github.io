@@ -214,7 +214,7 @@
     aistudio: {
       operators: ['Execute Python'],
       params: [['d_model', '4'], ['dim_feedforward', '8']],
-      note: 'AI Studio 無原生 Transformer 層運算子；可對照 M7 第 06 節互動圖解。',
+      note: 'AI Studio 無原生 Transformer 層運算子；可對照 M7 PART 03 互動圖解。',
       expect: (steps, rows, p) => {
         const R = runBlock(rows, p);
         return ['輸出形狀 6×4，詞「' + R.tokens[R.qi] + '」首維 = ' + f(R.Out[R.qi][0], 3)];

@@ -108,7 +108,7 @@
 
   LAB.register({
     id: 'E5', group: 'E', title: 'N-gram 詞組與 BM25 檢索',
-    module: { name: 'M6 PART 04', url: '../m6/#p05' },
+    module: { name: 'M6 PART 04', url: '../m6/#p07' },
     goal: '看懂 Unigram 單詞袋為何會遺失詞序搭配，學會建立 Bigram 雙連詞特徵，並理解現代搜尋引擎核心 BM25 如何透過「詞頻飽和 k₁」與「文件長度懲罰 b」超越傳統 TF-IDF。',
     data: {
       name: 'notes_bm25',

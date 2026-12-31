@@ -236,7 +236,7 @@
     aistudio: {
       operators: ['Execute Python'],
       params: [['merges', p => String(p.merges)]],
-      note: 'AI Studio 無原生 BPE 斷詞運算子；可對照 M7 第 04 節的 Token 與成本試算。',
+      note: 'AI Studio 無原生 BPE 斷詞運算子；可對照 M7 PART 02 的 Token 與成本試算。',
       expect: (steps, rows, p) => {
         const R = runBPE(rows, p);
         return ['詞表大小 = ' + R.finalVocab.length + '，newest 切分：' + R.newWordSyms.join(' ')];

@@ -68,7 +68,7 @@ section.part>.ph h2{text-wrap:balance}
   <section class="part" style="--chapter:#2c67b5" data-group="認識與安裝" id="p01" data-t="n8n 是什麼">
     <div class="ph"><div class="art" style="background-image:url(img/part01.webp)" aria-hidden="true"></div><span class="num">01</span><div><h2>n8n 是什麼：六個核心概念</h2><div class="en">NODE · WORKFLOW · TRIGGER · CREDENTIAL · EXECUTION · EXPRESSION</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 4–8 頁（PART 01）</p>
-    <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p19">工具全景與 n8n／Dify 選型見 M8 第 19 節 →</a></div>
+    <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p19">工具全景與 n8n／Dify 選型見 M8 PART 10 →</a></div>
     <p class="one">用「畫流程圖」的方式做自動化：把不同服務接在一起，中間可以加判斷，也可以放一個 AI Agent。共同骨架：Trigger（什麼時候）→ 抓資料或接收事件 → 判斷／處理 → 輸出或通知。</p>
     <div class="concept">
       <div><b>n8n 是</b>開源可自架（fair-code）；400＋內建節點；原生支援 AI Agent；邏輯太複雜時有 Code 節點救援</div>
@@ -120,7 +120,7 @@ section.part>.ph h2{text-wrap:balance}
   <section class="part" style="--chapter:#6b49a8" data-group="AI Agent" id="p07" data-t="AI Agent 節點">
     <div class="ph"><div class="art" style="background-image:url(img/part06.webp)" aria-hidden="true"></div><span class="num">07</span><div><h2>AI Agent 節點：root node＋三種 sub node</h2><div class="en">CHAT MODEL · MEMORY · TOOLS</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義（n8n 補充教材）：第 41–47 頁（PART 06）</p>
-    <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p14">Agent 思考迴圈與 Chain／Agent 選型見 M8 第 14 節 →</a></div>
+    <div style="font-size:13px;margin:-4px 0 6px"><a href="../m8/#p14">Agent 思考迴圈與 Chain／Agent 選型見 M8 PART 07 →</a></div>
     <p class="one">AI Agent 一定要接 Chat Model；n8n 官方文件也要求至少接一個 Tool，Memory 選填。1.82 版起 AI Agent 統一為 Tools Agent——看到教學要你「選擇 Agent Type」，那是舊版教學。能用 Basic LLM Chain 說清楚的任務，用 Chain 更穩定。</p>
     <div class="wd"><div class="wh"><h3>把插槽接起來</h3><span class="tag amber">核心互動</span></div><div id="w-agent"></div></div>
     <div class="wd" data-main data-motion="off"><div class="wh"><h3>AI Agent 的思考迴圈：資訊不夠就再呼叫一次工具</h3><span class="tag blue">講義第 47 頁</span><span class="tag amber">動畫</span></div><p class="hint">切換「工具一直失敗」，看迴圈怎麼撞到上限。</p><div id="w-agentloop"></div></div>

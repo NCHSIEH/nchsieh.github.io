@@ -160,7 +160,7 @@
     aistudio: {
       operators: ['Execute Python'],
       params: [['d_model', '4']],
-      note: 'AI Studio 無原生位置編碼運算子；可對照 M7 第 07 節講義。',
+      note: 'AI Studio 無原生位置編碼運算子；可對照 M7 PART 04 講義。',
       expect: (steps, rows, p) => {
         const R = runPE(rows, p);
         return ['pos=1 位置編碼：(' + R.PE[1].map(v => f(v, 2)).join(', ') + ')'];

@@ -37,17 +37,17 @@ nav.side .n{white-space:nowrap}
     <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">手算例：AdaBoost 三輪、10 筆處方的 lift</span><span class="tag amber">隨堂 Lab：W8 上課前繳交（不另計分）</span><span class="tag gray">圖表為教學用模擬資料</span></div>
     <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
-        <li>診斷偏誤或變異，選對 Bagging、Boosting 或 Stacking　<a href="#p02">第 01 節・偏誤</a>、<a href="#p04">第 02 節・集成分類</a></li>
-        <li>說明 Stacking 為何要用折外（out-of-fold）預測，並評估集成犧牲了多少可解釋性　<a href="#p07">第 02 節・Stacking</a>、<a href="#p08">第 02 節・代價</a></li>
-        <li>依異常型態選偵測方法，並用每天能覆核的筆數設門檻　<a href="#p09">第 03 節・型態</a>、<a href="#p10">第 03 節・LOF</a>、<a href="#p11">第 03 節・評估</a></li>
-        <li>用 support、confidence、lift 判讀規則，辨認 lift 陷阱　<a href="#p12">第 05 節・指標</a>、<a href="#p13">第 05 節・應用</a></li>
-        <li>時間序列用 walk-forward 驗證並先贏過基準線；機率要檢查校準　<a href="#p14">第 06 節・切分</a>、<a href="#p16">第 04 節・校準</a></li>
+        <li>診斷偏誤或變異，選對 Bagging、Boosting 或 Stacking　<a href="#p02">PART 01・偏誤</a>、<a href="#p04">PART 02・集成分類</a></li>
+        <li>說明 Stacking 為何要用折外（out-of-fold）預測，並評估集成犧牲了多少可解釋性　<a href="#p07">PART 02・Stacking</a>、<a href="#p08">PART 02・代價</a></li>
+        <li>依異常型態選偵測方法，並用每天能覆核的筆數設門檻　<a href="#p09">PART 03・型態</a>、<a href="#p10">PART 03・LOF</a>、<a href="#p11">PART 03・評估</a></li>
+        <li>用 support、confidence、lift 判讀規則，辨認 lift 陷阱　<a href="#p12">PART 05・指標</a>、<a href="#p13">PART 05・應用</a></li>
+        <li>時間序列用 walk-forward 驗證並先贏過基準線；機率要檢查校準　<a href="#p14">PART 06・切分</a>、<a href="#p16">PART 04・校準</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：M2-2 的混淆矩陣與交叉驗證、M1 的資料洩漏。</span>
     </div>
     </details><details><summary>演算法實驗室 · 16 個實驗</summary>
     <div class="note labbox"><b>演算法實驗室：這個單元有 16 個實驗可以一步一步跑</b>（按「下一步」看每個中間數字，可改資料、匯出 CSV 到 AI Studio 對答案）<span class="sec">核心：<a href="../lab/exp.html?id=S6">S6 時間序列預測流程</a>、<a href="../lab/exp.html?id=D1">D1 Apriori</a>、<a href="../lab/exp.html?id=D2">D2 FP-Growth</a>、<a href="../lab/exp.html?id=G1">G1 指數平滑</a>、<a href="../lab/exp.html?id=G2">G2 ARIMA</a></span><span class="sec adv">進階：<a href="../lab/exp.html?id=S7">S7 關聯與序列探勘流程</a>、<a href="../lab/exp.html?id=B8">B8 AdaBoost</a>、<a href="../lab/exp.html?id=B9">B9 梯度提升 GBDT</a>、<a href="../lab/exp.html?id=B12">B12 Voting 與 Stacking 集成</a>、<a href="../lab/exp.html?id=C7">C7 LOF 局部離群因子</a>、<a href="../lab/exp.html?id=C8">C8 Isolation Forest</a>、<a href="../lab/exp.html?id=C12">C12 馬氏距離與橢圓異常偵測</a>、<a href="../lab/exp.html?id=D3">D3 序列樣式探勘 PrefixSpan</a>、<a href="../lab/exp.html?id=D4">D4 進階評估指標與負關聯</a>、<a href="../lab/exp.html?id=G3">G3 滑動視窗驗證</a>、<a href="../lab/exp.html?id=G4">G4 季節分解 STL 與滯後特徵工程</a></span><span class="sec"><a href="../lab/">→ 看全部 86 個實驗</a></span></div>
-    </details></div><small>每欄代表一題，橘色叉號表示答錯。<a href="#p03">進入第 01 節，自行安排錯題 →</a></small>
+    </details></div><small>每欄代表一題，橘色叉號表示答錯。<a href="#p03">進入 PART 01，自行安排錯題 →</a></small>
   </header>
 
   <section class="part" data-part-number="導讀" style="--chapter:#4a5b75" data-group="課堂必講・集成" id="p01" data-t="四大主題選用地圖">
@@ -89,9 +89,6 @@ nav.side .n{white-space:nowrap}
     <div class="wd"><div class="wh"><h3>把方法放進正確的家族</h3><span class="tag amber">練習</span></div><div id="w-tax"></div></div>
     <div class="wd" data-main data-motion="off"><div class="wh"><h3>Bootstrap：那 36.8% 是怎麼來的</h3><span class="tag amber">互動</span><span class="tag amber">動畫</span></div><p class="hint">抽一筆、放回去、再抽，共 n 次，看有多少筆從沒被抽到（袋外樣本 OOB）。預設是講義第 16 頁的那一次。</p><div id="w-boot"></div></div>
     <div class="wd" data-keep><div class="wh"><h3>單棵樹 vs Bagging vs 隨機森林：換十批資料</h3><span class="tag amber">核心互動</span></div><p class="hint">同一個母體抽十批訓練資料，各自訓練，在同一份測試集上評估。重點看「標準差」。</p><div id="w-bag"></div></div>
-    <!--lab-sec-->
-    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B12">B12 Voting 與 Stacking 集成</a></p>
-    <!--/lab-sec-->
   </section>
   <section class="part" data-part-number="02" style="--chapter:#6b49a8" id="p05" data-t="AdaBoost 手算">
     <div class="ph"><div class="art" style="background-image:url(img/part02.webp)" aria-hidden="true"></div><span class="num">02</span><div><h2>Boosting：AdaBoost 實際跑三輪</h2><div class="en">ADAPTIVE BOOSTING · 權重怎麼變</div></div></div>
@@ -125,6 +122,9 @@ nav.side .n{white-space:nowrap}
     <div class="wd"><div class="wh"><h3>硬投票 vs 軟投票：同一位病人，相反的結論</h3><span class="tag amber">互動</span></div><div id="w-vote"></div></div>
     <div class="wd" data-main><div class="wh"><h3>Stacking 的洩漏實驗</h3><span class="tag amber">核心互動</span></div><p class="hint">第一層：1-NN 與邏輯斯迴歸；第二層：邏輯斯迴歸。比較用「訓練時的預測」與「out-of-fold 預測」餵第二層。</p><div id="w-stack"></div></div>
     <div class="wd" data-motion="off"><div class="wh"><h3>Stacking 的 out-of-fold 預測怎麼做出來</h3><span class="tag blue">講義第 24 頁</span><span class="tag amber">動畫</span></div><p class="hint">5 摺輪流當考卷：每一格預測都來自沒看過那筆資料的模型。</p><div id="w-oof"></div></div>
+    <!--lab-sec-->
+    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=B12">B12 Voting 與 Stacking 集成</a></p>
+    <!--/lab-sec-->
   </section>
   <section class="part" data-part-number="02" style="--chapter:#6b49a8" id="p08" data-t="集成的代價">
     <div class="ph"><div class="art" style="background-image:url(img/part02.webp)" aria-hidden="true"></div><span class="num">02</span><div><h2>集成的代價：什麼時候不該用</h2><div class="en">WHEN NOT TO ENSEMBLE</div></div></div>
@@ -190,7 +190,7 @@ nav.side .n{white-space:nowrap}
     <p class="one">從課程範例 / ML (AI Studio) / M4. 進階監督式學習開啟流程。資料主要來自 Local Repository/data，WineData 來自 Samples。</p>
     <p><a href="../rmp.html?m=M4" class="btn">查詢 M4 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="./M4_AI_Studio.zip" download>下載 M4 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M4_Data.zip">下載 M4 實作資料（ZIP）</a></p>
-    <p>　含 7 個流程檔與資料對照表。請解壓兩個 ZIP，依對照表設定資料讀取位置。</p>
+    <p>　含 7 個流程檔。解壓後，每個流程各放在 AI-Studio-118/M4 下的同名資料夾，旁邊附 README。</p>
     <div class="wd"><div class="wh"><h3>四個實作</h3><span class="tag">可勾選進度</span></div><div id="w-labs"></div></div>
   </section>
   <section class="part" data-part-number="05" style="--chapter:#94680c" data-group="課後延伸・自學" id="p12" data-t="關聯規則三指標">
@@ -226,6 +226,9 @@ nav.side .n{white-space:nowrap}
     <p class="one">資料有時間順序、而且要預測未來時，就依時間切分，不要隨機切。訓練集裡如果有未來的資料，驗證分數會高得不真實。</p>
     <div class="wd"><div class="wh"><h3>同一份資料、兩種切法、兩個完全不同的分數</h3><span class="tag amber">核心互動</span></div><div id="w-split"></div></div>
     <div class="wd" data-motion="off"><div class="wh"><h3>Walk-forward 滾動驗證</h3><span class="tag amber">互動</span><span class="tag amber">動畫</span></div><div id="w-wf"></div></div>
+    <!--lab-sec-->
+    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=G3">G3 滑動視窗驗證</a></p>
+    <!--/lab-sec-->
   </section>
   <section class="part" data-part-number="06" style="--chapter:#2c7a4b" id="p15" data-t="滯後特徵與分解">
     <div class="ph"><div class="art" style="background-image:url(img/part06.webp)" aria-hidden="true"></div><span class="num">06</span><div><h2>滯後特徵與時間序列分解 <span class="tag gray" style="font-size:13px;vertical-align:middle">課後延伸</span></h2><div class="en">LAG FEATURES · DECOMPOSITION · BASELINES</div></div></div>
@@ -264,12 +267,12 @@ nav.side .n{white-space:nowrap}
 <script src="../assets/motion.js?v=95dd418440"></script>
 <script src="../assets/case.js?v=add8255ff8"></script>
 <script src="../assets/ml.js?v=2933267844"></script>
-<script src="m4a.js?v=d26b6d5d56"></script>
-<script src="m4b.js?v=db2ba1ce2c"></script>
+<script src="m4a.js?v=a9fdd933aa"></script>
+<script src="m4b.js?v=92e2005786"></script>
 <script src="m4c.js?v=48ceca6994"></script>
 <script src="m4case.js?v=c896b26d5f"></script>
-<script src="m4e.js?v=945fa0f585"></script>
-<script src="m4g.js?v=787fab6d2f"></script>
+<script src="m4e.js?v=8093e6a20e"></script>
+<script src="m4g.js?v=acdb137156"></script>
 <script src="m4h.js?v=bf20bf0e98"></script>
 <script src="m4i.js?v=f530ae0672"></script>
 <script src="../assets/course-nav.js?v=07c35d554f"></script>

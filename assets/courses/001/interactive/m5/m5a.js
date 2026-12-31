@@ -50,7 +50,7 @@
       ['輸入', ...(H ? ['隱藏層'] : []), '輸出'].forEach((t, i) => U.s('text', { x: xs[i], y: 212, 'text-anchor': 'middle', text: t, style: 'font-size:12px' }, sv));
       const a = accOf(m.f, T.X, T.y);
       out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 400), h('div', null, cap(net, 300), kpi(['隱藏神經元', String(H)], ['可學參數', String(m.nparam)], ['測試準確率', (a * 100).toFixed(1) + '%', a > .9 ? 'good' : a < .7 ? 'bad' : '']),
-        nt(H === 0 ? '0 個隱藏神經元＝邏輯斯迴歸：只能畫一條直線，圈形的資料怎麼畫都分不開。' : act === 'linear' ? '隱藏層用「線性」激活：疊再多層還是一條直線（見第 02 節）。' : H <= 2 ? `只有 ${H} 個隱藏神經元：每個神經元畫一條直線，組合起來能切出簡單的形狀，但還圈不住。` : `${H} 個隱藏神經元各自畫一條線，輸出層把它們組合成封閉的邊界——這就是「學出特徵的組合」。`, H === 0 || act === 'linear' ? 'warn' : '')))); }
+        nt(H === 0 ? '0 個隱藏神經元＝邏輯斯迴歸：只能畫一條直線，圈形的資料怎麼畫都分不開。' : act === 'linear' ? '隱藏層用「線性」激活：疊再多層還是一條直線（見 PART 02）。' : H <= 2 ? `只有 ${H} 個隱藏神經元：每個神經元畫一條直線，組合起來能切出簡單的形狀，但還圈不住。` : `${H} 個隱藏神經元各自畫一條線，輸出層把它們組合成封閉的邊界——這就是「學出特徵的組合」。`, H === 0 || act === 'linear' ? 'warn' : '')))); }
     ctl.append(row(slider('隱藏神經元數', 0, 16, 1, () => H, v => H = v, draw), lbl('激活'), seg([['relu', 'ReLU'], ['tanh', 'Tanh'], ['linear', '線性（無激活）']], () => act, v => act = v, draw)));
     $('#w-nn').append(ctl, out); draw();
   })();
@@ -71,7 +71,7 @@
     let n = 10; const ctl = h('div'), out = h('div');
     function draw() { out.innerHTML = ''; const Ls = Array.from({ length: n }, (_, i) => i + 1), b = h('div');
       lc(b, [{ pts: Ls.map(l => [l, Math.log10(.25 ** l)]), color: C.bad, w: 2.4, dots: true }, { pts: Ls.map(l => [l, 0]), color: C.accent, w: 2.4, dots: true }], { w: 460, h: 240, xmin: 1, xmax: n, ymin: Math.min(-1, Math.floor(Math.log10(.25 ** n))), ymax: .5, yfmt: t => '10^' + Math.round(t), xl: '往回傳了幾層', yl: '梯度剩下的比例', ml: 66, legend: [['Sigmoid（每層 ×0.25）', C.bad], ['ReLU（正區每層 ×1）', C.accent]], legW: 160 });
-      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi([`Sigmoid ${n} 層後`, (.25 ** n).toExponential(1), 'bad'], ['ReLU', '1']), nt(`Sigmoid 的導數最大只有 0.25。往回傳 ${n} 層，最好的情況也只剩 0.25^${n} ≈ ${(.25 ** n).toExponential(1)}——前面幾層幾乎學不動（梯度消失）。處方：隱藏層改用 ReLU、加捷徑（第 07 節的 ResNet）、批次正規化。反過來，一直乘大於 1 的數就是梯度爆炸，Loss 會變成 NaN；處理方法是梯度裁剪、降低學習率。`)))); }
+      out.append(h('div', { class: 'grid2', style: { alignItems: 'center' } }, cap(b, 480), h('div', null, kpi([`Sigmoid ${n} 層後`, (.25 ** n).toExponential(1), 'bad'], ['ReLU', '1']), nt(`Sigmoid 的導數最大只有 0.25。往回傳 ${n} 層，最好的情況也只剩 0.25^${n} ≈ ${(.25 ** n).toExponential(1)}——前面幾層幾乎學不動（梯度消失）。處方：隱藏層改用 ReLU、加捷徑（PART 07 的 ResNet）、批次正規化。反過來，一直乘大於 1 的數就是梯度爆炸，Loss 會變成 NaN；處理方法是梯度裁剪、降低學習率。`)))); }
     ctl.append(row(slider('層數', 2, 20, 1, () => n, v => n = v, draw)));
     $('#w-vanish').append(ctl, out); draw();
   })();
@@ -100,7 +100,7 @@
     ctl.append(row(seg([['multi', 'Softmax（多分類）'], ['multilabel', 'Sigmoid（多標籤）']], () => mode, v => mode = v, draw), ...NM.map((n, i) => slider(n + ' 的分數', -3, 4, .1, () => z[i], v => z[i] = v, draw, v => (+v).toFixed(1)))));
     $('#w-softmax').append(ctl, out); draw();
   })();
-  U.sorter('#w-out', [['會不會 30 天再入院', '1 個＋Sigmoid＋BCE', '二分類。'], ['五級檢傷分類', 'N 個＋Softmax＋CCE', '多分類：只能屬於一級，機率加總＝1。'], ['病人可能同時有的多個診斷', 'N 個＋Sigmoid＋BCE', '★ 多標籤：不是 Softmax。'], ['預測住院天數', '1 個＋不用激活＋MSE', '迴歸：輸出可以是任意實數。']], ['1 個＋Sigmoid＋BCE', 'N 個＋Softmax＋CCE', 'N 個＋Sigmoid＋BCE', '1 個＋不用激活＋MSE'], 'BCE＝Binary Cross-Entropy；CCE＝Categorical Cross-Entropy。');
+  U.sorter('#w-out', [['會不會 30 天再入院', '1 個＋Sigmoid＋BCE', '二分類。用 2 個神經元＋Softmax 也可以，範例 M5_05、M5_10 就是這樣設。'], ['五級檢傷分類', 'N 個＋Softmax＋CCE', '多分類：只能屬於一級，機率加總＝1。'], ['病人可能同時有的多個診斷', 'N 個＋Sigmoid＋BCE', '★ 多標籤：不是 Softmax。'], ['預測住院天數', '1 個＋不用激活＋MSE', '迴歸：輸出可以是任意實數。']], ['1 個＋Sigmoid＋BCE', 'N 個＋Softmax＋CCE', 'N 個＋Sigmoid＋BCE', '1 個＋不用激活＋MSE'], 'BCE＝Binary Cross-Entropy；CCE＝Categorical Cross-Entropy。');
 
   // ================= P07 標準化與初始化 =================
   (function () {
@@ -183,7 +183,7 @@
       ['重現與解讀', [['reproducible = false', '預設多核心同時更新，每次結果略有不同。交作業前勾選，並固定亂數種子。'], ['compute_variable_importances = false', '勾選後可看哪些欄位影響較大。']]],
       ['資料前處理', [['standardize = true', '自動把每個數值欄減平均、除標準差。保持勾選，前面就不必再接 Normalize。'], ['missing_values_handling = MeanImputation', '數值欄的缺值補平均數。合不合適，要先想清楚為什麼會缺（M1）。']]]];
     const open = new Set([0]); const out = h('div');
-    function draw() { out.innerHTML = ''; let k = 0; G.forEach(([g, items]) => { out.append(h('div', { style: { fontWeight: 700, margin: '8px 0 4px', color: 'var(--accent-ink)' } }, '【' + g + '】')); items.forEach(([p, d]) => { const id = k++; const it = h('div', { style: { border: '1px solid var(--line)', borderRadius: '8px', margin: '4px 0', background: '#fff', cursor: 'pointer' } }, h('div', { class: 'mono', style: { padding: '6px 10px', fontSize: '13.5px', fontWeight: 600 } }, (open.has(id) ? '▾ ' : '▸ ') + p), open.has(id) ? h('div', { style: { padding: '0 10px 8px 26px', fontSize: '14px', color: 'var(--muted)' } }, d) : ''); it.onclick = () => { open.has(id) ? open.delete(id) : open.add(id); draw(); }; out.append(it); }); });
+    function draw() { out.innerHTML = ''; let k = 0; G.forEach(([g, items]) => { out.append(h('div', { style: { fontWeight: 700, margin: '8px 0 4px', color: 'var(--accent-ink)' } }, g)); items.forEach(([p, d]) => { const id = k++; const it = h('div', { style: { border: '1px solid var(--line)', borderRadius: '8px', margin: '4px 0', background: '#fff', cursor: 'pointer' } }, h('div', { class: 'mono', style: { padding: '6px 10px', fontSize: '13.5px', fontWeight: 600 } }, (open.has(id) ? '▾ ' : '▸ ') + p), open.has(id) ? h('div', { style: { padding: '0 10px 8px 26px', fontSize: '14px', color: 'var(--muted)' } }, d) : ''); it.onclick = () => { open.has(id) ? open.delete(id) : open.add(id); draw(); }; out.append(it); }); });
       out.append(h('div', { class: 'tscroll', style: { marginTop: '10px' } }, h('table', { class: 'dt' }, h('tr', null, ['實作', '特點', '適合', '限制'].map(c => h('th', null, c))), [['Neural Net（內建）', '只有 Sigmoid 的多層網路', '認識基本原理', '沒有 Dropout；層數多時容易梯度消失'], ['Deep Learning（H2O）', '自動標準化與補缺值；CPU 就能跑', '表格資料、作業二任務一', '不支援卷積'], ['Deep Learning（DL4J）', '逐層堆疊、CNN、GPU', '影像、自訂架構（W9）', '要先安裝；標準化要自己接']].map(r => h('tr', null, r.map((v, j) => h('td', { style: { fontWeight: j ? 400 : 600 } }, v))))))); }
     $('#w-h2o').append(out); draw();
   })();

@@ -4,9 +4,9 @@
   const $ = U.$;
   CaseW($('#w-three'), { tabs: [
     { id: 'c', label: '三個觀念', cards: [
-      ['① 參數（要學的數字）差很多', 'Logistic（8 個特徵）只有 9 個參數；[50, 50] 的網路約 3,102 個；SimpleCNN 約 55 萬個；VGG16 有 1.38 億個。參數多、資料少時，網路容易把訓練資料背起來，換一批病人就失準，這叫過擬合。', '第 04 節會處理過擬合'],
-      ['② 病歷欄位：先用樹模型', '年齡、檢驗值這類欄位，本身就是好特徵。XGBoost、隨機森林訓練快，也常比中小型神經網路準。', '第 08 節'],
-      ['③ 影像與波形：用預訓練模型', '醫院手上常只有幾百到幾千張影像，不夠從零訓練。先載入別人用上百萬張影像訓練好的 CNN，再用自己的資料微調。', '第 06 節：遷移學習']],
+      ['① 參數（要學的數字）差很多', 'Logistic（8 個特徵）只有 9 個參數；[50, 50] 的網路約 3,102 個；SimpleCNN 約 55 萬個；VGG16 有 1.38 億個。參數多、資料少時，網路容易把訓練資料背起來，換一批病人就失準，這叫過擬合。', 'PART 04 會處理過擬合'],
+      ['② 病歷欄位：先用樹模型', '年齡、檢驗值這類欄位，本身就是好特徵。XGBoost、隨機森林訓練快，也常比中小型神經網路準。', 'PART 08'],
+      ['③ 影像與波形：用預訓練模型', '醫院手上常只有幾百到幾千張影像，不夠從零訓練。先載入別人用上百萬張影像訓練好的 CNN，再用自己的資料微調。', 'PART 06：遷移學習']],
       note: '病歷表格先跑樹模型（M4）；影像和波形再用預訓練的 CNN（M5）。' },
     { id: 'q', label: '判斷', quiz: [
       { t: '手上有 8,000 筆病歷欄位資料，要預測再入院。第一個基準應該是？', o: ['深度學習，因為比較新', '樹模型（如 XGBoost）'], a: 1, w: '表格資料上樹模型多半領先，訓練快，也比較容易說明。' },
@@ -84,7 +84,7 @@
     ['[6] Mei et al. Radiology: AI 2022（RadImageNet：135 萬張醫學影像預訓練）', 'https://doi.org/10.1148/ryai.210315']]);
   CaseLinks('w-evo', [
     ['[7] Dosovitskiy et al. ICLR 2021（Vision Transformer 原始論文）', 'https://arxiv.org/abs/2010.11929'],
-    ['[8] Google DeepMind 2025（MedGemma 開放醫療多模態視覺語言模型）', 'https://deepmind.google/models/gemma/medgemma/']]);
+    ['[8] Sellergren et al. 2025（MedGemma 技術報告）', 'https://arxiv.org/abs/2507.05201']]);
   CaseLinks('w-short', [
     ['[9] Zech et al. PLOS Medicine 2018（胸部 X 光肺炎 CNN 的跨院測試）', 'https://doi.org/10.1371/journal.pmed.1002683']]);
   CaseLinks('w-gate', [
@@ -150,8 +150,8 @@
     '隨機搜尋 9 次，在重要參數上試到 9 個不同的值（Bergstra & Bengio, 2012 [11]）。'
   ]);
   addNote('w-labs', '四條接線流程（講義第 76 頁）', [
-    'A 表格（H2O）：Retrieve → Set Role → Cross Validation → 折內 Replace Missing 與標準化 → Deep Learning，並和基準比較。',
-    'B 逐層設計（DL4J）：Nominal to Numerical → Normalize → DL4J Sequential → 雙擊進子流程疊 Dense、Dropout → Training UI 看 Loss 曲線並截圖。',
+    'A 表格（H2O）：Retrieve → Set Role → Cross Validation → 折內 Replace Missing 與標準化 → Deep Learning，並和基準比較。M5_01 是簡化版，只做 80/20 切分。',
+    'B 逐層設計（DL4J）：Nominal to Numerical → Normalize → DL4J Sequential → 雙擊進子流程疊 Dense、Dropout → history 輸出看訓練與驗證 Loss。範例沒有接 Normalize，要自己加；history 接法見 M5_03。',
     'C 影像 CNN：Read Image Meta Data → Pre-Process Images → DL4J (Tensor) → Group Models 綁住前處理與模型 → Apply Model (Generic)。',
     'D 微調與自動搜尋：載入預訓練模型 → Fine-Tune Model → Optimize Parameters → Store → Apply Model (Generic)。'
   ]);

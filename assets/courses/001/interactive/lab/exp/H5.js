@@ -225,7 +225,7 @@
         ['temperature', p => String(p.temperature)],
         ['top_p', p => String(p.top_p)]
       ],
-      note: '可對照 M7 第 09 節互動圖解與 Dify LLM 節點的 Temperature / Top P 參數設定。',
+      note: '可對照 M7 PART 06 互動圖解與 Dify LLM 節點的 Temperature / Top P 參數設定。',
       expect: (steps, rows, p) => {
         const R = runDecode(rows, p);
         return ['生成序列：' + R.seq.map(x => x.tok).join(' ')];
