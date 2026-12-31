@@ -222,14 +222,14 @@
   })();
   (function () {
     const G = [['自主規劃', 30, ['有一個「複雜情境」測試案例', 'Agent 能拆解模糊指令', 'Tracing 顯示多輪 Thought → Call Tool']], ['工具調用', 30, ['實際調用外部工具取得即時資訊', '工具描述寫得具體', '數字來自查表或工具計算，非 LLM 生成']], ['邏輯穩定', 20, ['每個工具節點都有失敗分支', '有 Fallback 且告知使用者', '設了最大迭代次數', '資訊不足時會反向提問']], ['解說完整', 20, ['Tracing 截圖完整', '說明 Prompt 中設了哪些限制', '說明遇到什麼報錯與如何解決', '有實作反思']]];
-    const MED = ['有免責標註', '有來源標註', '有人為確認節點', '高風險徵象有強制前置提示'];
+    const MED = ['有免責標註', '有來源標註', '有人為確認節點', '高風險徵象有強制前置提示', '附模型卡與三個測試個案'];
     const st = Store.get('m8:rubric', {}); const out = h('div');
     function draw() { out.innerHTML = ''; let tot = 0; const g = h('div', { class: 'grid2' });
       G.forEach(([n, w, items], gi) => { const done = items.filter((_, i) => st[gi + '-' + i]).length, sc = w * done / items.length; tot += sc;
         g.append(box(`${n}（${w}%）　${sc.toFixed(1)} 分`, h('div', null, items.map((t, i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[gi + '-' + i]; c.onchange = () => { st[gi + '-' + i] = c.checked; Store.set('m8:rubric', st); draw(); }; return h('label', { style: { display: 'block', fontSize: '14px', padding: '2px 0' } }, c, ' ' + t); })), { bd: done === items.length ? 'var(--good)' : 'var(--line)' })); });
       const md = MED.filter((_, i) => st['m' + i]).length;
-      out.append(g, box('醫療／教育場域必要項（不符即扣分）', h('div', null, MED.map((t, i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st['m' + i]; c.onchange = () => { st['m' + i] = c.checked; Store.set('m8:rubric', st); draw(); }; return h('label', { style: { display: 'inline-block', marginRight: '14px', fontSize: '14px' } }, c, ' ' + t); })), { bd: md === 4 ? 'var(--good)' : 'var(--bad)', st: { marginTop: '10px' } }),
-        kpi(['Demo 估分（滿分 100）', tot.toFixed(0), tot >= 80 ? 'good' : tot < 60 ? 'bad' : ''], ['換算學期成績（Demo＋報告 20%）', (tot * .2).toFixed(1) + ' / 20'], ['醫療必要項', `${md} / 4`, md === 4 ? 'good' : 'bad']),
+      out.append(g, box('醫療／教育場域必要項（不符即扣分）', h('div', null, MED.map((t, i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st['m' + i]; c.onchange = () => { st['m' + i] = c.checked; Store.set('m8:rubric', st); draw(); }; return h('label', { style: { display: 'inline-block', marginRight: '14px', fontSize: '14px' } }, c, ' ' + t); })), { bd: md === MED.length ? 'var(--good)' : 'var(--bad)', st: { marginTop: '10px' } }),
+        kpi(['Demo 估分（滿分 100）', tot.toFixed(0), tot >= 80 ? 'good' : tot < 60 ? 'bad' : ''], ['換算學期成績（Demo＋報告 20%）', (tot * .2).toFixed(1) + ' / 20'], ['醫療必要項', `${md} / ${MED.length}`, md === MED.length ? 'good' : 'bad']),
         nt('這只是依自我檢核的粗估，實際以老師評分為準。用 Agent 卻說不出「為何非用 Agent 不可」，「自主規劃」那 30% 會被扣。', 'warn')); }
     $('#w-rubric').append(out); draw();
   })();

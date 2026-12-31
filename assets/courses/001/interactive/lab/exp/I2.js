@@ -152,7 +152,7 @@
             { key: 'ft', label: '臨床因子' },
             { key: 'cur', label: '目前數值', num: true, digits: 1 },
             { key: 'cf', label: '反事實輸入', num: true, digits: 1 },
-            { key: 'act', label: '可執行建議' }
+            { key: 'act', label: '改了多少' }
           ] : [
             { key: 'id', label: '微擾#' },
             { key: 'd', label: '距離d', num: true, digits: 2 },
@@ -194,17 +194,17 @@
       const st = { showPDP: false, showCF: false };
       const add = (line, title, say, calc) => steps.push({ line, title, say, calc: calc || [], views: views(st), focus: [R.tid] });
 
-      add(0, '黑盒模型與三大問題', '針對病人 #' + R.tid + '（年齡 ' + R.pt.age + '、BMI ' + R.pt.bmi + '、血糖 ' + R.pt.glu + '），黑盒模型預測風險為 ' + f(R.origProb, 3) + '。除了 SHAP，還有三種臨床必備解釋工具！', [
+      add(0, '黑盒模型與三大問題', '針對病人 #' + R.tid + '（年齡 ' + R.pt.age + '、BMI ' + R.pt.bmi + '、血糖 ' + R.pt.glu + '），黑盒模型預測風險為 ' + f(R.origProb, 3) + '。除了 SHAP，還有三種常用的解釋方法。', [
         '病人 #' + R.tid + ' 原始預測機率 f(x*) = ' + f(R.origProb, 3) + '（' + (R.isHigh ? '高風險 ≥ 0.5' : '低風險 < 0.5') + '）'
       ]);
 
-      add(1, '1. LIME 局部微擾抽樣', 'LIME 的想法：雖然黑盒全域是非線性彎曲的，但在「#' + R.tid + ' 周圍極小範圍內」一定可以用一條簡單直線來近似！', [
+      add(1, '1. LIME 局部微擾抽樣', 'LIME 的想法：雖然黑盒全域是非線性彎曲的，但在「#' + R.tid + ' 周圍極小範圍內」可以用一條簡單的直線來近似。', [
         '在 x* 周圍產生微擾樣本 zᵢ，並用指數核 wᵢ = exp(−dᵢ²/σ²) 給近鄰高權重'
       ]);
 
-      add(2, 'LIME 加權線性代理模型', '用加權最小平方法擬合局部平面 g(z)：立刻看出在 #' + R.tid + ' 當前位置，血糖每上升 1 標準差會推升 ' + f(R.limeCoefs[3], 3) + ' 的風險！', [
+      add(2, 'LIME 加權線性代理模型', '用加權最小平方法擬合局部平面 g(z)：看得出在 #' + R.tid + ' 當前位置，血糖每上升 1 標準差，模型分數約增加 ' + f(R.limeCoefs[3], 3) + '。', [
         'LIME 局部斜率：年齡 = ' + f(R.limeCoefs[1], 3) + '｜BMI = ' + f(R.limeCoefs[2], 3) + '｜血糖 = ' + f(R.limeCoefs[3], 3),
-        '注意：AI Studio 的 Explain Predictions 底層正是這種局部代理模型！'
+        'AI Studio 的 Explain Predictions 概念接近，但它用附近樣本的相關性算權重，不是 LIME。'
       ]);
 
       add(2, 'LIME 核寬度 σ 的影響', '試調上方「LIME 核寬度 σ」：σ 越小越貼近 #' + R.tid + ' 瞬間切線斜率；σ 越大越接近全域平均斜率。', [
@@ -212,7 +212,7 @@
       ]);
 
       st.showPDP = true;
-      add(3, '2. 全域部分依賴圖 PDP', '看主圖藍線（PDP）：把全院病人的血糖統一換成 80、95…到 185 算平均風險，清楚照出「血糖超過 125 後斜率陡增」的非線性轉折！', [
+      add(3, '2. 全域部分依賴圖 PDP', '看主圖藍線（PDP）：把全院病人的血糖統一換成 80、95…到 185 算平均風險，看得出血糖超過 125 後，曲線變陡。', [
         'PDP 平均風險：血糖 95 時 = ' + f(R.pdpPts[1][1], 3) + ' → 血糖 155 時 = ' + f(R.pdpPts[5][1], 3)
       ]);
 
@@ -222,19 +222,19 @@
 
       st.showCF = true;
       add(4, '3. 反事實解釋', '沿指定路徑調整兩個欄位，最多試算 25 次。觀察模型分數是否越過門檻。', [
-        '反事實規則：鎖定不可改變的「年齡 = ' + R.pt.age + '」，只搜尋可介入的 BMI 與血糖'
+        '反事實規則：鎖定不可改變的「年齡 = ' + R.pt.age + '」，只試算 BMI 與血糖'
       ]);
 
-      add(5, '檢視模型敏感度', '見右側對照表：只要 #' + R.tid + ' 的 BMI 變為 ' + f(R.cfBmi, 1) + '、空腹血糖變為 ' + R.cfGlu + ' mg/dL，預測風險就會從 ' + f(R.origProb, 3) + ' 變為 ' + f(R.cfProb, 3) + '！', [
+      add(5, '檢視模型敏感度', '見右側對照表：把 #' + R.tid + ' 的 BMI 改成 ' + f(R.cfBmi, 1) + '、空腹血糖改成 ' + R.cfGlu + ' mg/dL，模型分數從 ' + f(R.origProb, 3) + ' 變為 ' + f(R.cfProb, 3) + '。這是模型的反應，不代表病人這樣改就會變好或變壞。', [
         '本次試算：BMI ' + R.pt.bmi + ' → ' + f(R.cfBmi, 1) + '，血糖 ' + R.pt.glu + ' → ' + R.cfGlu,
         '模型分數（門檻 0.5）：' + f(R.origProb, 3) + ' → ' + f(R.cfProb, 3)
       ]);
 
-      add(5, '可解釋性四大工具分工', '實務口訣：全域排名看排列重要度（I1）、全域曲線看 PDP（I2）、單人公平歸因看 SHAP（I1）、給病人的衛教行動目標看反事實解釋（I2）！', [
+      add(5, '可解釋性四大工具分工', '整體排名看排列重要度（I1），整體曲線看 PDP（I2），單一病人的分數來源看 SHAP（I1），「改什麼會讓分數跨過門檻」看反事實（I2）。反事實不是治療或衛教目標。', [
         '#' + R.tid + ' LIME 血糖斜率 = ' + f(R.limeCoefs[3], 3) + '｜反事實輸入機率 = ' + f(R.cfProb, 3)
       ]);
 
-      add(5, '實驗總結', '結合 I1 與 I2，就能將任何複雜黑盒模型轉化為醫師敢簽核、病人聽得懂且可具體執行的臨床決策支援系統。', [
+      add(5, '實驗總結', 'I1 和 I2 說明的都是模型怎麼給分。能不能用在病人身上，還要看外部驗證、子群體稽核和臨床判斷。', [
         'LIME 截距 = ' + f(R.limeCoefs[0], 3) + '，PDP 最大風險 = ' + f(R.pdpPts[7][1], 3)
       ]);
 
@@ -265,12 +265,12 @@
     },
 
     aistudio: {
-      operators: ['Read CSV', 'Explain Predictions (LIME)', 'Simulator / Optimize'],
+      operators: ['Read CSV', 'Explain Predictions', 'Model Simulator'],
       params: [
-        ['Explain Predictions › local sample size', '100'],
-        ['Simulator › Counterfactual optimization', 'BMI, glu']
+        ['Explain Predictions › local sample size', '500'],
+        ['Model Simulator › 拖曳滑桿', 'BMI、血糖（年齡固定）']
       ],
-      note: 'AI Studio 的 Explain Predictions 運算子即採用 LIME 局部代理模型；Model Simulator 則支援固定年齡並拖曳滑桿尋找反事實翻轉點。',
+      note: 'Explain Predictions 用附近樣本的相關性算局部權重，概念接近 LIME，但數字不會相同。Model Simulator 可固定年齡、拖曳其他欄位，看模型分數何時跨過門檻。',
       expect: (steps, rows, p) => {
         const R = runXAI(rows, p);
         return ['#' + R.tid + ' LIME 血糖局部斜率 = ' + f(R.limeCoefs[3], 3) + '，反事實輸入血糖 = ' + R.cfGlu];

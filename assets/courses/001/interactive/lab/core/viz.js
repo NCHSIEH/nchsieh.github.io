@@ -314,7 +314,7 @@
   };
 
   /* ---------- table 表格 ---------- */
-  const EXP_ID_RE = /(^|[^A-Za-z0-9_])([A-JS](?:1[0-8]|[0-9]))(?![A-Za-z0-9_])/g;
+  const EXP_ID_RE = /(^|[^A-Za-z0-9_])([A-JS](?:1[0-9]|[0-9]))(?![A-Za-z0-9_])/g;
   function fillCell(td, t, allowLinks) {
     if (!allowLinks || !LAB.entry || !t || typeof t !== 'string') { td.textContent = t; return; }
     let last = 0, m, found = false;

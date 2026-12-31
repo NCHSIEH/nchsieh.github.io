@@ -78,13 +78,13 @@
     const GOALS = {
       S0: '全站 A–J 群 76 個演算法的總導覽地圖！依「資料型態（表格／影像／時序／文字／互動）」與「有無標籤 y」動態分流，帶你快速鎖定 S1–S9 標準管線，且對照表內所有實驗編號皆可直接點擊跳轉。',
       S1: '透過 6 階段全寬動畫流程圖，對照「線性／距離模型」、「樹與集成模型」與「防資料洩漏嚴格管線」三條標準資料前處理路徑，清楚標示 A1–A10 各演算法的介入時機與 Train fit → Test transform 鐵律。',
-      S2: '完整走過監督式學習 6 階段：80/20 封存測試集、依四大主流管線（線性距離、單一決策樹、Bagging/Boosting/Stacking 集成、不平衡折內 SMOTE）做專屬前處理、K-Fold 交叉驗證網格調參、全訓練集重訓與最終驗收（對照 B1–B18）。',
+      S2: '完整走過監督式學習 6 階段：80/20 封存測試集、依四大主流管線（線性距離、單一決策樹、Bagging/Boosting/Stacking 集成、不平衡折內 SMOTE）做專屬前處理、K-Fold 交叉驗證網格調參、全訓練集重訓與最終驗收（對照 B1–B19）。',
       S3: '針對無標籤 y 的資料，透過 6 階段動畫流程圖比較「病人亞型分群 (C1–C4, C9–C11)」、「無監督異常偵測 (C7–C8, C12, F5)」與「高維降維壓縮 (C5 PCA, C6 t-SNE)」三條探勘管線與臨床落地方式。',
       S4: '透過 6 階段架構動畫流程圖，同場對照深度學習 4 大主流神經網路管線：MLP 表格全連接網路、CNN 2D 醫療影像卷積池化、LSTM 生理序列記憶胞與 Autoencoder 無監督瓶頸重建（標註 F1–F7 演算法與橙色反向傳播回流）。',
       S5: '對照文字探勘三個世代的 6 階段管線：傳統斷詞＋TF-IDF／BM25＋貝氏分類／LDA（E1–E5）、Word2Vec Skip-gram 稠密詞向量（E3），以及現代 Transformer LLM＋RAG＋Cross-Encoder Rerank＋DPO（H1–H9）。',
       S6: '展示時間序列預測不可隨機打亂的 6 階段流程：對比「統計 ETS／ARIMA (G1, G2)」、「STL 分解＋滯後特徵 Lag-k 機器學習 (G4)」與「LSTM 深度序列 (F4)」，並以 G3 滑動／擴張視窗往前滾動驗證。',
       S7: '從門診處方籃與跨次就醫序列出發，對照 Apriori 逐層剪枝（D1）、FP-Growth 前綴樹（D2）與 PrefixSpan 序列樣式探勘（D3）三條管線，並結合 D4 零不變指標 Kulczynski 與負關聯規則剔除假關聯。',
-      S8: '模型通過測試集驗收後的 6 階段臨床落地管線：結合 I1 排列重要度與 SHAP、I2 LIME／PDP／反事實處方、B16 醫療成本門檻校正，以及上線後 PSI 分布飄移監控、滾動重訓與 J2 UCB 適應性線上驗證。',
+      S8: '模型通過測試集驗收後的 6 階段臨床落地管線：結合 I1 排列重要度與 SHAP、I2 LIME／PDP／反事實試算、B16 醫療成本門檻校正，以及上線後 PSI 分布飄移監控、滾動重訓與 J2 UCB 適應性線上驗證。',
       S9: '透過 6 階段全寬動畫流程圖，拆解最新生成式 AI Agent 三大主流架構：ReAct 單代理推理與工具呼叫迴圈（H8）、Coordinator + 平行專才 + Critic 的 Multi-Agent 多代理協作，以及結合 JSON Schema 護欄與醫師把關的混合工作流。',
       A1: '對同一份含遺失值的健檢資料，實測「平均數 (Mean)」、「中位數 (Median)」與「k-NN 鄰居補值 (k-NN Imputation)」如何填補空格；觀察平均數法如何人為壓低標準差 (SD)，而 k-NN 如何在散佈圖上依最近鄰居保留原始分佈。',
       A2: '將年齡（歲）與空腹血糖（mg/dL）換算為 Z 分數 (Z-score) 或 Min-Max [0, 1] 區間；觀察未縮放前血糖如何主導歐氏距離 (Euclidean Distance)，以及縮放後病人 A 的最近鄰居是否翻轉。',
@@ -159,7 +159,7 @@
       H8: '以門診智能助理為例，在每一輪追蹤 LLM 如何依目前上下文計算 4 個候選動作（病歷 SQL、衛教 RAG、Python 計算機、finish）的 Softmax 選擇機率，透過 Thought → Action → Observation 迴圈把外部真實資料寫回 Prompt Context 完成任務。',
       H9: '串聯現代 LLM 落地三大工程核心：比較無快取 O(T³) 與 KV Cache O(T²) 的自回歸生成內積次數，示範 Cross-Encoder 如何對 RAG 初篩結果做全詞交叉注意力精排，並用 DPO (Direct Preference Optimization) 拉開安全臨床回答與幻覺回答的機率差距。',
       I1: '對單一門診病人的預測機率，枚舉年齡、BMI、血糖全部 3! = 6 種加入順序計算邊際貢獻，精確算出滿足加總公理的 SHAP 值（Base value + ΣSHAP = 預測值），並對照全域排列重要度 (Permutation Importance)。',
-      I2: '掌握 SHAP 之外的三大臨床解釋工具：LIME 在病人周圍產生微擾樣本擬合局部加權線性模型、PDP / ICE 描繪血糖非線性邊際風險曲線，以及固定年齡不可改、搜尋最小生活型態改變處方的「反事實解釋 (Counterfactuals)」。',
+      I2: '掌握 SHAP 之外的三大臨床解釋工具：LIME 在病人周圍產生微擾樣本擬合局部加權線性模型、PDP / ICE 描繪血糖非線性邊際風險曲線，以及固定年齡不可改、試算改什麼會讓分數跨過門檻的「反事實解釋 (Counterfactuals)」。',
       J1: '（延伸參考）在無監督答案的 4×4 病房網格（含障礙牆、−5 陷阱與 +10 終點）中，讓智能體透過 ε-greedy 試錯探索與貝爾曼 (Bellman) 更新累積經驗，觀察 Q 值熱圖如何從終點反推收斂出最佳避障路線。',
       J2: '（延伸參考）以 3 種未知有效率療法的「臨床適應性試驗」為例，比較多臂吃角子老虎機 (Multi-Armed Bandit) 的 ε-Greedy 與 UCB 信賴上界策略如何平衡探索新藥與利用最佳療法，最小化病患累積遺憾 (Cumulative Regret)。'
     };
@@ -191,8 +191,8 @@
     const TIPS = {
       S0: {
         scenario: '【醫療任務情境 (Clinical AI Scenario)】\n切換 5 種常見資料型態與學習範式，即時觀看從原始問題一路路由到對應 S1–S9 管線與 A–J 群演算法。',
-        'scenario:tabular': '【表格健檢預測 (Tabular Supervised: S1 → S2)】\n適用：糖尿病預測、再入院風險、血壓數值預測（有歷史標準答案 y）。\n路線：S1 無洩漏前處理 → S2 監督學習與 CV（B1–B18）→ S8 解釋落地。',
-        'scenario:unsup': '【無標籤探索、分群與處方籃 (Unsupervised & Rules: S3 / S7)】\n適用：病人亞型分群、罕見異常偵測、處方共現與跨次就醫序列。\n路線：S3 非監督探勘（C1–C12）或 S7 關聯與序列探勘（D1–D4）。',
+        'scenario:tabular': '【表格健檢預測 (Tabular Supervised: S1 → S2)】\n適用：糖尿病預測、再入院風險、血壓數值預測（有歷史標準答案 y）。\n路線：S1 無洩漏前處理 → S2 監督學習與 CV（B1–B19）→ S8 解釋落地。',
+        'scenario:unsup': '【無標籤探索、分群與處方籃 (Unsupervised & Rules: S3 / S7)】\n適用：病人亞型分群、罕見異常偵測、處方共現與跨次就醫序列。\n路線：S3 非監督探勘（C1–C13）或 S7 關聯與序列探勘（D1–D4）。',
         'scenario:seq_img': '【時間序列預測與醫療影像 (Time Series & Vision: S6 / S4)】\n適用：月門診人次預測（嚴禁打亂順序）、X 光影像病灶辨識。\n路線：S6 時序滾動驗證（G1–G4）或 S4 CNN／LSTM 深度學習（F3–F6）。',
         'scenario:text_agent': '【病歷文字、LLM 與 Agent (NLP / LLM / Agent: S5 / S9)】\n適用：護理紀錄分類、長照衛教 RAG 問答、會查 SQL 與算數的門診智能助理。\n路線：S5 文字三世代（E1–E5, H1–H9）與 S9 AI Agent 架構（H8）。',
         'scenario:rl': '【互動試錯決策與適應性試驗 (Reinforcement Learning: J1 / J2)】\n適用：無固定標籤、只能透過環境獎勵回饋學習的策略最佳化。\n路線：J1 Q-Learning 路徑規劃、J2 UCB 多臂老虎機臨床適應性試驗。'
@@ -244,7 +244,7 @@
       },
       S8: {
         focus_mode: '【模型臨床落地與監控管線 (Deployment, XAI & MLOps)】\n切換模型上線前解讀校準與上線後持續監控兩大重點。',
-        'focus_mode:xai': '【XAI 可解釋性、反事實與醫療門檻校準管線】\n涵蓋：I1 排列重要度與單筆 SHAP 瀑布圖、I2 LIME 局部代理／PDP 曲線／反事實改善處方，以及 B16 醫療成本門檻校正。',
+        'focus_mode:xai': '【XAI 可解釋性、反事實與醫療門檻校準管線】\n涵蓋：I1 排列重要度與單筆 SHAP 瀑布圖、I2 LIME 局部代理／PDP 曲線／反事實試算，以及 B16 醫療成本門檻校正。',
         'focus_mode:mlops': '【MLOps 線上飄移監控、重訓與適應性試驗閉環】\n涵蓋：比較線上輸入分布與訓練期基準的 PSI 指標，效能衰退即觸發 G3 滾動重訓，並以 J2 多臂老虎機（UCB）平滑分流驗證新版模型。'
       },
       S9: {
@@ -687,7 +687,7 @@
         target: '【解釋病人 (#) (Target Sample)】\n用法：選擇要進行局部解釋（Local Explanation）的病人編號，查看每個特徵如何將預測從基準平均（Base Value）推向最終輸出，並對照全域排列重要度（Permutation Importance）。'
       },
       I2: {
-        target: '【解釋病人 (#) (Target Patient)】\n用法：選擇要執行 LIME 局部近似、個人 ICE 曲線與反事實處方搜尋的目標病人編號（1–12）。',
+        target: '【解釋病人 (#) (Target Patient)】\n用法：選擇要執行 LIME 局部近似、個人 ICE 曲線與反事實試算的目標病人編號（1–12）。',
         kernel_w: '【LIME 指數核寬度 σ (Kernel Width)】\n公式：wᵢ = exp(−dᵢ² / σ²)。\n用法：控制 LIME 微擾樣本的局部鄰域範圍（0.5–2.5）。σ 越小只看極近鄰樣本（切線斜率）；σ 越大涵蓋範圍越廣。'
       },
       J1: {

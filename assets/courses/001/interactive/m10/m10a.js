@@ -59,7 +59,7 @@
   $('#w-link').append(h('div', { class: 'grid3' }, box('M7 生成式 AI → 本模組', ul(['Token、上下文、提示詞是直接的操作基礎', 'M7 輸出是文字，這裡是「會被執行的程式碼」', '程式碼可以用測試抓到錯，這點比一般文字好查'])), box('M8 Dify Agent → 本模組', ul(['編碼助理用的是同一種迴圈', '只是工具換成「讀檔、改檔、跑測試」', '「工具描述要寫清楚」「要有失敗分支」一樣適用'])), box('M9 倫理 → 本模組', ul(['AI 生成的程式碼一樣會有偏誤', '劑量、給付、風險分數必須人工驗證', '看不懂的程式，請 AI 解釋到懂為止再用']))));
 
   // ================= P04 =================
-  $('#w-tools').append(tbl(['形態', '例子', '用起來像什麼', '適合誰'], [['AI 編輯器', 'Cursor、Google Antigravity、Devin Desktop', '打開來像 Word：左邊檔案、中間程式、右邊和 AI 對話', '想在一個視窗裡完成所有事；初學者好上手'], ['終端機與雲端代理', 'Claude Code、OpenAI Codex', '用打字下指令，AI 自己讀整個專案、改很多檔案', '不怕打指令，或專案比較大'], ['編輯器外掛', 'GitHub Copilot', '裝在 VS Code 裡，邊寫邊給建議', '已經在用 VS Code 或 GitHub 的人']]),
+  $('#w-tools').append(tbl(['形態', '例子', '用起來像什麼', '適合誰'], [['AI 編輯器', 'Grok Build（原 Cursor）、Google Antigravity、Devin Desktop', '打開來像 Word：左邊檔案、中間程式、右邊和 AI 對話', '想在一個視窗裡完成所有事；初學者好上手'], ['終端機與雲端代理', 'Claude Code、OpenAI Codex', '用打字下指令，AI 自己讀整個專案、改很多檔案', '不怕打指令，或專案比較大'], ['編輯器外掛', 'GitHub Copilot', '裝在 VS Code 裡，邊寫邊給建議', '已經在用 VS Code 或 GitHub 的人']]),
     h('div', { class: 'grid3', style: { marginTop: '8px' } }, box('① 資料：有多敏感？', '公開法規、自己編的假資料可以用。真實病歷、身分證字號、院內帳密絕對不貼。', { bd: 'var(--bad)' }), box('② 壽命：要用多久？', '課堂原型、單頁工具，一個 HTML 檔就好。全院要用好幾年的系統，要有工程師審查和維護。'), box('③ 權限：AI 碰得到什麼？', '給它新開的空資料夾和假資料。正式資料庫的連線權限要先拿掉。')), nt('選工具前先答這三題（講義第 15 頁），有一題是紅燈就先停下來。功能和收費常變，安裝前請看官網。', 'warn'));
   (function () {
     const Q = { '不熟-低': ['最適合 Agentic 模式', ['讓 AI 主導、你看結果', '學習效果也最好']], '不熟-高': ['最危險的一格', ['AI 寫得出來、你看不出對錯', '做法：先找人審查，或不要用']], '熟悉-低': ['用補全型即可', ['你比 AI 更快知道要什麼', 'AI 負責打字，你負責思考']], '熟悉-高': ['可以用，但要逐行審查', ['AI 提案、你做最終決定', '務必寫測試驗證']] };
@@ -111,7 +111,7 @@
       const vague = /不對|再改一次|怪怪|好像|爛|有問題/.test(t) && !C.every(c => c[1]), n = C.filter(c => c[1]).length;
       out.append(h('div', { style: { margin: '6px 0' } }, C.map(([k, ok]) => tok((ok ? '✓ ' : '✗ ') + k, { bg: ok ? 'var(--good-soft)' : 'var(--bad-soft)', c: ok ? 'var(--good)' : 'var(--bad)' })), vague ? tok('⚠ 形容詞多、證據少', { bg: 'var(--amber-soft)', c: 'var(--amber)' }) : ''),
         nt(n === 3 ? (mode === 'task' ? '三個要素到齊：AI 知道看哪裡、做什麼、不能碰什麼。' : '操作（或錯誤訊息）、實際結果、預期結果都有了，AI 才找得到原因。') : mode === 'task' ? `缺 ${3 - n} 個要素。太大的任務 AI 會亂猜；不給邊界，它可能順手改了你不想動的檔案。` : `缺 ${3 - n} 樣證據。AI 看不到你的螢幕——「這樣不對」它不知道哪裡不對。`, n === 3 ? '' : 'warn'),
-        mode === 'task' ? lbl('第三種句型是規則檔：把長期有效的規定寫成檔案，放在專案資料夾裡（Claude Code 用 CLAUDE.md，Cursor 用 .cursor/rules，通用的是 AGENTS.md）。') : ''); }
+        mode === 'task' ? lbl('第三種句型是規則檔：把長期有效的規定寫成檔案，放在專案資料夾裡（通用檔名是 AGENTS.md；Claude Code 也用 CLAUDE.md，Grok Build 也用 .cursor/rules）。') : ''); }
     build(); $('#w-diag').append(ctl, out); draw();
   })();
   (function () {
@@ -159,7 +159,7 @@
   (function () {
     const F = [['做什麼', '單頁的長照給付試算器'], ['給誰用', '照管專員與家屬使用，手機也要能正常顯示'], ['輸入什麼', 'CMS 等級（2–8 的下拉選單）、身分別（一般戶、第 2 類、第 1 類）'], ['輸出什麼', '每月給付額度上限、民眾自付額（金額與比率）、可申請的服務類別'], ['技術限制', '純前端、單一 HTML 檔、不要資料庫、不要引入額外套件']];
     const v = F.map(f => f[1]); let data = true; const ctl = h('div'), out = h('div');
-    F.forEach(([k], i) => { const e = h('input', { type: 'text', value: v[i], style: { flex: 1, minWidth: 0, padding: '5px 8px', fontSize: '14px' } }); e.oninput = () => { v[i] = e.value.trim(); draw(); }; ctl.append(h('label', { style: { display: 'flex', gap: '8px', alignItems: 'center', margin: '4px 0' } }, h('b', { style: { width: '92px', flexShrink: 0, whiteSpace: 'nowrap', fontSize: '14px' } }, `【${k}】`), e, h('button', { class: 'btn sm', style: { flexShrink: 0 }, onclick: () => { e.value = v[i] = ''; draw(); } }, '清空'))); });
+    F.forEach(([k], i) => { const e = h('input', { type: 'text', value: v[i], style: { flex: 1, minWidth: 0, padding: '5px 8px', fontSize: '14px' } }); e.oninput = () => { v[i] = e.value.trim(); draw(); }; ctl.append(h('label', { style: { display: 'flex', gap: '8px', alignItems: 'center', margin: '4px 0' } }, h('b', { style: { width: '92px', flexShrink: 0, whiteSpace: 'nowrap', fontSize: '14px' } }, k), e, h('button', { class: 'btn sm', style: { flexShrink: 0 }, onclick: () => { e.value = v[i] = ''; draw(); } }, '清空'))); });
     ctl.append(row(check('附上額度表和取整規則，並要求「寫成查表」', () => data, x => data = x, draw)));
     function draw() { out.innerHTML = '';
       const prompt = `請做一個${v[0] || '……'}${v[1] ? `，給${v[1]}` : ''}。\n` + (v[2] ? `\n輸入：${v[2]}` : '') + (v[3] ? `\n輸出：${v[3]}` : '') + (data ? '\n\n額度請寫成查表，不要用公式推算。單位：元。\n第 2 級 10,020　第 3 級 15,460　第 4 級 18,580　第 5 級 24,100\n第 6 級 28,070　第 7 級 32,090　第 8 級 36,180\n自付比率：一般戶 16%、第 2 類 5%、第 1 類 0%。假設額度用滿，四捨五入到元。' : '') + (v[4] ? `\n\n技術限制：${v[4]}\n頁面底部固定顯示：「本試算僅供參考，實際給付額度以各縣市照管中心核定為準。」` : '') + '\n\n寫程式之前，先用 3–5 點說明你理解的需求和做法，等我確認再開始。';

@@ -53,7 +53,7 @@ nav.side .n{white-space:nowrap;min-width:28px}
     </div>
   </div>
   <div class="resources"><details><summary>學習目標與進度指引</summary>
-  <div class="chips"><span class="tag">W10 講前半（偏誤與公平性）・W16 講後半（責任與檢核）</span><span class="tag amber">四條紅線屬「不符即扣分」</span><span class="tag gray">模擬資料皆為虛構；法規為 2026 年 11 月查核概況，非法律意見</span></div>
+  <div class="chips"><span class="tag">W10 講前半（偏誤與公平性）・W16 講後半（責任與檢核）</span><span class="tag amber">四條紅線屬「不符即扣分」</span><span class="tag gray">模擬資料皆為虛構；法規為 2026 年 12 月查核概況，非法律意見</span></div>
       <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
         <li>說出偏誤進入系統的六個環節，並說明刪掉敏感欄位為什麼不夠　<a href="#p05">01・偏誤進入的六個環節</a>、<a href="#p06">01・偏誤的四種類型</a>、<a href="#p07">01・代理變數</a></li>
@@ -139,7 +139,7 @@ nav.side .n{white-space:nowrap;min-width:28px}
 <p>先比較漏報與誤報，再討論可用資源。兩種門檻用同一組分數，AUC 均為 0.707。此處只做課堂比較。</p>
 <p><a href="../rmp.html?m=M9" class="btn">查詢 M9 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" download href="M9_AI_Studio.zip">AI Studio 範例</a> <a class="btn" download href="../downloads/M9_Data.zip">實作資料</a></p>
-<p>將兩包解壓至同一個 M9 資料夾。依 README 設定 Python Scripting，再跑 01 子群體稽核、02 歸因與門檻、03 公平性比較。</p></div>
+<p>「AI Studio 範例」解壓到家目錄，會得到 AI-Studio-118/M9；三個流程資料夾都已附自己的 CSV，不必再搬檔案。依 README 設定 Python Scripting，再依序跑 M9_01 子群體稽核、M9_02 歸因與門檻、M9_03 公平性比較。「實作資料」另附可直接執行的 m9_fairness_shap_audit.py 和模型卡範本。</p></div>
     <div class="wd" data-main><div class="wh"><h3>拆到子群體看</h3><span class="tag amber">核心互動</span></div><div id="w-audit"></div></div>
     <div class="wd" data-motion="off"><div class="wh"><h3>子群體人數太少：數字會亂跳</h3><span class="tag blue">講義第 26 頁</span><span class="tag amber">動畫</span></div><p class="hint">三群真實召回率都是 0.62，只差在人數。按「重新抽樣」看看。</p><div id="w-smalln"></div></div>
     <div class="wd"><div class="wh"><h3>放大到 24 個子群體：最差的那組是真的差嗎？</h3><span class="tag blue">12,000 位病人 × 24 個子群體</span></div><p class="hint">性別 × 年齡層 × 地區。比較「模型對每群都一樣好」與「對某一群真的較差」兩種情境下，點估計和信賴區間各告訴你什麼。</p><div id="w-subaudit"></div></div>
@@ -210,7 +210,7 @@ nav.side .n{white-space:nowrap;min-width:28px}
   </section>
   <section class="part" data-part-number="06" style="--chapter:#0e7a84" data-group="專題檢核與課後複習" id="p19" data-t="討論情境與檢核清單">
     <div class="ph"><div class="art" style="background-image:url(img/part06.webp)" aria-hidden="true"></div><span class="num">06</span><div><h2>五個討論情境與發表前自我檢核清單</h2><div class="en">W10 AND W16</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">大綱 20–21　·　M9 講義第 49–56 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">大綱 20–21　·　M9 講義第 49–51、55 頁</p>
     <p class="one">情境沒有標準答案，但要說得出理由。檢核清單的一到四大項，有任何一項沒打勾，發表時請主動說明原因。</p>
     <div class="wd"><div class="wh"><h3>五個討論情境</h3></div><div id="w-disc"></div></div>
     <div class="wd"><div class="wh"><h3>發表前自我檢核清單</h3><span class="tag amber">可勾選進度</span></div><div id="w-check"></div></div>
@@ -219,7 +219,7 @@ nav.side .n{white-space:nowrap;min-width:28px}
   </section>
   <section class="part" data-part-number="回顧" style="--chapter:#4a5b75" id="p20" data-t="術語、測驗與回顧">
     <div class="ph noart"><span class="num">回顧</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">M9 講義第 54–66 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">M9 講義第 54、56–66 頁</p>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（12 題）</h3></div><div id="w-final"></div></div>
     <div class="wd"><div class="wh"><h3>本模組重點回顧與這門課想留給你的三件事</h3></div><div id="w-review"></div></div>
@@ -230,10 +230,10 @@ nav.side .n{white-space:nowrap;min-width:28px}
 <script src="../assets/theme2027.js?v=6185462b9a"></script>
 <script src="../assets/motion.js?v=95dd418440"></script>
 <script src="../assets/case.js?v=add8255ff8"></script>
-<script src="m9a.js?v=4806d1eca4"></script>
-<script src="m9b.js?v=59dd8b704d"></script>
-<script src="m9c.js?v=69ecfe7ef4"></script>
-<script src="m9case.js?v=6539c2974d"></script>
+<script src="m9a.js?v=9277107061"></script>
+<script src="m9b.js?v=dea2271463"></script>
+<script src="m9c.js?v=da03725873"></script>
+<script src="m9case.js?v=2085bcdff5"></script>
 <script src="m9e.js?v=d91b6c2768"></script>
 <script src="m9h.js?v=d6d2ab21e8"></script>
 <script src="m9i.js?v=3ed5599217"></script>

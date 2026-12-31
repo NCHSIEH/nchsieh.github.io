@@ -30,7 +30,7 @@
   // ================= P08 工具 =================
   (function () {
     const T = [['AI Studio（RapidMiner）', '主軸工具', 'W1–W11 為主，M7–M10 也有少量', '視覺化流程、不需程式基礎；附 118 個流程檔。原名 Altair AI Studio，2026/6 Siemens 更名為 RapidMiner AI Studio。', 'must'], ['Ollama', '輔助（本地模型）', 'W12 起', '本機執行 Gemma 4、Qwen、MedGemma 2 等開源模型，資料不出機器（勿選 -cloud 雲端模型）。處理健康資料時是必要條件。', 'try'], ['Dify', 'Phase C 應用平台', 'W13–W15 實作、W16/W18 期末專題', '把模型與知識庫變成可分享的應用（RAG、Agent）；支援多家模型供應商與本地 Ollama。', 'later'], ['Hugging Face', '模型與資料來源', 'W12', '查找與下載開源預訓練模型與公開資料集；使用前先讀模型卡（Model Card）確認授權與限制。', 'later'], ['Anaconda／Jupyter', '延伸自學', '選讀', 'Python 延伸自學的配套教材；不列入評量。', 'opt'], ['n8n', '延伸自學', 'W13 起選讀', '把 Dify 應用接進排程與批次自動化。Dify 管知識與對話，n8n 管流程與整合。', 'opt']];
-    const TAG = { must: ['今天必裝', 'good'], try: ['W12 前備妥', 'amber'], later: ['Phase C 使用', 'blue'], opt: ['選讀', 'gray'] };
+    const TAG = { must: ['上課前裝好', 'good'], try: ['W12 前備妥', 'amber'], later: ['Phase C 使用', 'blue'], opt: ['選讀', 'gray'] };
     const g = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(300px,100%),1fr))', gap: '10px' } });
     T.forEach(([n, r, w, d, k]) => g.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 12px', background: '#fff' } }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, n), h('span', { class: 'tag ' + TAG[k][1] }, TAG[k][0])), h('div', { style: { fontSize: '12.5px', color: 'var(--accent)', margin: '2px 0' } }, `${r}　·　${w}`), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d))));
     $('#w-tools').append(g);
@@ -38,7 +38,7 @@
 
   // ================= P08 安裝檢核 =================
   (function () {
-    const I = [['AI Studio', '能開啟並在左側 Repository 面板看到課程資料夾', null, '確認教育版授權已啟用；課堂現場協助排除'], ['課程 Repository', '能展開「Data Sciences Course Materials」並看到各模組資料夾', null, '用 File → Import Process 匯入，或匯入整個 Repository 資料夾'], ['Ollama（選用）', '終端機輸入指令有版本號回應', 'ollama --version', 'W12 前裝好即可'], ['Anaconda（選用）', '終端機輸入指令有版本號回應', 'conda --version', '非必要，只有 Python 延伸自學會用到']];
+    const I = [['AI Studio', '能開啟，左側看得到 Repository 和 Operators，中間是流程畫布', null, '看《RapidMiner AI Studio 入門》第 16 頁確認授權；仍打不開就帶來課堂處理'], ['課程資料', '在 Repository 找到 MPG dataset，打開看得到 mpg 和 weight 兩個欄位', null, '先下載 PART 05 的 M0 實作資料，解壓後把 .rmhdf5table 放進 Local Repository 的 data 資料夾，再重新整理'], ['Ollama（選用）', '終端機輸入指令有版本號回應', 'ollama --version', 'W12 前裝好即可'], ['Anaconda（選用）', '終端機輸入指令有版本號回應', 'conda --version', '非必要，只有 Python 延伸自學會用到']];
     const st = Store.get('m0:install', {}); const out = h('div');
     function draw() { out.innerHTML = ''; const n = I.filter((_, i) => st[i]).length;
       out.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, h('div', { class: 'pbar', style: { width: '200px' } }, h('i', { style: { width: (n / I.length * 100) + '%' } })), h('span', { style: { fontSize: '13px', color: 'var(--muted)' } }, `${n} / ${I.length}（前兩項為今天的重點）`)));
@@ -70,7 +70,7 @@
   // ================= P09 流程組裝 =================
   (function () {
     const R = ['Retrieve：MPG dataset', 'Set Role：mpg → label', 'Split Data：0.8 / 0.2', 'Linear Regression（接訓練集）', 'Apply Model（model＋unl 測試集）', 'Performance (Regression)：RMSE、squared correlation', '將 per 接到 res 並執行（非運算節點）'];
-    const STEP = ['2 蒐集資料', '3 清理資料', '5 建立模型', '5 建立模型', '5 建立模型', '5 建立模型', '6 溝通部署（看結果）'];
+    const STEP = ['2 蒐集資料', '3 清理資料', '5 建立模型', '5 建立模型', '5 建立模型', '5 建立模型', '5 建立模型（看結果）'];
     let order = null, checked = false, dragIdx = -1; const out = h('div');
     const shuffle = () => { const r = rng(Date.now() % 1e6), b = R.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[b[i], b[j]] = [b[j], b[i]]; } return b.join() === R.join() ? shuffle() : b; };
     order = shuffle();
@@ -96,7 +96,7 @@
       const b2 = h('button', { class: 'btn sm' }, '重新打亂'); b2.onclick = () => { order = shuffle(); checked = false; draw(); };
       const b3 = h('button', { class: 'btn sm' }, '顯示正確順序'); b3.onclick = () => { order = R.slice(); checked = true; draw(); };
       out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, b1, b2, b3, h('span', { style: { fontSize: '12.5px', color: 'var(--muted)' } }, '可直接拖曳項目或按 ↑ ↓ 調整')), list, checked ? h('div', { class: 'note ' + (all ? '' : 'warn'), style: { fontSize: '14px' } }, all ? '✓ 正確！這條流程刻意省略了工作流程的第 1（界定問題）、4（探索分析）、6（溝通部署）步——整學期就是把這三步逐一補回來。' : '還不對。提示：要先告訴 AI Studio 哪一欄是答案，才能切分與訓練；Apply Model 需要先有模型。') : '',
-        h('p', { class: 'ai' }, '檔案：範例/ML (AI Studio)/M0. 導論與工具鏈/ 的 M0_02_空白練習_MPG.rmp 為課堂填空版、M0_01_車重迴歸_MPG.rmp 為基礎完成版、M0_04_迴歸十折驗證_MPGdataset.rmp 為十折驗證進階版；資料 MPG dataset.rmhdf5table。')); }
+        h('p', { class: 'ai' }, '檔案：範例/ML (AI Studio)/M0. 導論與工具鏈/ 的 M0_02_空白練習_MPG.rmp 為課堂填空版、M0_01_車重迴歸_MPG.rmp 為基礎完成版、M0_04_迴歸十折驗證_MPGdataset.rmp 為十折驗證進階版；資料 MPG dataset.rmhdf5table。用 398 輛車隨機切 80/20，測試 RMSE 多在 3.6–5.2 mpg（以 Python 重抽 500 次的中間 95%）；Split Data 兩個輸出接反時分數也差不多，所以要看連線，不能只看分數。')); }
     $('#w-proc').append(out); draw();
   })();
 
@@ -156,9 +156,9 @@
       c.push([/\d|採用|願意/.test(st.success || ''), '成功定義有可檢驗的門檻（數字或採用條件）']);
       c.push([!!st.src && !/實習|病歷號|真實個案/.test(st.src), '資料為公開或模擬資料，不使用實習或工作場域的真實個案']);
       c.push([!!st.err, '想過錯誤的代價與承擔者']); return c; }
-    function buildMd() { return `# 問題陳述與專案範圍\n\n我想為【${st.who || ''}】預測【${st.predict || ''}】，預測出來之後他可以【${st.action || ''}】。\n\n` + F.filter(f => !['who', 'predict', 'action'].includes(f[0])).map(([k, l]) => `- **${l}**：${st[k] || ''}`).join('\n') + '\n'; }
+    function buildMd() { return `# 問題陳述與專案範圍\n\n我想為「${st.who || ''}」預測「${st.predict || ''}」，預測出來之後他可以「${st.action || ''}」。\n\n` + F.filter(f => !['who', 'predict', 'action'].includes(f[0])).map(([k, l]) => `- **${l}**：${st[k] || ''}`).join('\n') + '\n'; }
     function render() { prev.innerHTML = ''; const v = k => st[k] ? st[k] : h('span', { style: { color: 'var(--faint)' } }, '（未填）');
-      prev.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '12px 14px', background: '#fff', fontSize: '14px' } }, h('div', { style: { fontWeight: 700, marginBottom: '6px' } }, '問題陳述'), h('p', null, '我想為【', v('who'), '】預測【', v('predict'), '】，預測出來之後他可以【', v('action'), '】。'),
+      prev.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '12px 14px', background: '#fff', fontSize: '14px' } }, h('div', { style: { fontWeight: 700, marginBottom: '6px' } }, '問題陳述'), h('p', null, '我想為「', v('who'), '」預測「', v('predict'), '」，預測出來之後他可以「', v('action'), '」。'),
         ...F.filter(f => !['who', 'predict', 'action'].includes(f[0])).map(([k, l]) => h('div', { style: { display: 'grid', gridTemplateColumns: '130px 1fr', gap: '8px', padding: '3px 0', borderTop: '1px solid var(--line)' } }, h('span', { style: { color: 'var(--muted)' } }, l), h('span', null, v(k))))));
       const ck = checks(); prev.append(h('div', { style: { marginTop: '8px', fontSize: '13.5px' } }, ck.map(([ok, t]) => h('div', { style: { color: ok ? 'var(--good)' : 'var(--muted)' } }, (ok ? '● ' : '○ ') + t)))); }
     function draw() { out.innerHTML = ''; const form = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px' } });

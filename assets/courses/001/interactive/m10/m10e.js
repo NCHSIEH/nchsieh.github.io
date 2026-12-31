@@ -44,8 +44,8 @@
   ]);
   CaseLinks('w-routes', [
     ['OpenAI Agents SDK', 'https://openai.github.io/openai-agents-python/'],
-    ['LangGraph (LangChain)', 'https://langchain-ai.github.io/langgraph/'],
-    ['PydanticAI', 'https://ai.pydantic.dev/']
+    ['LangGraph (LangChain)', 'https://docs.langchain.com/oss/python/langgraph/overview'],
+    ['Pydantic AI', 'https://pydantic.dev/docs/ai/overview/']
   ], '框架會變，要你自己寫的三件事不變：工具函式、系統提示、護欄。');
 
   function addNote(id, title, bullets) {

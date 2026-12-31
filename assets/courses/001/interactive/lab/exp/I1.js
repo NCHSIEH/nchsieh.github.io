@@ -194,13 +194,13 @@
       }
 
       st.showShap = true;
-      add(6, '取平均得 SHAP 值', '因為加入順序會影響邊際變化，把 6 種順序平均起來，就得到公平且唯一滿足加法公理的 SHAP 值。', [
+      add(6, '取平均得 SHAP 值', '因為加入順序會影響邊際變化，把 6 種順序平均起來，就得到 SHAP 值。三個值加起來，剛好補足基準值和預測值的差。', [
         'SHAP = (' + R.shap.map(v => f(v, 3)).join(', ') + ')'
       ]);
 
-      add(7, '加總檢查', '驗證「基準值 + 三個 SHAP」是否剛好等於這位病人的預測機率！', [
+      add(7, '加總檢查', '驗證「基準值 + 三個 SHAP」是否剛好等於這位病人的預測機率。', [
         f(R.baseVal, 3) + ' + (' + R.shap.map(v => f(v, 3)).join(' + ') + ') = ' + f(R.sumCheck, 4),
-        '#' + R.tid + ' 實際預測 = ' + f(R.targetPred, 4) + '（完全相等！）'
+        '#' + R.tid + ' 實際預測 = ' + f(R.targetPred, 4) + '（相等）'
       ]);
 
       st.showPermImp = true;
@@ -229,7 +229,7 @@
       return [
         '以全體平均為基準機率 φ₀ = ' + f(R.baseVal, 3) + '，#' + R.tid + ' 號病人的預測機率為 ' + f(R.targetPred, 3) + '。',
         '平均 6 種加入順序後，年齡、BMI、血糖的 SHAP 貢獻分別為 ' + R.shap.map(v => f(v, 3)).join('、') + '，加回基準值恰好等於預測值。',
-        '注意：AI Studio 的 Explain Predictions 採用類似 LIME 的局部線性近似，概念相近但數學定義與精確 Shapley 值不同。'
+        '注意：AI Studio 的 Explain Predictions 在這一筆附近產生樣本，用相關性算局部權重。它不是 SHAP，只能比對方向與排名。'
       ];
     },
 
@@ -238,7 +238,7 @@
       params: [
         ['Set Role › dm', 'label']
       ],
-      note: 'AI Studio 的 Explain Predictions 採用類 LIME 局部代理模型，並非精確 Shapley 值，數值不會完全相同。',
+      note: 'AI Studio 的 Explain Predictions 用附近樣本的相關性算局部權重，不是 SHAP，數值不會相同，只比對方向與排名。要核對 SHAP 數字，用 Python 枚舉 6 種順序，做法見 M9_02 流程。',
       expect: (steps, rows, p) => {
         const R = runSHAP(rows, p);
         return ['#' + R.tid + ' 預測 = ' + f(R.targetPred, 3) + '，SHAP = (' + R.shap.map(v => f(v, 3)).join(', ') + ')'];

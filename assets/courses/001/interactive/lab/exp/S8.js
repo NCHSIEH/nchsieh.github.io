@@ -30,7 +30,7 @@
 
   LAB.register({
     id: 'S8', group: 'S', title: '可解釋性與上線監控',
-    module: { name: 'M9 可解釋性', url: '../m9/#p11' },
+    module: { name: 'M9 PART 03', url: '../m9/#p11' },
     goal: '透過全寬動畫流程圖展示模型訓練完後的最後一哩路：「XAI 臨床可解釋與反事實試算 (I1 / I2 + B16)」以及「上線飄移監控、重訓與適應性驗證 (MLOps + J2)」。',
     data: {
       name: 'xai_mlops_flow',
@@ -55,7 +55,7 @@
       const ALGO_ROWS = [
         { id: 's0', st: '1. 驗收後模型', alg: 'B7 / B9 / B12 / NN', use: '先通過 S2 測試集驗收才能進入落地階段' },
         { id: 's1', st: '2. 全域重要度', alg: 'I1 排列重要度 · I2 PDP 曲線', use: '打亂欄位看掉分，並以 PDP 檢視非線性邊際風險' },
-        { id: 's2', st: '3. 單筆解釋歸因', alg: 'I1 SHAP · I2 LIME / 反事實', use: '向醫師說明原因，並用 I2 反事實給出最小改善目標' },
+        { id: 's2', st: '3. 單筆解釋歸因', alg: 'I1 SHAP · I2 LIME / 反事實', use: '向醫師說明分數來源；用 I2 反事實看改什麼會跨過門檻' },
         { id: 's3', st: '4. 決策門檻校正', alg: 'B16 ROC / PR 曲線找切點', use: '篩檢重 Recall 調低門檻；確診重 Precision' },
         { id: 's4', st: '5. 上線監控重訓', alg: R.isOps ? 'PSI 分布飄移 + G3 滾動重訓' : '定期稽核＋醫師回饋閉環', use: R.isOps ? '發現季節／群體變化即回流重訓' : '結合人機協作確保臨床安全' }
       ];
@@ -139,7 +139,7 @@
       const st = { stage: 0 };
       const add = (line, title, say, calc) => steps.push({ line, title, say, calc: calc || [], views: views(st), focus: [] });
 
-      add(0, '1. 取得驗收模型', '模型準確率高還不夠！臨床上線前必須能解釋「為什麼這樣猜」、設定合理門檻並持續監控。', [
+      add(0, '1. 取得驗收模型', '模型準確率高還不夠。臨床上線前必須能解釋「為什麼這樣猜」、設定合理門檻並持續監控。', [
         '起點：通過 S2 測試集驗收的模型'
       ]);
       st.stage = 1;
@@ -151,7 +151,7 @@
         '例：#' + R.topId + ' 基準 ' + f(R.baseVal, 2) + ' + 血糖貢獻 +' + f(R.topShap, 2) + '（BMI 貢獻 0）'
       ]);
       st.stage = 3;
-      add(3, '4. 醫療門檻校正 (B16)', '不盲從預設 p ≥ 0.50！篩檢任務漏診代價高（本頁設漏診 5 倍於誤報），依成本找到門檻 ' + f(R.optTh, 2) + '。', [
+      add(3, '4. 醫療門檻校正 (B16)', '不直接套用預設的 p ≥ 0.50。篩檢任務漏診代價高（本頁設漏診 5 倍於誤報），依成本找到門檻 ' + f(R.optTh, 2) + '。', [
         '門檻 0.50 → ' + f(R.optTh, 2) + '：總成本 ' + R.cost50 + ' → ' + R.costOpt + '（8 人小樣本，僅示範算法）'
       ]);
       st.stage = 4;
@@ -165,13 +165,13 @@
       add(5, '反事實試算 (I2)', '除了 I1 SHAP 說明「為何高風險」，更可結合 I2 LIME、PDP 與反事實解釋，檢查哪些輸入改變會讓模型跨過門檻，無法據此判定介入效果。', [
         '對應實驗：I2 LIME、PDP 與反事實解釋'
       ]);
-      add(5, '線上適應性驗證 (J2)', '傳統線上 A/B 測試需固定分流一半流量給舊版；若改用 J2 多臂老虎機（UCB 信賴上界），可邊驗證邊自動把更多病人導向較優模型！', [
+      add(5, '線上適應性驗證 (J2)', '傳統線上 A/B 測試需固定分流一半流量給舊版；若改用 J2 多臂老虎機（UCB 信賴上界），可以邊驗證，邊把更多病人導向目前表現較好的模型。', [
         '對應實驗：J2 多臂老虎機：UCB 與適應性試驗'
       ]);
       add(5, '臨床 AI 落地三原則', '可解釋（I1/I2）、可校準（B16 門檻）、可監控與適應（G3 滾動重訓＋J2 線上試驗），缺一不可。', [
         '目前管線：' + (R.isOps ? 'MLOps 飄移監控' : 'XAI 解釋與門檻校正')
       ]);
-      add(5, '點擊編號直達實驗', '點擊下方對照表的 I1、I2、B16、G3、J2 編號，即可動手計算 SHAP 瀑布圖與反事實試算！', [
+      add(5, '點擊編號直達實驗', '點擊對照表的 I1、I2、B16、G3、J2 編號，可以動手計算 SHAP 瀑布圖與反事實試算。', [
         '建議路線：I1 SHAP → I2 反事實解釋 → B16 PR 門檻 → J2 UCB 試驗'
       ]);
       return steps;
@@ -191,10 +191,10 @@
       ];
     },
     aistudio: {
-      operators: ['Apply Model', 'Explain Predictions', 'Find Threshold', 'Performance'],
-      params: [['Explain Predictions', 'Global & Local weights'], ['Find Threshold', 'Cost-sensitive']],
-      note: 'AI Studio 的 Explain Predictions 運算子可直接產出每筆預測的特徵權重解釋，搭配 Find Threshold 設定成本最佳切點。',
-      expect: () => ['產出 SHAP/局部解釋並完成門檻校正'],
+      operators: ['Apply Model', 'Explain Predictions', 'Find Threshold', 'Apply Threshold', 'Performance'],
+      params: [['Explain Predictions', '看單筆權重與 global weights'], ['Find Threshold', 'Cost-sensitive']],
+      note: 'AI Studio 的 Explain Predictions 運算子可產出每筆預測的局部權重（不是 SHAP）。Find Threshold 依設定的誤判成本找門檻，再用 Apply Threshold 套用。',
+      expect: () => ['得到每筆的局部權重，以及調整門檻後的判定'],
       python: 'import shap\nexplainer = shap.Explainer(model, X_train)\nshap_values = explainer(X_test)',
       confirmed: false
     }

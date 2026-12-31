@@ -36,17 +36,17 @@
     <div class="resources"><details><summary>學習目標與進度指引</summary>
     <div class="note" id="outcomes"><b>除 Auto MPG 等註明來源的案例外，圖表多採教學用模擬資料。<br>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
-        <li>分辨 AI、ML 與 DL，另判斷輸出是否為新內容　<a href="#p06">第 02 節</a></li>
-        <li>判斷訓練時是否使用目標變數 y，並舉例　<a href="#p02">第 02 節</a></li>
-        <li>用訓練集計算補值平均數，辨認資料洩漏　<a href="#p07">第 03 節</a></li>
-        <li>接好 MPG 流程，以測試集 RMSE 比較模型　<a href="#p09">第 05 節</a></li>
-        <li>在一頁 A4 寫明使用者、預測時點、目標與後續行動　<a href="#assignment">第 06 節</a></li>
+        <li>分辨 AI、ML 與 DL，另判斷輸出是否為新內容　<a href="#p06">PART 02A</a></li>
+        <li>判斷訓練時是否使用目標變數 y，並舉例　<a href="#p02">PART 02B</a></li>
+        <li>用訓練集計算補值平均數，辨認資料洩漏　<a href="#p07">PART 03</a></li>
+        <li>接好 MPG 流程，以測試集 RMSE 比較模型　<a href="#p09">PART 05</a></li>
+        <li>在一頁 A4 寫明使用者、預測時點、目標與後續行動　<a href="#assignment">PART 06</a></li>
       </ol>
       <span style="font-size:13.5px;color:var(--muted)">需要先會：無。本單元是整學期的起點。</span>
     </div>
     </details><details><summary>演算法實驗室 · 10 個實驗</summary>
     <div class="note labbox"><b>演算法實驗室：這個單元有 10 個實驗可以一步一步跑</b>（按「下一步」看每個中間數字，可改資料、匯出 CSV 到 AI Studio 對答案）<span class="sec">核心：<a href="../lab/exp.html?id=S1">S1 資料前處理流程</a>、<a href="../lab/exp.html?id=S2">S2 監督式學習流程（含 CV）</a>、<a href="../lab/exp.html?id=S3">S3 非監督式學習流程</a>、<a href="../lab/exp.html?id=S4">S4 深度學習流程</a>、<a href="../lab/exp.html?id=S5">S5 NLP 與 LLM 處理流程</a>、<a href="../lab/exp.html?id=S6">S6 時間序列預測流程</a>、<a href="../lab/exp.html?id=S0">S0 AI 任務選型總覽</a></span><span class="sec adv">進階：<a href="../lab/exp.html?id=S7">S7 關聯與序列探勘流程</a>、<a href="../lab/exp.html?id=S8">S8 可解釋性與上線監控</a>、<a href="../lab/exp.html?id=S9">S9 AI Agent 工作流程</a></span><span class="sec"><a href="../lab/">→ 看全部 86 個實驗</a></span></div>
-    </details></div><small>拖動車重，觀察每加侖能跑幾英里。<a href="#real-mpg">前往第 05 節比較模型 →</a></small>
+    </details></div><small>拖動車重，觀察每加侖能跑幾英里。<a href="#real-mpg">前往 PART 05 比較模型 →</a></small>
   </header>
 
   <section class="part" data-part-number="01" style="--chapter:#2c67b5" id="p01" data-group="課堂必講" data-t="什麼是資料科學">
@@ -97,7 +97,7 @@
   <section class="part" data-part-number="04" style="--chapter:#0e7a84" id="p08" data-t="工具鏈建置">
     <div class="ph"><div class="art" style="background-image:url(img/part04.webp)" aria-hidden="true"></div><span class="num">04</span><div><h2>工具鏈建置</h2><div class="en">TOOLCHAIN SETUP · AI Studio、Ollama、Dify…</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M0：第 32–34 頁（PART 04）</p><p class="ask">開啟 AI Studio，確認能從 Repository 讀取 MPG 資料。</p>
-    <p class="one">五套工具，各有出場時機與資料邊界。今天只需裝好 AI Studio 與課程 Repository，Ollama 可先試裝。</p>
+    <p class="one">五套工具，各有出場時機與資料邊界。AI Studio 請在上課前裝好（學生版審核約 1–3 天），今天確認讀得到 MPG 資料；Ollama 第 12 週前裝好。</p>
     <div class="wd"><div class="wh"><h3>五套工具與出場週次</h3></div><div id="w-tools"></div></div>
     <div class="wd"><div class="wh"><h3>今天的安裝檢核</h3><span class="tag">進度存在你的瀏覽器</span></div><div id="w-install"></div></div>
     <div class="wd"><div class="wh"><h3>AI Studio 四個核心概念</h3></div><div id="w-studio"></div></div>
@@ -106,7 +106,7 @@
     <div class="ph"><div class="art" style="background-image:url(img/part05.webp)" aria-hidden="true"></div><span class="num">05</span><div><h2>第一個端到端專案：MPG 線性迴歸</h2><div class="en">YOUR FIRST COMPLETE WORKFLOW</div></div></div>
     <p><a href="../rmp.html?m=M0" class="btn">查詢 M0 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="./M0_AI_Studio.zip" download>下載 M0 AI Studio 範例（ZIP）</a> <a class="btn" download href="../downloads/M0_Data.zip">下載 M0 實作資料（ZIP）</a></p>
-    <p>　第 36 頁使用 M0_02 空白練習，第 39 頁另用 392 筆資料固定切分，不能直接比較兩者的分數。含 4 個流程檔（含空白模板）與資料對照表。請解壓兩個 ZIP，依對照表設定資料讀取位置。</p>
+    <p>　第 36 頁使用 M0_02 空白練習，第 39 頁另用 392 筆資料固定切分，不能直接比較兩者的分數。含 4 個流程檔（含空白模板），每個資料夾附資料和 README。解壓後依 README 把 MPG dataset 放進儲存庫，再讓 Retrieve 指向它。M0_03、M0_04 用到 Extract Statistics，要先裝 Operator Toolbox 擴充套件。</p>
     <p class="ai" style="margin:-2px 0 8px">對應講義 M0：第 36–42 頁（PART 05）</p><p class="ask">只知道車重，能否比直接猜平均值更準確地預測每加侖里程？</p>
     <p class="one">重點是把流程走通，不是把模型調好。車重越重，每加侖里程越低——你先親手畫一條線，再看電腦怎麼找最好的那一條。</p>
     <div class="concept c5"><div><b>Retrieve</b>拖曳資料集 → 六步驟之 ② 蒐集</div><div><b>Set Role</b>mpg 設為 label → 六步驟之 ③ 清理</div><div><b>Split Data</b>0.8／0.2 切分 → 六步驟之 ⑤ 建模（11 步之 ④ 切分）</div><div><b>Linear Regression＋Apply Model</b>訓練並套用測試集 → 六步驟之 ⑤ 建模</div><div><b>Performance</b>RMSE 與 squared correlation → 六步驟之 ⑤ 建模</div></div>
@@ -129,7 +129,7 @@
   </section>
   <section class="part" data-part-number="07" style="--chapter:#2c7a4b" id="p11" data-t="選定貫穿主線">
     <div class="ph"><div class="art" style="background-image:url(img/part07.webp)" aria-hidden="true"></div><span class="num">07</span><div><h2>選定你的貫穿主線</h2><div class="en">CHOOSE YOUR THREAD · 第 10、14、16 週貫穿三個階段</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M0：第 52–57、92 頁（PART 07）</p><p class="ask">這學期，你想用資料幫誰做哪一個決定？</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M0：第 52–57 頁（PART 07）</p><p class="ask">這學期，你想用資料幫誰做哪一個決定？</p>
     <p class="one">好題目的四個條件：你真的在意、資料取得可行、有明確的使用者、三種解法（Phase A／B／C）都說得通。</p>
     <div class="wd"><div class="wh"><h3>題目健檢</h3><span class="tag amber">互動</span></div><div id="w-thread"></div></div>
     <div class="wd" data-motion="off"><div class="wh"><h3>同一個題目走三個階段：Phase A → B → C</h3><span class="tag blue">講義第 53 頁</span><span class="tag amber">動畫</span></div><p class="hint">以「長照新收個案三個月內照護需求變動」為例，切換三個階段看題目怎麼演進、各階段要交出什麼。</p><div id="w-phases"></div></div>
@@ -183,7 +183,7 @@
   </section>
   <section class="part" data-part-number="回顧" style="--chapter:#4a5b75" id="p12" data-group="單元複習" data-t="術語、測驗與回顧">
     <div class="ph noart"><span class="num">回顧</span><div><h2>術語、測驗與回顧</h2><div class="en">GLOSSARY · QUIZ · REVIEW</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">對應講義 M0：第 93–102 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">對應講義 M0：第 92–102 頁</p>
     <div class="wd"><div class="wh"><h3>術語翻卡</h3><span class="tag">點卡片翻面</span></div><div id="w-cards"></div></div>
     <div class="wd"><div class="wh"><h3>總測驗（10 題）</h3></div><div id="w-final"></div></div>
     <div class="wd"><div class="wh"><h3>課後思考題</h3><span class="tag">先寫再對照</span></div><p class="hint">先寫下自己的想法，再看提示與參考思路；內容只存在你的瀏覽器。</p><div id="w-think"></div></div>
@@ -203,16 +203,16 @@ if (!U.Store.get('m0:split-v1')) {
 }
 </script>
 <script src="m0a.js?v=cbd7f31b4a"></script>
-<script src="m0b.js?v=ff3b47215c"></script>
+<script src="m0b.js?v=54f58d3f01"></script>
 <script src="../assets/ml.js?v=2933267844"></script>
 <script src="m0mpg.js?v=4939c233f7"></script>
 <script src="m0c.js?v=4a1fe99491"></script>
 <script src="../assets/case.js?v=add8255ff8"></script>
-<script src="m0d.js?v=6da054ddfc"></script>
+<script src="m0d.js?v=352a5786da"></script>
 <script src="m0e.js?v=dab7cf32d0"></script>
-<script src="m0f.js?v=24a9c9def8"></script>
-<script src="m0g.js?v=e75fce173e"></script>
-<script src="m0h.js?v=70179f56da"></script>
+<script src="m0f.js?v=7b76f928f8"></script>
+<script src="m0g.js?v=9e667de048"></script>
+<script src="m0h.js?v=6ce00ab3ee"></script>
 <script src="../assets/course-nav.js?v=07c35d554f"></script>
 <script src="mpg-preview.js?v=9824cb0311"></script>
 </body>

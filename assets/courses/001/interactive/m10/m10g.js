@@ -10,7 +10,7 @@
   (function () {
     const el = $('#w-iter3'); if (!el) return;
     const R = [
-      { t: '第 0 版：AI 第一次產出', test: '選「第 5 級＋第 1 類」', see: '自付額顯示 3856', say: '', good: '', bad: '' },
+      { t: '第 1 版：AI 第一次產出', test: '選「第 5 級＋第 1 類」', see: '自付額顯示 3856', say: '', good: '', bad: '' },
       { t: '第一輪：修掉基本邏輯錯誤', test: '選「第 5 級＋第 1 類」', see: '自付額 3856，誤套了一般戶的 16%', say: '我選第 5 級、第 1 類，自付額顯示 3856，應該是 0。', bad: '請幫我把 if else 改成 switch。', good: '描述現象：輸入什麼、看到什麼、應該是什麼。AI 找出比率對照表鍵名寫錯，改一行，你立刻重測。' },
       { t: '第二輪：補上遺漏的功能', test: '看完整個畫面', see: '只有金額，沒有「可申請的服務類別」', say: '可申請的服務類別沒有顯示出來。請依 CMS 等級顯示：照顧及專業服務、交通接送、輔具、喘息服務。', bad: '再幫我加上服務類別、手機版、千分位、免責聲明，還有匯出 PDF。', good: '每輪只改 1–2 件事。一次許願十件，畫面壞了你不知道是哪一項改壞的。' },
       { t: '第三輪：手機體驗與臨床細節', test: '按 F12 切到 375px 手機畫面', see: '下拉選單太小、按鈕太近、金額沒有千分位', say: '在 375px 手機畫面上，請把下拉選單高度加大到好點擊、金額加上千分位逗號（24,100），並把免責聲明框起來。', bad: '讓它在手機上好看一點。', good: '這一輪常被跳過，家屬用手機看時卻最有感：選單好點、24100 變成 24,100。' }];
@@ -38,7 +38,7 @@
       } else left.append(h('div', { style: { fontSize: '14px', color: 'var(--muted)' } }, '看起來能跑，但還沒測。按上方「第一輪」開始。'));
       const nx = h('button', { class: 'btn sm primary', disabled: r >= 3 }, '改完了，重測 → 下一輪'); nx.onclick = () => { r++; ask = 'good'; draw(); };
       left.append(h('div', { class: 'row', style: { marginTop: '10px' } }, nx));
-      out.append(h('div', { class: 'grid2', style: { marginTop: '8px', alignItems: 'start' } }, left, h('div', null, h('div', { style: { textAlign: 'center', fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' } }, `目前畫面（${r === 0 ? '第 0 版' : '第 ' + r + ' 輪修正後'}）`), phone(r))));
+      out.append(h('div', { class: 'grid2', style: { marginTop: '8px', alignItems: 'start' } }, left, h('div', null, h('div', { style: { textAlign: 'center', fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' } }, `目前畫面（${r === 0 ? '第 1 版' : '第 ' + r + ' 輪修正後'}）`), phone(r))));
       out.append(note('三輪的順序：先算對 → 再補功能 → 最後調整手機畫面。每一輪都說出「我做了什麼、看到什麼、應該是什麼」，改完就重測。'));
       out.append(src('對應講義 M10 第 37 頁。畫面為示意；金額與比率以講義範例為準，實際以衛福部公告為準。'));
     }

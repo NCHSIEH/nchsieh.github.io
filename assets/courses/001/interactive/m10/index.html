@@ -79,7 +79,7 @@ nav.side .n{min-width:28px;white-space:nowrap}
 
   <section class="part" data-part-number="01" style="--chapter:#2c67b5" data-group="概念與工具" id="p01" data-t="什麼是 Vibe Coding">
     <div class="ph"><div class="art" style="background-image:url(img/part01.webp)" aria-hidden="true"></div><span class="num">01</span><div><h2>什麼是 Vibe Coding</h2><div class="en">DEFINITION & ORIGIN</div></div></div>
-    <p class="ai" style="margin:-2px 0 8px">大綱 01　·　M10 講義第 5–8 頁</p>
+    <p class="ai" style="margin:-2px 0 8px">大綱 01　·　M10 講義第 5–6 頁</p>
     <p class="one">以自然語言描述需求，由大型語言模型生成程式碼的開發方式。不必會寫語法，但要說得清楚需求，也要自己驗收。這個詞由 Andrej Karpathy 在 2025 年 2 月提出。</p>
     <div class="concept">
       <div><b>開發者的角色</b>從「逐行撰寫」轉為「描述意圖、審查結果、引導修正」</div>
@@ -105,7 +105,7 @@ nav.side .n{min-width:28px;white-space:nowrap}
     <div class="wd"><div class="wh"><h3>與課程其他模組的關係</h3></div><div id="w-link"></div></div>
   </section>
   <section class="part" data-part-number="03" style="--chapter:#6b49a8" id="p04" data-t="工具生態與使用強度">
-    <div class="ph"><div class="art" style="background-image:url(img/part03.webp)" aria-hidden="true"></div><span class="num">03</span><div><h2>2026 年的工具生態與使用強度</h2><div class="en">EDITOR · TERMINAL AGENT · PLATFORM</div></div></div>
+    <div class="ph"><div class="art" style="background-image:url(img/part03.webp)" aria-hidden="true"></div><span class="num">03</span><div><h2>2026–2027 年的工具生態與使用強度</h2><div class="en">EDITOR · TERMINAL AGENT · PLATFORM</div></div></div>
     <p class="ai" style="margin:-2px 0 8px">大綱 03　·　M10 講義第 14–16 頁</p>
     <p class="one">工具變得很快，但挑選的方法不會變：資料有多敏感、要用多久、AI 碰得到什麼。專題與作業不得使用真實個案資料，用 AI 編碼工具時也一樣。</p>
     <div class="wd"><div class="wh"><h3>先分形態，再選工具（2026 年 12 月整理）</h3></div><div id="w-tools"></div></div>
@@ -172,7 +172,7 @@ nav.side .n{min-width:28px;white-space:nowrap}
     <p class="ai" style="margin:-2px 0 8px">大綱 11　·　M10 講義第 40–41、68–69 頁</p>
     <p class="one">先用 git status 確認範圍，逐檔加入後用 git diff --cached 核對，再提交並推送。上傳前三個檢查：.gitignore 有沒有排除 node_modules、程式碼裡有沒有 API 金鑰、有沒有夾帶真實個案資料。</p>
     <div class="wd" data-motion="off"><div class="wh"><h3>Git 模擬器</h3><span class="tag amber">核心互動</span><span class="tag amber">動畫</span></div><p class="hint">先設定 .gitignore，再依序按指令。推上公開儲存庫的東西，刪掉也還在歷史紀錄裡。</p><div id="w-git"></div></div>
-    <div class="wd"><div class="wh"><h3>推上去之前：掃描整個專案的金鑰</h3><span class="tag blue">TaskFlow 專案 100 多個檔案</span></div><p class="hint">這是虛構專案。全部字串都是合成樣本，只模擬未追蹤檔案的排除規則，不讀取你的檔案或上傳。</p><div id="w-secret"></div></div>
+    <div class="wd"><div class="wh"><h3>推上去之前：掃描整個專案的金鑰</h3><span class="tag blue">TaskFlow 專案 100 多個檔案</span></div><p class="hint">這是虛構專案。全部字串都是合成樣本，只模擬未追蹤檔案的排除規則，不讀取你的檔案或上傳。這裡是 104 個檔案，講義第 69 頁的 Python 版是 120 個，三種規則抓到的數量和誤報數相同。</p><div id="w-secret"></div></div>
   </section>
   <section class="part" data-part-number="07" style="--chapter:#0e7a84" id="p14" data-t="⑦ 雲端部署">
     <div class="ph"><div class="art" style="background-image:url(img/part07.webp)" aria-hidden="true"></div><span class="num">07</span><div><h2>⑦ 雲端部署：Vercel・Netlify・Firebase</h2><div class="en">THREE QUESTIONS DECIDE IT</div></div></div>
@@ -215,7 +215,7 @@ nav.side .n{min-width:28px;white-space:nowrap}
     <p class="one">本模組沒有正式授課，但有實作任務。三到五個 Prompt 通常足以完成一個小工具；第一次跑起來多半不會如預期——這是正常的，記錄下來就是收穫。</p>
     <div class="wd"><div class="wh"><h3>八個步驟</h3><span class="tag">可勾選進度</span></div><div id="w-lab"></div></div>
   <div class="wd"><div class="wh"><h3>重跑第 68–69 頁的測試</h3><span class="tag">AI Studio</span></div>
- <p>兩包解壓到同一個 M10 資料夾，依 README 設定 Python Scripting。M10_01 應看到 21 列全部相符；M10_02 的 v3 應有 928 筆分錯；M10_03 應看到 22 列全部相符。資料包另附 PRD 一頁規格與 AGENTS.md 兩份範本。</p>
+ <p>先把 AI Studio 範例解壓縮到家目錄，要看得到 AI-Studio-118 資料夾，每個流程資料夾已附資料檔。放在別處時，請把 Execute Python 裡的 ROOT 改成該流程所在資料夾。實作資料放哪裡都可以，用來開試算器和執行 .py。接著依 README 設定 Python Scripting。M10_01 應看到 21 列全部相符；M10_02 的 v3 應有 928 筆分錯；M10_03 應看到 22 列全部相符。資料包另附 PRD 一頁規格與 AGENTS.md 兩份範本。</p>
  <p><a href="../rmp.html?m=M10" class="btn">查詢 M10 流程新舊檔名與所需資料</a></p>
     <p><a class="btn primary" href="M10_AI_Studio.zip" download>AI Studio 範例</a> <a class="btn" href="../downloads/M10_Data.zip" download>實作資料</a></p>
  <h4>Agent 應該何時停止？</h4><p>選取 M10_03_代理防護_guardcases 的離線測試案例，對照預期結果。數字為教學表試算額，其餘為停止原因。</p>
@@ -242,11 +242,11 @@ nav.side .n{min-width:28px;white-space:nowrap}
 <script src="../assets/theme2027.js?v=6185462b9a"></script>
 <script src="../assets/motion.js?v=95dd418440"></script>
 <script src="../assets/case.js?v=add8255ff8"></script>
-<script src="m10a.js?v=8b7ca6758a"></script>
-<script src="m10b.js?v=642dffe72b"></script>
+<script src="m10a.js?v=33264edc2f"></script>
+<script src="m10b.js?v=ead6bbe541"></script>
 <script src="m10c.js?v=7a2cf9d83c"></script>
-<script src="m10e.js?v=c32895b88d"></script>
-<script src="m10g.js?v=5d65124716"></script>
+<script src="m10e.js?v=0be09a7fd8"></script>
+<script src="m10g.js?v=0e51755f28"></script>
 <script src="m10h.js?v=2e839e1403"></script>
 <script src="m10i.js?v=6e62616359"></script>
 <script src="../assets/course-nav.js?v=07c35d554f"></script>
