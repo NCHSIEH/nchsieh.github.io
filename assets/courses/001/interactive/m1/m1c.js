@@ -91,7 +91,7 @@
       const add = {}; [...on].sort().forEach(i => Object.assign(add, T[i][3]()));
       const t = h('table', { class: 'dt' }, h('tr', null, Object.keys(base).map(k => h('th', null, k)), Object.keys(add).map(k => h('th', { style: { background: 'var(--accent-soft)', color: 'var(--accent-ink)' } }, k))), h('tr', null, Object.values(base).map(v => h('td', null, v)), Object.values(add).map(v => h('td', { class: 'ok' }, v))));
       out.append(cards, h('div', { style: { fontSize: '13px', color: 'var(--muted)', margin: '10px 0 4px' } }, `一位病人：原始 ${Object.keys(base).length} 欄 → 加上衍生 ${Object.keys(add).length} 欄`), h('div', { class: 'tscroll' }, t),
-        h('p', { class: 'ai' }, '類別過多時可用頻率或目標編碼（Target Encoding，洩漏風險高）。聚合特徵最能帶入領域知識。原課程範例：Module 4 - Creating & Removing Columns.rmp；6. SumUp/4、5。'));
+        h('p', { class: 'ai' }, '類別過多時可用頻率或目標編碼（Target Encoding，洩漏風險高）。聚合特徵最能帶入領域知識。對應範例：M1_04_共線性分箱正規化_M1門診主檔乾淨版.rmp、M1_09_建立移除欄位_AltoonaLab.rmp。'));
     }
     $('#w-fe').append(out); draw();
   })();
@@ -354,7 +354,7 @@
             h('div', { class: 'kpi', style: { marginTop: '10px' } }, h('div', null, h('div', { class: 'k' }, '列數'), h('div', { class: 'v' }, B.length)), h('div', null, h('div', { class: 'k' }, '欄位數'), h('div', { class: 'v' }, Hd.length))))),
         h('div', { class: 'wd' }, h('div', { class: 'wh' }, h('h3', null, 'Statistics：逐欄品質檢查表'), h('span', { class: 'tag' }, '作業任務 1 就是做出這張表')), h('div', { class: 'tscroll' }, pt)),
         h('div', { class: 'grid2' },
-          h('div', { class: 'wd', style: { margin: 0 } }, h('div', { class: 'wh' }, h('h3', null, '體重未量測率（依科別）')), mar, h('p', { class: 'ai' }, '急診明顯偏高、其他科 2–5%：缺失本例假設給定科別後，缺失不再取決於實際體重。觀測比例不足以證明 MAR → MAR。分組看遺失率就看得出來。')),
+          h('div', { class: 'wd', style: { margin: 0 } }, h('div', { class: 'wh' }, h('h3', null, '體重未量測率（依科別）')), mar, h('p', { class: 'ai' }, '急診明顯偏高、其他科 2–5%：本例假設給定「科別」後，缺失機率不再取決於實際體重，故傾向 MAR（單看觀測比例仍不足以證明 MAR，需配合檢傷流程判讀）。')),
           h('div', { class: 'wd', style: { margin: 0 } }, h('div', { class: 'wh' }, h('h3', null, 'Join 與 Pivot 檢驗結果')),
             h('div', { class: 'kpi' }, h('div', null, h('div', { class: 'k' }, '檢驗結果'), h('div', { class: 'v' }, LB.length), h('div', { class: 'k' }, `屬 ${pats} 位病人`)), h('div', null, h('div', { class: 'k' }, '主檔 Left Join 檢驗'), h('div', { class: 'v bad' }, leftJoin.toLocaleString()), h('div', { class: 'k' }, `一對多：${B.length} → ${leftJoin}`)), h('div', null, h('div', { class: 'k' }, '先 Pivot 成寬表再 Join'), h('div', { class: 'v good' }, B.length), h('div', { class: 'k' }, `寬表 ${pats} 列 × ${items.length + 1} 欄`))),
             h('p', { class: 'ai' }, `檢驗項目：${items.join('、')}。300 位病人中 ${300 - pats} 位沒有檢驗——Left Join 後是「?」，不是錯誤。`))),
@@ -377,7 +377,7 @@
   })();
 
   // ================= P14 術語翻卡 =================
-  U.flashcards('#w-cards', [['資料工程', 'Data Engineering', '讓資料可用、可信、可取得'], ['探索性資料分析', 'EDA', '建模前先理解資料的分布與關係'], ['資料品質', 'Data Quality', '完整、正確、一致、時效、有效、唯一'], ['遺失值', 'Missing Data', '該有值卻沒有；醫療資料常偽裝成 0'], ['完全隨機遺失', 'MCAR', '缺失與任何變數無關'], ['隨機遺失', 'MAR', '缺失與其他已觀測變數有關'], ['非隨機遺失', 'MNAR', '缺失與缺失值本身有關（最麻煩）'], ['填補', 'Imputation', '以平均、中位數或模型預測補上缺失值'], ['離群值', 'Outlier', '明顯偏離其他資料的觀測值'], ['四分位距', 'IQR', 'Q3−Q1；盒鬚圖判定離群的依據'], ['正規化', 'Min-Max Scaling', '壓縮到 0–1 區間'], ['標準化', 'Z-Score', '轉為平均 0、標準差 1'], ['特徵工程', 'Feature Engineering', '把領域知識變成模型看得懂的欄位'], ['分箱', 'Binning', '連續值切成有意義的區間'], ['虛擬變數', 'One-Hot Encoding', '類別展開成 0/1 欄位'], ['序數編碼', 'Ordinal Encoding', '有序類別編成 1/2/3 保留次序'], ['目標編碼', 'Target Encoding', '以各類別的陽性率取代類別（洩漏風險高）'], ['聚合', 'Aggregation', '把多列壓成一列，改變分析單位'], ['樞紐／重塑', 'Pivot / Reshape', '長寬表互轉'], ['合併', 'Join / Merge', '依鍵值把兩張表接起來'], ['一對多', 'One-to-Many', '右表同鍵值多筆，Join 後筆數增加'], ['資料洩漏', 'Data Leakage', '訓練時用到預測當下拿不到的資訊'], ['共線性', 'Collinearity', '自變數之間高度相關'], ['變異數膨脹因子', 'VIF', '共線性的量化指標，>10 需警覺'], ['醫療資料交換標準', 'FHIR（HL7）', '以 JSON「資源」交換病歷；台灣規範為 TW Core'], ['長表／寬表', 'Long / Wide Format', '一列一筆紀錄 vs 一列一個對象'], ['對數轉換', 'Log Transform', '壓縮右偏長尾，有 0 時用 log(x+1)'], ['群組切分', 'Group Split', '同一對象的紀錄只能在訓練或測試其中一邊']]);
+  U.flashcards('#w-cards', [['資料工程', 'Data Engineering', '讓資料可用、可信、可取得'], ['探索性資料分析', 'Exploratory Data Analysis, EDA', '建模前先理解資料的分布與關係'], ['資料品質', 'Data Quality', '完整性、正確性、一致性、時效性、有效性、唯一性'], ['遺失值', 'Missing Data', '該有值卻沒有；醫療資料常偽裝成 0'], ['完全隨機遺失', 'Missing Completely At Random, MCAR', '缺失與任何變數無關'], ['隨機遺失', 'Missing At Random, MAR', '缺失與其他已觀測變數有關'], ['非隨機遺失', 'Missing Not At Random, MNAR', '缺失與缺失值本身有關（最麻煩）'], ['填補', 'Imputation', '以平均、中位數或模型預測補上缺失值'], ['離群值', 'Outlier', '明顯偏離其他資料的觀測值'], ['四分位距', 'Interquartile Range, IQR', 'Q3−Q1；盒鬚圖判定離群的依據'], ['正規化', 'Normalization / Min-Max Scaling', '壓縮到 0–1 區間'], ['標準化', 'Standardization / Z-Score', '轉為平均 0、標準差 1'], ['特徵工程', 'Feature Engineering', '把領域知識變成模型看得懂的欄位'], ['分箱', 'Binning / Discretization', '連續值切成有意義的區間'], ['虛擬變數', 'Dummy Variable / One-Hot Encoding', '類別展開成 0/1 欄位'], ['序數編碼', 'Ordinal Encoding', '有序類別編成 1/2/3 保留次序'], ['目標編碼', 'Target Encoding', '以各類別的陽性率取代類別（洩漏風險高）'], ['聚合', 'Aggregation', '把多列壓成一列，改變分析單位'], ['樞紐／重塑', 'Pivot / Reshape', '長寬表互轉'], ['合併', 'Join / Merge', '依鍵值把兩張表接起來'], ['內部合併', 'Inner Join', '只保留兩邊都有的鍵值'], ['左合併', 'Left Join', '保留左表全部，右表補上'], ['外部合併', 'Outer Join', '兩邊全部保留'], ['一對多', 'One-to-Many', '右表同鍵值多筆，造成 Join 後筆數增加'], ['資料洩漏', 'Data Leakage', '訓練時用到預測當下拿不到的資訊'], ['共線性', 'Collinearity / Multicollinearity', '自變數之間高度相關'], ['變異數膨脹因子', 'Variance Inflation Factor, VIF', '共線性的量化指標，>10 需警覺'], ['醫療資料交換標準', 'FHIR（HL7）', '以 JSON「資源」交換病歷；臺灣核心規範為 TW Core IG'], ['長表／寬表', 'Long / Wide Format', '一列一筆檢驗紀錄 vs 一列一位病人（建模標準形狀）'], ['對數轉換', 'Log Transform', '壓縮右偏長尾分布；欄位含 0 時改用 log(x+1)'], ['群組切分', 'Group Split', '同一病人的所有就診紀錄只能分在訓練或測試其中一邊'], ['穩健縮放', 'Robust Scaling', '以中位數與四分位距（IQR）縮放，抵抗極端離群值干擾'], ['縮尾處理', 'Winsorizing / Capping', '將超出百分位門檻（如 1%／99%）的極端值截斷至邊界值'], ['前處理模型', 'Preprocessing Model', '儲存訓練集算出的補值或縮放參數（pre 埠），套用至測試集'], ['資料連鎖效應', 'Data Cascades', '上游資料定義或蒐集瑕疵一路累積放大，至模型上線才爆發'], ['國際檢驗標準碼', 'LOINC', '跨院檢驗項目統一識別碼（如血糖 2345-7），FHIR 交換必備']]);
 
   // ================= P14 總測驗 =================
   U.finalQuiz('#w-final', [
@@ -385,7 +385,7 @@
     ['病歷號「P0007」在 AI Studio 中應如何設定？', ['integer + regular', 'polynominal + id', 'real + label', 'binominal + regular'], 1, '識別碼是文字、有前導零；不參與建模但保留追溯。', 'p03'],
     ['「科別」（內科／外科／急診）最適合的編碼方式？', ['序數編碼 1/2/3', 'One-Hot', '直接刪除', 'Min-Max'], 1, '類別間沒有大小順序；序數編碼會讓模型以為急診 = 內科的三倍。', 'p03'],
     ['主檔 751 筆 Left Join 檢驗結果後變成 1,383 筆，原因是？', ['鍵值有空白', '一對多關係', 'Inner Join 用錯', '資料有遺失值'], 1, '同一病人有多筆檢驗，主檔那一列被複製。Join 前先 Aggregate 或 Pivot。', 'p05'],
-    ['急診體重未量測率 39%、其他科 2–5%，最可能是？', ['MCAR', 'MAR', 'MNAR', '不是遺失'], 1, '缺失本例假設給定科別後，缺失不再取決於實際體重。觀測比例不足以證明 MAR。', 'p06'],
+    ['急診體重未量測率 39%、其他科 2–5%，最可能是？', ['MCAR', 'MAR', 'MNAR', '不是遺失'], 1, '本例假設給定「科別」後，缺失機率不再取決於實際體重，故傾向 MAR（單看觀測比例仍不足以證明 MAR）。', 'p06'],
     ['右偏的胰島素有 45% 缺失，若要用集中量數填補，較佳選擇？', ['平均數', '中位數', '0', '最大值'], 1, '偏態時平均被長尾拉高；中位數較貼近多數人。仍建議加 is_missing 欄。', 'p06'],
     ['預測高風險病人的模型中，舒張壓 138 的病人應該？', ['直接移除', '標記保留，建模後單獨檢視', '改成平均值', '視為遺失'], 1, '生理上可能但罕見——可能正是你要找的重症個案。', 'p07'],
     ['r = 0.8 代表兩個變數共享多少變異？', ['80%', '64%', '40%', '8%'], 1, 'r² = 0.64。', 'p09'],

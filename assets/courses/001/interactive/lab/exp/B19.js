@@ -141,7 +141,7 @@
 
   LAB.register({
     id: 'B19', group: 'B', title: '機率校準與 Brier 分數',
-    module: { name: 'M2-2 機率校準', url: '../m2-2/#p10' },
+    module: { name: 'M2-2 PART 06', url: '../m2-2/#p08' },
     goal: '檢驗模型輸出的風險機率是否「說 70% 就真的有 70% 發病」：以可靠性曲線、Brier 分數與預期校準誤差 (ECE) 診斷過度自信模型，並比較 Platt Scaling 與保序迴歸 (Isotonic) 的校準效果。',
     data: {
       name: 'clinic_calib',

@@ -94,7 +94,7 @@
 
   LAB.register({
     id: 'B2', group: 'B', title: '正則化迴歸 Ridge／Lasso',
-    module: { name: 'M2-1 第 11 節', url: '../m2-1/#p11' },
+    module: { name: 'M2-1 PART 10', url: '../m2-1/#p11' },
     goal: '看懂懲罰係數 λ 變大時，Ridge 如何把三個係數平滑縮小，而 Lasso 如何透過軟閾值把不重要的係數直接壓成 0。',
     data: {
       name: 'clinic_reg',

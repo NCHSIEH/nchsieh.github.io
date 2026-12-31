@@ -61,7 +61,7 @@
 
   LAB.register({
     id: 'B1', group: 'B', title: '線性迴歸',
-    module: { name: 'M2-1 第 03 節', url: '../m2-1/#p03' },
+    module: { name: 'M2-1 PART 03', url: '../m2-1/#p03' },
     goal: '看懂最小平方法如何一次算出最佳直線，並對照梯度下降如何一步步走下損失曲面、逼近同一組解。',
     data: {
       name: 'clinic',

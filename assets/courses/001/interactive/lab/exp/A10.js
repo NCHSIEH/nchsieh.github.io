@@ -174,7 +174,7 @@
 
   LAB.register({
     id: 'A10', group: 'A', title: '資料洩漏實證對照',
-    module: { name: 'M1 資料防洩漏', url: '../m1/#p10' },
+    module: { name: 'M1 資料防洩漏', url: '../m1/#p12' },
     goal: '定量對照「切分前就做前處理（資料洩漏）」與「先切 70/30、僅在訓練集 fit 再 transform 測試集」的差異，親眼看懂目標編碼、SMOTE 與標準化洩漏如何灌水測試分數。',
     data: {
       name: 'clinic_leakage',

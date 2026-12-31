@@ -240,7 +240,7 @@
       const cbs = [['count', 'count'], ['sum', 'sum'], ['avg', 'average'], ['max', 'maximum'], ['cd', 'count (distinct)']].map(([k, l]) => { const c = h('input', { type: 'checkbox' }); c.checked = fn[k]; c.onchange = () => { fn[k] = c.checked; draw(); }; return h('label', { class: 'ctl' }, c, l); });
       out.append(h('div', { class: 'row', style: { marginBottom: '10px' } }, h('label', { class: 'ctl' }, 'group by', ks), ...cbs),
         h('div', { class: 'grid2' }, h('div', null, h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' } }, `一列 = 一次就診（${V.length} 列）`), h('div', { class: 'tscroll' }, L)), h('div', null, h('div', { style: { fontSize: '13px', color: 'var(--accent)', fontWeight: 600, marginBottom: '4px' } }, `一列 = 一個${key === '病歷號' ? '病人' : '科別'}（${Object.keys(groups).length} 列）`), h('div', { class: 'tscroll' }, R))),
-        h('p', { class: 'ai' }, h('b', null, '實務提醒：'), '聚合會遺失細節。同時保留總和、平均、最大、次數等多個統計量，讓模型自己挑。原課程範例：Module 3 - Merging & Grouping.rmp'));
+        h('p', { class: 'ai' }, h('b', null, '實務提醒：'), '聚合會遺失細節。同時保留總和、平均、最大、次數等多個統計量，讓模型自己挑。對應範例：M1_02_四種連接_M1門診主檔乾淨版.rmp、M1_08_合併與分組_AltoonaLab.rmp。'));
     }
     $('#w-agg').append(out); draw();
   })();

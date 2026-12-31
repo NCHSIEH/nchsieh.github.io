@@ -87,7 +87,7 @@
 
   LAB.register({
     id: 'B11', group: 'B', title: '多項式迴歸與過擬合',
-    module: { name: 'M2-1 第 09 節', url: '../m2-1/#p09' },
+    module: { name: 'M2-1 PART 08', url: '../m2-1/#p09' },
     goal: '調整多項式階數（degree 1–7），觀察曲線如何從欠擬合直線到過度彎曲貼合訓練點，並比較訓練 MSE 與驗證 MSE 的 U 型反轉。',
     data: {
       name: 'clinic_poly',

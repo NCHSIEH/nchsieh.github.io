@@ -36,7 +36,7 @@
       <input id="demo-range" type="range" min="0" max="2" value="1">
       <small aria-live="polite"></small></div>
     </div>
-    <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">貫穿資料：門診整合模擬資料 765 筆 · 300 位病人</span><span class="tag amber">AI Studio Module 1–10</span><span class="tag gray">教學用模擬資料，非真實病人資料</span></div>
+    <div class="resources"><details><summary>學習目標與進度指引</summary><div class="chips"><span class="tag">貫穿資料：門診整合模擬資料 765 筆 · 300 位病人</span><span class="tag amber">AI Studio M1_01–15</span><span class="tag gray">教學用模擬資料，非真實病人資料</span></div>
     <div class="note" id="outcomes"><b>學完這個單元，你要能做到</b>
       <ol style="margin:6px 0 4px 1.3em;padding:0">
         <li>做 Join 前後比對筆數，並說明一對多為什麼會讓筆數暴增而不報錯　<a href="#p05">第 05 節</a></li>
@@ -245,6 +245,9 @@
     <div class="wd"><div class="wh"><h3>實測：洩漏誘餌讓 Accuracy 變多少？</h3><span class="tag blue">用貫穿資料即時計算</span></div><div id="w-leakdemo"></div></div>
     <div class="note warn"><b>三個「好到不合理」的警訊：</b>① Accuracy／AUC 超過 0.98　② 某一個特徵的重要性遠高於其他　③ 訓練與測試分數幾乎一樣好且異常高。</div>
     <div class="wd"><div class="wh"><h3>三個「好到不合理」的警訊</h3><span class="tag blue">講義第 80 頁</span></div><div id="w-redflags"></div></div>
+    <!--lab-sec-->
+    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=A10">A10 資料洩漏實證對照</a></p>
+    <!--/lab-sec-->
   </section>
 
   <!-- ============ P13 ============ -->
@@ -258,7 +261,10 @@
     <p class="one">用貫穿資料把整條前處理鏈跑一次，右側「對答案」會隨你的步驟亮燈。完成後可下載清理後的 CSV，與 AI Studio 結果比對。</p>
     <div class="wd" data-motion="off"><div class="wh"><h3>先看一遍：一鍵播放整條前處理鏈</h3><span class="tag blue">用貫穿資料即時計算</span></div><p class="hint">按播放，看每一步之後列數、寫法種類與「還沒處理的問題」怎麼變；也可以點步驟條跳到任一步。看完再到下面自己動手做。</p><div id="w-pipe"></div></div>
     <div id="w-lab"></div>
-    <div class="note"><b>AI Studio 對應：</b>資料在 <code>資料/ML (AI Studio)/M1. 資料工程/M1 醫療版模擬資料/</code>；流程在 <code>範例/</code> 同名資料夾——五支 .rmp、Python 對照 .ipynb 與 README 對答案表。第 2 週做 Module 1–5，第 3 週做 Module 6–10。</div>
+    <div class="note"><b>AI Studio 對應：</b>資料在 <code>資料/ML (AI Studio)/M1. 資料工程/M1 醫療版模擬資料/</code>；流程在 <code>範例/</code> 同名資料夾——五支醫療主線 .rmp（<code>M1_01–05</code>）、Python 對照 .ipynb 與 README 對答案表。第 2 週主線 <code>M1_01–02</code>（延伸 <code>M1_06–10</code>），第 3 週主線 <code>M1_03–05</code>（延伸 <code>M1_11–15</code>）。</div>
+    <!--lab-sec-->
+    <p class="lablink"><b>→ 到實驗室逐步跑：</b><a href="../lab/exp.html?id=S1">S1 資料前處理流程</a></p>
+    <!--/lab-sec-->
   </section>
 
   <!-- ============ P14 ============ -->
@@ -281,9 +287,9 @@
 <script src="../assets/motion.js?v=95dd418440"></script>
 <script src="../assets/case.js?v=add8255ff8"></script>
 <script src="data.js?v=76fe68e8e2"></script>
-<script src="m1a.js?v=e1b3706afd"></script>
+<script src="m1a.js?v=d4e59f3b35"></script>
 <script src="m1b.js?v=7b5f77adce"></script>
-<script src="m1c.js?v=b04a189479"></script>
+<script src="m1c.js?v=64ceb78370"></script>
 <script src="m1d.js?v=13682eb9a7"></script>
 <script src="m1case.js?v=3e3d29a928"></script>
 <script src="m1e.js?v=4d9e743f25"></script>

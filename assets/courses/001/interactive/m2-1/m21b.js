@@ -119,7 +119,7 @@
   // ================= P13 實作 =================
   (function () {
     const L = [['實作 1｜University Admission','入門','1,000 列去除完全重複後有 503 種紀錄。用 402 列訓練、101 列測試，檢查 residual。測試 RMSE 約 0.0602。','4.1 University Admission / M21_admission_503.csv'],['實作 2｜Car Sales','核心','基礎版用七個數值欄，單次測試 RMSE 約 15,086 美元。五輪十折比較另用 M21_verify.py 重算。','4.2 Car Sales / M21_sales_428.csv'],['實作 3｜Car Purchasing','進階','先確認 Local Repository 中有 Car_Purchasing_Data。在相同十折內比較 none 與 M5 prime，檢查入選欄位與潛在偏誤。','4.3.1 Car Purchasing']];
-    const g = h('div', { class: 'grid3' }); L.forEach(([t, lv, d, f]) => g.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 12px', background: '#fff' } }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, t), h('span', { class: 'tag ' + (lv === '入門' ? 'good' : lv === '中' ? 'amber' : 'bad') }, lv)), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)', margin: '4px 0' } }, d), h('code', { style: { fontSize: '11.5px' } }, f))));
+    const g = h('div', { class: 'grid3' }); L.forEach(([t, lv, d, f]) => g.append(h('div', { style: { border: '1px solid var(--line)', borderRadius: '10px', padding: '10px 12px', background: '#fff' } }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('b', null, t), h('span', { class: 'tag ' + (lv === '入門' ? 'good' : lv === '核心' ? 'amber' : 'bad') }, lv)), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)', margin: '4px 0' } }, d), h('code', { style: { fontSize: '11.5px' } }, f))));
     $('#w-labs').append(g);
   })();
 
@@ -138,9 +138,9 @@
 
   // ================= P13 作業任務 =================
   (function () {
-    const T = [['EDA 與轉換決策', '檢視目標分布，判斷是否取對數，附直方圖與理由', 'P2'], ['基準線', 'MAE 用中位數、RMSE 用平均值的常數基準', 'P7'], ['漸進改良五輪表', '每輪記錄 MAE、RMSE、R²、樣本數', 'P13'], ['係數與檢定解讀', '解讀三個係數（含一個不顯著的）、F 檢定；取對數者以百分比解讀', 'P3、P8'], ['假設檢查', '殘差圖診斷四種形狀；相關矩陣最高 |r| 與處理', 'P5、P6'], ['交叉驗證', '5-fold CV 的 RMSE 平均與標準差，並與單次切分比較', 'P9']];
+    const T = [['EDA 與轉換決策', '檢視目標分布，判斷是否取對數，附直方圖與理由', 'PART 02', '#p02'], ['基準線', 'MAE 用中位數、RMSE 用平均值的常數基準', 'PART 06', '#p07'], ['漸進改良五輪表', '每輪記錄 MAE、RMSE、R²、樣本數', 'PART 11', '#p13'], ['係數與檢定解讀', '解讀三個係數（含一個不顯著的）、F 檢定；取對數者以百分比解讀', 'PART 03, 07', '#p03'], ['假設檢查', '殘差圖診斷四種形狀；相關矩陣最高 |r| 與處理', 'PART 04–05', '#p05'], ['交叉驗證', '5-fold CV 的 RMSE 平均與標準差，並與單次切分比較', 'PART 08', '#p09']];
     const st = Store.get('m21:tasks', {}); const out = h('div');
-    function draw() { out.innerHTML = ''; T.forEach(([t, d, p], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m21:tasks', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '7px 4px', borderBottom: '1px solid var(--line)', cursor: 'pointer' } }, c, h('div', { style: { flex: 1 } }, h('b', { style: { textDecoration: st[i] ? 'line-through' : 'none' } }, `任務 ${i + 1}　${t}`), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d)), h('span', { class: 'tag gray' }, p))); });
+    function draw() { out.innerHTML = ''; T.forEach(([t, d, p, href], i) => { const c = h('input', { type: 'checkbox' }); c.checked = !!st[i]; c.onchange = () => { st[i] = c.checked; Store.set('m21:tasks', st); draw(); }; out.append(h('label', { style: { display: 'flex', gap: '10px', padding: '7px 4px', borderBottom: '1px solid var(--line)', cursor: 'pointer', alignItems: 'center' } }, c, h('div', { style: { flex: 1 } }, h('b', { style: { textDecoration: st[i] ? 'line-through' : 'none' } }, `任務 ${i + 1}　${t}`), h('div', { style: { fontSize: '13.5px', color: 'var(--muted)' } }, d)), h('a', { class: 'tag gray', href, onclick: e => e.stopPropagation(), style: { textDecoration: 'none' } }, p))); });
       out.append(h('div', { class: 'note', style: { fontSize: '14px' } }, h('b', null, '必答思考題：'), 'Q1 模型贏過常數基準多少？值得部署嗎？　Q2 只能留三個變數，留哪三個？p 值、係數大小、領域知識怎麼取捨？　Q3 違反了哪些假設？沒處理的話該怎麼誠實聲明？')); }
     $('#w-tasks').append(out); draw();
   })();
@@ -152,7 +152,44 @@
     function draw() { out.innerHTML = ''; const g = h('div', { class: 'grid2' }); E.forEach(([t, d], i) => g.append(check(`${i + 1}. ${t}（${d}）`, () => !!st[i], v => { st[i] = v; Store.set('m21:err', st); }, draw))); out.append(h('p', { class: 'hint' }, '報告交出前，逐條確認自己「沒有」犯這個錯，再打勾。'), g); }
     $('#w-errors').append(out); draw();
   })();
-  U.flashcards('#w-cards', [['迴歸', 'Regression', '預測連續數值'], ['最小平方法', 'OLS', '讓殘差平方和最小的擬合方法'], ['係數', 'Coefficient', '自變數每增一單位，目標變動多少'], ['截距', 'Intercept', '所有自變數為 0 時的預測值'], ['殘差', 'Residual', '實際值 − 預測值'], ['決定係數', 'R²', '目標變異被模型解釋的比例'], ['調整後 R²', 'Adjusted R²', '對變數個數施加懲罰後的 R²'], ['平均絕對誤差', 'MAE', '誤差絕對值的平均；對大誤差不敏感'], ['均方根誤差', 'RMSE', 'MSE 開根號；與目標同單位'], ['平均絕對百分比誤差', 'MAPE', '百分比誤差，便於跨尺度比較'], ['基準線', 'Baseline', '一律預測平均值的模型；比較的起點'], ['等變異', 'Homoscedasticity', '殘差的散布程度處處相同'], ['異質變異', 'Heteroscedasticity', '殘差呈喇叭狀'], ['過擬合', 'Overfitting', '記住訓練資料的雜訊，新資料表現差'], ['欠擬合', 'Underfitting', '模型太簡單，訓練集就學不好'], ['偏誤-變異取捨', 'Bias-Variance Tradeoff', '太簡單＝高偏誤，太複雜＝高變異'], ['交叉驗證', 'Cross Validation', '切成 k 份輪流驗證，取平均'], ['多項式項', 'Polynomial Term', '加入 x² 以捕捉曲線關係'], ['交互作用', 'Interaction Term', '一個變數的效果依另一個變數而不同'], ['正則化', 'Regularization', '對係數施加懲罰以抑制過擬合'], ['脊迴歸', 'Ridge (L2)', '壓小係數但不歸零；對共線性有效'], ['套索迴歸', 'Lasso (L1)', '把不重要的係數壓到 0'], ['彈性網', 'Elastic Net', 'Ridge 與 Lasso 的混合'], ['變異數膨脹因子', 'VIF', '共線性指標，> 10 警戒']]);
+  U.flashcards('#w-cards', [
+    ['迴歸', 'Regression', '預測連續數值'],
+    ['簡單線性迴歸', 'Simple Linear Regression', '一個自變數的直線模型'],
+    ['多元迴歸', 'Multiple Regression', '多個自變數的線性模型'],
+    ['最小平方法', 'Ordinary Least Squares, OLS', '讓殘差平方和最小的擬合方法'],
+    ['係數', 'Coefficient / Slope', '自變數每增一單位，目標變動多少'],
+    ['截距', 'Intercept', '所有自變數為 0 時的預測值'],
+    ['殘差', 'Residual', '實際值 − 預測值'],
+    ['決定係數', 'R-squared, R²', '目標變異被模型解釋的比例'],
+    ['調整後決定係數', 'Adjusted R²', '對變數個數施加懲罰後的 R²'],
+    ['平均絕對誤差', 'Mean Absolute Error, MAE', '誤差絕對值的平均；對大誤差不敏感'],
+    ['均方誤差', 'Mean Squared Error, MSE', '誤差平方的平均'],
+    ['均方根誤差', 'Root Mean Squared Error, RMSE', 'MSE 開根號；與目標同單位'],
+    ['平均絕對百分比誤差', 'Mean Absolute Percentage Error, MAPE', '百分比誤差，便於跨尺度比較'],
+    ['基準線', 'Baseline', '一律預測平均值的模型；比較的起點'],
+    ['線性', 'Linearity', 'X 與 Y 的關係是直線'],
+    ['誤差獨立', 'Independence of Errors', '一筆的誤差不影響下一筆'],
+    ['常態性', 'Normality of Errors', '殘差分布接近常態'],
+    ['等變異', 'Homoscedasticity', '殘差的散布程度處處相同'],
+    ['異質變異', 'Heteroscedasticity', '殘差呈喇叭狀，變異隨數值改變'],
+    ['過擬合', 'Overfitting', '記住訓練資料的雜訊，新資料表現差'],
+    ['欠擬合', 'Underfitting', '模型太簡單，訓練集就學不好'],
+    ['偏誤-變異取捨', 'Bias-Variance Tradeoff', '太簡單＝高偏誤，太複雜＝高變異'],
+    ['交叉驗證', 'Cross Validation, CV', '切成 k 份輪流當測試集，取平均'],
+    ['多項式項', 'Polynomial Term', '加入 x²、x³ 以捕捉曲線關係'],
+    ['交互作用', 'Interaction Term', '一個變數的效果依另一個變數而不同'],
+    ['正則化', 'Regularization', '對係數施加懲罰以抑制過擬合'],
+    ['脊迴歸', 'Ridge Regression, L2', '壓小係數但不歸零；對共線性有效'],
+    ['套索迴歸', 'Lasso Regression, L1', '以絕對值懲罰將次要係數壓成 0，兼具自動選變數功能'],
+    ['彈性網路', 'Elastic Net', '結合 L1 稀疏選變數與 L2 抗共線穩定度的混合正則化'],
+    ['變異數膨脹因子', 'Variance Inflation Factor, VIF', '衡量多變數共線性；VIF > 5 須警戒、> 10 代表嚴重共線'],
+    ['虛擬變數', 'Dummy Variable', '無序類別展開成 k−1 個 0/1 欄位，省略的那一類稱為參照組'],
+    ['信賴區間 vs 預測區間', 'Confidence vs. Prediction Interval', '群體平均落點範圍（窄）vs 下一位個體實際落點範圍（寬得多）'],
+    ['槓桿值與庫克距離', "Leverage & Cook's Distance", "量化單一極端點拉扯迴歸線的影響力；Cook's D > 4/n 須回查"],
+    ['對數轉換與還原修正', "Log Transform & Duan's Smearing", '收斂右偏長尾與喇叭殘差；指數還原估平均須乘殘差修正因子'],
+    ['收縮因子', 'Shrinkage Factor', '抑制過擬合的係數折扣率；Riley 臨床樣本數準則要求 ≥ 0.90'],
+    ['迴歸樹', 'Regression Tree', '以分段常數捕捉非線性與交互作用，但無法向訓練範圍外外插']
+  ]);
   U.finalQuiz('#w-final', [
     ['「年齡每多一歲，住院天數增加多少？」屬於迴歸的哪種目標？', ['預測', '情境模擬', '解釋', '分類'], 2, '在乎係數本身的意義與顯著性。', 'p01'],
     ['手算例 ŷ = −6.53 + 0.206x，截距 −6.53 天代表什麼？', ['數學上的必要項，沒有現實意義', '0 歲病人住院 −6.53 天', '模型錯了', '平均住院天數'], 0, '而且 0 歲遠在資料範圍外。', 'p03'],

@@ -192,7 +192,7 @@
         return h('tr', null, h('td', { style: { fontWeight: 600 } }, rn), K.map(([k]) => { const inp = h('input', { type: 'number', min:0,max:1, step: 'any', value: row[k] ?? '', style: { width: '70px' } }); inp.onchange = () => { if(!inp.reportValidity()){inp.value=row[k]??"";return;} st[i] = { ...(st[i] || {}), [k]: inp.value === '' ? '' : +inp.value }; Store.set('m22:loan:2027:r2', st); draw(); }; return h('td', null, inp); }), h('td', { class: 'num ' + (d == null ? '' : d > 0 ? 'ok' : 'hl') }, d == null ? '—' : (d > 0 ? '+' : '') + d.toFixed(3)), h('td', null, (() => { const i2 = h('input', { type: 'text', value: row.note || '', style: { width: '200px' } }); i2.onchange = () => { st[i] = { ...(st[i] || {}), note: i2.value }; Store.set('m22:loan:2027:r2', st); }; return i2; })())); }));
       const dl = h('button', { class: 'btn primary sm' }, '下載 CSV'); dl.onclick = () => { const csv = '﻿門檻,Accuracy,Precision,Recall,AUC,Recall變化,觀察\n' + R.map((rn, i) => { const r = st[i] || {}; return [rn, r.acc ?? '', r.prec ?? '', r.rec ?? '', r.auc ?? '', [r.rec,st[i-1]?.rec].every(Number.isFinite)?(r.rec-st[i-1].rec).toFixed(3):'', `"${(r.note || '').replace(/"/g, '""')}"`].join(','); }).join('\n'); const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); const a = h('a', { href: url, download: 'M2-2_LoanRisk六門檻表.csv' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
       const cl = h('button', { class: 'btn sm' }, '清空'); cl.onclick = () => { Object.keys(st).forEach(k => delete st[k]); Store.set('m22:loan:2027:r2', st); draw(); };
-      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, dl, cl), h('div', { class: 'tscroll' }, t), h('p', { class: 'ai' }, 'Ref 5.1–5.6 使用不同資料，僅供延伸練習。另開 4.3.2 HR Churn/M2-2_05_離職CV_HR.rmp，用第二輸出按離職分數排序，計算前 10% 的離職率除以整體離職率。')); }
+      out.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, dl, cl), h('div', { class: 'tscroll' }, t), h('p', { class: 'ai' }, 'M2-2_10–M2-2_15（舊稱 Ref 5.1–5.6）使用不同資料，僅供延伸練習。另開 4.3.2 HR Churn/M2-2_05_離職CV_HR.rmp，用第二輸出按離職分數排序，計算前 10% 的離職率除以整體離職率。')); }
     $('#w-loan').append(out); draw();
   })();
   (function () {
@@ -202,7 +202,91 @@
       out.append(h('p', { class: 'ai' }, '與迴歸篇合併一份報告，第 6 週上課前繳交，不另計分。回饋規準：目標與資料界定 15、方法正確性 25、評估完整性 25、解讀與臨床意義 20、報告品質 15。')); }
     $('#w-tasks').append(out); draw();
   })();
-  U.flashcards('#w-cards', [['二元分類', 'Binary Classification', '目標只有兩種值'], ['決策門檻', 'Decision Threshold', '機率高於此值判為陽性；0.5 只是預設'], ['混淆矩陣', 'Confusion Matrix', 'TP、FP、FN、TN 四格'], ['敏感度', 'Sensitivity / Recall', '真的有病的，抓到幾成'], ['特異度', 'Specificity', '沒病的，正確排除幾成'], ['陽性預測值', 'PPV / Precision', '說有病的，幾成真的有'], ['陰性預測值', 'NPV', '說沒病的，幾成真的沒有'], ['盛行率', 'Prevalence', '陽性在母體中的比例；左右 PPV'], ['ROC 曲線', 'ROC Curve', 'FPR 對 TPR，掃過所有門檻'], ['曲線下面積', 'AUC', '隨機一正一負，正例分數較高的機率'], ['PR 曲線', 'Precision-Recall Curve', '不看 TN，不平衡時更誠實'], ['代價比', 'Cost Ratio', '漏一個真陽性＝幾個偽陽性的成本'], ['校準', 'Calibration', '說 70% 就真的 70% 發生'], ['勝算比', 'Odds Ratio', 'e^β；勝算的倍數'], ['類別不平衡', 'Imbalanced Data', '少數類遠少於多數類'], ['過取樣／SMOTE', 'Oversampling / SMOTE', '複製或內插少數類；只在訓練集做'], ['類別權重', 'Class Weight', '加重少數類的錯誤代價'], ['分層切分', 'Stratified Split', '每份維持類別比例'], ['巢狀交叉驗證', 'Nested CV', '內層選參數、外層估效能'], ['學習曲線', 'Learning Curve', '隨樣本數增加的訓練與驗證分數'], ['Gini 不純度', 'Gini Impurity', '隨機抽兩筆類別不同的機率'], ['剪枝', 'Pruning', '限制樹的成長以避免過擬合'], ['特徵重要性', 'Feature Importance', '不純度下降總和；ID 欄位排前面是洩漏警訊'], ['隨機森林', 'Random Forest', 'Bagging＋隨機特徵的樹群投票'], ['梯度提升', 'Gradient Boosting', '序列地修正前面的殘差'], ['袋外驗證', 'Out-of-Bag (OOB)', '用沒抽到該筆的樹驗證它']]);
+  (function () {
+    const ALL_CARDS = [
+      ['分類', 'Classification', '預測類別'],
+      ['二元分類', 'Binary Classification', '兩種類別', 1],
+      ['多元分類', 'Multi-class Classification', '三種以上、互斥'],
+      ['多標籤', 'Multi-label', '一筆可同時屬於多個標籤'],
+      ['硬分類／軟分類', 'Hard / Soft Classification', '直接給類別 vs 先給機率'],
+      ['決策邊界', 'Decision Boundary', '模型把空間切成各類別區域的界線'],
+      ['k 最近鄰', 'k-Nearest Neighbors, k-NN', '看最近的 k 個鄰居投票'],
+      ['維度詛咒', 'Curse of Dimensionality', '高維時距離失去鑑別力'],
+      ['邏輯斯迴歸', 'Logistic Regression', '以 Sigmoid 輸出機率的線性模型'],
+      ['最大概似', 'Maximum Likelihood Estimation, MLE', '讓觀察到的資料機率最大的參數'],
+      ['勝算', 'Odds', 'p / (1−p)'],
+      ['勝算比', 'Odds Ratio, OR', '兩組勝算之比；e^β', 1],
+      ['風險比', 'Risk Ratio, RR', '兩組風險之比；事件常見時與 OR 差距大'],
+      ['單純貝氏', 'Naive Bayes', '假設特徵獨立的機率分類器'],
+      ['拉普拉斯平滑', 'Laplace Smoothing', '避免未見過的組合機率為 0'],
+      ['混淆矩陣', 'Confusion Matrix', 'TP / FN / FP / TN 的 2×2 表', 1],
+      ['準確率', 'Accuracy', '(TP+TN)/總數；不平衡時會誤導'],
+      ['精確率／陽性預測值', 'Precision / Positive Predictive Value, PPV', '說有病的人裡真的有病的比例', 1],
+      ['召回率／敏感度', 'Recall / Sensitivity / TPR', '真的有病的人裡被抓到的比例', 1],
+      ['特異度', 'Specificity / TNR', '沒病的人裡被正確排除的比例', 1],
+      ['陰性預測值', 'Negative Predictive Value, NPV', '說沒病的人裡真的沒病的比例', 1],
+      ['F1 分數', 'F1 Score', 'Precision 與 Recall 的調和平均'],
+      ['平衡準確率', 'Balanced Accuracy', '(敏感度＋特異度)/2'],
+      ['馬修斯相關係數', 'Matthews Correlation Coefficient, MCC', '四格全入的相關係數，最難被騙'],
+      ['盛行率', 'Prevalence', '母體中陽性的比例；PPV 隨它大幅變動', 1],
+      ['ROC 曲線', 'Receiver Operating Characteristic Curve', '掃過所有門檻的 FPR–TPR 軌跡', 1],
+      ['曲線下面積', 'Area Under the Curve, AUC', 'ROC 下的面積；隨機一正一負正例分數較高的機率', 1],
+      ['PR 曲線', 'Precision-Recall Curve', '不看 TN，極度不平衡時更誠實', 1],
+      ['決策門檻', 'Decision Threshold', '把機率切成類別的那個值（預設 0.5）', 1],
+      ['代價比', 'Cost Ratio', '一個偽陰性抵幾個偽陽性；門檻的依據', 1],
+      ['校準', 'Calibration', '模型說 70% 時實際是不是 70%', 1],
+      ['類別不平衡', 'Imbalanced Data', '某一類遠少於另一類', 1],
+      ['過取樣', 'Oversampling', '複製少數類至平衡'],
+      ['合成少數類過取樣', 'Synthetic Minority Over-sampling Technique, SMOTE', '在少數類樣本間內插造出新樣本；只在訓練集做', 1],
+      ['欠取樣', 'Undersampling', '刪除部分多數類樣本'],
+      ['類別權重', 'Class Weight', '訓練時加重少數類的損失', 1],
+      ['分層抽樣', 'Stratified Sampling', '切分時維持類別比例一致', 1],
+      ['決策樹', 'Decision Tree', '一連串是/否問題逐層切分資料'],
+      ['不純度', 'Impurity', '節點內類別混雜的程度'],
+      ['吉尼不純度', 'Gini Impurity', '隨機抽兩筆類別不同的機率', 1],
+      ['熵', 'Entropy', '資訊理論的不確定性度量'],
+      ['資訊增益', 'Information Gain', '分裂前後不純度的下降量'],
+      ['增益率', 'Gain Ratio', '懲罰高基數特徵的增益指標'],
+      ['剪枝', 'Pruning', '限制或修剪樹的生長以抗過擬合', 1],
+      ['葉節點', 'Leaf Node', '樹的末端；最終判定所在'],
+      ['集成學習', 'Ensemble Learning', '組合多個模型以提升穩定與效能'],
+      ['投票法', 'Voting', '結合不同種類模型的預測'],
+      ['裝袋法', 'Bagging / Bootstrap Aggregating', '不同抽樣子集訓練同種模型後平均'],
+      ['自助抽樣', 'Bootstrap', '可放回抽樣出同大小的子集'],
+      ['袋外樣本', 'Out-of-Bag, OOB', '未被抽中的樣本；免費的驗證集', 1],
+      ['隨機森林', 'Random Forest', 'Bagging ＋ 分裂時隨機選特徵', 1],
+      ['提升法', 'Boosting', '序列訓練，每個新模型修正前者的錯'],
+      ['梯度提升', 'Gradient Boosting', '以殘差為目標序列疊加弱模型', 1],
+      ['堆疊法', 'Stacking', '以 meta 模型學習如何組合第一層預測'],
+      ['特徵重要性', 'Feature Importance', '各特徵對模型貢獻的相對大小；ID 排前面是洩漏警訊', 1],
+      ['排列重要性', 'Permutation Importance', '打亂該欄後分數掉多少'],
+      ['提升度', 'Lift', '前 x% 名單的命中率是隨機的幾倍'],
+      ['累積增益', 'Cumulative Gain', '前 x% 名單涵蓋多少實際陽性'],
+      ['學習曲線', 'Learning Curve', '分數隨訓練樣本數的變化', 1],
+      ['支援向量機', 'Support Vector Machine, SVM', '找間隔最寬的分隔超平面'],
+      ['間隔', 'Margin', '決策邊界到最近樣本的距離'],
+      ['支持向量', 'Support Vector', '決定邊界位置的那少數幾個樣本'],
+      ['核技巧', 'Kernel Trick', '映射到高維空間以處理非線性可分'],
+      ['線性判別分析', 'Linear Discriminant Analysis, LDA', '假設各類常態分布且共用共變異矩陣的線性判別法'],
+      ['二次判別分析', 'Quadratic Discriminant Analysis, QDA', '允許各類別擁有不同共變異矩陣的曲線判別法'],
+      ['多層感知器', 'Multilayer Perceptron, MLP', '含隱藏層與非線性活化函數的基礎前饋神經網路'],
+      ['反向傳播', 'Backpropagation', '以鏈鎖律由輸出層往回計算梯度並更新權重的演算法'],
+      ['極端隨機樹', 'Extremely Randomized Trees', '連分裂切點也隨機抽選以進一步壓低變異的森林變體'],
+      ['布萊爾分數', 'Brier Score', '預測機率與實際結果 (0/1) 平方差平均；同時衡量區辨與校準'],
+      ['決策曲線／淨效益', 'Decision Curve Analysis / Net Benefit', '在各門檻下扣除誤報折算代價後的真實臨床決策獲益'],
+      ['群組切分', 'Group Split', '同一病人多筆紀錄時以病人為單位切分，嚴防跨折洩漏'],
+      ['巢狀交叉驗證', 'Nested Cross-Validation', '內層選超參數、外層估泛化效能，避免選模樂觀偏誤', 1]
+    ];
+    let scope = 'all';
+    const wrap = $('#w-cards'), bar = h('div', { class: 'row', style: { marginBottom: '8px' } }), body = h('div');
+    function mount() {
+      bar.innerHTML = ''; body.innerHTML = '';
+      const list = (scope === 'core' ? ALL_CARDS.filter(c => c[3]) : ALL_CARDS).map(c => [c[0], c[1], c[2]]);
+      bar.append(seg([['all', `全部講義術語（${ALL_CARDS.length}）`], ['core', `核心必考精選（${ALL_CARDS.filter(c => c[3]).length}）`]], () => scope, v => scope = v, mount));
+      U.flashcards(body, list);
+    }
+    wrap.append(bar, body); mount();
+  })();
   U.finalQuiz('#w-final', [
     ['再入院率 6% 的資料，「全判不會」的 Accuracy 是？', ['0.06', '0.50', '0.94', '1.00'], 2, '所以不平衡時不能用 Accuracy 當主指標。', 'p06'],
     ['k-NN 忘了正規化，會發生什麼？', ['跑不動', '距離被值域最大的特徵獨占', '變成 Logistic', 'k 自動變大'], 1, '其他特徵形同虛設。', 'p03'],
