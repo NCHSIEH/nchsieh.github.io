@@ -6,6 +6,7 @@
 <title>演算法實驗室 · 資料科學 2027 Spring</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="core/lab.css?v=1.2">
+<link rel="stylesheet" href="core/lab2027.css?v=1">
 </head>
 <body class="lab">
 <!-- 演算法實驗室 · 目錄頁（凍結檔，請勿修改）。內容由 core/registry.js 產生 -->
@@ -16,23 +17,25 @@
   <span class="meta" id="sum"></span>
 </div></div>
 <div class="lab-wrap">
-  <header class="lab-top">
-    <h1>演算法實驗室</h1>
-    <p class="lead">到 AI Studio 拉運算子之前，先看懂演算法每一步在算什麼。每個實驗都用一份小小的醫療模擬資料，按「下一步」就看到數字怎麼變；看完把同一份資料匯出，到 AI Studio 跑一次對答案。</p>
-    <div class="chips"><span class="tag gray">全部為模擬資料</span> <span class="tag">可改資料、改參數、換一組資料</span> <span class="tag blue">每個實驗附 CSV 與 AI Studio 對照</span></div>
-    <div class="lab-how">
-      <div><b>1　看資料</b>左邊是這次用的資料，數值可以直接改。</div>
-      <div><b>2　一步一步走</b>按「下一步」或鍵盤 →，也可以自動播放。</div>
-      <div><b>3　動手改</b>調參數、換一組資料，看結果怎麼變。</div>
-      <div><b>4　到 AI Studio 對答案</b>匯出 CSV，照頁面下方的運算子流程跑一次。</div>
-    </div>
+  <header class="lb-cover">
+    <div><div class="code">ALGORITHM LAB</div><h1>演算法實驗室</h1>
+    <p>到 AI Studio 拉運算子之前，先看懂演算法每一步在算什麼。每個實驗都用一份小小的醫療模擬資料。</p>
+    <ol>
+      <li><span><b>看資料</b>　左邊是這次用的資料，可改值的欄位能直接改。</span></li>
+      <li><span><b>一步一步走</b>　按「下一步」或鍵盤 →，也可以自動播放。</span></li>
+      <li><span><b>動手改</b>　調參數、換一組資料，看結果怎麼變。</span></li>
+      <li><span><b>到 AI Studio 對答案</b>　匯出 CSV，照頁面下方的運算子流程跑一次。</span></li>
+    </ol></div>
+    <div class="lb-demo" id="demo"></div>
   </header>
+  <div class="lb-bar" id="bar"></div>
   <main id="groups"></main>
   <p class="dnote" style="margin-top:28px">教學用網站 · 範例資料皆為模擬資料，非真實病人資料 · 交叉驗證與 ROC／門檻的互動在 <a href="../m2-2/#p08">M2-2 第 06 節</a>、<a href="../m2-2/#p10">第 12 節</a></p>
 </div>
 <script src="core/core.js?v=1.4"></script>
 <script src="core/registry.js?v=1.4"></script>
 <script src="core/guides.js?v=1.2"></script>
+<script src="core/art2027.js?v=1"></script>
 <script>
 (function(){
   var LAB=window.LAB, box=document.getElementById('groups'), done=[];
@@ -48,7 +51,7 @@
     var gd=LAB.GUIDES&&LAB.GUIDES[g.key]; if(!gd) return null;
     var det=el('details','grp-guide');
     var sum=el('summary');
-    sum.append(el('span','gg-badge','📘 本區技術導覽'), el('span','gg-title',gd.title));
+    sum.append(el('span','gg-badge','本區導覽'), el('span','gg-title',gd.title));
     var tog=el('span','gg-toggle');
     tog.append(el('span','t-open','展開情境・用法・判讀指南 ▾'), el('span','t-close','收合導覽 ▴'));
     sum.append(tog, el('p','gg-sum',gd.summary));
@@ -94,7 +97,8 @@
   }
   LAB.groups.forEach(function(g){
     var list=LAB.registry.filter(function(e){return e.group===g.key;}); if(!list.length) return;
-    var sec=el('section','lab-grp'), h2=el('h2'); h2.append(el('span','g',g.key), g.name); sec.append(h2, el('p',null,g.desc));
+    var sec=el('section','lab-grp'), gh=el('div','gh'), tx=el('div'), nd=list.filter(function(e){return done.indexOf(e.id)>=0;}).length; sec.id='g-'+g.key; sec.style.setProperty('--chapter',LAB.COL[g.key]);
+    tx.append(el('h2',null,g.name), el('p',null,g.desc), el('div','pg',list.length+' 個實驗'+(nd?' · 已走完 '+nd+' 個':''))); gh.append(el('span','g',g.key), tx); gh.insertAdjacentHTML('beforeend',LAB.art(g.key)); sec.append(gh);
     var guideEl=renderGuide(g); if(guideEl) sec.append(guideEl);
     var core=list.filter(function(e){return e.tier!=='adv';});
     var adv=list.filter(function(e){return e.tier==='adv';});
@@ -122,7 +126,7 @@
           }
           st.append(tw);
         }
-        st.append(el('span','tag '+(live?(isAdv?'gray':'good'):'gray'), live?(isAdv?'進階':'可操作'):'建置中')); c.append(st);
+        if(!live) st.append(el('span','tag gray','建置中')); c.append(st); c._e=e; c._t=(e.id+' '+e.title+' '+e.brief+' '+(tl?(tl.ais||'')+' '+(tl.py||''):'')+' '+(e.module?e.module.name:'')).toLowerCase();
         var id=el('div','id',e.id); if(done.indexOf(e.id)>=0) id.append(el('span','ok','✓ 已走完')); c.append(id, el('h3',null,e.title), el('p',null,e.brief)); cards.append(c);
       });
       return cards;
@@ -137,8 +141,41 @@
     }
     box.append(sec);
   });
-  var n=LAB.registry.length, l=LAB.registry.filter(function(e){return e.status==='live';}).length;
-  document.getElementById('sum').textContent='共 '+n+' 個實驗 · '+l+' 個可操作';
+  var n=LAB.registry.length;
+  document.getElementById('sum').textContent='共 '+n+' 個實驗';
+
+  /* 篩選列：跳到分區、搜尋、常用／進階／未走完 */
+  (function(){
+    var bar=document.getElementById('bar'), gs=el('div','gs'), q=el('input'), seg=el('div','seg'), out=el('span','n'), none=el('p','lb-none','找不到符合的實驗，換個關鍵字試試。'), mode='all';
+    LAB.groups.forEach(function(g){ if(!document.getElementById('g-'+g.key)) return; var a=el('a',null,g.key); a.href='#g-'+g.key; a.title=g.name; a.setAttribute('aria-label',g.key+' '+g.name); a.style.setProperty('--chapter',LAB.COL[g.key]); gs.append(a); });
+    q.type='search'; q.placeholder='搜尋：k-NN、異常、Normalize、M3…'; q.setAttribute('aria-label','搜尋實驗');
+    none.hidden=true; box.append(none);
+    var B=[['all','全部'],['core','常用'],['adv','進階'],['todo','還沒走完']].map(function(m){ var b=el('button',null,m[1]); b.type='button'; b.onclick=function(){ mode=m[0]; run(); }; b._m=m[0]; seg.append(b); return b; });
+    function run(){
+      var k=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), act=k.length>0||mode!=='all', tot=0;
+      B.forEach(function(b){ b.className=b._m===mode?'on':''; b.setAttribute('aria-pressed',String(b._m===mode)); });
+      document.querySelectorAll('.lab-grp').forEach(function(s){
+        var c=0; s.querySelectorAll('.lab-cards').forEach(function(w){ var v=0; w.querySelectorAll('.lab-card').forEach(function(a){ var e=a._e, adv=e.tier==='adv', ok=k.every(function(x){return a._t.indexOf(x)>=0;})&&(mode==='all'||(mode==='core'&&!adv)||(mode==='adv'&&adv)||(mode==='todo'&&done.indexOf(e.id)<0)); a.hidden=!ok; a.style.display=ok?'':'none'; if(ok) v++; }); w.style.display=v?'':'none'; if(w.previousElementSibling&&/lab-tier/.test(w.previousElementSibling.className)) w.previousElementSibling.style.display=v?'':'none'; c+=v; });
+        var gd=s.querySelector('.grp-guide'); if(gd) gd.style.display=act?'none':''; s.style.display=c?'':'none'; tot+=c; });
+      none.hidden=tot>0; out.textContent=act?'符合 '+tot+' 個':'已走完 '+done.filter(function(d){return LAB.entry(d);}).length+' / '+n;
+    }
+    q.oninput=run; bar.append(gs,q,seg,out); run();
+    gs.onclick=function(ev){ if(ev.target.tagName==='A'&&(q.value||mode!=='all')){ q.value=''; mode='all'; run(); } };
+    if(location.hash){ var h=document.getElementById(location.hash.slice(1)); if(h) setTimeout(function(){h.scrollIntoView();},60); }
+  })();
+
+  /* 封面示範：k-NN 換 K，預測可能會變 */
+  (function(){
+    var P=[[92,58,0],[128,36,0],[120,92,0],[74,104,0],[160,28,0],[60,40,0],[212,72,1],[204,112,1],[262,56,1],[286,100,1],[246,128,1],[318,66,1],[166,66,0],[190,60,1]], X=[178,84], N=['沒有','有'], F=['#8db8f0','#f0b24a'], d=document.getElementById('demo');
+    P.forEach(function(p){ p[3]=Math.hypot(p[0]-X[0],p[1]-X[1]); }); P.sort(function(a,b){return a[3]-b[3];});
+    d.innerHTML='<div class="hd"><span>試一下：找最像的 K 位病人投票</span><a href="exp.html?id=B4">看完整實驗 B4 →</a></div><svg viewBox="0 0 380 156" role="img" aria-label="k-NN 示範"><path d="M36 8V138H372" stroke="#7f98c0" stroke-width="1.5" fill="none"/><text x="372" y="153" text-anchor="end">BMI →</text><text x="14" y="14" style="writing-mode:vertical-rl">血糖</text><g id="dl"></g><g id="dp"></g></svg><label>K＝<input type="range" min="1" max="9" step="2" value="3" aria-label="K"></label><div class="rs" aria-live="polite"></div>';
+    var L=d.querySelector('#dl'), Q=d.querySelector('#dp'), I=d.querySelector('input'), lb=d.querySelector('label').firstChild;
+    function draw(){ var k=+I.value, v=[0,0]; L.innerHTML=''; Q.innerHTML='';
+      P.forEach(function(p,i){ var on=i<k; if(on){ v[p[2]]++; L.innerHTML+='<line x1="'+X[0]+'" y1="'+X[1]+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+F[p[2]]+'" stroke-width="2.5"/>'; } Q.innerHTML+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?8:6)+'" fill="'+F[p[2]]+'" opacity="'+(on?1:.45)+'"/>'; });
+      var w=v[1]>v[0]?1:0; Q.innerHTML+='<circle cx="'+X[0]+'" cy="'+X[1]+'" r="10" fill="'+F[w]+'" stroke="#fff" stroke-width="3"/><text x="'+X[0]+'" y="'+(X[1]+5)+'" text-anchor="middle" style="fill:#14274a;font-weight:800">?</text>';
+      lb.nodeValue='K＝'+k; d.querySelector('.rs').innerHTML='最近的 '+k+' 位：<span style="color:'+F[1]+'">有糖尿病 '+v[1]+' 位</span>、<span style="color:'+F[0]+'">沒有 '+v[0]+' 位</span>。<br>預測新病人：<b>'+N[w]+'糖尿病</b>（示意資料）'; }
+    I.oninput=draw; draw();
+  })();
 })();
 </script>
 </body>

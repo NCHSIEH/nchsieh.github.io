@@ -5,7 +5,8 @@
   'use strict';
   const LAB = G.LAB, NS = 'http://www.w3.org/2000/svg';
   const DUR = 450;
-  const SIZE = { main: [640, 430], side: [440, 300], bottom: [920, 220] };
+  let CID = 0; const MOB = G.innerWidth < 821; // 手機：下方小圖改窄座標，字才看得清楚
+  const SIZE = { main: [640, 430], side: [440, 300], bottom: MOB ? [520, 240] : [920, 220] };
   const reduce = () => G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 小工具 ---------- */
@@ -79,7 +80,7 @@
   }
   function svgIn(box, spec, w, h) {
     const sz = SIZE[spec.slot] || SIZE.main, W = w || spec.w || sz[0], Hh = h || spec.h || sz[1];
-    const sv = S('svg', { viewBox: '0 0 ' + W + ' ' + Hh, class: 'lv-svg', role: 'img' }, box); sv.__W = W; sv.__H = Hh; return sv;
+    const sv = S('svg', { viewBox: '0 0 ' + W + ' ' + Hh, class: 'lv-svg' + (MOB && W > 760 ? ' lv-wide' : '') + ' sl-' + (spec.slot || 'main'), role: 'img' }, box); sv.__W = W; sv.__H = Hh; return sv;
   }
   function axes(g, st, ax, P, W, Hh) {
     const sig = JSON.stringify(ax); if (st.axSig === sig) return; st.axSig = sig; g.textContent = '';
@@ -88,7 +89,7 @@
     ticks(ax.y.min, ax.y.max, 5).forEach(v => { S('line', { x1: P.l, x2: W - P.r, y1: sy(v), y2: sy(v), class: 'lv-grid' }, g); S('text', { x: P.l - 7, y: sy(v) + 4, 'text-anchor': 'end', class: 'lv-tick', text: tickTxt(v) }, g); });
     S('line', { x1: P.l, x2: W - P.r, y1: Hh - P.b, y2: Hh - P.b, class: 'lv-axis' }, g); S('line', { x1: P.l, x2: P.l, y1: P.t, y2: Hh - P.b, class: 'lv-axis' }, g);
     if (ax.x.label) S('text', { x: (P.l + W - P.r) / 2, y: Hh - 6, 'text-anchor': 'middle', class: 'lv-axl', text: ax.x.label }, g);
-    if (ax.y.label) S('text', { x: 14, y: (P.t + Hh - P.b) / 2, 'text-anchor': 'middle', class: 'lv-axl', transform: 'rotate(-90 14 ' + (P.t + Hh - P.b) / 2 + ')', text: ax.y.label }, g);
+    if (ax.y.label) S('text', { x: st.yl || 14, y: (P.t + Hh - P.b) / 2, 'text-anchor': 'middle', class: 'lv-axl', transform: 'rotate(-90 ' + (st.yl || 14) + ' ' + (P.t + Hh - P.b) / 2 + ')', text: ax.y.label }, g);
   }
   function scales(st, ax, P, W, Hh) {
     st.sx = v => P.l + (v - ax.x.min) / ((ax.x.max - ax.x.min) || 1) * (W - P.l - P.r);
@@ -107,7 +108,8 @@
 
   /* ---------- scatter 散布圖 ---------- */
   R.scatter = function (box, spec) {
-    const sv = svgIn(box, spec), W = sv.__W, Hh = sv.__H, P = { l: 54, r: 16, t: 14, b: 44 }, st = {};
+    const sv = svgIn(box, spec), W = sv.__W, Hh = sv.__H, P = { l: spec.slot === 'bottom' ? 70 : 54, r: 16, t: 14, b: 44 }, st = {}; if (spec.slot === 'bottom') st.yl = 4;
+    const cid = 'lvclip' + (++CID); S('rect', { x: P.l - 3, y: P.t - 3, width: W - P.l - P.r + 6, height: Hh - P.t - P.b + 6 }, S('clipPath', { id: cid }, sv));
     const gReg = S('g', null, sv), gAx = S('g', null, sv), gCir = S('g', null, sv), gLn = S('g', null, sv), gPt = S('g', null, sv);
     const mReg = new Map(), mCir = new Map(), mLn = new Map(), mPt = new Map();
     return function (sp, an) {
@@ -123,8 +125,8 @@
           const cl = 'lv-reg' + kc(rg.z[i]); if (c.getAttribute('class') !== cl) c.setAttribute('class', cl);
         }
       }
-      join(gCir, mCir, sp.circles, () => S('ellipse'), (el, c, a) => { setCls(el, 'lv-circ', c); tw(el, { cx: sx(c.x), cy: sy(c.y), rx: Math.abs(sx(c.x + c.r) - sx(c.x)), ry: Math.abs(sy(c.y + (c.ry == null ? c.r : c.ry)) - sy(c.y)) }, a); }, an);
-      join(gLn, mLn, sp.lines, () => { const g = S('g'); g.__l = S('line', null, g); g.__t = S('text', { class: 'lv-lnl', 'text-anchor': 'middle' }, g); return g; }, (g, l, a) => {
+      join(gCir, mCir, sp.circles, () => S('ellipse', { 'clip-path': 'url(#' + cid + ')' }), (el, c, a) => { setCls(el, 'lv-circ', c); tw(el, { cx: sx(c.x), cy: sy(c.y), rx: Math.abs(sx(c.x + c.r) - sx(c.x)), ry: Math.abs(sy(c.y + (c.ry == null ? c.r : c.ry)) - sy(c.y)) }, a); }, an);
+      join(gLn, mLn, sp.lines, () => { const g = S('g'); g.__l = S('line', { 'clip-path': 'url(#' + cid + ')' }, g); g.__t = S('text', { class: 'lv-lnl', 'text-anchor': 'middle' }, g); return g; }, (g, l, a) => {
         setCls(g, 'lv-ln' + (l.dash ? ' dash' : '') + (l.w ? ' w' + l.w : ''), l);
         const x1 = sx(l.x1), y1 = sy(l.y1), x2 = sx(l.x2), y2 = sy(l.y2);
         tw(g.__l, { x1, y1, x2, y2 }, a); g.__t.textContent = txt(l.label); tw(g.__t, { x: (x1 + x2) / 2 + (Math.abs(x2 - x1) < Math.abs(y2 - y1) ? 20 : 0), y: (y1 + y2) / 2 - (Math.abs(x2 - x1) < Math.abs(y2 - y1) ? -4 : 8) }, a);
@@ -141,7 +143,7 @@
 
   /* ---------- line 折線圖 ---------- */
   R.line = function (box, spec) {
-    const sv = svgIn(box, spec), W = sv.__W, Hh = sv.__H, P = { l: 58, r: 18, t: 14, b: 42 }, st = {};
+    const sv = svgIn(box, spec), W = sv.__W, Hh = sv.__H, P = { l: spec.slot === 'bottom' ? 72 : 58, r: 18, t: 14, b: 42 }, st = {}; if (spec.slot === 'bottom') st.yl = 4;
     const gAx = S('g', null, sv), gS = S('g', null, sv), gM = S('g', { class: 'lv-marker' }, sv), mS = new Map();
     const mLine = S('line', null, gM), mDot = S('circle', { r: 5 }, gM), mTxt = S('text', { 'text-anchor': 'middle' }, gM);
     return function (sp, an) {
@@ -260,6 +262,13 @@
       const layers = sp.layers || [], pos = {}, rad = sp.r || 25, hwOf = n => n.shape === 'box' ? (n.w || Math.max(90, String(n.label || '').length * 15 + 22)) / 2 : rad;
       const edgeW = l => l && l.length ? Math.max.apply(null, l.map(hwOf)) + 12 : 70, P = { l: Math.max(70, edgeW(layers[0])), r: Math.max(70, edgeW(layers[layers.length - 1])), t: sp.layerLabels ? 44 : 26, b: 26 };
       layers.forEach((ly, i) => { const x = layers.length > 1 ? P.l + (W - P.l - P.r) * i / (layers.length - 1) : W / 2; ly.forEach((n, j) => { pos[n.id] = { x, y: P.t + (Hh - P.t - P.b) * (j + 0.5) / ly.length, n }; }); });
+      /* 一列放不下的單鏈流程：改成每列 3 個、蛇行排列，方塊才不會疊在一起 */
+      const row1 = layers.map(l => l[0]);
+      if (!sp.layerLabels && layers.length > 3 && layers.every(l => l.length === 1) && row1.some((n, i) => i && pos[n.id].x - pos[row1[i - 1].id].x < hwOf(n) + hwOf(row1[i - 1]) + 12)) {
+        const rows = Math.ceil(row1.length / 3); row1.forEach((n, i) => { const r = Math.floor(i / 3), c = r % 2 ? 2 - i % 3 : i % 3; pos[n.id].x = W * (c + 0.5) / 3; pos[n.id].y = Hh * (r + 0.5) / rows; });
+        /* 有連線跳過中間那格（殘差）時，中間那格往上移，線才不會被蓋住 */
+        row1.forEach((n, i) => { if (i % 3 === 1 && row1[i + 1] && (sp.edges || []).some(e => e.from === row1[i - 1].id && e.to === row1[i + 1].id)) pos[n.id].y -= 62; });
+      }
       const sg = JSON.stringify(sp.layerLabels || []); if (gL.__sig !== sg) { gL.__sig = sg; gL.textContent = ''; (sp.layerLabels || []).forEach((t, i) => S('text', { x: layers.length > 1 ? P.l + (W - P.l - P.r) * i / (layers.length - 1) : W / 2, y: 18, 'text-anchor': 'middle', class: 'lv-axl', text: t }, gL)); }
       const wmax = Math.max.apply(null, (sp.edges || []).map(e => Math.abs(e.w || 0)).concat([1e-9]));
       join(gE, mE, (sp.edges || []).map(e => Object.assign({ id: e.from + '>' + e.to }, e)), () => { const g = S('g'); g.__l = S('line', null, g); g.__f = S('line', { class: 'flow' }, g); g.__bw = S('rect', { class: 'lb', rx: 4 }, g); g.__w = S('text', { class: 'wl', 'text-anchor': 'middle' }, g); g.__bg = S('rect', { class: 'lb gb', rx: 4 }, g); g.__g = S('text', { class: 'gl', 'text-anchor': 'middle' }, g); return g; }, (g, e, a, i) => {

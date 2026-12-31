@@ -164,16 +164,17 @@
       J2: '（延伸參考）以 3 種未知有效率療法的「臨床適應性試驗」為例，比較多臂吃角子老虎機 (Multi-Armed Bandit) 的 ε-Greedy 與 UCB 信賴上界策略如何平衡探索新藥與利用最佳療法，最小化病患累積遺憾 (Cumulative Regret)。'
     };
 
+    if (LAB.COL) root.style.setProperty('--chapter', LAB.COL[def.group] || LAB.COL.S);
     const canEdit = !!(def.data.editable && def.data.editable.length);
     const isWideMain = def.group === 'S' || !!def.wideMain;
     const tl = LAB.TOOLS && LAB.TOOLS[def.id];
 
     root.append(
-      h('header', { class: 'lab-hero' }, h('div', { class: 'badge' }, def.id), h('div', null, h('h1', null, showTitle(def)), h('p', { class: 'goal' }, GOALS[def.id] || def.goal || ''),
+      h('header', { class: 'lab-hero', id: 'hero' }, h('div', { class: 'badge' }, def.id), h('div', null, h('h1', null, showTitle(def)), h('p', { class: 'goal' }, GOALS[def.id] || def.goal || ''),
         h('div', { class: 'chips' },
           def.module && def.module.url ? h('a', { class: 'tag', href: def.module.url, 'data-tip': '前往對應講義章節閱讀完整觀念推導' }, '對應講義：' + def.module.name + ' →') : null,
-          tl && tl.ais ? h('span', { class: 'tool-ico ais', 'data-tip': 'AI Studio 支援運算子：' + tl.ais }, '⚡ AI Studio：' + tl.ais) : null,
-          tl && tl.py ? h('span', { class: 'tool-ico py', 'data-tip': 'Python 支援套件：' + tl.py }, '🐍 Python：' + tl.py) : null,
+          tl && tl.ais ? h('span', { class: 'tool-ico ais', 'data-tip': 'AI Studio 支援運算子：' + tl.ais }, 'AI Studio：' + tl.ais) : null,
+          tl && tl.py ? h('span', { class: 'tool-ico py', 'data-tip': 'Python 支援套件：' + tl.py }, 'Python：' + tl.py) : null,
           h('span', { class: 'tag gray', 'data-tip': '本實驗使用固定亂數種子產生的教學模擬資料，可點「換一組資料」或直接修改表格數值' }, '模擬資料'),
           h('span', { class: 'tag blue' }, def.data.scenario || '')))),
       elParams, ctl, elErr,
@@ -183,6 +184,7 @@
         isWideMain ? null : h('div', { class: 'col c' }, pMain, pBottom),
         h('div', { class: 'col r' }, stepBox, pSide)),
       exSec, aisSec, navRow());
+    if (LAB.art) root.querySelector('#hero').insertAdjacentHTML('beforeend', LAB.art(def.group));
 
     /* ---------- 參數列 ---------- */
     /* ---------- 參數與選項提示字典 ---------- */
